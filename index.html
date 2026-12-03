@@ -137,6 +137,16 @@ html,body{margin:0;height:100%;overflow:hidden;background:#07080c;font-family:Im
 .clrow.me{background:rgba(93,255,138,.16);outline:2px solid #5dff8a}
 .clrow b{width:5vh;text-align:center;color:#ffd24a}.clrow span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .clrow small{margin-left:1vw;opacity:.6;font-size:1.9vh}.clrow em{font-style:normal;color:#ffd24a}
+
+.clrow.go{cursor:pointer}.clrow.go:active{background:rgba(255,255,255,.12)}
+.frr{flex-wrap:nowrap}.frn{flex:1;min-width:0;display:flex;flex-direction:column;cursor:pointer;line-height:1.15}.frn small{margin:0;font-size:1.7vh;opacity:.65}
+.frt{margin-bottom:1vh;padding-right:7vw}.frt i{font-style:normal;color:#ff5a7a}
+.pvn{font-size:3.4vh;color:#fff;letter-spacing:.06em;text-shadow:0 0 .6vh #000;line-height:1.1}.pvn small{font-size:2vh;opacity:.6;margin-left:.6vw}
+.phinfo .pbtns{display:flex;gap:.8vw;align-items:center;flex-wrap:wrap}
+.mcard.fr{position:relative;border-color:rgba(93,255,138,.55);background:linear-gradient(90deg,rgba(93,255,138,.14),rgba(93,255,138,.03));color:#b8ffd0}
+.nmp{margin:0;font-size:2.3vh;line-height:1.35;color:#cfd6e6;text-align:center}
+#nmov .panel,#onbov .panel{align-items:stretch}
+.frw{display:flex;flex-direction:column;gap:1vh;width:100%;min-width:0;flex:1}.frw .frt{flex:0 0 auto}
 .ov{position:fixed;inset:0;z-index:12;display:none;align-items:center;justify-content:center;background:rgba(3,4,8,.8)}
 .ov.on{display:flex}
 #betov{z-index:30;background:#000;cursor:pointer}#betCv{width:100vw;height:100vh;display:block}
@@ -513,6 +523,7 @@ button.coins{font:inherit;cursor:pointer;position:relative;touch-action:manipula
       <button class="mode bet" data-m="bet">💵 APOSTA<small>você é Ordon · assista e aposte</small></button>
       <button class="mcard" id="mQ"><span>📜 MISSÕES</span><div class="mqb"><i id="mQb"></i></div><small id="mQt"></small></button>
       <button class="mcard feat" id="mF"><span>⭐ LUTADOR DO DIA</span><small id="mFt"></small></button>
+      <button class="mcard fr" id="mFr"><span>👥 AMIGOS</span><small id="mFrT"></small><i class="dot" id="dFr"></i></button>
       <button class="mcard loy" id="mL"><span>💛 MAIS LEAIS</span><div class="mlav" id="mLav"></div></button>
       <div class="diff" id="diff">
         <button class="btn small" data-d="easy">FÁCIL</button>
@@ -592,6 +603,10 @@ button.coins{font:inherit;cursor:pointer;position:relative;touch-action:manipula
 <div id="profov" class="ov"><div class="panel prof2"><canvas id="pThBg"></canvas><button class="btn small dark x">✕</button><button id="pEye" title="Ver o fundo do tema">👁</button>
   <div class="ptabs" id="pTabs"><button data-pt="geral" class="on">👤 PERFIL</button><button data-pt="fotos">🖼 FOTOS</button><button data-pt="titulos">🏅 TÍTULOS</button><button data-pt="banners">🎌 BANNERS</button><button data-pt="fav">⭐ VITRINE</button><button data-pt="temas">🎨 TEMAS</button><button data-pt="pets">🐾 PETS</button><button data-pt="leal">💛 LEALDADE</button><button data-pt="conta">☁ CONTA</button></div>
   <div class="pbody" id="pBody"></div></div></div>
+<div id="friov" class="ov"><div class="panel prof2"><button class="btn small dark x" id="friX">✕</button><div class="pbody" id="friIn"></div></div></div>
+<div id="pvov" class="ov"><div class="panel prof2"><button class="btn small dark x" id="pvX">✕</button><div class="pbody" id="pvIn"></div></div></div>
+<div id="nmov" class="ov"><div class="panel" style="width:62vw"><button class="btn small dark x" id="nmX">✕</button><h2>✏ MUDAR <span>NOME</span></h2><p class="nmp" id="nmInfo"></p><input class="clin" id="nmIn" maxlength="14" placeholder="novo nome" autocomplete="off"><p class="clm" id="nmMsg"></p><div class="clb"><button class="btn small gold" id="nmOk">TROCAR</button></div></div></div>
+<div id="onbov" class="ov"><div class="panel" style="width:66vw"><h2>☢ BEM-VINDO À <span>ZONA</span></h2><p class="nmp">Crie sua conta pra salvar seu progresso na nuvem, jogar em outro aparelho, entrar no ranking e fazer amigos.</p><input class="clin" id="onbNm" maxlength="14" placeholder="seu nome de jogador" autocomplete="off"><input class="clin" id="onbEm" type="email" placeholder="seu email (Gmail ou outro)" autocomplete="email"><input class="clin" id="onbPw" type="password" placeholder="senha (6+ letras)" autocomplete="new-password"><p class="clm" id="onbMsg"></p><div class="clb"><button class="btn small gold" id="onbNew">CRIAR CONTA</button><button class="btn small blue" id="onbIn">JÁ TENHO CONTA</button></div><button class="btn small dark" id="onbSkip">AGORA NÃO</button></div></div>
 <div id="gfxov" class="ov"><div class="panel gfxp"><button class="btn small dark x" id="gfxX">✕</button><h2>⚙ <span>CONFIGURAÇÕES</span></h2><div id="gfxIn" style="display:flex;flex-direction:column;gap:1vh"></div></div></div>
 <div id="fpsbox"></div>
 <div id="admov" class="ov"><div class="panel adm"><button class="btn small dark x" id="admX">✕</button><h2>MENU DE <span>TESTE</span></h2><div id="admIn" style="display:flex;flex-direction:column;gap:1vh"></div></div></div>
@@ -12734,14 +12749,14 @@ function profTab(k){
  if(k==='geral'){
   const tot=totalTr(),st=PF.st,sk=skinOf(PF.fav.t,ownSkin(PF.fav.t,PF.fav.s)?PF.fav.s:''),best=ORDER.reduce((a,t)=>(PF.trB[t]||0)>(PF.trB[a]||0)?t:a,ORDER[0]);
   h='<div class="pg"><div class="phead"><canvas id="pBan"></canvas><div class="phov"><canvas class="pbig" id="pAvB"></canvas><div class="phinfo">'+
-   '<input class="pin" id="pNameIn" maxlength="14" value="'+escH(PF.name)+'" title="Toque pra mudar seu nome"><div class="ptl">'+titleHTML(PF.title)+'</div>'+
-   '<div class="pbtns"><button class="btn small blue" data-go="fotos">🖼 FOTO</button><button class="btn small" data-go="titulos">🏅 TÍTULO</button><button class="btn small gold" data-go="banners">🎌 BANNER</button></div></div></div><div class="phban">🎌 '+BANS[PF.ban].n.toUpperCase()+'</div></div>'+
+   '<input class="pin" id="pNameIn" maxlength="14" value="'+escH(PF.name)+'" title="Toque pra mudar seu nome" readonly><div class="ptl">'+titleHTML(PF.title)+'</div>'+
+   '<div class="pbtns"><button class="btn small blue" data-go="fotos">🖼 FOTO</button><button class="btn small" data-go="titulos">🏅 TÍTULO</button><button class="btn small gold" data-go="banners">🎌 BANNER</button><button class="btn small dark" id="pNmBtn">✏ NOME</button></div></div></div><div class="phban">🎌 '+BANS[PF.ban].n.toUpperCase()+'</div></div>'+
    '<div class="prow"><div class="pc" style="flex:0 0 36vw"><h3>VITRINE</h3><canvas class="pfav" id="pFav"></canvas><div class="pfn" style="--rc:'+RARC[sk.r]+'">'+sk.n+'<small>'+BR[PF.fav.t].name+' · 🕺 '+POSE_NAME(PF.pose)+' · 🏞 '+CEN_NAME(PF.cen)+'</small></div><div class="pvb"><button class="btn small gold" data-go="fav">⭐ SKIN</button><button class="btn small blue" data-go="poses">🕺 POSE</button><button class="btn small" data-go="cens">🏞 CENÁRIO</button></div></div>'+
    '<div class="pcol"><div class="pc pcomp"><h3>ESTATÍSTICAS</h3><div class="pst">'+
    [[tot,'TROFÉUS 🏆'],[st.games,'PARTIDAS'],[st.wins,'VITÓRIAS'],[st.games?Math.round(st.wins/st.games*100)+'%':'—','APROVEITAMENTO'],[st.kills,'ELIMINAÇÕES'],[PF.pics.length+'/'+allPics().length,'FOTOS'],[PF.titles.length+'/'+allTitles().length,'TÍTULOS'],[PF.bans.length+'/'+allBans().length,'BANNERS']].map(x=>'<div><b>'+x[0]+'</b><span>'+x[1]+'</span></div>').join('')+
    '</div><div class="ptl" style="font-size:2vh;color:#ffcf4a;margin-top:auto">💛 MAIS LEAL: '+BR[best].name+' · LEALDADE '+loyLv(PF.trB[best]||0)+'</div></div>'+petRoomHTML()+'</div></div></div>';
   B.innerHTML=h;requestAnimationFrame(()=>drawAvatar($('pAvB'),PF.pic));petRoomBind();
-  const ni=$('pNameIn');ni.onchange=ni.onblur=()=>{const v=ni.value.trim().slice(0,14);PF.name=v||'Sobrevivente';ni.value=PF.name;savePF();refreshMeta()};ni.onkeydown=e=>{e.stopPropagation();if(e.key==='Enter')ni.blur()};
+  const ni=$('pNameIn');ni.onclick=()=>{sfx('click');nameDlg()};const nb=$('pNmBtn');if(nb)nb.onclick=()=>{sfx('click');nameDlg()};
  }else if(k==='fotos'){
   const L=allPics();
   h='<div class="pgrid">'+L.map(id=>{const own=PF.pics.includes(id),on=PF.pic===id;const X=PICX[id],u=unlOf('pic',id);return'<button class="pcell'+(on?' on':'')+(own?'':' lock')+(X?' px':'')+'" data-pic="'+id+'"><canvas data-av="'+id+'"></canvas><b>'+picName(id)+'</b>'+(X?'<small style="color:'+RARC[X.r]+'">'+X.r+(X.a?' · ✦ ANIMADA':'')+'</small>':'')+'<small>'+(own?(on?'✓ USANDO':'toque pra usar'):'🔒 '+picHow(id))+'</small>'+(PF.newPics.includes(id)?'<i class="nw">NOVA</i>':'')+(u&&u.cost&&!own?'<i class="buy">🪙 '+u.cost+'</i>':'')+'</button>'}).join('')+'</div>';
@@ -12810,6 +12825,7 @@ document.querySelectorAll('#pTabs button').forEach(b=>b.onclick=()=>{sfx('click'
 function vitSub(k){return'<div class="psub">'+[['fav','⭐ SKIN'],['poses','🕺 POSE'],['cens','🏞 CENÁRIO']].map(([x,l])=>'<button class="'+(x===k?'on':'')+'" data-go="'+x+'">'+l+'</button>').join('')+'<span>Sua skin favorita aparece no perfil com a pose e o cenário que você escolher.</span></div>'}
 /* ---- conta na nuvem (Supabase, via fetch) ---- */
 const SB='https://bttqyadmvviigfyrjqgd.supabase.co',SBK='sb_publishable_b-o0I6SdkUR3eyl3oH8S8g_ZPCLgJyr',CLK='sn_cloud_v1';
+const hk=(o,k)=>typeof k==='string'&&Object.prototype.hasOwnProperty.call(o,k);
 let CL=null;try{CL=JSON.parse(localStorage.getItem(CLK)||'null')}catch(e){}
 const CLS={msg:'',busy:false,rank:null,rankErr:'',rankTried:false,pend:null,lock:false,pushing:false,err:'',last:0,t:0,em:'',pw:''};
 function clSave(){try{if(CL)localStorage.setItem(CLK,JSON.stringify(CL));else localStorage.removeItem(CLK)}catch(e){}}
@@ -12819,6 +12835,7 @@ function clErr(e){const m=((e&&(e.error_code||e.code||e.msg||e.message||e.error_
  if(/weak_password|at least 6|Password should/i.test(m))return'Senha fraca: use 6 ou mais caracteres.';
  if(/email_not_confirmed/i.test(m))return'Confirme o email que enviamos e entre de novo.';
  if(/validation_failed|invalid.*email|email_address_invalid/i.test(m))return'Email inválido.';
+ if(/23505|duplicate/i.test(m))return'Já existe um pedido entre vocês.';
  if(/rate_limit/i.test(m))return'Muitas tentativas. Espere um pouco.';
  if(/Failed to fetch|NetworkError|Load failed|network/i.test(m))return'Sem internet agora.';
  return'Erro: '+m.slice(0,60)}
@@ -12854,12 +12871,12 @@ async function clAuth(kind,em,pw){
  CLS.busy=true;CLS.msg='';CLS.em=em;CLS.pw='';clUI();
  try{
   const j=await clReq(kind==='new'?'/auth/v1/signup':'/auth/v1/token?grant_type=password',{m:'POST',b:{email:em,password:pw}});
-  if(!j||!j.access_token){CLS.msg='Conta criada! Confirme o email que enviamos e toque em ENTRAR.';return}
-  CL=null;clSess(j);await clFirst()}
+  if(!j||!j.access_token){CLS.msg='Conta criada! Confirme o email que enviamos e toque em ENTRAR.';CLS.busy=false;clUI();return false}
+  CL=null;clSess(j);await clFirst();frLoad()}
  catch(e){CLS.msg=clErr(e)}
- finally{CLS.busy=false;clUI()}}
+ CLS.busy=false;clUI();return !!(CL&&CL.at)}
 async function clRank(){CLS.rankTried=true;CLS.rankErr='';
- try{CLS.rank=await clReq('/rest/v1/ranking?select=user_id,name,trophies,fav&order=trophies.desc&limit=30')}catch(e){CLS.rankErr=clErr(e)}clUI()}
+ try{CLS.rank=await clReq('/rest/v1/ranking?select=user_id,name,trophies,fav,pub,updated_at&order=trophies.desc&limit=30')}catch(e){CLS.rankErr=clErr(e)}clUI()}
 function clAgo(){if(!CLS.last)return'';const s=Math.round((Date.now()-CLS.last)/1000);return s<8?'agora':s<60?'há '+s+'s':'há '+Math.round(s/60)+' min'}
 function clHTML(){
  let h='<div class="clw"><div class="clc"><h3>☁ CONTA</h3>';
@@ -12882,7 +12899,7 @@ function clHTML(){
  if(CLS.rankErr)h+='<p class="clm">'+escH(CLS.rankErr)+'</p>';
  else if(!CLS.rank)h+='<p>Carregando…</p>';
  else if(!CLS.rank.length)h+='<p>Ninguém no ranking ainda. Crie sua conta e seja o primeiro!</p>';
- else h+='<div class="clr">'+CLS.rank.map((r,i)=>'<div class="clrow'+(CL&&r.user_id===CL.uid?' me':'')+'"><b>'+(i<3?['🥇','🥈','🥉'][i]:i+1)+'</b><span>'+escH(r.name)+(BR[r.fav]?'<small>'+escH(BR[r.fav].name)+'</small>':'')+'</span><em>🏆 '+r.trophies+'</em></div>').join('')+'</div>';
+ else h+='<div class="clr">'+CLS.rank.map((r,i)=>'<div class="clrow go'+(CL&&r.user_id===CL.uid?' me':'')+'" data-i="'+i+'"><b>'+(i<3?['🥇','🥈','🥉'][i]:i+1)+'</b><span>'+escH(r.name)+(hk(BR,r.fav)?'<small>'+escH(BR[r.fav].name)+'</small>':'')+'</span><em>🏆 '+r.trophies+'</em></div>').join('')+'</div>';
  return h+'</div></div>'}
 function clBind(B){
  const em=B.querySelector('#clEm'),pw=B.querySelector('#clPw');
@@ -12894,6 +12911,7 @@ function clBind(B){
  if(q('#clHere'))q('#clHere').onclick=()=>{sfx('claim');CLS.pend=null;CLS.msg='';CL.dirty=true;clPush()};
  if(q('#clSync'))q('#clSync').onclick=()=>{sfx('click');CL.dirty=true;clPush()};
  if(q('#clOut'))q('#clOut').onclick=()=>{sfx('click');clOut();CLS.msg='Você saiu. Seu perfil continua neste aparelho.';clUI()};
+ B.querySelectorAll('.clrow[data-i]').forEach(d=>d.onclick=()=>{sfx('click');pvOpen(CLS.rank[+d.dataset.i],'conta')});
  if(q('#clRf'))q('#clRf').onclick=()=>{sfx('click');CLS.rank=null;clRank();clUI()}}
 function clUI(){if(typeof PTAB!=='undefined'&&PTAB==='conta'&&$('profov').classList.contains('on')){const e=$('clEm'),p=$('clPw');if(e)CLS.em=e.value;if(p)CLS.pw=p.value;profTab('conta')}}
 addEventListener('visibilitychange',()=>{if(document.hidden&&CL&&CL.dirty)clPush()});
@@ -12901,6 +12919,146 @@ addEventListener('online',()=>{if(CL&&CL.dirty)clPush()});
 setTimeout(async()=>{if(!CL)return;try{const row=await clGet();if(!row){if(CL.dirty!==false)clPush();return}
  if(row.updated_at!==CL.sync){if(CL.dirty){CLS.pend=row;CLS.msg='Seu perfil mudou em outro aparelho. Qual você quer manter?'}else clUse(row)}
  else if(CL.dirty)clPush()}catch(e){}},2500);
+
+/* ---- amigos, perfil público, nome e boas-vindas ---- */
+const NM_COST=1500;
+const clTag=id=>String(id||'').replace(/-/g,'').slice(0,4).toUpperCase();
+const numOr=(v,d)=>{v=Number(v);return isFinite(v)?v:d};
+function clWhen(ts){if(!ts)return'';const m=Math.round((Date.now()-new Date(ts).getTime())/60000);return m<3?'🟢 ativo agora':m<60?'ativo há '+m+' min':m<1440?'ativo há '+Math.round(m/60)+' h':'ativo há '+Math.round(m/1440)+' d'}
+/* ----- nome ----- */
+const NM_LONG=['porra','caralho','buceta','merda','arrombad','cuzao','cacete','viado','estupr','pedofil','retardad','hitler','fuck','shit','bitch','nigg','fagg','cunt','vagabund'];
+const NM_SHORT=['puta','foda','fdp','pqp','nazi','cu','pau','pinto','rola'];
+function nmBad(n){const z=n.toLowerCase().normalize('NFD').replace(/\p{M}/g,'').replace(/0/g,'o').replace(/[1!]/g,'i').replace(/3/g,'e').replace(/[4@]/g,'a').replace(/[5$]/g,'s');
+ const flat=z.replace(/[^a-z]/g,'');if(NM_LONG.some(w=>flat.includes(w)))return true;
+ return z.split(/[^a-z]+/).some(t=>NM_SHORT.includes(t))||NM_SHORT.includes(flat)}
+function nmCheck(n){n=n.trim().replace(/\s+/g,' ');if(n.length<3)return'Use pelo menos 3 letras.';if(n.length>14)return'No máximo 14 letras.';if(!/^[\p{L}\p{N} _.\-]+$/u.test(n))return'Use só letras, números, espaço, _ . ou -';if(nmBad(n))return'Esse nome não é permitido.';return''}
+function nmFix(n){return n.trim().replace(/\s+/g,' ').slice(0,14)}
+function nameDlg(){openOv('nmov');nmDraw()}
+function nmDraw(msg){const free=!(PF.nameChg>0);
+ $('nmIn').value=$('nmIn').value||PF.name;
+ $('nmInfo').innerHTML=free?'✨ Sua <b>primeira troca é grátis</b>. Depois disso, cada troca custa <b>🪙 '+NM_COST+'</b>.':'Trocar o nome custa <b>🪙 '+NM_COST+'</b>. Você tem 🪙 '+PF.coins+'.';
+ $('nmOk').innerHTML=free?'TROCAR GRÁTIS':'TROCAR POR 🪙 '+NM_COST;$('nmMsg').textContent=msg||''}
+function nmGo(){const n=nmFix($('nmIn').value),free=!(PF.nameChg>0),e=nmCheck(n);
+ if(e)return nmDraw(e);if(n===PF.name)return nmDraw('Esse já é o seu nome.');
+ if(!free&&PF.coins<NM_COST)return nmDraw('Faltam 🪙 '+(NM_COST-PF.coins)+' pra trocar o nome.');
+ if(!free)PF.coins-=NM_COST;PF.name=n;PF.nameChg=(PF.nameChg||0)+1;savePF();refreshMeta();sfx('claim');toast('✏ Agora você é '+n+'!');
+ $('nmIn').value='';openOv('profov');profTab('geral')}
+/* ----- amigos ----- */
+const FR={rows:null,inc:0,busy:false,tab:'amigos',res:null,q:'',msg:'',err:'',cache:{}};
+function frRel(uid){return FR.rows&&FR.rows.find(x=>x.uid===uid)||null}
+function frBadge(){const d=$('dFr'),t=$('mFrT');if(!d||!t)return;d.classList.toggle('on',FR.inc>0);
+ const n=FR.rows?FR.rows.filter(x=>x.st==='accepted').length:0;t.textContent=!CL?'conecte sua conta':FR.inc?FR.inc+' pedido'+(FR.inc>1?'s':'')+' novo'+(FR.inc>1?'s':''):n+' amigo'+(n===1?'':'s')}
+async function frLoad(){
+ if(!CL){FR.rows=null;FR.inc=0;frBadge();return}
+ if(FR.busy)return;FR.busy=true;
+ try{const t=await clTok(),me=CL.uid;
+  const f=await clReq('/rest/v1/friendships?select=id,requester,addressee,status,created_at&or=(requester.eq.'+me+',addressee.eq.'+me+')&order=created_at.desc',{},t);
+  const ids=[...new Set(f.map(x=>x.requester===me?x.addressee:x.requester))],pp={};
+  if(ids.length){const r=await clReq('/rest/v1/ranking?select=user_id,name,trophies,fav,pub,updated_at&user_id=in.('+ids.join(',')+')');r.forEach(x=>{pp[x.user_id]=x;FR.cache[x.user_id]=x})}
+  FR.rows=f.map(x=>{const o=x.requester===me?x.addressee:x.requester;return{id:x.id,uid:o,st:x.status,dir:x.requester===me?'out':'in',p:pp[o]||{user_id:o,name:'Jogador',trophies:0,fav:'kairo',pub:{}}}});
+  FR.inc=FR.rows.filter(x=>x.st==='pending'&&x.dir==='in').length;FR.err=''}
+ catch(e){FR.err=clErr(e)}
+ FR.busy=false;frBadge();frUI()}
+async function frDo(kind,uid,id){
+ if(!CL){toast('Conecte sua conta primeiro.');return}
+ try{const t=await clTok();
+  if(kind==='req')await clReq('/rest/v1/friendships',{m:'POST',h:{Prefer:'return=minimal'},b:{requester:CL.uid,addressee:uid,status:'pending'}},t);
+  else if(kind==='acc')await clReq('/rest/v1/friendships?id=eq.'+id,{m:'PATCH',h:{Prefer:'return=minimal'},b:{status:'accepted'}},t);
+  else await clReq('/rest/v1/friendships?id=eq.'+id,{m:'DELETE',h:{Prefer:'return=minimal'}},t);
+  sfx('claim');toast(kind==='req'?'📨 Pedido enviado!':kind==='acc'?'🎉 Agora vocês são amigos!':'Feito.')}
+ catch(e){toast(clErr(e))}
+ PV.confirm=false;await frLoad()}
+function frRowH(p,btns){return'<div class="clrow frr"><span class="frn" data-u="'+escH(p.user_id)+'">'+escH(p.name)+'<small>#'+clTag(p.user_id)+(hk(BR,p.fav)?' · '+escH(BR[p.fav].name):'')+'</small><small>'+clWhen(p.updated_at)+'</small></span><em>🏆 '+numOr(p.trophies,0)+'</em>'+(btns||'')+'</div>'}
+function frHTML(){
+ if(!CL)return'<div class="frw"><div class="clw"><div class="clc"><h3>👥 AMIGOS</h3><p>Conecte sua conta para adicionar amigos, ver o perfil deles e aceitar pedidos.</p><div class="clb"><button class="btn small gold" id="frAcc">☁ CONECTAR CONTA</button></div></div></div></div>';
+ const R=FR.rows||[],am=R.filter(x=>x.st==='accepted'),inc=R.filter(x=>x.st==='pending'&&x.dir==='in'),out=R.filter(x=>x.st==='pending'&&x.dir==='out');
+ let h='<div class="frw"><div class="ptabs frt"><button data-ft="amigos" class="'+(FR.tab==='amigos'?'on':'')+'">👥 AMIGOS '+am.length+'</button><button data-ft="pedidos" class="'+(FR.tab==='pedidos'?'on':'')+'">📨 PEDIDOS'+(inc.length?' <i>● '+inc.length+'</i>':'')+'</button><button data-ft="buscar" class="'+(FR.tab==='buscar'?'on':'')+'">🔎 BUSCAR</button></div><div class="clw"><div class="clc" style="flex:1">';
+ if(FR.err)h+='<p class="clm">'+escH(FR.err)+'</p>';
+ if(FR.tab==='amigos'){
+  h+=!FR.rows?'<p>Carregando…</p>':!am.length?'<p>Você ainda não tem amigos. Toque no nome de alguém no ranking ou use BUSCAR pra pedir amizade!</p>':'<div class="clr">'+am.map(x=>frRowH(x.p)).join('')+'</div>'}
+ else if(FR.tab==='pedidos'){
+  h+='<h3 style="font-size:2.2vh">RECEBIDOS</h3>'+(inc.length?'<div class="clr">'+inc.map(x=>frRowH(x.p,'<button class="btn sm gold" data-acc="'+x.id+'">ACEITAR</button><button class="btn sm dark" data-del="'+x.id+'">✖</button>')).join('')+'</div>':'<p>Nenhum pedido novo.</p>')+
+   '<h3 style="font-size:2.2vh;margin-top:1vh">ENVIADOS</h3>'+(out.length?'<div class="clr">'+out.map(x=>frRowH(x.p,'<button class="btn sm dark" data-del="'+x.id+'">CANCELAR</button>')).join('')+'</div>':'<p>Nenhum pedido enviado.</p>')}
+ else{
+  h+='<div class="clb"><input class="clin" id="frQ" maxlength="20" placeholder="nome do jogador (ou Nome#A1B2)" value="'+escH(FR.q)+'" style="flex:1"><button class="btn small gold" id="frGo" style="flex:0 0 auto">BUSCAR</button></div>'+
+   (FR.res==null?'<p>Procure pelo nome. Se tiver vários iguais, use o código depois do #.</p>':!FR.res.length?'<p>Ninguém encontrado.</p>':'<div class="clr">'+FR.res.map(p=>frRowH(p)).join('')+'</div>')}
+ return h+'</div></div></div>'}
+function frBind(B){
+ const q=s=>B.querySelector(s);
+ if(q('#frAcc'))q('#frAcc').onclick=()=>{sfx('click');openOv('profov');profTab('conta')};
+ B.querySelectorAll('[data-ft]').forEach(b=>b.onclick=()=>{sfx('click');FR.tab=b.dataset.ft;frUI()});
+ B.querySelectorAll('[data-acc]').forEach(b=>b.onclick=()=>frDo('acc',0,b.dataset.acc));
+ B.querySelectorAll('[data-del]').forEach(b=>b.onclick=()=>frDo('del',0,b.dataset.del));
+ B.querySelectorAll('.frn').forEach(d=>d.onclick=()=>{const p=FR.cache[d.dataset.u]||(FR.res||[]).find(x=>x.user_id===d.dataset.u)||(FR.rows||[]).map(x=>x.p).find(x=>x.user_id===d.dataset.u);if(p){sfx('click');pvOpen(p,'friov')}});
+ const qi=q('#frQ');if(qi){qi.onkeydown=e=>{e.stopPropagation();if(e.key==='Enter')q('#frGo').click()};qi.onkeyup=e=>e.stopPropagation();qi.oninput=()=>{FR.q=qi.value}}
+ if(q('#frGo'))q('#frGo').onclick=async()=>{let v=(qi.value||'').trim();FR.q=v;if(v.length<2){toast('Digite pelo menos 2 letras.');return}
+  let tag='';const m=v.match(/^(.*)#([0-9a-fA-F]{1,4})$/);if(m){v=m[1].trim();tag=m[2].toUpperCase()}
+  v=v.replace(/[*%,()\\]/g,'');
+  try{let r=await clReq('/rest/v1/ranking?select=user_id,name,trophies,fav,pub,updated_at&name=ilike.*'+encodeURIComponent(v)+'*&order=trophies.desc&limit=20');
+   if(tag)r=r.filter(x=>clTag(x.user_id).startsWith(tag));r.forEach(x=>FR.cache[x.user_id]=x);FR.res=r}catch(e){FR.res=[];FR.err=clErr(e)}frUI()}}
+function frUI(){
+ if($('friov').classList.contains('on')){const B=$('friIn'),i=B.querySelector('#frQ');const had=i&&document.activeElement===i;B.innerHTML=frHTML();frBind(B);if(had){const n=B.querySelector('#frQ');n&&n.focus()}}
+ if($('pvov').classList.contains('on'))pvAct()}
+function frOpen(){openOv('friov');FR.err='';$('friIn').innerHTML=frHTML();frBind($('friIn'));frLoad()}
+/* ----- perfil público ----- */
+const PV={r:null,from:'',confirm:false,f:null,pic:'radiacao',ban:'padrao',pose:'vitoria',cen:'arena'};
+function pvHTML(r){
+ const pb=(r.pub&&typeof r.pub==='object')?r.pub:{},st=pb.st||{},games=numOr(st.games,0),wins=numOr(st.wins,0),kills=numOr(st.kills,0),trB=pb.trB&&typeof pb.trB==='object'?pb.trB:{};
+ const ft=pb.fav&&hk(BR,pb.fav.t)?pb.fav.t:(hk(BR,r.fav)?r.fav:'kairo');let fs=pb.fav&&typeof pb.fav.s==='string'?pb.fav.s:'';
+ try{skinOf(ft,fs)}catch(e){fs=''}
+ PV.f={t:ft,s:fs};PV.pic=allPics().includes(pb.pic)?pb.pic:'radiacao';PV.ban=hk(BANS,pb.ban)?pb.ban:'padrao';PV.pose=POSE_IDS.includes(pb.pose)?pb.pose:'vitoria';PV.cen=CEN_IDS.includes(pb.cen)?pb.cen:'arena';
+ let sk;try{sk=skinOf(ft,fs)}catch(e){sk={n:BR[ft].name,r:'comum'}}
+ const best=ORDER.reduce((a,t)=>numOr(trB[t],0)>numOr(trB[a],0)?t:a,ORDER[0]),title=typeof pb.title==='string'?pb.title.slice(0,40):'Novato da Zona';
+ const top=ORDER.filter(t=>numOr(trB[t],0)>0).sort((a,b)=>numOr(trB[b],0)-numOr(trB[a],0)).slice(0,4);
+ return'<div class="pg"><div class="phead"><canvas id="pvBan"></canvas><div class="phov"><canvas class="pbig" id="pvAv"></canvas><div class="phinfo"><div class="pvn">'+escH(r.name)+'<small>#'+clTag(r.user_id)+'</small></div><div class="ptl">'+titleHTML(title)+'</div><div class="pbtns" id="pvAct"></div></div></div><div class="phban">🎌 '+BANS[PV.ban].n.toUpperCase()+'</div></div>'+
+  '<div class="prow"><div class="pc" style="flex:0 0 36vw"><h3>VITRINE</h3><canvas class="pfav" id="pvFav"></canvas><div class="pfn" style="--rc:'+(RARC[sk.r]||'#9aa3b5')+'">'+escH(sk.n)+'<small>'+BR[ft].name+'</small></div></div>'+
+  '<div class="pcol"><div class="pc pcomp"><h3>ESTATÍSTICAS</h3><div class="pst">'+[[numOr(r.trophies,0),'TROFÉUS 🏆'],[games,'PARTIDAS'],[wins,'VITÓRIAS'],[games?Math.round(wins/games*100)+'%':'—','APROVEITAMENTO'],[kills,'ELIMINAÇÕES'],[(hk(PETS,pb.pet)?PETS[pb.pet].n:'—'),'🐾 PET']].map(x=>'<div><b>'+escH(x[0])+'</b><span>'+x[1]+'</span></div>').join('')+'</div>'+
+  '<div class="ptl" style="font-size:2vh;color:#ffcf4a;margin-top:auto">'+(top.length?'💛 MAIS LEAL: '+BR[best].name+' · LEALDADE '+loyLv(numOr(trB[best],0))+'<br><span style="font-size:1.7vh;color:#9aa3b5">'+top.map(t=>BR[t].name+' 🏆'+numOr(trB[t],0)).join(' · ')+'</span>':'Ainda sem partidas')+'</div></div></div></div></div>'}
+function pvOpen(r,from){if(!r)return;PV.r=r;PV.from=from||'';PV.confirm=false;openOv('pvov');$('pvIn').innerHTML=pvHTML(r);pvAct();if(CL&&!FR.rows)frLoad();if(!PV.run){PV.run=true;requestAnimationFrame(pvLoop)}}
+function pvLoop(now){if(!$('pvov').classList.contains('on')){PV.run=false;return}
+ const t=now/1000;try{drawBanner($('pvBan'),PV.ban,t);drawAvatar($('pvAv'),PV.pic,t);drawFavCard($('pvFav'),PV.f.t,PV.f.s,PV.pose,PV.cen,t)}catch(e){}
+ requestAnimationFrame(pvLoop)}
+function pvAct(){const r=PV.r,b=$('pvAct');if(!r||!b)return;let h='';
+ if(CL&&r.user_id===CL.uid)h='<span class="clm" style="font-size:2.2vh">Este é você 😎</span>';
+ else if(!CL)h='<button class="btn small gold" id="pvAcc">☁ CONECTE SUA CONTA PRA ADICIONAR</button>';
+ else if(!FR.rows)h='<span style="font-size:2vh">…</span>';
+ else{const x=frRel(r.user_id);
+  if(!x)h='<button class="btn small gold" id="pvReq">➕ PEDIR AMIZADE</button>';
+  else if(x.st==='accepted')h='<span class="clm" style="color:#8fe9a8;font-size:2.2vh">✓ AMIGOS</span><button class="btn small dark" id="pvDel">'+(PV.confirm?'TEM CERTEZA?':'DESFAZER')+'</button>';
+  else if(x.dir==='out')h='<span style="font-size:2.2vh">⏳ PEDIDO ENVIADO</span><button class="btn small dark" id="pvDel">CANCELAR</button>';
+  else h='<button class="btn small gold" id="pvAccp">✅ ACEITAR</button><button class="btn small dark" id="pvDel">✖ RECUSAR</button>'}
+ b.innerHTML=h;const q=s=>b.querySelector(s),x=CL&&frRel(r.user_id);
+ if(q('#pvAcc'))q('#pvAcc').onclick=()=>{sfx('click');openOv('profov');profTab('conta')};
+ if(q('#pvReq'))q('#pvReq').onclick=()=>frDo('req',r.user_id);
+ if(q('#pvAccp'))q('#pvAccp').onclick=()=>frDo('acc',0,x.id);
+ if(q('#pvDel'))q('#pvDel').onclick=()=>{if(x.st==='accepted'&&!PV.confirm){PV.confirm=true;sfx('click');pvAct();return}frDo('del',0,x.id)}}
+function pvBack(){sfx('click');if(PV.from==='friov'){openOv('friov');frUI()}else if(PV.from==='conta'){openOv('profov');profTab('conta')}else closeOv()}
+/* ----- boas-vindas ----- */
+function onbShow(){if(PF.onb||CL)return;
+ if(typeof state==='undefined'||state!=='menu'||document.querySelector('.ov.on')){setTimeout(onbShow,2500);return}
+ $('onbNm').value=PF.name==='Sobrevivente'?'':PF.name;$('onbMsg').textContent='';openOv('onbov')}
+async function onbGo(kind){
+ const nm=nmFix($('onbNm').value),em=$('onbEm').value.trim(),pw=$('onbPw').value,M=$('onbMsg');
+ if(kind==='new'){const e=nmCheck(nm);if(e){M.textContent=e;return}}
+ if(!/^\S+@\S+\.\S+$/.test(em)){M.textContent='Digite um email válido (Gmail ou outro).';return}
+ if(pw.length<6){M.textContent='A senha precisa de 6 ou mais caracteres.';return}
+ M.textContent='Conectando…';$('onbNew').disabled=$('onbIn').disabled=true;
+ if(kind==='new'){PF.name=nm}PF.onb=true;savePF();refreshMeta();
+ const ok=await clAuth(kind,em,pw);$('onbNew').disabled=$('onbIn').disabled=false;
+ if(ok){if(CLS.pend){openOv('profov');profTab('conta')}else{closeOv();toast('☁ Conta conectada, '+PF.name+'!')}}
+ else M.textContent=CLS.msg||'Não deu certo. Tente de novo.'}
+function onbSkip(){PF.onb=true;savePF();sfx('click');closeOv();toast('Quando quiser: Perfil → ☁ CONTA')}
+/* ----- ligações ----- */
+$('mFr').onclick=()=>{sfx('click');frOpen()};
+$('friX').onclick=()=>{sfx('click');closeOv()};
+$('pvX').onclick=pvBack;
+$('nmX').onclick=()=>{sfx('click');$('nmIn').value='';openOv('profov');profTab('geral')};
+$('nmOk').onclick=nmGo;$('nmIn').onkeydown=e=>{e.stopPropagation();if(e.key==='Enter')nmGo()};$('nmIn').onkeyup=e=>e.stopPropagation();
+['onbNm','onbEm','onbPw'].forEach(id=>{$(id).onkeydown=e=>{e.stopPropagation();if(e.key==='Enter')onbGo('new')};$(id).onkeyup=e=>e.stopPropagation()});
+$('onbNew').onclick=()=>onbGo('new');$('onbIn').onclick=()=>onbGo('in');$('onbSkip').onclick=onbSkip;
+setTimeout(()=>{frBadge();if(CL)frLoad()},3000);
+setInterval(()=>{if(CL&&!document.hidden)frLoad()},60000);
+setTimeout(onbShow,1800);
 
 let PAF=0;
 function profAnim(now,force){
