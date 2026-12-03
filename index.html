@@ -124,6 +124,19 @@ html,body{margin:0;height:100%;overflow:hidden;background:#07080c;font-family:Im
 .btn.pink{border-color:#ff7ae6;color:#ffb0f0;font-size:2.7vh;padding:1.3vh 1.8vh;line-height:1.1;display:flex;flex-direction:column;align-items:center}.btn.pink small{font-size:1.5vh;color:#d99ad0}
 #bPlay{font-size:5vh;padding:.9vh 4.4vh;line-height:1;display:flex;flex-direction:column;align-items:center}#bPlay small{font-size:1.7vh;letter-spacing:.06em;color:#053a2c}
 .btn.gold{border-color:#ffd24a;color:#2a1a00;background:linear-gradient(#ffe36a,#d39a14)}
+.clw{display:flex;gap:2vw;align-items:flex-start;padding:1vh 1vw}
+.clc{flex:1;min-width:0;background:rgba(14,18,28,.72);border:2px solid #2a3350;border-radius:1.4vh;padding:1.6vh 1.6vw;display:flex;flex-direction:column;gap:1vh}
+.clc h3{margin:0;font-size:3vh;letter-spacing:.12em;color:#ffd24a;display:flex;justify-content:space-between;align-items:center}
+.clc p{margin:0;font-size:2.3vh;line-height:1.3;color:#cfd6e6;letter-spacing:.02em}
+.clc .cls{color:#8fe9a8}.clc .clm{color:#ffb86b}
+.clin{width:100%;font:inherit;font-size:2.6vh;padding:1.2vh 1.2vw;background:#0b0f18;border:2px solid #2a3350;border-radius:1vh;color:#e8ecf4;-webkit-user-select:text;user-select:text;outline:none;letter-spacing:.03em}
+.clin:focus{border-color:#5dff8a}
+.clb{display:flex;gap:1vw;flex-wrap:wrap}.clb .btn{flex:1}
+.clr{display:flex;flex-direction:column;gap:.6vh;max-height:52vh;overflow:auto}
+.clrow{display:flex;align-items:center;gap:1vw;padding:.8vh 1vw;border-radius:1vh;background:rgba(255,255,255,.04);font-size:2.4vh}
+.clrow.me{background:rgba(93,255,138,.16);outline:2px solid #5dff8a}
+.clrow b{width:5vh;text-align:center;color:#ffd24a}.clrow span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.clrow small{margin-left:1vw;opacity:.6;font-size:1.9vh}.clrow em{font-style:normal;color:#ffd24a}
 .ov{position:fixed;inset:0;z-index:12;display:none;align-items:center;justify-content:center;background:rgba(3,4,8,.8)}
 .ov.on{display:flex}
 #betov{z-index:30;background:#000;cursor:pointer}#betCv{width:100vw;height:100vh;display:block}
@@ -577,7 +590,7 @@ button.coins{font:inherit;cursor:pointer;position:relative;touch-action:manipula
   <div class="lojsec">EXTRAS</div><div id="lojEx" class="lojex"></div>
   <div class="lojtip">🪙 Moedas vêm das partidas (mais no top 3 e por eliminação), das missões, do presente diário, do Caminho de Troféus e do ⭐ Lutador do Dia (+50%). Skin de desafio também sai jogando!</div></div></div>
 <div id="profov" class="ov"><div class="panel prof2"><canvas id="pThBg"></canvas><button class="btn small dark x">✕</button><button id="pEye" title="Ver o fundo do tema">👁</button>
-  <div class="ptabs" id="pTabs"><button data-pt="geral" class="on">👤 PERFIL</button><button data-pt="fotos">🖼 FOTOS</button><button data-pt="titulos">🏅 TÍTULOS</button><button data-pt="banners">🎌 BANNERS</button><button data-pt="fav">⭐ VITRINE</button><button data-pt="temas">🎨 TEMAS</button><button data-pt="pets">🐾 PETS</button><button data-pt="leal">💛 LEALDADE</button></div>
+  <div class="ptabs" id="pTabs"><button data-pt="geral" class="on">👤 PERFIL</button><button data-pt="fotos">🖼 FOTOS</button><button data-pt="titulos">🏅 TÍTULOS</button><button data-pt="banners">🎌 BANNERS</button><button data-pt="fav">⭐ VITRINE</button><button data-pt="temas">🎨 TEMAS</button><button data-pt="pets">🐾 PETS</button><button data-pt="leal">💛 LEALDADE</button><button data-pt="conta">☁ CONTA</button></div>
   <div class="pbody" id="pBody"></div></div></div>
 <div id="gfxov" class="ov"><div class="panel gfxp"><button class="btn small dark x" id="gfxX">✕</button><h2>⚙ <span>CONFIGURAÇÕES</span></h2><div id="gfxIn" style="display:flex;flex-direction:column;gap:1vh"></div></div></div>
 <div id="fpsbox"></div>
@@ -11022,7 +11035,7 @@ function loadPF(){let p=null;try{p=JSON.parse(localStorage.getItem(PFK)||'null')
  for(const t of ORDER){const tr=p.trB[t]||0;if(tr>=50&&!p.pics.includes('c:'+t))p.pics.push('c:'+t);if(tr>=100&&!p.titles.includes(CTITLE[t]))p.titles.push(CTITLE[t])}
  skMigrate(p);return p}
 let PF=loadPF();
-function savePF(){try{localStorage.setItem(PFK,JSON.stringify(PF))}catch(e){}}
+function savePF(){try{localStorage.setItem(PFK,JSON.stringify(PF))}catch(e){}try{cloudDirty()}catch(e){}}
 const totalTr=()=>ORDER.reduce((a,t)=>a+(PF.trB[t]||0),0);
 const ownSkin=(t,id)=>!id||PF.own.includes(t+':'+id);
 function dayNum(){const d=new Date();return Math.floor((d.getTime()-d.getTimezoneOffset()*60000)/864e5)}
@@ -12781,6 +12794,8 @@ function profTab(k){
    sfx('click');toast('🍖 '+PFOODS[id].n+': '+PFOODS[id].d)});
   requestAnimationFrame(()=>profAnim(performance.now(),1));
   if(PF.newPets.length){PF.newPets=[];savePF()}
+ }else if(k==='conta'){
+  B.innerHTML=clHTML();clBind(B);if(!CLS.rank&&!CLS.rankTried)clRank();
  }else if(k==='leal'){
   h='<div class="llist"><div class="sub" style="text-align:left">Cada personagem tem a sua <b>lealdade</b>: nível 1 com 10 🏆, nível 2 com 50, nível 3 com 100, nível 4 com 200 e depois um nível a cada 100. Quanto mais leal, <b>menos troféus por vitória</b> e <b>mais troféus perdidos</b> na derrota. Com 50 🏆 você ganha a <b>foto</b> do lutador, com 100 o <b>título</b> e com 300 o <b>banner</b> exclusivo dele.</div>'+
    ORDER.map(t=>{const tr=PF.trB[t]||0,l=loyLv(tr),a=loyAt(l),nx=loyAt(l+1),f=clamp((tr-a)/(nx-a),0,1);
@@ -12793,6 +12808,100 @@ function profTab(k){
 }
 document.querySelectorAll('#pTabs button').forEach(b=>b.onclick=()=>{sfx('click');profTab(b.dataset.pt)});
 function vitSub(k){return'<div class="psub">'+[['fav','⭐ SKIN'],['poses','🕺 POSE'],['cens','🏞 CENÁRIO']].map(([x,l])=>'<button class="'+(x===k?'on':'')+'" data-go="'+x+'">'+l+'</button>').join('')+'<span>Sua skin favorita aparece no perfil com a pose e o cenário que você escolher.</span></div>'}
+/* ---- conta na nuvem (Supabase, via fetch) ---- */
+const SB='https://bttqyadmvviigfyrjqgd.supabase.co',SBK='sb_publishable_b-o0I6SdkUR3eyl3oH8S8g_ZPCLgJyr',CLK='sn_cloud_v1';
+let CL=null;try{CL=JSON.parse(localStorage.getItem(CLK)||'null')}catch(e){}
+const CLS={msg:'',busy:false,rank:null,rankErr:'',rankTried:false,pend:null,lock:false,pushing:false,err:'',last:0,t:0,em:'',pw:''};
+function clSave(){try{if(CL)localStorage.setItem(CLK,JSON.stringify(CL));else localStorage.removeItem(CLK)}catch(e){}}
+function clErr(e){const m=((e&&(e.error_code||e.code||e.msg||e.message||e.error_description))||'')+'';
+ if(/invalid_credentials|Invalid login/i.test(m))return'Email ou senha errados.';
+ if(/user_already_exists|already registered/i.test(m))return'Esse email já tem conta. Toque em ENTRAR.';
+ if(/weak_password|at least 6|Password should/i.test(m))return'Senha fraca: use 6 ou mais caracteres.';
+ if(/email_not_confirmed/i.test(m))return'Confirme o email que enviamos e entre de novo.';
+ if(/validation_failed|invalid.*email|email_address_invalid/i.test(m))return'Email inválido.';
+ if(/rate_limit/i.test(m))return'Muitas tentativas. Espere um pouco.';
+ if(/Failed to fetch|NetworkError|Load failed|network/i.test(m))return'Sem internet agora.';
+ return'Erro: '+m.slice(0,60)}
+async function clReq(path,o,tok){
+ const h={apikey:SBK,'Content-Type':'application/json'};if(tok)h.Authorization='Bearer '+tok;if(o&&o.h)Object.assign(h,o.h);
+ const r=await fetch(SB+path,{method:(o&&o.m)||'GET',headers:h,body:o&&o.b?JSON.stringify(o.b):undefined});
+ let j=null;const tx=await r.text();try{j=tx?JSON.parse(tx):null}catch(e){}
+ if(!r.ok)throw j||{message:'HTTP '+r.status};return j}
+function clSess(j){CL={at:j.access_token,rt:j.refresh_token,exp:Date.now()+(j.expires_in||3600)*1000-60000,uid:(j.user&&j.user.id)||(CL&&CL.uid),em:(j.user&&j.user.email)||(CL&&CL.em),sync:(CL&&CL.sync)||'',dirty:!!(CL&&CL.dirty)};clSave()}
+function clOut(){CL=null;clSave();CLS.pend=null;CLS.err='';CLS.lock=false;clearTimeout(CLS.t)}
+async function clTok(){if(!CL)throw{message:'sem sessão'};if(Date.now()<CL.exp)return CL.at;
+ try{const j=await clReq('/auth/v1/token?grant_type=refresh_token',{m:'POST',b:{refresh_token:CL.rt}});clSess(j);return CL.at}
+ catch(e){if(e&&/refresh_token|session/i.test(e.error_code||''))clOut();throw e}}
+async function clGet(){const t=await clTok();const r=await clReq('/rest/v1/profiles?select=name,trophies,fav,data,updated_at&id=eq.'+CL.uid,{},t);return(r&&r[0])||null}
+async function clPush(){
+ if(!CL||CLS.lock||CLS.pend)return;
+ if(CLS.pushing){CLS.again=true;return}
+ CLS.pushing=true;CLS.err='';clearTimeout(CLS.t);
+ try{const t=await clTok();
+  const r=await clReq('/rest/v1/profiles?on_conflict=id&select=updated_at',{m:'POST',h:{Prefer:'resolution=merge-duplicates,return=representation'},b:{id:CL.uid,name:PF.name,trophies:Math.max(0,Math.min(200000,totalTr())),fav:PF.fav.t,data:PF}},t);
+  CL.sync=(r&&r[0]&&r[0].updated_at)||CL.sync;CL.dirty=false;clSave();CLS.last=Date.now()}
+ catch(e){CLS.err=clErr(e)}
+ CLS.pushing=false;if(CLS.again){CLS.again=false;CLS.t=setTimeout(clPush,1500)}clUI()}
+function cloudDirty(){if(!CL||CLS.lock)return;if(!CL.dirty){CL.dirty=true;clSave()}if(CLS.pend)return;clearTimeout(CLS.t);CLS.t=setTimeout(clPush,5000)}
+function clUse(row){CLS.lock=true;try{localStorage.setItem(PFK,JSON.stringify(row.data));CL.sync=row.updated_at;CL.dirty=false;clSave()}catch(e){}toast('☁ Perfil da nuvem carregado!');setTimeout(()=>location.reload(),700)}
+function clMine(){return{games:(PF.st&&PF.st.games)||0,tr:totalTr(),coins:PF.coins||0}}
+async function clFirst(){
+ const row=await clGet(),m=clMine();
+ if(!row){CL.dirty=true;await clPush();CLS.msg='Conta pronta! Seu perfil já está salvo na nuvem ☁';return}
+ if(m.games===0&&m.tr===0)return clUse(row);
+ CLS.pend=row;CLS.msg='Essa conta já tem um perfil salvo. Qual você quer manter?'}
+async function clAuth(kind,em,pw){
+ CLS.busy=true;CLS.msg='';CLS.em=em;CLS.pw='';clUI();
+ try{
+  const j=await clReq(kind==='new'?'/auth/v1/signup':'/auth/v1/token?grant_type=password',{m:'POST',b:{email:em,password:pw}});
+  if(!j||!j.access_token){CLS.msg='Conta criada! Confirme o email que enviamos e toque em ENTRAR.';return}
+  CL=null;clSess(j);await clFirst()}
+ catch(e){CLS.msg=clErr(e)}
+ finally{CLS.busy=false;clUI()}}
+async function clRank(){CLS.rankTried=true;CLS.rankErr='';
+ try{CLS.rank=await clReq('/rest/v1/ranking?select=user_id,name,trophies,fav&order=trophies.desc&limit=30')}catch(e){CLS.rankErr=clErr(e)}clUI()}
+function clAgo(){if(!CLS.last)return'';const s=Math.round((Date.now()-CLS.last)/1000);return s<8?'agora':s<60?'há '+s+'s':'há '+Math.round(s/60)+' min'}
+function clHTML(){
+ let h='<div class="clw"><div class="clc"><h3>☁ CONTA</h3>';
+ if(!CL){
+  h+='<p>Crie uma conta para salvar seu perfil na nuvem, jogar em outro aparelho sem perder nada e aparecer no ranking.</p>'+
+   '<input class="clin" id="clEm" type="email" autocomplete="email" placeholder="seu email" value="'+escH(CLS.em)+'">'+
+   '<input class="clin" id="clPw" type="password" autocomplete="current-password" placeholder="senha (6+ letras)" value="'+escH(CLS.pw)+'">'+
+   '<div class="clb"><button class="btn small gold" id="clIn"'+(CLS.busy?' disabled':'')+'>ENTRAR</button><button class="btn small blue" id="clNew"'+(CLS.busy?' disabled':'')+'>CRIAR CONTA</button></div>';
+ }else if(CLS.pend){
+  const r=CLS.pend,m=clMine(),rc=r.data&&r.data.coins||0;
+  h+='<p>'+escH(CLS.msg)+'</p><div class="clb">'+
+   '<button class="btn small blue" id="clCloud"><b>☁ NUVEM</b><br>'+escH(r.name)+'<br>🏆 '+r.trophies+' · 🪙 '+rc+'</button>'+
+   '<button class="btn small gold" id="clHere"><b>📱 ESTE APARELHO</b><br>'+escH(PF.name)+'<br>🏆 '+m.tr+' · 🪙 '+m.coins+'</button></div><p class="cls">O que você não escolher será substituído.</p>';
+ }else{
+  h+='<p>Conectado como <b>'+escH(CL.em||'')+'</b></p><p class="cls">'+(CLS.pushing?'Salvando…':CLS.err?'⚠ '+escH(CLS.err):CL.dirty?'Alterações aguardando envio…':CLS.last?'✓ Salvo na nuvem '+clAgo():'✓ Conectado')+'</p>'+
+   '<div class="clb"><button class="btn small gold" id="clSync">SALVAR AGORA</button><button class="btn small dark" id="clOut">SAIR</button></div>';
+ }
+ if(CLS.msg&&!CLS.pend)h+='<p class="clm">'+escH(CLS.msg)+'</p>';
+ h+='</div><div class="clc"><h3>🏆 RANKING GLOBAL <button class="btn sm ghost" id="clRf">↻</button></h3>';
+ if(CLS.rankErr)h+='<p class="clm">'+escH(CLS.rankErr)+'</p>';
+ else if(!CLS.rank)h+='<p>Carregando…</p>';
+ else if(!CLS.rank.length)h+='<p>Ninguém no ranking ainda. Crie sua conta e seja o primeiro!</p>';
+ else h+='<div class="clr">'+CLS.rank.map((r,i)=>'<div class="clrow'+(CL&&r.user_id===CL.uid?' me':'')+'"><b>'+(i<3?['🥇','🥈','🥉'][i]:i+1)+'</b><span>'+escH(r.name)+(BR[r.fav]?'<small>'+escH(BR[r.fav].name)+'</small>':'')+'</span><em>🏆 '+r.trophies+'</em></div>').join('')+'</div>';
+ return h+'</div></div>'}
+function clBind(B){
+ const em=B.querySelector('#clEm'),pw=B.querySelector('#clPw');
+ [em,pw].forEach(x=>{if(x){x.onkeydown=e=>{e.stopPropagation();if(e.key==='Enter')B.querySelector('#clIn').click()};x.onkeyup=e=>e.stopPropagation();x.oninput=()=>{CLS.em=em.value;CLS.pw=pw.value}}});
+ const go=k=>{const e=em.value.trim(),p=pw.value;if(!/^\S+@\S+\.\S+$/.test(e)){CLS.msg='Digite um email válido.';return clUI()}if(p.length<6){CLS.msg='A senha precisa de 6 ou mais caracteres.';return clUI()}sfx('click');clAuth(k,e,p)};
+ if(B.querySelector('#clIn')){B.querySelector('#clIn').onclick=()=>go('in');B.querySelector('#clNew').onclick=()=>go('new')}
+ const q=id=>B.querySelector(id);
+ if(q('#clCloud'))q('#clCloud').onclick=()=>{sfx('claim');clUse(CLS.pend)};
+ if(q('#clHere'))q('#clHere').onclick=()=>{sfx('claim');CLS.pend=null;CLS.msg='';CL.dirty=true;clPush()};
+ if(q('#clSync'))q('#clSync').onclick=()=>{sfx('click');CL.dirty=true;clPush()};
+ if(q('#clOut'))q('#clOut').onclick=()=>{sfx('click');clOut();CLS.msg='Você saiu. Seu perfil continua neste aparelho.';clUI()};
+ if(q('#clRf'))q('#clRf').onclick=()=>{sfx('click');CLS.rank=null;clRank();clUI()}}
+function clUI(){if(typeof PTAB!=='undefined'&&PTAB==='conta'&&$('profov').classList.contains('on')){const e=$('clEm'),p=$('clPw');if(e)CLS.em=e.value;if(p)CLS.pw=p.value;profTab('conta')}}
+addEventListener('visibilitychange',()=>{if(document.hidden&&CL&&CL.dirty)clPush()});
+addEventListener('online',()=>{if(CL&&CL.dirty)clPush()});
+setTimeout(async()=>{if(!CL)return;try{const row=await clGet();if(!row){if(CL.dirty!==false)clPush();return}
+ if(row.updated_at!==CL.sync){if(CL.dirty){CLS.pend=row;CLS.msg='Seu perfil mudou em outro aparelho. Qual você quer manter?'}else clUse(row)}
+ else if(CL.dirty)clPush()}catch(e){}},2500);
+
 let PAF=0;
 function profAnim(now,force){
  const t=now/1000;
