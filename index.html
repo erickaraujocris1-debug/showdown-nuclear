@@ -632,7 +632,7 @@ button.coins{font:inherit;cursor:pointer;position:relative;touch-action:manipula
 <div id="friov" class="ov"><div class="panel prof2"><button class="btn small dark x" id="friX">✕</button><div class="pbody" id="friIn"></div></div></div>
 <div id="pvov" class="ov"><div class="panel prof2"><canvas id="pvThBg"></canvas><button class="btn small dark x" id="pvX">✕</button><div class="pbody" id="pvIn"></div></div></div>
 <div id="nmov" class="ov"><div class="panel" style="width:62vw"><button class="btn small dark x" id="nmX">✕</button><h2>✏ MUDAR <span>NOME</span></h2><p class="nmp" id="nmInfo"></p><input class="clin" id="nmIn" maxlength="14" placeholder="novo nome" autocomplete="off"><p class="clm" id="nmMsg"></p><div class="clb"><button class="btn small gold" id="nmOk">TROCAR</button></div></div></div>
-<div id="onbov" class="ov"><div class="panel" style="width:66vw"><h2>☢ BEM-VINDO À <span>ZONA</span></h2><p class="nmp">Crie sua conta pra salvar seu progresso na nuvem, jogar em outro aparelho, entrar no ranking e fazer amigos.</p><input class="clin" id="onbNm" maxlength="14" placeholder="seu nome de jogador" autocomplete="off"><input class="clin" id="onbEm" type="email" placeholder="seu email (Gmail ou outro)" autocomplete="email"><input class="clin" id="onbPw" type="password" placeholder="senha (6+ letras)" autocomplete="new-password"><p class="clm" id="onbMsg"></p><div class="clb"><button class="btn small gold" id="onbNew">CRIAR CONTA</button><button class="btn small blue" id="onbIn">JÁ TENHO CONTA</button></div><button class="btn small dark" id="onbSkip">AGORA NÃO</button></div></div>
+<div id="onbov" class="ov"><div class="panel" style="width:66vw"><h2>☢ BEM-VINDO À <span>ZONA</span></h2><p class="nmp">Crie sua conta pra salvar seu progresso na nuvem, jogar em outro aparelho, entrar no ranking e fazer amigos.</p><input class="clin" id="onbNm" maxlength="14" placeholder="seu nome de jogador" autocomplete="off"><input class="clin" id="onbEm" type="text" autocapitalize="none" autocorrect="off" spellcheck="false" placeholder="usuário ou email (Gmail)" autocomplete="username"><input class="clin" id="onbPw" type="password" placeholder="senha" autocomplete="new-password"><p class="cls">Sem email? Use só um <b>usuário</b> (3-20 letras, números ou _) e uma senha de 8+ caracteres. Sem email não há recuperação de senha: anote!</p><p class="clm" id="onbMsg"></p><div class="clb"><button class="btn small gold" id="onbNew">CRIAR CONTA</button><button class="btn small blue" id="onbIn">JÁ TENHO CONTA</button></div><button class="btn small dark" id="onbSkip">AGORA NÃO</button></div></div>
 <div id="gfxov" class="ov"><div class="panel gfxp"><button class="btn small dark x" id="gfxX">✕</button><h2>⚙ <span>CONFIGURAÇÕES</span></h2><div id="gfxIn" style="display:flex;flex-direction:column;gap:1vh"></div></div></div>
 <div id="fpsbox"></div>
 <div id="admov" class="ov"><div class="panel adm"><button class="btn small dark x" id="admX">✕</button><h2>MENU DE <span>TESTE</span></h2><div id="admIn" style="display:flex;flex-direction:column;gap:1vh"></div></div></div>
@@ -13284,13 +13284,22 @@ const SB='https://bttqyadmvviigfyrjqgd.supabase.co',SBK='sb_publishable_b-o0I6Sd
 const hk=(o,k)=>typeof k==='string'&&Object.prototype.hasOwnProperty.call(o,k);
 let CL=null;try{CL=JSON.parse(localStorage.getItem(CLK)||'null')}catch(e){}
 const CLS={msg:'',busy:false,rank:null,rankErr:'',rankTried:false,pend:null,lock:false,pushing:false,err:'',last:0,t:0,em:'',pw:''};
+/* login por usuário (sem email): vira um email interno; sem recuperação de senha */
+const CLDOM='@showdown-nuclear.vercel.app';
+const PWBAD=/^(12345678|123456789|1234567890|87654321|qwertyui|qwerty123|password|senha123|senha1234|abcd1234|11111111|00000000|brawlstars|showdown1)/i;
+function clId(s){s=(s||'').trim();if(s.indexOf('@')>=0)return/^\S+@\S+\.\S+$/.test(s)?{em:s.toLowerCase(),user:false,show:s}:null;
+ const u=s.toLowerCase().replace(/^@/,'');if(!/^[a-z0-9_]{3,20}$/.test(u))return null;return{em:'u_'+u+CLDOM,user:true,show:u,u}}
+function clShow(em){em=em||'';return em.endsWith(CLDOM)&&em.startsWith('u_')?'@'+em.slice(2,-CLDOM.length):em}
+function clPwChk(p,id){if(!id)return'';if(id.user){if(p.length<8)return'Conta sem email: use 8 ou mais caracteres na senha.';
+  if(PWBAD.test(p)||/^(.)\1+$/.test(p)||/^\d+$/.test(p))return'Senha fraca demais. Misture letras e números.';if(p.toLowerCase().indexOf(id.u)>=0)return'A senha não pode conter seu usuário.'}
+ else if(p.length<6)return'A senha precisa de 6 ou mais caracteres.';return''}
 function clSave(){try{if(CL)localStorage.setItem(CLK,JSON.stringify(CL));else localStorage.removeItem(CLK)}catch(e){}}
 function clErr(e){const m=((e&&(e.error_code||e.code||e.msg||e.message||e.error_description))||'')+'';
- if(/invalid_credentials|Invalid login/i.test(m))return'Email ou senha errados.';
- if(/user_already_exists|already registered/i.test(m))return'Esse email já tem conta. Toque em ENTRAR.';
+ if(/invalid_credentials|Invalid login/i.test(m))return'Usuário/email ou senha errados.';
+ if(/user_already_exists|already registered/i.test(m))return'Esse usuário/email já tem conta. Toque em ENTRAR.';
  if(/weak_password|at least 6|Password should/i.test(m))return'Senha fraca: use 6 ou mais caracteres.';
  if(/email_not_confirmed/i.test(m))return'Confirme o email que enviamos e entre de novo.';
- if(/validation_failed|invalid.*email|email_address_invalid/i.test(m))return'Email inválido.';
+ if(/validation_failed|invalid.*email|email_address_invalid/i.test(m))return'Usuário ou email inválido.';
  if(/23505|duplicate/i.test(m))return'Já existe um pedido entre vocês.';
  if(/rate_limit/i.test(m))return'Muitas tentativas. Espere um pouco.';
  if(/Failed to fetch|NetworkError|Load failed|network/i.test(m))return'Sem internet agora.';
@@ -13338,8 +13347,8 @@ function clHTML(){
  let h='<div class="clw"><div class="clc"><h3>☁ CONTA</h3>';
  if(!CL){
   h+='<p>Crie uma conta para salvar seu perfil na nuvem, jogar em outro aparelho sem perder nada e aparecer no ranking.</p>'+
-   '<input class="clin" id="clEm" type="email" autocomplete="email" placeholder="seu email" value="'+escH(CLS.em)+'">'+
-   '<input class="clin" id="clPw" type="password" autocomplete="current-password" placeholder="senha (6+ letras)" value="'+escH(CLS.pw)+'">'+
+   '<input class="clin" id="clEm" type="text" autocapitalize="none" autocorrect="off" spellcheck="false" autocomplete="username" placeholder="usuário ou email" value="'+escH(CLS.em)+'">'+
+   '<input class="clin" id="clPw" type="password" autocomplete="current-password" placeholder="senha" value="'+escH(CLS.pw)+'"><p class="cls">Sem Gmail? Digite só um <b>usuário</b> (letras, números, _). Sem email, <b>não dá pra recuperar a senha</b>: anote ela!</p>'+
    '<div class="clb"><button class="btn small gold" id="clIn"'+(CLS.busy?' disabled':'')+'>ENTRAR</button><button class="btn small blue" id="clNew"'+(CLS.busy?' disabled':'')+'>CRIAR CONTA</button></div>';
  }else if(CLS.pend){
   const r=CLS.pend,m=clMine(),rc=r.data&&r.data.coins||0;
@@ -13347,7 +13356,7 @@ function clHTML(){
    '<button class="btn small blue" id="clCloud"><b>☁ NUVEM</b><br>'+escH(r.name)+'<br>🏆 '+r.trophies+' · 🪙 '+rc+'</button>'+
    '<button class="btn small gold" id="clHere"><b>📱 ESTE APARELHO</b><br>'+escH(PF.name)+'<br>🏆 '+m.tr+' · 🪙 '+m.coins+'</button></div><p class="cls">O que você não escolher será substituído.</p>';
  }else{
-  h+='<p>Conectado como <b>'+escH(CL.em||'')+'</b></p><p class="cls">'+(CLS.pushing?'Salvando…':CLS.err?'⚠ '+escH(CLS.err):CL.dirty?'Alterações aguardando envio…':CLS.last?'✓ Salvo na nuvem '+clAgo():'✓ Conectado')+'</p>'+
+  h+='<p>Conectado como <b>'+escH(clShow(CL.em))+'</b></p><p class="cls">'+(CLS.pushing?'Salvando…':CLS.err?'⚠ '+escH(CLS.err):CL.dirty?'Alterações aguardando envio…':CLS.last?'✓ Salvo na nuvem '+clAgo():'✓ Conectado')+'</p>'+
    '<div class="clb"><button class="btn small gold" id="clSync">SALVAR AGORA</button><button class="btn small dark" id="clOut">SAIR</button></div>';
  }
  if(CLS.msg&&!CLS.pend)h+='<p class="clm">'+escH(CLS.msg)+'</p>';
@@ -13360,7 +13369,7 @@ function clHTML(){
 function clBind(B){
  const em=B.querySelector('#clEm'),pw=B.querySelector('#clPw');
  [em,pw].forEach(x=>{if(x){x.onkeydown=e=>{e.stopPropagation();if(e.key==='Enter')B.querySelector('#clIn').click()};x.onkeyup=e=>e.stopPropagation();x.oninput=()=>{CLS.em=em.value;CLS.pw=pw.value}}});
- const go=k=>{const e=em.value.trim(),p=pw.value;if(!/^\S+@\S+\.\S+$/.test(e)){CLS.msg='Digite um email válido.';return clUI()}if(p.length<6){CLS.msg='A senha precisa de 6 ou mais caracteres.';return clUI()}sfx('click');clAuth(k,e,p)};
+ const go=k=>{const id=clId(em.value);if(!id){CLS.msg='Digite um email válido ou um usuário (3-20 letras, números ou _).';return clUI()}const w=k==='new'?clPwChk(pw.value,id):(pw.value?'':'Digite a senha.');if(w){CLS.msg=w;return clUI()}sfx('click');clAuth(k,id.em,pw.value)};
  if(B.querySelector('#clIn')){B.querySelector('#clIn').onclick=()=>go('in');B.querySelector('#clNew').onclick=()=>go('new')}
  const q=id=>B.querySelector(id);
  if(q('#clCloud'))q('#clCloud').onclick=()=>{sfx('claim');clUse(CLS.pend)};
@@ -13516,11 +13525,11 @@ function onbShow(){if(PF.onb||CL)return;
 async function onbGo(kind){
  const nm=nmFix($('onbNm').value),em=$('onbEm').value.trim(),pw=$('onbPw').value,M=$('onbMsg');
  if(kind==='new'){const e=nmCheck(nm);if(e){M.textContent=e;return}}
- if(!/^\S+@\S+\.\S+$/.test(em)){M.textContent='Digite um email válido (Gmail ou outro).';return}
- if(pw.length<6){M.textContent='A senha precisa de 6 ou mais caracteres.';return}
+ const id=clId(em);if(!id){M.textContent='Digite um email válido ou um usuário (3-20 letras, números ou _).';return}
+ const w=kind==='new'?clPwChk(pw,id):(pw?'':'Digite a senha.');if(w){M.textContent=w;return}
  M.textContent='Conectando…';$('onbNew').disabled=$('onbIn').disabled=true;
  if(kind==='new'){PF.name=nm}PF.onb=true;savePF();refreshMeta();
- const ok=await clAuth(kind,em,pw);$('onbNew').disabled=$('onbIn').disabled=false;
+ const ok=await clAuth(kind,id.em,pw);$('onbNew').disabled=$('onbIn').disabled=false;
  if(ok){if(CLS.pend){openOv('profov');profTab('conta')}else{closeOv();toast('☁ Conta conectada, '+PF.name+'!')}}
  else M.textContent=CLS.msg||'Não deu certo. Tente de novo.'}
 function onbSkip(){PF.onb=true;savePF();sfx('click');closeOv();toast('Quando quiser: Perfil → ☁ CONTA')}
