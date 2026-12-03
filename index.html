@@ -632,7 +632,7 @@ button.coins{font:inherit;cursor:pointer;position:relative;touch-action:manipula
 <div id="friov" class="ov"><div class="panel prof2"><button class="btn small dark x" id="friX">✕</button><div class="pbody" id="friIn"></div></div></div>
 <div id="pvov" class="ov"><div class="panel prof2"><canvas id="pvThBg"></canvas><button class="btn small dark x" id="pvX">✕</button><div class="pbody" id="pvIn"></div></div></div>
 <div id="nmov" class="ov"><div class="panel" style="width:62vw"><button class="btn small dark x" id="nmX">✕</button><h2>✏ MUDAR <span>NOME</span></h2><p class="nmp" id="nmInfo"></p><input class="clin" id="nmIn" maxlength="14" placeholder="novo nome" autocomplete="off"><p class="clm" id="nmMsg"></p><div class="clb"><button class="btn small gold" id="nmOk">TROCAR</button></div></div></div>
-<div id="onbov" class="ov"><div class="panel" style="width:66vw"><h2>☢ BEM-VINDO À <span>ZONA</span></h2><p class="nmp">Crie sua conta pra salvar seu progresso na nuvem, jogar em outro aparelho, entrar no ranking e fazer amigos.</p><input class="clin" id="onbNm" maxlength="14" placeholder="seu nome de jogador" autocomplete="off"><input class="clin" id="onbEm" type="text" autocapitalize="none" autocorrect="off" spellcheck="false" placeholder="usuário ou email (Gmail)" autocomplete="username"><input class="clin" id="onbPw" type="password" placeholder="senha" autocomplete="new-password"><p class="cls">Sem email? Use só um <b>usuário</b> (3-20 letras, números ou _) e uma senha de 8+ caracteres. Sem email não há recuperação de senha: anote!</p><p class="clm" id="onbMsg"></p><div class="clb"><button class="btn small gold" id="onbNew">CRIAR CONTA</button><button class="btn small blue" id="onbIn">JÁ TENHO CONTA</button></div><button class="btn small dark" id="onbSkip">AGORA NÃO</button></div></div>
+<div id="onbov" class="ov"><div class="panel" style="width:66vw"><h2>☢ BEM-VINDO À <span>ZONA</span></h2><p class="nmp">Crie sua conta pra salvar seu progresso na nuvem, jogar em outro aparelho, entrar no ranking e fazer amigos.</p><input class="clin" id="onbNm" maxlength="14" placeholder="seu nome de jogador" autocomplete="off"><input class="clin" id="onbEm" type="text" autocapitalize="none" autocorrect="off" spellcheck="false" placeholder="usuário ou email (Gmail)" autocomplete="username"><input class="clin" id="onbPw" type="password" placeholder="senha" autocomplete="new-password"><p class="cls" style="font-size:1.9vh;line-height:1.35;margin:.4vh 0;opacity:.8">Sem email? Use só um <b>usuário</b> (3-20 letras, números ou _) e uma senha de 8+ caracteres. Sem email não há recuperação de senha: anote!</p><p class="clm" id="onbMsg"></p><div class="clb"><button class="btn small gold" id="onbNew">CRIAR CONTA</button><button class="btn small blue" id="onbIn">JÁ TENHO CONTA</button></div><button class="btn small dark" id="onbSkip">AGORA NÃO</button></div></div>
 <div id="netov" class="ov"><div class="panel" style="width:60vw;text-align:center"><button class="btn small dark x" id="netX">✕</button><h2>🌐 JOGAR <span>ONLINE</span></h2><p class="nmp" id="netMsg" style="font-size:2.6vh;line-height:1.5"></p><div class="clb" id="netBtns" style="justify-content:center"></div></div></div>
 <div id="gfxov" class="ov"><div class="panel gfxp"><button class="btn small dark x" id="gfxX">✕</button><h2>⚙ <span>CONFIGURAÇÕES</span></h2><div id="gfxIn" style="display:flex;flex-direction:column;gap:1vh"></div></div></div>
 <div id="fpsbox"></div>
@@ -13300,6 +13300,9 @@ function clPwChk(p,id){if(!id)return'';if(id.user){if(p.length<8)return'Conta se
  else if(p.length<6)return'A senha precisa de 6 ou mais caracteres.';return''}
 function clSave(){try{if(CL)localStorage.setItem(CLK,JSON.stringify(CL));else localStorage.removeItem(CLK)}catch(e){}}
 function clErr(e){const m=((e&&(e.error_code||e.code||e.msg||e.message||e.error_description))||'')+'';
+ if(/rate_limit|over_email|too many/i.test(m))return'Muitas tentativas. Espere 1 minuto e tente de novo.';
+ if(/invalid_email/i.test(m))return'Usuário ou email inválido.';
+ if(/create_failed/i.test(m))return'Não deu pra criar a conta agora. Tente de novo.';
  if(/invalid_credentials|Invalid login/i.test(m))return'Usuário/email ou senha errados.';
  if(/user_already_exists|already registered/i.test(m))return'Esse usuário/email já tem conta. Toque em ENTRAR.';
  if(/weak_password|at least 6|Password should/i.test(m))return'Senha fraca: use 6 ou mais caracteres.';
@@ -13340,8 +13343,9 @@ async function clFirst(){
 async function clAuth(kind,em,pw){
  CLS.busy=true;CLS.msg='';CLS.em=em;CLS.pw='';clUI();
  try{
-  const j=await clReq(kind==='new'?'/auth/v1/signup':'/auth/v1/token?grant_type=password',{m:'POST',b:{email:em,password:pw}});
-  if(!j||!j.access_token){CLS.msg='Conta criada! Confirme o email que enviamos e toque em ENTRAR.';CLS.busy=false;clUI();return false}
+  if(kind==='new'){try{await clReq('/functions/v1/signup-user',{m:'POST',b:{email:em,password:pw}})}catch(e){throw {message:e&&e.error?e.error:(e&&e.message)||'falha',code:e&&e.error}}}
+  const j=await clReq('/auth/v1/token?grant_type=password',{m:'POST',b:{email:em,password:pw}});
+  if(!j||!j.access_token){CLS.msg='Não consegui entrar. Tente ENTRAR de novo.';CLS.busy=false;clUI();return false}
   CL=null;clSess(j);await clFirst();frLoad()}
  catch(e){CLS.msg=clErr(e)}
  CLS.busy=false;clUI();return !!(CL&&CL.at)}
