@@ -5018,7 +5018,7 @@ function drawCeleste(c,o){
  c.fillStyle=vGrad(c,-.19,.2,SKH,SKD);c.beginPath();c.moveTo(-.185,-.1);c.quadraticCurveTo(-.205,.08,-.14,.2);c.quadraticCurveTo(-.05,.32,.035,.335);c.quadraticCurveTo(.12,.32,.19,.2);c.quadraticCurveTo(.235,.08,.205,-.1);c.quadraticCurveTo(.02,-.27,-.185,-.1);c.closePath();c.fill();cel(c,-.2,-.2,.22,.34,.7);c.stroke();
  c.strokeStyle='rgba(150,90,80,.16)';c.lineWidth=.02;c.beginPath();c.moveTo(-.175,.05);c.quadraticCurveTo(-.15,.15,-.09,.2);c.moveTo(.2,.05);c.quadraticCurveTo(.18,.15,.13,.2);c.stroke();
  c.fillStyle='rgba(230,120,120,.16)';for(const s of[-1,1]){c.save();c.translate(.03+s*.115,.115);c.rotate(-s*.35);c.beginPath();c.ellipse(0,0,.05,.018,0,0,TAU);c.fill();c.restore()}
- c.fillStyle='#4a2a22';c.beginPath();c.arc(.135,.2,.008,0,TAU);c.fill();
+ c.fillStyle='#4a2a22';c.beginPath();c.arc(.165,.085,.008,0,TAU);c.fill();
  const wide=EM==='fear'||EM==='shock',lk=.012;
  for(const s of[-1,1]){const ex=s*.085+.03,ey=.045,io=ex-s*.05,oo=ex+s*.062,oy=ey-(wide?.006:.018),iy=ey+.006,top=wide?.054:.042,bot=wide?.042:.03;
   if(sit||EM==='closed'){c.strokeStyle=INK;c.lineWidth=.022;c.beginPath();c.moveTo(io,iy);c.quadraticCurveTo(ex,ey+.03,oo,oy);c.lineTo(oo+s*.02,oy-.012);c.stroke();continue}
@@ -5037,6 +5037,18 @@ function drawCeleste(c,o){
  else if(win||shoot){c.fillStyle='#b8384e';c.beginPath();c.moveTo(-.01,.212);c.quadraticCurveTo(.035,.2,.085,.205);c.quadraticCurveTo(.05,.258,-.01,.212);c.fill();c.stroke();c.fillStyle='#fff';c.beginPath();c.moveTo(-.002,.213);c.quadraticCurveTo(.035,.206,.077,.208);c.quadraticCurveTo(.04,.225,-.002,.213);c.fill()}
  else{c.fillStyle='#b8384e';c.beginPath();c.moveTo(-.004,.222);c.quadraticCurveTo(.012,.208,.03,.214);c.quadraticCurveTo(.045,.206,.07,.212);c.lineTo(.085,.205);c.quadraticCurveTo(.06,.245,.02,.24);c.quadraticCurveTo(.002,.236,-.004,.222);c.fill();
   c.beginPath();c.moveTo(-.004,.222);c.quadraticCurveTo(.04,.226,.085,.205);c.stroke();c.fillStyle='rgba(255,255,255,.4)';c.beginPath();c.ellipse(.04,.232,.014,.004,0,0,TAU);c.fill()}
+ // máscara de seda cobrindo nariz e boca
+ {const MK=hu?'#ffd0e0':'#fbf7ee',MKH='#ffffff',MKD=hu?'#d890aa':'#c8bfae',pf=EM==='fear'||EM==='shock'||EM==='pain'?.012:0,sm=win||shoot;
+  c.strokeStyle=GD;c.lineWidth=.014;for(const s of[-1,1]){c.beginPath();c.moveTo(.03+s*.175,.12);c.quadraticCurveTo(.03+s*.2,.1,.03+s*.215,.06);c.stroke()}
+  c.beginPath();c.moveTo(-.19,.105);c.quadraticCurveTo(-.07,.085,.045,.07);c.quadraticCurveTo(.15,.085,.215,.105);c.quadraticCurveTo(.22+pf,.18,.18,.225);c.quadraticCurveTo(.12,.325+pf,.035,.34+pf);c.quadraticCurveTo(-.05,.325+pf,-.13,.215);c.quadraticCurveTo(-.2-pf,.16,-.19,.105);c.closePath();
+  c.fillStyle=vGrad(c,-.19,.22,MKH,MKD);c.fill();c.strokeStyle=INK;c.lineWidth=O*.8;c.stroke();
+  c.save();c.clip();c.fillStyle='rgba(120,100,70,.18)';c.beginPath();c.moveTo(.045,.07);c.quadraticCurveTo(.075,.14,.06,.18);c.lineTo(.2,.2);c.lineTo(.2,.07);c.closePath();c.fill();
+  c.strokeStyle='rgba(120,100,70,.3)';c.lineWidth=.009;for(const y of[.17,.215,.26]){c.beginPath();c.moveTo(-.17,y+(sm?-.012:0));c.quadraticCurveTo(.035,y+(sm?.02:.01),.2,y+(sm?-.012:0));c.stroke()}
+  c.fillStyle='rgba(255,255,255,.5)';c.beginPath();c.ellipse(-.07,.15,.06,.018,-.2,0,TAU);c.fill();c.restore();
+  c.strokeStyle=GDH;c.lineWidth=.016;c.beginPath();c.moveTo(-.185,.11);c.quadraticCurveTo(-.07,.09,.045,.077);c.quadraticCurveTo(.15,.09,.21,.11);c.stroke();
+  c.strokeStyle=GD;c.lineWidth=.008;c.beginPath();c.moveTo(-.12,.215);c.quadraticCurveTo(-.05,.31,.035,.325);c.quadraticCurveTo(.12,.31,.17,.225);c.stroke();
+  ceHourglass(c,-.1,.2,.045,t,!hu);
+  if(sm&&!sit){c.strokeStyle=SKD;c.lineWidth=.01;for(const s of[-1,1]){const ex=s*.085+.03;c.beginPath();c.moveTo(ex-.035,.085);c.quadraticCurveTo(ex,.098,ex+.035,.085);c.stroke()}}}
  for(const s of[-1,1]){c.fillStyle=PRL;c.strokeStyle='rgba(0,0,0,.4)';c.lineWidth=.006;c.beginPath();c.arc(s*.195,.08,.016,0,TAU);c.fill();c.stroke();c.beginPath();c.arc(s*.195,.13,.022,0,TAU);c.fill();c.stroke()}
  // franja ondulada em camadas
  c.fillStyle=HR;c.strokeStyle=INK;c.lineWidth=O;c.beginPath();c.moveTo(-.235,.14);c.quadraticCurveTo(-.29,-.25,.0,-.33);c.quadraticCurveTo(.25,-.33,.25,-.03);c.quadraticCurveTo(.23,-.12,.17,-.15);c.quadraticCurveTo(.12,-.13,.1,-.17);c.quadraticCurveTo(.0,-.15,-.08,-.07);c.quadraticCurveTo(-.14,.0,-.155,.1);c.quadraticCurveTo(-.19,.13,-.235,.14);c.closePath();c.fill();c.stroke();
