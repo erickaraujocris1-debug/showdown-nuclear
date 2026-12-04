@@ -229,6 +229,7 @@ html,body{margin:0;height:100%;overflow:hidden;background:#07080c;font-family:Im
 #mnSheet .mode[data-m=party]{--c:255,122,230}#mnSheet .mode[data-m=party]::before{content:'🎉'}
 .mode.pmode{border-color:rgba(255,122,230,.5);color:#ffc4f2}
 .psl .pTm{flex:0 0 auto;font-size:2.2vh!important;padding:.6vh 1vh!important}
+.pIt{padding-right:0!important;justify-content:flex-start}.pIt button{font-size:1.9vh!important;padding:.6vh 1vw!important}.pIh{margin:0;font-size:1.5vh!important;color:#8f99ad!important}
 .ov{position:fixed;inset:0;z-index:12;display:none;align-items:center;justify-content:center;background:rgba(3,4,8,.8)}
 .ov.on{display:flex}
 #betov{z-index:30;background:#000;cursor:pointer}#betCv{width:100vw;height:100vh;display:block}
@@ -15901,7 +15902,7 @@ const pMyType=()=>PT.myType&&BR[PT.myType]?PT.myType:sel;
 (function(){const d=document.createElement('div');d.id='pov';d.className='ov';
  d.innerHTML='<div class="panel ppn"><button class="btn small dark x" id="pX" title="minimizar">—</button><h2>🎉 SALA DA <span>GALERA</span></h2><div class="pModes" id="pModes"></div><p class="pDesc" id="pDesc"></p>'+
   '<div class="pBody"><div class="pSlots" id="pSlots"></div><div class="pSide"><div class="pSt">SEU LUTADOR</div><div class="pGrid" id="pGrid"></div></div></div>'+
-  '<div class="pBar"><button class="btn small dark" id="pLeave">🚪 SAIR</button><button class="btn small blue" id="pInvB">➕ CHAMAR AMIGOS</button><span class="pInfo" id="pInfo"></span><button class="btn gold" id="pGo">COMEÇAR</button></div>'+
+  '<div class="pBar"><button class="btn small dark" id="pLeave">🚪 SAIR</button><button class="btn small blue" id="pInvB">➕ CHAMAR JOGADORES</button><span class="pInfo" id="pInfo"></span><button class="btn gold" id="pGo">COMEÇAR</button></div>'+
   '<div class="pInv" id="pInv"></div><div class="pPost" id="pPost"></div></div>';
  document.body.appendChild(d);
  const c=document.createElement('button');c.id='pChip';c.className='pChip';c.textContent='🎉 VOLTAR À SALA';document.body.appendChild(c);c.onclick=()=>{sfx('click');pShow()};
@@ -15949,13 +15950,21 @@ function pRender(){if(!$('pov').classList.contains('on'))return;const H=pHumans(
  else{g.textContent=PT.phase==='game'?'PARTIDA EM ANDAMENTO':PT.ready?'✖ CANCELAR':'✔ PRONTO';g.className='btn '+(PT.ready?'dark':'gold')}
  $('pInvB').style.display=host?'':'none';pInvRender()}
 function pInvRender(){const b=$('pInv');if(!PT.invShow||NET.role!=='host'){b.classList.remove('on');return}b.classList.add('on');
- if(!CL){b.innerHTML='<h4>➕ CHAMAR AMIGOS</h4><p>Conecte sua conta (Perfil → ☁ CONTA) pra chamar amigos. Sem conta dá pra jogar com bots.</p><button class="btn small dark" id="pInvX">FECHAR</button>';$('pInvX').onclick=()=>{PT.invShow=false;pInvRender()};return}
- const fr=(FR.rows||[]).filter(x=>x.st==='accepted').map(x=>x.p),on=(FR.on||[]).filter(p=>!fr.some(f=>f.user_id===p.user_id)),inR=new Set(pHumans().map(h=>h.uid));
- const row=(p,tag)=>'<div class="clrow frr"><span class="frn">'+escH(p.name)+'<small>'+tag+'</small></span>'+(inR.has(p.user_id)?'<em>✓ NA SALA</em>':PT.invd&&PT.invd[p.user_id]?'<em>📨 chamado</em>':'<button class="btn sm gold" data-pi="'+escH(p.user_id)+'">CHAMAR</button>')+'</div>';
- b.innerHTML='<h4>➕ CHAMAR PRA SALA</h4><div class="clr">'+(fr.length?fr.map(p=>row(p,'👥 amigo · '+clWhen(p.updated_at))).join(''):'<p>Você ainda não tem amigos adicionados.</p>')+(on.length?'<h5>🟢 ONLINE AGORA</h5>'+on.map(p=>row(p,'🟢 online')).join(''):'')+'</div><button class="btn small dark" id="pInvX">FECHAR</button>';
- b.querySelectorAll('[data-pi]').forEach(x=>x.onclick=()=>{const u=x.dataset.pi,p=FR.cache[u]||fr.concat(on).find(q=>q.user_id===u);pInvite(u,p?p.name:'Amigo')});
+ if(!CL){b.innerHTML='<h4>➕ CHAMAR PRA SALA</h4><p>Conecte sua conta (Perfil → ☁ CONTA) pra chamar gente. Sem conta dá pra jogar com bots.</p><button class="btn small dark" id="pInvX">FECHAR</button>';$('pInvX').onclick=()=>{PT.invShow=false;pInvRender()};return}
+ PT.invTab=PT.invTab||'on';const fr=(FR.rows||[]).filter(x=>x.st==='accepted').map(x=>x.p),frS=new Set(fr.map(f=>f.user_id)),on=(FR.on||[]),inR=new Set(pHumans().map(h=>h.uid)),onS=new Set(on.map(p=>p.user_id));
+ const row=(p,tag)=>'<div class="clrow frr"><span class="frn">'+escH(p.name)+'<small>'+tag+'</small></span><em>🏆 '+numOr(p.trophies,0)+'</em>'+(inR.has(p.user_id)?'<em>✓ NA SALA</em>':PT.invd&&PT.invd[p.user_id]?'<em>📨 chamado</em>':'<button class="btn sm gold" data-pi="'+escH(p.user_id)+'">CHAMAR</button>')+'</div>';
+ const L=PT.invTab==='on'?(on.length?on.map(p=>row(p,'🟢 online agora'+(frS.has(p.user_id)?' · 👥 amigo':''))).join(''):'<p>'+(FR.on?'Ninguém online agora além de você. 🙂':'Procurando quem está online…')+'</p>')
+  :(fr.length?fr.map(p=>row(p,(onS.has(p.user_id)?'🟢 online':'⚪ '+clWhen(p.updated_at)))).join(''):'<p>Você ainda não tem amigos adicionados.</p>');
+ b.innerHTML='<h4>➕ CHAMAR PRA SALA</h4><div class="ptabs pIt"><button data-it="on" class="'+(PT.invTab==='on'?'on':'')+'">🟢 ONLINE '+on.length+'</button><button data-it="fr" class="'+(PT.invTab==='fr'?'on':'')+'">👥 AMIGOS '+fr.length+'</button></div><div class="clr">'+L+'</div><p class="pIh">Quem não é seu amigo também pode ser chamado, desde que esteja online.</p><button class="btn small dark" id="pInvX">FECHAR</button>';
+ b.querySelectorAll('[data-it]').forEach(x=>x.onclick=()=>{sfx('click');PT.invTab=x.dataset.it;pInvRender();if(PT.invTab==='on')prPing().then(onLoad).then(pInvRender)});
+ b.querySelectorAll('[data-pi]').forEach(x=>x.onclick=()=>{const u=x.dataset.pi,p=FR.cache[u]||fr.concat(on).find(q=>q.user_id===u);pInvite(u,p?p.name:'Jogador')});
  $('pInvX').onclick=()=>{PT.invShow=false;pInvRender()};
- if(!FR.rows&&!FR.busy)frLoad().then(()=>pInvRender());if(!FR.on&&!FR.onBusy)onLoad().then(()=>pInvRender())}
+ if(!FR.rows&&!FR.busy)frLoad().then(()=>pInvRender());
+ const now=Date.now();if(!FR.onBusy&&(!FR.on||now-(PT.onT||0)>8000)){PT.onT=now;prPing().then(onLoad).then(()=>pInvRender())}}
+setInterval(()=>{if(PT.invShow&&NET.party&&NET.role==='host'&&$('pov').classList.contains('on'))pInvRender()},9000);
+/* convite pela aba ONLINE do menu de amigos quando você está numa sala */
+{const _fh=frHTML;frHTML=function(){let h=_fh();if(NET.party&&NET.role==='host'&&FR.tab==='online'&&!FR.chat)h=h.replace(/<button class="btn sm gold" data-pl="duel" data-u="([^"]+)">⚔ 1v1<\/button>/g,'<button class="btn sm gold" data-pi2="$1">🎉 SALA</button>');return h}}
+{const _fb=frBind;frBind=function(B){_fb(B);B.querySelectorAll('[data-pi2]').forEach(x=>x.onclick=()=>{const u=x.dataset.pi2,p=FR.cache[u];pInvite(u,p?p.name:'Jogador');x.disabled=true;x.textContent='📨 chamado'})}}
 /* ---------- criar / entrar / sair ---------- */
 function pCreate(){NET.role='host';NET.party=true;NET.mode='party';NET.peers=new Map();NET.on=false;PT.phase='lobby';NET.phase='plobby';PT.myType=sel;PT.team=0;PT.tour=null;PT.invd={};PT.inMatch=false;
  pShow();pHb();if(!CL)return;NET.room=nRnd(20);
