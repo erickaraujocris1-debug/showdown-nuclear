@@ -265,6 +265,23 @@ html,body{margin:0;height:100%;overflow:hidden;background:#07080c;font-family:Im
 .trcol{min-width:27vw;display:flex;flex-direction:column;gap:.8vh;justify-content:space-around}.trcol>small{color:#ffd34d;letter-spacing:.1em}
 .trm{border:.2vh solid rgba(255,255,255,.2);border-radius:1vh;padding:.6vh .8vw;background:rgba(0,0,0,.35);font-size:1.9vh;display:flex;flex-direction:column;gap:.3vh}
 .trm.me{border-color:#ffd34d;box-shadow:0 0 1.2vh rgba(255,211,77,.4)}.trm .w{color:#7dffd8}.trm .l{opacity:.5}.trm>small{opacity:.7;font-size:1.6vh}
+
+.gprar{display:grid;grid-template-columns:repeat(6,1fr);gap:.6vh;margin:.6vh 0}
+.gpgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(15vh,1fr));gap:.8vh;max-height:34vh;overflow-y:auto;overflow-x:hidden;touch-action:pan-y;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;padding:.4vh;margin:.6vh 0;background:rgba(0,0,0,.25);border-radius:1vh}
+.gpgrid.wide{grid-template-columns:repeat(auto-fill,minmax(24vh,1fr))}
+.gpc{position:relative;font:inherit;color:#fff;display:flex;flex-direction:column;align-items:center;gap:.3vh;padding:.6vh;border-radius:1vh;background:rgba(255,255,255,.06);border:.25vh solid color-mix(in srgb,var(--rc) 55%,transparent);cursor:pointer;min-width:0}
+.gpc.on{background:color-mix(in srgb,var(--rc) 28%,transparent);border-color:var(--rc);box-shadow:0 0 1.2vh var(--rc)}
+.gpc canvas{width:100%;height:9vh;display:block;border-radius:.6vh;background:rgba(0,0,0,.35)}
+.gpgrid.wide .gpc canvas{height:10vh}
+.gpc b{font-size:1.5vh;line-height:1.15;max-width:100%;overflow:hidden;text-overflow:ellipsis;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.gpc em{font-style:normal;font-size:1.2vh;color:var(--rc);letter-spacing:.06em}
+.gpc i{position:absolute;top:.4vh;right:.4vh;font-style:normal;font-size:1.2vh;background:#1c7a3a;border-radius:.5vh;padding:0 .5vh}
+.gpc.has{opacity:.7}
+.gpn{font-size:2.2vh;min-height:5vh;display:flex;align-items:center;justify-content:center;max-width:100%;overflow:hidden}
+.gpn.big{font-size:3.4vh}
+.gpd{display:flex;gap:1.2vh;align-items:center;min-height:6vh;padding:.8vh;border-radius:1vh;background:rgba(255,255,255,.07);margin:.4vh 0}
+.gpd canvas{width:22vh;height:12vh;border-radius:.8vh;background:rgba(0,0,0,.4);flex:none}
+.gpi{display:flex;flex-direction:column;gap:.3vh;text-align:left;min-width:0}.gpi b{font-size:2vh}.gpi span{font-size:1.5vh;opacity:.9}.gpi small{font-size:1.4vh;opacity:.8}
 .ov{position:fixed;inset:0;z-index:12;display:none;align-items:center;justify-content:center;background:rgba(3,4,8,.8)}
 .ov.on{display:flex}
 #betov{z-index:30;background:#000;cursor:pointer}#betCv{width:100vw;height:100vh;display:block}
@@ -17737,16 +17754,13 @@ function admGiveHTML(){
   h+='<div class="adrow" style="flex-direction:column;align-items:flex-start"><b>👤 '+escH(v.name)+' · 🏆 '+v.tr+' · 🪙 '+v.coins+'</b><span style="font-size:1.8vh;opacity:.85">'+(ago==null?'nunca entrou':ago<3?'🟢 online agora':'visto há '+(ago<90?ago+' min':Math.round(ago/60)+' h'))+'</span>'+
    '<span style="font-size:1.8vh;opacity:.85">Tem: '+GK.filter(x=>x[2]).map(x=>x[1].split(' ')[0]+' '+((v[x[2]]||[]).length)).join(' · ')+'</span></div>';
   h+='<div class="adrow">'+b('mode','🎁 DAR',ADMG.mode==='give'?'green':'dark',' data-v="give"')+b('mode','➖ TIRAR',ADMG.mode==='take'?'blue':'dark',' data-v="take"')+'</div>';
-  h+='<div class="adch w5">'+GK.filter(x=>ADMG.mode==='give'||x[2]).map(x=>'<button class="adc'+(x[0]===ADMG.kind?' on':'')+'" data-g="kind" data-v="'+x[0]+'" style="--cc:125,255,216">'+x[1]+'</button>').join('')+'</div>';
-  const L=admGItems();if(!L.includes(ADMG.item))ADMG.item=L[0]||'';
-  h+='<div class="adrow"><select id="admGi" class="adin" style="width:56vw">'+L.map(i=>'<option value="'+escH(i)+'"'+(i===ADMG.item?' selected':'')+'>'+escH(gName(ADMG.kind,i))+'</option>').join('')+'</select></div>';
-  if(ADMG.mode==='give'&&ADMG.kind!=='coins'&&ADMG.kind!=='box'&&ADMG.kind!=='trt')h+='<div class="adrow"><b>Tempo:</b>'+[[0,'PERMANENTE'],[60,'1 h'],[1440,'1 dia'],[10080,'7 dias'],[43200,'30 dias']].map(([m,l])=>b('min',l,ADMG.min===m?'green':'dark',' data-v="'+m+'"')).join('')+'</div>';
-  h+='<div class="adrow">'+b('do',ADMG.mode==='give'?'✅ DAR AGORA':'❌ TIRAR AGORA',ADMG.mode==='give'?'gold':'dark',L.length?'':' disabled')+'</div>';
+  h+='<div id="admGp"></div>';
   if((v.grants||[]).length)h+='<div class="adhint"><b>Presentes ativos dele:</b></div>'+v.grants.map(g=>'<div class="adrow"><span style="font-size:1.8vh">'+escH(gKName(g.kind).split(' ')[0]+' '+gName(g.kind,g.item))+' · '+(g.rem==null?'permanente':'⏳ '+admFmt(g.rem-(Date.now()-ADMG.t0)/1000))+'</span>'+b('un','✖','dark',' data-id="'+g.id+'"')+'</div>').join('');
  }
  h+='<div class="adhint">'+(ADMG.msg?'<b>'+escH(ADMG.msg)+'</b><br>':'')+'Presentes com tempo somem sozinhos quando acabam (se a pessoa não tinha o item antes). Moedas e caixas são entregues uma vez. "Tirar" remove na hora, mesmo itens que ela já tinha.</div></div>';
  return h}
 function admGiveBind(root){
+ gpRender(root.querySelector('#admGp'));
  root.querySelectorAll('[data-g]').forEach(x=>x.onclick=async()=>{const a=x.dataset.g;sfx('click');
   if(a==='search'){ADMG.q=($('admGq').value||'').trim();ADMG.players=null;admGLoad(ADMG.q);return}
   if(a==='pick'){admGView(x.dataset.u);return}
@@ -17762,6 +17776,65 @@ function admGiveBind(root){
  const gi=root.querySelector('#admGi');if(gi)gi.onchange=()=>{ADMG.item=gi.value};
  const gq=root.querySelector('#admGq');if(gq)gq.onkeydown=e=>{e.stopPropagation();if(e.key==='Enter'){ADMG.q=gq.value.trim();ADMG.players=null;admGLoad(ADMG.q)}}}
 ADMG.t0=Date.now();
+
+/* ---- seletor visual de itens (com prévia, raridade, filtro e "dar tudo") ---- */
+const GRAR=['CLÁSSICA','RARA','ÉPICA','LENDÁRIA','MÍTICA'],GRC=k=>(typeof RARC!=='undefined'&&RARC[k])||'#ff6a6a';
+ADMG.rar='';ADMG.cf='';
+function gRar(k,i){try{if(k==='skin'){const[t,id]=i.split(':');return skinOf(t,id).r||'CLÁSSICA'}return itemRar(k,i)||'CLÁSSICA'}catch(e){return'CLÁSSICA'}}
+function gAllKinds(){return GK.filter(x=>x[2])}
+function gPrev(c,k,i,t){try{
+ if(k==='pic')drawAvatar(c,i,t);else if(k==='ban')drawBanner(c,i,t);else if(k==='theme')thPreview(c,i,t);else if(k==='pet')petPreview(c,i,t);
+ else if(k==='skin'){const[ty,id]=i.split(':');drawPreview(c,ty,'',t,id)}}catch(e){}}
+const GCV={pic:1,ban:1,theme:1,pet:1,skin:1};
+function gPickList(){const k=ADMG.kind;let L=admGItems();if(ADMG.rar&&GCV[k]||ADMG.rar&&['title','vic','pose','cen','mem','nst'].includes(k))L=L.filter(i=>gRar(k,i)===ADMG.rar);return L}
+function gOwned(k,i){const v=ADMG.view,f=(GK.find(x=>x[0]===k)||[])[2];return!!(v&&f&&(v[f]||[]).includes(i))}
+function gHow(k,i){try{const u=unlOf(k,i);return u?uHow(u):''}catch(e){return''}}
+function gpRender(root){
+ if(!root)return;const v=ADMG.view;if(!v){root.innerHTML='';return}
+ const give=ADMG.mode==='give',kinds=GK.filter(x=>give||x[2]),k=ADMG.kind,vis=['pic','ban','theme','pet','skin','title','vic','pose','cen','mem','nst'].includes(k);
+ const L=gPickList(),all=admGItems();if(!all.includes(ADMG.item))ADMG.item='';
+ let h='<div class="adch w5">'+kinds.map(x=>'<button class="adc'+(x[0]===k?' on':'')+'" data-p="kind" data-v="'+x[0]+'" style="--cc:125,255,216">'+x[1]+'</button>').join('')+'</div>';
+ if(vis)h+='<div class="gprar"><button class="adc'+(ADMG.rar?'':' on')+'" data-p="rar" data-v="" style="--cc:255,255,255">TODAS</button>'+GRAR.map(r=>'<button class="adc'+(ADMG.rar===r?' on':'')+'" data-p="rar" data-v="'+r+'" style="--cc:'+(r==='CLÁSSICA'?'154,163,181':r==='RARA'?'90,168,255':r==='ÉPICA'?'200,90,255':r==='LENDÁRIA'?'255,210,74':'255,106,106')+'">'+r+'</button>').join('')+'</div>';
+ h+='<div class="gpgrid'+(k==='ban'||k==='theme'?' wide':'')+'" id="gpg">'+(L.length?L.map(i=>{const r=vis?gRar(k,i):'',has=give&&gOwned(k,i),cv=GCV[k],sl=i[0],nm=k==='nst'?nameHTML('Nome',{[sl]:i.slice(2)}):'';
+  return'<button class="gpc'+(i===ADMG.item?' on':'')+(has?' has':'')+'" data-p="pick" data-i="'+escH(i)+'" style="--rc:'+(r?GRC(r):'#7dffd8')+'">'+(cv?'<canvas data-k="'+k+'" data-i="'+escH(i)+'"></canvas>':k==='nst'?'<span class="gpn">'+nm+'</span>':'')+'<b>'+escH(gName(k,i))+'</b>'+(r?'<em>'+r+'</em>':'')+(has?'<i>✓ TEM</i>':'')+'</button>'}).join(''):'<small>Nada nessa lista.</small>')+'</div>';
+ // detalhe do selecionado
+ const it=ADMG.item;
+ h+='<div class="gpd" id="gpd">'+(it?'':'<small>Toque num item pra ver antes de dar.</small>')+'</div>';
+ if(give&&k!=='coins'&&k!=='box'&&k!=='trt')h+='<div class="adrow"><b>Tempo:</b>'+[[0,'PERMANENTE'],[60,'1 h'],[1440,'1 dia'],[10080,'7 dias'],[43200,'30 dias']].map(([m,l])=>'<button class="btn small '+(ADMG.min===m?'green':'dark')+'" data-p="min" data-v="'+m+'">'+l+'</button>').join('')+'</div>';
+ h+='<div class="adrow"><button class="btn small '+(give?'gold':'dark')+'" data-p="do"'+(it?'':' disabled')+'>'+(give?'✅ DAR ESTE':'❌ TIRAR ESTE')+'</button>';
+ if(give&&vis&&L.length>1)h+='<button class="btn small blue" data-p="list">'+(ADMG.cf==='list'?'TOQUE DE NOVO PRA CONFIRMAR':'🎁 DAR TODOS DA LISTA ('+L.length+')')+'</button>';
+ if(give){const n=gAllCount();h+='<button class="btn small green" data-p="all">'+(ADMG.cf==='all'?'TOQUE DE NOVO PRA CONFIRMAR':'🌟 DAR TUDO DO JOGO'+(ADMG.rar?' ('+ADMG.rar+')':'')+' ('+n+')')+'</button>'}
+ h+='</div>';
+ root.innerHTML=h;
+ gpDetail(root);gpLazy(root);gpBind(root)}
+function gAllCount(){let n=0;for(const x of gAllKinds()){if(!GPF[x[0]])continue;const L=gList(x[0]);n+=ADMG.rar?L.filter(i=>gRar(x[0],i)===ADMG.rar).length:L.length}return n}
+function gpDetail(root){const d=root.querySelector('#gpd'),k=ADMG.kind,i=ADMG.item;if(!d||!i)return;
+ const r=gRar(k,i),has=ADMG.mode==='give'&&gOwned(k,i),how=gHow(k,i),sl=i[0];
+ d.innerHTML=(GCV[k]?'<canvas id="gpdc"></canvas>':k==='nst'?'<div class="gpn big">'+nameHTML('Nome do jogador',{[sl]:i.slice(2)})+'</div>':'')+'<div class="gpi"><b style="color:'+GRC(r)+'">'+escH(gName(k,i))+'</b><span>'+r+(has?' · ✓ já tem':'')+'</span>'+(how?'<small>Como se ganha: '+escH(how)+'</small>':'')+'</div>';
+ const c=d.querySelector('#gpdc');if(c){let t0=performance.now();const loop=()=>{if(!c.isConnected||ADMG.item!==i)return;gPrev(c,k,i,(performance.now()-t0)/1000);requestAnimationFrame(loop)};requestAnimationFrame(loop)}}
+function gpLazy(root){const g=root.querySelector('#gpg');if(!g)return;const cs=[...g.querySelectorAll('canvas')];if(!cs.length)return;
+ const draw=c=>{if(c._d)return;c._d=1;gPrev(c,c.dataset.k,c.dataset.i,1)};
+ if('IntersectionObserver'in window){const io=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){draw(e.target);io.unobserve(e.target)}},{root:g,rootMargin:'120px'});cs.forEach(c=>io.observe(c))}
+ else{let n=0;const step=()=>{for(let j=0;j<10&&n<cs.length;j++)draw(cs[n++]);if(n<cs.length)requestAnimationFrame(step)};step()}}
+function gpBind(root){
+ root.querySelectorAll('[data-p]').forEach(x=>x.onclick=async()=>{const a=x.dataset.p;sfx('click');
+  if(a==='kind'){ADMG.kind=x.dataset.v;ADMG.item='';ADMG.cf='';gpRender(root);return}
+  if(a==='rar'){ADMG.rar=x.dataset.v;ADMG.item='';ADMG.cf='';gpRender(root);return}
+  if(a==='min'){ADMG.min=+x.dataset.v;gpRender(root);return}
+  if(a==='pick'){const same=ADMG.item===x.dataset.i;ADMG.item=x.dataset.i;ADMG.cf='';root.querySelectorAll('.gpc.on').forEach(e=>e.classList.remove('on'));x.classList.add('on');gpDetail(root);const b=root.querySelector('[data-p=do]');if(b)b.disabled=false;return}
+  if((a==='list'||a==='all')&&ADMG.cf!==a){ADMG.cf=a;gpRender(root);clearTimeout(gpBind.t);gpBind.t=setTimeout(()=>{if(ADMG.cf){ADMG.cf='';if(root.isConnected)gpRender(root)}},3000);return}
+  if(ADMG.busy||!ADMG.sel)return;ADMG.busy=1;ADMG.cf='';
+  try{const t=await clTok();
+   if(a==='do'&&ADMG.item){const k=ADMG.kind,it=ADMG.item;await clReq('/rest/v1/rpc/'+(ADMG.mode==='give'?'adm_give':'adm_take'),{m:'POST',b:ADMG.mode==='give'?{p_user:ADMG.sel,p_kind:k,p_item:it,p_minutes:ADMG.min}:{p_user:ADMG.sel,p_kind:k,p_item:it}},t);ADMG.msg=(ADMG.mode==='give'?'Dado ✓ ':'Tirado ✓ ')+gName(k,it)}
+   else if(a==='list'||a==='all'){const items=[];const kinds=a==='list'?[[ADMG.kind]]:gAllKinds();
+    for(const x of kinds){const k=x[0];if(!GPF[k])continue;let L=a==='list'?gPickList():gList(k);if(a==='all'&&ADMG.rar)L=L.filter(i=>gRar(k,i)===ADMG.rar);for(const i of L)items.push({k,i})}
+    let done=0,fail=0,q=items.slice();const tell=()=>{const e=root.querySelector('.gpprog');if(e)e.textContent='Dando... '+done+'/'+items.length};
+    if(!root.querySelector('.gpprog')){const d=document.createElement('div');d.className='adhint gpprog';root.appendChild(d)}tell();
+    const work=async()=>{while(q.length){const x=q.shift();try{await clReq('/rest/v1/rpc/adm_give',{m:'POST',b:{p_user:ADMG.sel,p_kind:x.k,p_item:x.i,p_minutes:ADMG.min}},t)}catch(e){fail++}done++;if(done%10===0)tell()}};
+    await Promise.all([1,2,3,4,5,6,7,8].map(work));
+    ADMG.msg='Dados ✓ '+(items.length-fail)+' itens'+(fail?' ('+fail+' falharam, toque de novo)':'')}}
+  catch(e){ADMG.msg='Erro: '+clErr(e)}
+  ADMG.busy=0;ADMG.t0=Date.now();await admGView(ADMG.sel)})}
 
 /* ================= MEGA TORNEIOS (servidor: tournaments + RPCs; lutas pela sala da galera) ================= */
 const TRK='sn_trn_seen';
