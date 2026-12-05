@@ -6334,13 +6334,14 @@ function drawKenzo(c,o){
  const bob=mv?Math.abs(Math.sin(ph))*.04:Math.sin(t*2.2)*.012,lean=run*.1+(cast?.08:0),jump=win?Math.abs(Math.sin(t*3.6))*.08:0;
  const HRC=st?'#d8f4ff':P.hr,HRH=st?'#ffffff':'#3a4058';
  c.lineJoin='round';c.lineCap='round';c.save();
+ const SX=1.18,SY=.76;c.scale(SX,SY);
  c.fillStyle=st?'rgba(10,40,60,.55)':'rgba(0,0,0,.32)';c.beginPath();c.ellipse(0,.02,.5,.11,0,0,TAU);c.fill();
  if(st){glow(c,0,-1.3,1.4+.08*Math.sin(t*3),'rgba(127,230,255,.26)');for(let k=0;k<12;k++){const q=(t*.45+k/12)%1,x=Math.sin(k*5.1)*.6;c.fillStyle='rgba(200,250,255,'+(1-q)*.7+')';c.beginPath();c.arc(x,-.2-q*2.3,.02+.018*(1-q),0,TAU);c.fill()}}
  c.save();c.translate(0,-jump);
  const OY=sit?.42:0,BX=lean*.3,HX=BX+lean*.12+.02,HYY=-2.07+bob*.5+OY,HS=.86,HR=sit?.25:Math.sin(t*1.5)*.02+(win?-.08:0)-(cast?.06:0)+(shoot?.04:0);
  const SHB=[BX-.2,-1.69+OY+bob*.3],SHF=[BX+.21,-1.69+OY+bob*.3];
  // ===== camada de trás: rabo de cavalo + fitas da hachimaki =====
- c.save();c.translate(HX,HYY);c.scale(HS,HS);c.rotate(HR);
+ c.save();c.translate(HX,HYY-.13);c.scale(HS*1.18/SX,HS*1.18/SY);c.rotate(HR);
  {const fl=mv?1:.55,w=Math.sin(t*4)*.05;
   for(const k of[0,1]){const pts=kzBez([-.12,-.3+k*.03],[-.32,-.32-k*.02],[-.42-.12*fl,-.05+w+k*.05],[-.46-.34*fl,.42*(1-fl*.45)+w*1.5+k*.05],10);kzStrand(c,pts,.1-k*.025,k?(st?'#bfe8ff':'#262838'):HRC,O*1.1)}
   for(const k of[0,1,2]){const pts=kzBez([-.3,-.34],[-.4,-.3+k*.02],[-.46-.12*fl,-.04+w+k*.04],[-.5-.3*fl,.3*(1-fl*.5)+w*1.4+k*.04],8);c.strokeStyle=HRH;c.globalAlpha=.55;c.lineWidth=.01;c.beginPath();pts.forEach((p,i)=>i?c.lineTo(p[0],p[1]+.015*k-.01):c.moveTo(p[0],p[1]));c.stroke();c.globalAlpha=1}
@@ -6412,7 +6413,7 @@ function drawKenzo(c,o){
  kzPoly(c,[[HX-.065,HYY+.14],[HX+.06,HYY+.14],[HX+.075,-1.72+OY],[HX-.085,-1.72+OY]],kzLG(c,HX-.06,0,HX+.06,0,[P.skD,P.sk]),O*.8);
  c.fillStyle='rgba(60,30,20,.35)';c.beginPath();c.moveTo(HX-.055,HYY+.16);c.lineTo(HX+.05,HYY+.16);c.lineTo(HX+.04,HYY+.22);c.lineTo(HX-.05,HYY+.25);c.closePath();c.fill();
  // ===== cabeça =====
- c.save();c.translate(HX,HYY);c.scale(HS,HS);c.rotate(HR);skHook(c,o,'headB');
+ c.save();c.translate(HX,HYY-.13);c.scale(HS*1.18/SX,HS*1.18/SY);c.rotate(HR);skHook(c,o,'headB');
  // orelha
  c.fillStyle=kzLG(c,-.17,0,-.08,0,[P.skD,P.sk]);c.strokeStyle=INK;c.lineWidth=O;c.beginPath();c.ellipse(-.115,.04,.04,.062,-.15,0,TAU);c.fill();c.stroke();c.strokeStyle='rgba(90,50,30,.6)';c.lineWidth=.01;c.beginPath();c.arc(-.115,.04,.022,-1.2,1.4);c.stroke();
  // rosto (3/4)
@@ -6488,13 +6489,14 @@ function drawRaya(c,o){
  const HC=st?['#eaf6ff','#ffffff','#6a8cff']:[P.hr,P.hrH,P.hrD];
  const LED=(k)=>(Math.sin(t*6+k*2)>.2);
  c.lineJoin='round';c.lineCap='round';c.save();
+ const SX=1.18,SY=.76;c.scale(SX,SY);
  c.fillStyle=st?'rgba(20,30,90,.55)':'rgba(0,0,0,.32)';c.beginPath();c.ellipse(0,.02,.46,.1,0,0,TAU);c.fill();
  if(st){glow(c,0,-1.3,1.5+.1*Math.sin(t*3),'rgba(150,200,255,.28)');for(let k=0;k<4;k++){const a=t*2+k*1.6,r=.9+.15*Math.sin(t*4+k);ryBolt(c,Math.cos(a)*r*.6,-1.3+Math.sin(a)*r,Math.cos(a+.5)*r*.95,-1.3+Math.sin(a+.5)*r*1.3,t+k,.02,['rgba(120,180,255,.3)','rgba(200,230,255,.9)','#fff'],k*9.1,6)}}
  c.save();c.translate(0,-jump);
  const OY=sit?.42:0,BX=lean*.3,HX=BX+lean*.12+.02,HYY=-2.1+bob*.5+OY,HS=.84,HR=sit?.22:Math.sin(t*1.7)*.025+(win?-.08:0)-(shoot?.03:0);
  const SHB=[BX-.17,-1.72+OY+bob*.3],SHF=[BX+.18,-1.72+OY+bob*.3];
  // ===== rabo de cachos (atrás) =====
- c.save();c.translate(HX,HYY);c.scale(HS,HS);c.rotate(HR);
+ c.save();c.translate(HX,HYY-.13);c.scale(HS*1.18/SX,HS*1.18/SY);c.rotate(HR);
  {const fl=mv?1:.45;
   for(let k=4;k>=0;k--){const ph2=t*3+k*.9,ln=.95+k*.06,dx=-.12-k*.045;const pts=[];for(let i=0;i<=12;i++){const q=i/12;const x=-.12-q*(.1+.45*fl)-k*.03*q-Math.sin(q*3.1)*.12+Math.sin(q*8+ph2)*.03*q,y=-.36+q*ln*(1-fl*.4)*.9;pts.push([x,y])}
    const g=kzLG(c,0,-.4,0,.6,[HC[0],HC[0],HC[2]]);kzStrand(c,pts,.1-k*.008,k%2?g:kzLG(c,0,-.4,0,.6,[HC[1],HC[0],HC[2]]),O*.85,.025)}
@@ -6564,7 +6566,7 @@ function drawRaya(c,o){
  // ===== pescoço =====
  kzPoly(c,[[HX-.05,HYY+.13],[HX+.05,HYY+.13],[HX+.06,-1.84+OY],[HX-.06,-1.84+OY]],kzLG(c,HX-.05,0,HX+.05,0,[P.skD,P.sk]),O*.8);
  // ===== cabeça =====
- c.save();c.translate(HX,HYY);c.scale(HS,HS);c.rotate(HR);skHook(c,o,'headB');
+ c.save();c.translate(HX,HYY-.13);c.scale(HS*1.18/SX,HS*1.18/SY);c.rotate(HR);skHook(c,o,'headB');
  // orelha + brinco de raio
  c.fillStyle=kzLG(c,-.17,0,-.08,0,[P.skD,P.sk]);c.strokeStyle=INK;c.lineWidth=O;c.beginPath();c.ellipse(-.11,.045,.036,.056,-.15,0,TAU);c.fill();c.stroke();
  c.fillStyle=st?'#bfe4ff':P.jk;c.beginPath();c.moveTo(-.1,.1);c.lineTo(-.125,.15);c.lineTo(-.105,.15);c.lineTo(-.12,.2);c.lineTo(-.085,.14);c.lineTo(-.105,.14);c.lineTo(-.09,.1);c.closePath();c.fill();c.lineWidth=.008;c.stroke();
