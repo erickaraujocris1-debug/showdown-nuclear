@@ -1158,6 +1158,9 @@ const BOT_NAMES=['Tutu','Bolt','Mica','Zeca','Lulu','Rex','Nina','Dudu','Kiko','
 
 /* ============ 3) ÁUDIO (tudo sintetizado no navegador) ============ */
 const ADM=(()=>{try{return JSON.parse(localStorage.getItem('sn_adm')||'{}')||{}}catch(e){return{}}})();
+let ADMR=null,ADMGATE=null;
+function admCan(k){if(!ADMGATE)return true;if(!ADMR||(ADMR.exp&&ADMR.exp<=Date.now()))return false;const r=ADMR.role;return k==='test'?true:k==='adm'?r!=='tester':r==='owner'}
+function admEnter(){ADMGATE?ADMGATE(openAdm):openAdm()}
 const DUFZ=3,DU={opp:'rand',wins:[0,0],round:1,seed:1,side:1,ot:'kairo',on:'',os:'',acc:null,arena:null,cb:-9};
 let viewer=null,training=false,betting=false,duel=false,train={dps:0,total:0,last:0,win:[],gt:0},trainZones=[];
 const AU={ctx:null,out:null,sfx:null,mus:null,muted:false,boost:1,nbuf:null,mode:'menu'};
@@ -1411,7 +1414,7 @@ function floatText(x,y,z,txt,col,big){if(floats.length>=GQ.floats&&!big)return;f
 /* ---- dano, morte, cubos ---- */
 let quiet=false;
 function hurt(t,dmg,src,dx,dy,kp){
- if(!t.alive||t.invuln>0)return false;if((NET.duo||PT.noFF)&&src&&src!==t&&(src.owner||src).team===t.team)return false;if(ADM.god&&t.isPlayer)return false;
+ if(!t.alive||t.invuln>0)return false;if((NET.duo||PT.noFF)&&src&&src!==t&&(src.owner||src).team===t.team)return false;if(ADM.god&&t.isPlayer)return false;if(ADM.hit&&!t.isPlayer&&src&&(src.isPlayer||(src.owner&&src.owner.isPlayer)))dmg=Math.max(dmg,t.maxhp*2);
  if(t.kzP>0&&dmg>0&&src&&src!==t){kzParry(t,src);return false}
  if(t.ryS>0&&dmg>0){dmg=ryAbsorb(t,dmg,src);if(dmg<=0)return true}
  if(t.ghost>0&&!quiet&&Math.random()<t.ghost){floatText(t.x,t.y,1.9,'ESQUIVOU','#dfe5f2',false);return false}
@@ -2158,7 +2161,7 @@ function stepBrawler(b,c,dt){
   if(Math.random()<dt*9)pburst(b.x+rnd(-.35,.35),b.y+rnd(-.2,.2),.3,1,['#4dff90','#b6ffd0'],.7,.8,.06,-1.5);
   if(b.regT>=b.maxhp*.05){floatText(b.x,b.y,2.1,'+'+Math.round(b.regT),'#4dff90',false);b.regT=0}
  }
- if(b.ammo<B.ammo)b.ammo=Math.min(B.ammo,b.ammo+dt/(B.reload/(b.show>0?2:1)));
+ if(ADM.amo&&b.isPlayer)b.ammo=B.ammo;else if(b.ammo<B.ammo)b.ammo=Math.min(B.ammo,b.ammo+dt/(B.reload/(b.show>0?2:1)));
  const ox=b.x,oy=b.y;let moving=0;
  if(b.kx||b.ky){moveEnt(b,b.kx*dt,b.ky*dt,B.radius);const k=Math.exp(-7*dt);b.kx*=k;b.ky*=k;if(Math.abs(b.kx)+Math.abs(b.ky)<.1)b.kx=b.ky=0}
  if(b.dash)stepDash(b,dt);
@@ -7713,7 +7716,7 @@ function update(dt){
  if(smoke.t>smoke.delay){if(!smoke.warned){smoke.warned=1;sfx('smoke')}smoke.r=Math.max(smoke.min,smoke.r-smoke.speed*dt)}
  const fz=duel&&T<DUFZ;if(fz){inp.fireReq=inp.supReq=null;inp.gadReq=inp.gad2Req=inp.gad3Req=false}
  if(duel){const n=T<.9?-1:T<DUFZ?Math.ceil((DUFZ-T)/.7):0;if(n!==DU.cb){DU.cb=n;if(n>0)tone('square',660,660,.12,.12);else if(n===0)tone('square',990,1320,.35,.16)}}
- for(const b of brawlers){if(b.alive){SKCUR=skOf(b);if(SKCUR&&!SKCUR.fx)SKCUR=null;try{stepBrawler(b,fz?{mx:0,my:0,fire:null,sup:null,gad:false,face:null}:b.isPlayer?playerCtrl():b.remote?nCtrl(b):b.minion?(b.micro||b.echo?microThink(b,dt):minionThink(b,dt)):b.type==='dummy'?dummyThink(b,dt):botThink(b,dt),dt)}finally{SKCUR=null}}}
+ for(const b of brawlers){if(b.alive){SKCUR=skOf(b);if(SKCUR&&!SKCUR.fx)SKCUR=null;try{stepBrawler(b,(fz||(ADM.frz&&!b.isPlayer&&!b.remote))?{mx:0,my:0,fire:null,sup:null,gad:false,face:null}:b.isPlayer?playerCtrl():b.remote?nCtrl(b):b.minion?(b.micro||b.echo?microThink(b,dt):minionThink(b,dt)):b.type==='dummy'?dummyThink(b,dt):botThink(b,dt),dt)}finally{SKCUR=null}}}
  for(let i=brawlers.length-1;i>=0;i--){const m=brawlers[i];if(!m.minion)continue;
   if(m.alive){m.life-=dt;if(m.life<=0||!m.owner.alive)kill(m,null)}
   if(!m.alive)brawlers.splice(i,1)}
@@ -17070,6 +17073,76 @@ setInterval(()=>{if(!tIn()){if($('tmBar').style.display!=='none'||$('tmM0').styl
 {const _d=nDuelSetup;nDuelSetup=function(){if(NET.party)return;return _d()}}
 $('bMenu').onclick=()=>toMenu();
 
+/* ---- acesso ao menu admin/teste por conta: dono + admins temporários (servidor: tabela admins + RPCs) ---- */
+const ADMCK='sn_admc',ADMFL=['god','sup','btn','amo','hit','frz'];
+const ADMO={list:null,players:null,t0:0,busy:0,sel:'',role:'admin',min:60,msg:''};
+function admSet(r){ADMR=r;try{if(r)localStorage.setItem(ADMCK,JSON.stringify(r));else localStorage.removeItem(ADMCK)}catch(e){}
+ if(!r){let ch=false;for(const k of ADMFL)if(ADM[k]){ADM[k]=false;ch=true}if(ADM.spd){delete ADM.spd;ch=true}if(ch)admSave();
+  const o=$('admov');if(o&&o.classList.contains('on')){closeOv()}ADMO.list=null;ADMO.players=null}}
+async function admCheck(){
+ if(!CL){admSet(null);return null}
+ try{const t=await clTok();const j=await clReq('/rest/v1/rpc/adm_me',{m:'POST',b:{}},t);
+  if(j&&j.role){const rem=j.exp==null?0:Math.max(0,j.exp-j.now);admSet({role:j.role,exp:j.exp==null?0:Date.now()+rem+1,uid:CL.uid,chk:Date.now()})}
+  else admSet(null)}
+ catch(e){const st=ADMR&&CL&&ADMR.uid===CL.uid&&(!ADMR.exp||ADMR.exp>Date.now())&&Date.now()-ADMR.chk<864e5;if(!st)admSet(null)}
+ return ADMR}
+ADMGATE=async function(go){toast('🔐 Verificando acesso...');const r=await admCheck();if(r)go();else toast('🔒 Sem acesso. Só o dono libera.')};
+function admFmt(s){if(s==null)return'sem prazo';s=Math.max(0,Math.round(s));if(s<90)return s+'s';if(s<5400)return Math.round(s/60)+' min';if(s<172800)return Math.round(s/3600*10)/10+' h';return Math.round(s/86400)+' dias'}
+function admWho(){if(!ADMR)return'';const lab={owner:'👑 DONO',admin:'🛠 ADMIN',tester:'🧪 TESTE'}[ADMR.role]||'';
+ return' · <span id="admWho">'+lab+(ADMR.exp?' · ⏳ '+admFmt((ADMR.exp-Date.now())/1000):'')+'</span>'}
+function admInit(){
+ try{ADMR=JSON.parse(localStorage.getItem(ADMCK)||'null')}catch(e){ADMR=null}
+ if(!ADMR||!CL||ADMR.uid!==CL.uid||(ADMR.exp&&ADMR.exp<=Date.now()))admSet(null);
+ if(CL)setTimeout(admCheck,1500);
+ setInterval(()=>{
+  if(ADMR&&!CL){admSet(null);return}
+  if(ADMR&&ADMR.exp&&ADMR.exp<=Date.now()){admSet(null);toast('⏳ Seu acesso acabou');return}
+  const w=$('admWho');if(w&&ADMR)w.innerHTML=admWho().replace(/^ · <span[^>]*>|<\/span>$/g,'')},5000);
+ setInterval(()=>{if(ADMR&&CL)admCheck()},60000)}
+setTimeout(admInit,0);
+
+/* painel do dono */
+async function admOwnerLoad(){
+ ADMO.busy=1;
+ try{const t=await clTok();
+  const [l,p]=await Promise.all([clReq('/rest/v1/rpc/adm_list',{m:'POST',b:{}},t),clReq('/rest/v1/ranking?select=user_id,name,trophies&order=trophies.desc&limit=100',{},t)]);
+  ADMO.list=l||[];ADMO.players=p||[];ADMO.t0=Date.now();ADMO.msg=ADMO.msg||''}
+ catch(e){ADMO.msg='Erro: '+clErr(e);ADMO.list=ADMO.list||[];ADMO.players=ADMO.players||[]}
+ ADMO.busy=0;if($('admov').classList.contains('on'))buildAdm()}
+function admOwnerHTML(){
+ if(!ADMO.list&&!ADMO.busy)admOwnerLoad();
+ const b=(a,l,c,x)=>'<button class="btn small '+(c||'')+'" data-o="'+a+'"'+(x||'')+'>'+l+'</button>';
+ let h='<div class="adsec"><h4>👑 ADMINISTRADORES (SÓ VOCÊ)</h4>';
+ if(!ADMO.list)return h+'<div class="adhint">Carregando...</div></div>';
+ const el=(Date.now()-ADMO.t0)/1000,adm=ADMO.list.filter(a=>a.role!=='owner'),ids=new Set(ADMO.list.map(a=>a.uid));
+ h+='<div class="adhint"><b>Com acesso agora:</b></div>';
+ h+=adm.length?adm.map(a=>'<div class="adrow"><b>'+escH(a.name)+'</b> · '+(a.role==='admin'?'🛠 ADMIN':'🧪 TESTE')+' · ⏳ '+admFmt(a.rem==null?null:a.rem-el)+b('rev','TIRAR','dark',' data-u="'+a.uid+'"')+'</div>').join(''):'<div class="adhint">Ninguém além de você.</div>';
+ h+='<div class="adhint" style="margin-top:1vh"><b>Dar acesso a:</b></div><div class="adch">'+
+  (ADMO.players||[]).filter(p=>p.user_id!==CL.uid).map(p=>'<button class="adc'+(p.user_id===ADMO.sel?' on':'')+'" data-o="pick" data-u="'+p.user_id+'" style="--cc:'+(ids.has(p.user_id)?'#4db8ff':'#ffd34d')+'">'+escH(p.name)+'<small>🏆 '+p.trophies+(ids.has(p.user_id)?' · tem acesso':'')+'</small></button>').join('')+'</div>';
+ h+='<div class="adrow"><b>Nível:</b>'+b('role','🧪 SÓ TESTE',ADMO.role==='tester'?'green':'dark',' data-v="tester"')+b('role','🛠 ADMIN COMPLETO',ADMO.role==='admin'?'green':'dark',' data-v="admin"')+'</div>';
+ h+='<div class="adrow"><b>Tempo:</b>'+[[15,'15 min'],[60,'1 h'],[360,'6 h'],[1440,'1 dia'],[10080,'7 dias'],[0,'SEM PRAZO']].map(([m,l])=>b('min',l,ADMO.min===m?'green':'dark',' data-v="'+m+'"')).join('')+'</div>';
+ h+='<div class="adrow">'+b('grant','✅ DAR ACESSO','gold',ADMO.sel?'':' disabled')+'</div>';
+ h+='<div class="adhint">'+(ADMO.msg?'<b>'+escH(ADMO.msg)+'</b><br>':'')+'<b>Só teste</b> abre só as opções da partida e o personagem em teste. <b>Admin completo</b> também mexe em moedas, troféus e desbloqueios (no perfil dele). Quando o tempo acaba, o menu fecha sozinho.</div></div>';
+ h+='<div class="adsec"><h4>🧬 EDITOR DO PERFIL (AVANÇADO)</h4><textarea id="admJson" class="adin" spellcheck="false" style="width:100%;height:18vh;font-size:1.5vh;font-family:monospace" placeholder="Toque em CARREGAR pra ver o perfil inteiro em JSON"></textarea>'+
+  '<div class="adrow">'+b('jload','CARREGAR','blue')+b('japply','APLICAR','gold')+'</div><div class="adhint">Edite qualquer valor do seu perfil. Antes de aplicar, uma cópia de segurança fica guardada. JSON inválido não é aplicado.</div></div>';
+ return h}
+function admOwnerBind(root){
+ root.querySelectorAll('[data-o]').forEach(x=>x.onclick=async()=>{const a=x.dataset.o;sfx('click');
+  if(a==='pick'){ADMO.sel=ADMO.sel===x.dataset.u?'':x.dataset.u;ADMO.msg='';buildAdm();return}
+  if(a==='role'){ADMO.role=x.dataset.v;buildAdm();return}
+  if(a==='min'){ADMO.min=+x.dataset.v;buildAdm();return}
+  if(a==='jload'){$('admJson').value=JSON.stringify(PF,null,1);return}
+  if(a==='japply'){let o=null;try{o=JSON.parse($('admJson').value)}catch(e){}
+   if(!o||typeof o!=='object'||Array.isArray(o)||typeof o.coins!=='number'){toast('JSON inválido, nada foi mudado');return}
+   try{localStorage.setItem('sn_prof_bak2',JSON.stringify({t:Date.now(),p:PF}));localStorage.setItem(PFK,JSON.stringify(o))}catch(e){toast('Não consegui salvar');return}
+   PF=loadPF();savePF();rosterDirty=true;refreshMeta.bn=null;refreshUI();buildAdm();toast('Perfil aplicado ✓');return}
+  if(ADMO.busy)return;ADMO.busy=1;
+  try{const t=await clTok();
+   if(a==='grant'&&ADMO.sel){await clReq('/rest/v1/rpc/adm_grant',{m:'POST',b:{p_user:ADMO.sel,p_role:ADMO.role,p_minutes:ADMO.min}},t);ADMO.msg='Acesso liberado ✓';ADMO.sel=''}
+   else if(a==='rev'){await clReq('/rest/v1/rpc/adm_revoke',{m:'POST',b:{p_user:x.dataset.u}},t);ADMO.msg='Acesso removido ✓'}}
+  catch(e){ADMO.msg='Erro: '+clErr(e)}
+  ADMO.busy=0;await admOwnerLoad()})}
+
 let PAF=0;
 function profAnim(now,force){
  const t=now/1000;
@@ -17220,26 +17293,28 @@ function isaLoop(){if(!$('isaov').classList.contains('on')){ISAR=0;return}const 
 function openIsa(){openOv('isaov');$('isaX').onclick=()=>{ISAR&&cancelAnimationFrame(ISAR);ISAR=0;openAdm()};document.querySelectorAll('#isaov [data-p]').forEach(b=>{b.classList.toggle('on',b.dataset.p===ISAP);b.onclick=()=>{ISAP=b.dataset.p;sfx('click');openIsa()}});if(!ISAR)ISAR=requestAnimationFrame(isaLoop)}
 function buildAdm(){
  const tr=PF.trB[ADMSEL]||0,b=(a,l,c)=>'<button class="btn small '+(c||'')+'" data-a="'+a+'">'+l+'</button>';
- let h='<div class="adst">🪙 '+PF.coins+' · 🏆 '+totalTr()+' · ⚙ modo teste</div>';
+ let h='<div class="adst">🪙 '+PF.coins+' · 🏆 '+totalTr()+' · ⚙ modo teste'+(typeof admWho==='function'?admWho():'')+'</div>';
  let bk=null;try{bk=JSON.parse(localStorage.getItem('sn_prof_bak')||'null')}catch(e){}
  const dt=bk?new Date(bk.t):null,dtx=dt?String(dt.getDate()).padStart(2,'0')+'/'+String(dt.getMonth()+1).padStart(2,'0')+' às '+String(dt.getHours()).padStart(2,'0')+':'+String(dt.getMinutes()).padStart(2,'0'):'';
- h+='<div class="adsec adre"><h4>🔄 REINICIAR PRA JOGAR DE VERDADE</h4>'+(bk?b('restore',ADMRST==='restore'?'TOQUE DE NOVO PRA CONFIRMAR':'↩ VOLTAR AO MEU PROGRESSO REAL','green'):'')+b('fresh',ADMRST==='fresh'?'TOQUE DE NOVO PRA CONFIRMAR':'🆕 COMEÇAR DO ZERO','blue')+
+ if(admCan('adm'))h+='<div class="adsec adre"><h4>🔄 REINICIAR PRA JOGAR DE VERDADE</h4>'+(bk?b('restore',ADMRST==='restore'?'TOQUE DE NOVO PRA CONFIRMAR':'↩ VOLTAR AO MEU PROGRESSO REAL','green'):'')+b('fresh',ADMRST==='fresh'?'TOQUE DE NOVO PRA CONFIRMAR':'🆕 COMEÇAR DO ZERO','blue')+
   '<div class="adhint">'+(bk?'<b>Voltar ao meu progresso real</b> devolve exatamente o que você tinha antes de abrir o menu de teste pela primeira vez ('+dtx+'). ':'')+'<b>Começar do zero</b> apaga tudo e começa um perfil novo. Os dois desligam invencível, super cheio e os botões ADM.</div></div>';
- h+='<div class="adsec"><h4>💰 MOEDAS</h4>'+b('c+1000','+1.000','gold')+b('c+10000','+10.000','gold')+b('c0','ZERAR','dark')+'</div>';
- h+='<div class="adsec"><h4>🏆 TROFÉUS POR PERSONAGEM</h4><div class="adch">'+ORDER.map(t=>'<button class="adc'+(t===ADMSEL?' on':'')+'" data-t="'+t+'" style="--cc:'+DCOL[t]+'">'+BR[t].name.split(' ')[0]+'<small>'+(PF.trB[t]||0)+' · L'+loyLv(PF.trB[t]||0)+'</small></button>').join('')+'</div>'+
+ if(admCan('adm'))h+='<div class="adsec"><h4>💰 MOEDAS</h4>'+b('c+1000','+1.000','gold')+b('c+10000','+10.000','gold')+b('c0','ZERAR','dark')+'</div>';
+ if(admCan('adm'))h+='<div class="adsec"><h4>🏆 TROFÉUS POR PERSONAGEM</h4><div class="adch">'+ORDER.map(t=>'<button class="adc'+(t===ADMSEL?' on':'')+'" data-t="'+t+'" style="--cc:'+DCOL[t]+'">'+BR[t].name.split(' ')[0]+'<small>'+(PF.trB[t]||0)+' · L'+loyLv(PF.trB[t]||0)+'</small></button>').join('')+'</div>'+
   '<div class="adrow"><b>'+BR[ADMSEL].name+': '+tr+' 🏆 · lealdade '+loyLv(tr)+'</b>'+b('t-10','−10','dark')+b('t+10','+10')+b('t+50','+50')+b('t+100','+100')+b('t=49','49')+b('t=99','99')+b('t=299','299')+b('t=300','300','green')+b('t=0','0','dark')+
   '<input id="admTv" type="number" min="0" max="9999" placeholder="valor" class="adin">'+b('tset','OK','blue')+'</div>'+
   '<div class="adrow">'+b('all300','TODOS COM 300','green')+b('all100','TODOS COM 100')+b('all0','TODOS COM 0','dark')+'</div></div>';
- h+='<div class="adsec"><h4>🔓 DESBLOQUEAR</h4>'+b('u-all','⭐ TUDO','green')+b('u-skins','SKINS')+b('u-pics','FOTOS')+b('u-titles','TÍTULOS')+b('u-bans','BANNERS')+b('u-vit','POSES/CENÁRIOS')+b('u-pets','PETS')+b('u-temas','TEMAS')+b('u-road','CAMINHO')+b('u-mems','MEMÓRIAS')+b('memreset','TRANCAR MEMÓRIAS','dark')+b('u-chaps','CRÔNICAS VISTAS')+b('chreset','RESETAR CRÔNICAS','dark')+'</div>';
- h+='<div class="adsec"><h4>🎁 RECOMPENSAS</h4>'+b('box','ABRIR CAIXA')+b('box5','5 CAIXAS')+b('daily','LIBERAR PRESENTE DIÁRIO')+b('qdone','COMPLETAR MISSÕES')+b('qnew','MISSÕES NOVAS')+'</div>';
- h+='<div class="adsec"><h4>🎮 NA PARTIDA</h4>'+[['god','🛡 INVENCÍVEL'],['sup','⚡ SUPER SEMPRE CHEIO'],['btn','🔘 BOTÕES ADM NA PARTIDA']].map(([k,l])=>'<button class="btn small adt'+(ADM[k]?' on':'')+'" data-tg="'+k+'">'+l+': '+(ADM[k]?'LIGADO':'DESLIGADO')+'</button>').join('')+
+ if(admCan('adm'))h+='<div class="adsec"><h4>🔓 DESBLOQUEAR</h4>'+b('u-all','⭐ TUDO','green')+b('u-skins','SKINS')+b('u-pics','FOTOS')+b('u-titles','TÍTULOS')+b('u-bans','BANNERS')+b('u-vit','POSES/CENÁRIOS')+b('u-pets','PETS')+b('u-temas','TEMAS')+b('u-road','CAMINHO')+b('u-mems','MEMÓRIAS')+b('memreset','TRANCAR MEMÓRIAS','dark')+b('u-chaps','CRÔNICAS VISTAS')+b('chreset','RESETAR CRÔNICAS','dark')+'</div>';
+ if(admCan('adm'))h+='<div class="adsec"><h4>🎁 RECOMPENSAS</h4>'+b('box','ABRIR CAIXA')+b('box5','5 CAIXAS')+b('daily','LIBERAR PRESENTE DIÁRIO')+b('qdone','COMPLETAR MISSÕES')+b('qnew','MISSÕES NOVAS')+'</div>';
+ if(admCan('test'))h+='<div class="adsec"><h4>🎮 NA PARTIDA</h4>'+[['god','🛡 INVENCÍVEL'],['sup','⚡ SUPER SEMPRE CHEIO'],['amo','♾ MUNIÇÃO INFINITA'],['hit','💥 UM TIRO MATA'],['frz','🧊 BOTS PARADOS'],['btn','🔘 BOTÕES ADM NA PARTIDA']].map(([k,l])=>'<button class="btn small adt'+(ADM[k]?' on':'')+'" data-tg="'+k+'">'+l+': '+(ADM[k]?'LIGADO':'DESLIGADO')+'</button>').join('')+b('spd','⏩ VELOCIDADE DO JOGO: '+(ADM.spd||1)+'×','blue')+
   '<div class="adhint">Botões ADM na partida aparecem do lado esquerdo: <b>VENCER</b> (elimina todo mundo), <b>ESTRELA</b> (vira forma estrela na hora) e <b>SUPER</b> (enche o super).</div></div>';
- h+='<div class="adsec"><h4>🧪 PERSONAGEM EM TESTE</h4>'+b('isa','👁 VER ISALKYS','blue')+'<div class="adhint">Só o design, pra testar. Não aparece pra ninguém fora deste menu.</div></div>';
- h+='<div class="adsec"><h4>⚠ PERIGO</h4>'+b('reset',ADMRST==='reset'?'TOQUE DE NOVO PRA CONFIRMAR':'RESETAR PERFIL INTEIRO','dark')+'</div>';
+ if(admCan('test'))h+='<div class="adsec"><h4>🧪 PERSONAGEM EM TESTE</h4>'+b('isa','👁 VER ISALKYS','blue')+'<div class="adhint">Só o design, pra testar. Não aparece pra ninguém fora deste menu.</div></div>';
+ if(admCan('adm'))h+='<div class="adsec"><h4>✏ MEU PERFIL (LIVRE)</h4><div class="adrow"><input id="admNm" class="adin" maxlength="14" placeholder="nome" value="'+escH(PF.name||'')+'" style="width:34vw">'+b('nameset','SALVAR NOME','blue')+'</div><div class="adrow"><input id="admCv" type="number" min="0" class="adin" placeholder="moedas" value="'+PF.coins+'">'+b('coinset','DEFINIR MOEDAS','gold')+'</div><div class="adhint">Nome sem custo e moedas exatas, só no seu perfil.</div></div>';
+ if(typeof admOwnerHTML==='function'&&admCan('owner'))h+=admOwnerHTML();
+ if(admCan('adm'))h+='<div class="adsec"><h4>⚠ PERIGO</h4>'+b('reset',ADMRST==='reset'?'TOQUE DE NOVO PRA CONFIRMAR':'RESETAR PERFIL INTEIRO','dark')+'</div>';
  $('admIn').innerHTML=h;
  $('admIn').querySelectorAll('[data-t]').forEach(x=>x.onclick=()=>{ADMSEL=x.dataset.t;sfx('click');buildAdm()});
  $('admIn').querySelectorAll('[data-tg]').forEach(x=>x.onclick=()=>{ADM[x.dataset.tg]=!ADM[x.dataset.tg];admSave();sfx('click');buildAdm()});
- const iv=$('admTv');if(iv)iv.onkeydown=e=>e.stopPropagation();
+ for(const id of ['admTv','admNm','admCv','admJson'])if($(id))$(id).onkeydown=e=>e.stopPropagation();if(typeof admOwnerBind==='function')admOwnerBind($('admIn'));
  $('admIn').querySelectorAll('[data-a]').forEach(x=>x.onclick=()=>{const a=x.dataset.a,t=ADMSEL,tr=PF.trB[t]||0;sfx('click');
   if(a[0]==='c'&&a[1]!=='h'){PF.coins=a==='c0'?0:PF.coins+(+a.slice(2));savePF()}
   else if(a.startsWith('t+')||a.startsWith('t-'))admSetTr(t,tr+(+a.slice(1)));
@@ -17248,6 +17323,9 @@ function buildAdm(){
   else if(a==='all300'||a==='all100'||a==='all0'){const v=+a.slice(3);for(const c of ORDER)admSetTr(c,v)}
   else if(a.startsWith('u-'))admAll(a.slice(2));
   else if(a==='isa'){openIsa();return}
+  else if(a==='spd'){const L=[1,2,.5],i=L.indexOf(ADM.spd||1);ADM.spd=L[(i+1)%L.length];if(ADM.spd===1)delete ADM.spd;admSave()}
+  else if(a==='nameset'){const v=($('admNm').value||'').trim().slice(0,14);if(v){PF.name=v;savePF();toast('Nome salvo')}}
+  else if(a==='coinset'){const v=parseInt($('admCv').value,10);if(!isNaN(v)&&v>=0){PF.coins=Math.min(v,99999999);savePF();toast('Moedas definidas')}}
   else if(a==='memreset'){PF.mem=[];savePF();toast('Memórias trancadas de novo')}
   else if(a==='chreset'){PF.seen=[];savePF();toast('Crônicas marcadas como não vistas')}
   else if(a==='box')RQ.push({box:1,s:'Admin'});
@@ -17258,7 +17336,7 @@ function buildAdm(){
   else if(a==='reset'||a==='restore'||a==='fresh'){if(ADMRST!==a){ADMRST=a;buildAdm();clearTimeout(buildAdm.rt);buildAdm.rt=setTimeout(()=>{ADMRST=0;if($('admov').classList.contains('on'))buildAdm()},3000);return}ADMRST=0;
    try{if(a==='restore'){const bk=JSON.parse(localStorage.getItem('sn_prof_bak'));localStorage.setItem(PFK,JSON.stringify(bk.p))}else localStorage.removeItem(PFK)}catch(e){}
    PF=loadPF();savePF();RQ.length=0;rosterDirty=true;refreshMeta.bn=null;
-   if(a!=='reset'){try{localStorage.removeItem('sn_prof_bak')}catch(e){}ADM.god=ADM.sup=ADM.btn=false;admSave();closeOv();refreshUI();sfx('reward');toast(a==='restore'?'Progresso real de volta! Bom jogo 🎮':'Perfil novo! Bom jogo 🎮');return}
+   if(a!=='reset'){try{localStorage.removeItem('sn_prof_bak')}catch(e){}ADM.god=ADM.sup=ADM.btn=ADM.amo=ADM.hit=ADM.frz=false;delete ADM.spd;admSave();closeOv();refreshUI();sfx('reward');toast(a==='restore'?'Progresso real de volta! Bom jogo 🎮':'Perfil novo! Bom jogo 🎮');return}
    toast('Perfil resetado')}
   buildAdm();refreshMeta();rosterDirty=true});
 }
@@ -19277,7 +19355,7 @@ function memDecoSecret(trig){const m=(MEMS[MEMT]||[]).find(x=>x.trig===trig);if(
  setTimeout(()=>{d.classList.remove('go');d.classList.remove('spk');buildMem();if(m.video){toast('✦ Memória secreta encontrada ✦');memVid(m)}else memOpen(m.id,true)},1700)}
 const MEMDECO={bia:{draw:(c,t)=>drawSpkDeco(c,t),tap:()=>memSpkTap()},hera:{draw:(c,t)=>drawPot(c,t),tap:()=>memPotTap()},brasa:{draw:(c,t)=>drawHelm(c,t),tap:()=>memHelmTap()},eco:{draw:(c,t)=>drawMirror(c,t),tap:()=>memMirTap()},nulo:{draw:(c,t)=>drawCore(c,t),tap:()=>memCoreTap()},ordon:{draw:(c,t)=>drawWatch(c,t),tap:()=>memWatchTap()},zac:{draw:(c,t)=>drawOpaDeco(c,t),tap:()=>memOpaTap()},vamp:{draw:(c,t)=>drawCoffin(c,t),tap:()=>memCoffinTap()},rupt:{draw:(c,t)=>drawMug(c,t),tap:()=>memMugTap()},tico:{draw:(c,t)=>drawMalaDeco(c,t),tap:()=>memMalaTap()},tarja:{draw:(c,t)=>drawTypeDeco(c,t),tap:()=>memTypeTap()},agulha:{draw:(c,t)=>drawSpoolDeco(c,t),tap:()=>memSpoolTap()}};
 function memBackfill(){for(const t in MEMS)for(const m of MEMS[t])if(m.at&&(PF.trB[t]||0)>=m.at&&!PF.mem.includes(m.id))PF.mem.push(m.id)}
-function openAdm(){try{if(!localStorage.getItem('sn_prof_bak'))localStorage.setItem('sn_prof_bak',JSON.stringify({t:Date.now(),p:PF}))}catch(e){}openOv('admov');buildAdm()}
+function openAdm(){if(ADMGATE&&!admCan('test')){toast('🔒 Sem acesso ao menu de teste');return}try{if(!localStorage.getItem('sn_prof_bak'))localStorage.setItem('sn_prof_bak',JSON.stringify({t:Date.now(),p:PF}))}catch(e){}openOv('admov');buildAdm()}
 $('admX').onclick=()=>{sfx('click');closeOv();if(RQ.length)showRQ()};
 /* acesso secreto: segure o nome do perfil 3s (vibra), depois toque 🎁 → 📜 → 📖 nessa ordem em até 8s */
 {let hold=0,armed=0,step=0,exp=0;const seq=['bDaily','bQuests','bStory'],nm=$('pName');
@@ -19285,7 +19363,7 @@ const arm=()=>{armed=1;step=0;exp=performance.now()+8000;try{navigator.vibrate&&
 const cl=()=>{clearTimeout(hold);hold=0};
 nm.addEventListener('pointerdown',()=>{cl();hold=setTimeout(arm,3000)});['pointerup','pointerleave','pointercancel'].forEach(ev=>nm.addEventListener(ev,cl));
 seq.forEach(id=>$(id).addEventListener('click',e=>{if(!armed)return;if(performance.now()>exp){armed=0;return}
- if(id===seq[step]){e.stopImmediatePropagation();e.preventDefault();step++;try{sfx('click')}catch(x){}if(step>=seq.length){armed=0;step=0;openAdm()}}else{armed=0;step=0}},true))}
+ if(id===seq[step]){e.stopImmediatePropagation();e.preventDefault();step++;try{sfx('click')}catch(x){}if(step>=seq.length){armed=0;step=0;admEnter()}}else{armed=0;step=0}},true))}
 
 
 Object.assign(SFX,{
@@ -19433,7 +19511,7 @@ function frame(now){
  if(AU.mus)AU.mus.gain.value=.2*AU.boost;
  if(state==='play'){
   if(slow>0){slow-=rdt;tscale=lerp(tscale,.3,.3)}else tscale=lerp(tscale,1,.15);
-  let dt=Math.min(rdt,.066)*tscale;if(hitstop>0){hitstop-=rdt;dt=0}
+  let dt=Math.min(rdt,.066)*tscale*(ADM.spd||1);if(hitstop>0){hitstop-=rdt;dt=0}
   if(NET.role==='guest'&&NET.on)nGuestStep(Math.min(rdt,.066));else if(dt>0){NUPD=1;try{const ns=Math.ceil(dt/.034),h=dt/ns;for(let i=0;i<ns;i++)update(h)}finally{NUPD=0}}
   if(NET.role==='host'&&NET.on)try{nHostTick(rdt)}catch(e){console.warn(e)}
   if(NET.role!=='guest'&&endT>=0){endT-=rdt;if(endT<0&&!(duel&&duelNext())){if(NET.role==='host')try{nHostEnd()}catch(e){}showResult()}}
