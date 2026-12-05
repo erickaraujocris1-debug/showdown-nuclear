@@ -775,6 +775,10 @@ button.coins{font:inherit;cursor:pointer;position:relative;touch-action:manipula
 .bsA-slide{animation:bsSlide .55s cubic-bezier(.2,1.3,.5,1) both}@keyframes bsSlide{0%{transform:translateX(-60vw) skewX(-25deg)}100%{transform:none}}
 .bsA-rise{animation:bsRise .9s ease-out both}@keyframes bsRise{0%{transform:translateY(30vh) scale(.8);opacity:0;filter:brightness(2)}100%{transform:none;opacity:1;filter:none}}
 .bsA-glitch{animation:bsGlitch .7s steps(1) both}@keyframes bsGlitch{0%{opacity:0}10%{opacity:1;transform:translate(3vw,0) skewX(20deg);filter:hue-rotate(90deg)}25%{transform:translate(-2vw,1vh);filter:hue-rotate(200deg)}40%{transform:translate(1vw,-1vh) scaleX(1.3);filter:none}55%{transform:translate(-3vw,0);filter:invert(1)}70%{transform:translate(1vw,0);filter:none}85%{transform:translate(-.5vw,0)}100%{transform:none}}
+.borig{display:inline-block;margin-top:.7vh;padding:.35vh 1.3vh;border-radius:2vh;font-weight:800;font-size:1.45vh;letter-spacing:.14em;background:rgba(0,0,0,.5);border:.22vh solid var(--oc);color:var(--oc);box-shadow:0 0 1.2vh var(--og)}
+.rc .og{position:absolute;top:.2vh;left:.3vh;font-style:normal;font-size:1.7vh;filter:drop-shadow(0 .2vh 0 #000)}
+.ab.orig{border-left:.6vh solid var(--oc);background:linear-gradient(90deg,var(--og),transparent 70%)}
+.ab.orig b{color:var(--oc)}
 </style>
 </head>
 <body>
@@ -809,7 +813,7 @@ button.coins{font:inherit;cursor:pointer;position:relative;touch-action:manipula
       </div>
     </div>
     <div class="stage2">
-      <div class="bn" id="bName"></div><div class="bt" id="bTitle"></div>
+      <div class="bn" id="bName"></div><div class="bt" id="bTitle"></div><div class="borig" id="bOrig"></div>
       <div class="badges"><span class="bdg tr" id="bdTr"></span><span class="bdg ly" id="bdLy"></span><span class="bdg sk" id="bdSk"></span><span class="bdg day" id="bdDay">⭐ LUTADOR DO DIA · +50% 🪙</span></div>
       <canvas id="pvc"></canvas>
       <button class="btn arrow dark arw" id="bPrev">◀</button><button class="btn arrow dark arw" id="bNext">▶</button>
@@ -11554,12 +11558,16 @@ function hSound(t){
  ev('h8',HT[5]+5.1,()=>{tone('sine',55,30,2,.8);noise(.5,.4,1200,200,'lowpass',1)});
 }
 
+const ORIG={zac:'hum',tome:'est',et:'est',kenzo:'est',raya:'est'};
+const ORIGD={rad:{i:'☢️',n:'RADIAÇÃO',c:'#7dff5a',g:'rgba(125,255,90,.28)',t:'Ganhou poderes na Noite Zero, atingido pela radiação do reator.'},est:{i:'🌠',n:'ESTRELA',c:'#ffd84a',g:'rgba(255,216,74,.28)',t:'Não foi atingido pela explosão. Já tinha um dom, e a estrela que caiu na Zona despertou o poder.'},hum:{i:'🛡️',n:'HUMANO',c:'#8cc8ff',g:'rgba(140,200,255,.28)',t:'Escapou da radiação. Sem poderes: só coragem, armas e a gangue.'}};
+const origOf=t=>ORIGD[ORIG[t]||'rad'];
+const origSty=t=>{const o=origOf(t);return '--oc:'+o.c+';--og:'+o.g};
 function buildInfo(){
- const B=BR[sel];$('bName').textContent=B.name;$('bTitle').textContent=B.title;
+ const B=BR[sel];$('bName').textContent=B.name;$('bTitle').textContent=B.title;{const o=origOf(sel),e=$('bOrig');if(e){e.textContent=o.i+' ORIGEM: '+o.n;e.style.cssText=origSty(sel)}}
  let h='';B.stats.slice(0,2).forEach(s=>{h+='<div class="stat"><b>'+s[0]+'</b><div class="bar"><i style="width:'+Math.round(s[1]*100)+'%"></i></div></div>'});
  h+='<div class="stat"><b>Munição</b><span>'+B.ammoTxt+'</span></div>';
  B.desc.forEach(d=>{h+='<div class="ab"><b>'+d[0]+'</b><br>'+d[1]+'</div>'});
- $('info').innerHTML=h;
+ {const o=origOf(sel);h='<div class="ab orig" style="'+origSty(sel)+'"><b>'+o.i+' Origem: '+o.n+'</b><br>'+o.t+'</div>'+h}$('info').innerHTML=h;
 }
 function refreshUI(){
  if(!$('roster').children.length)buildRoster();
@@ -13931,7 +13939,7 @@ function skAnimGo(){if(skAnimGo.on)return;skAnimGo.on=true;let fr=0;const step=n
 function skSwitch(d){const i=ORDER.indexOf(sel);sel=ORDER[(i+d+ORDER.length)%ORDER.length];sfx('click');buildSkinsOv();rosterDirty=true}
 function drawRoster(){document.querySelectorAll('#roster canvas').forEach(c=>{const t=c.dataset.t;drawPreview(c,t,'',.4,PF.eq[t]||'')});rosterDirty=false}
 let rosterDirty=true;
-function buildRoster(){let h='';for(const t of ORDER)h+='<button class="rc" data-t="'+t+'"><canvas data-t="'+t+'"></canvas><b>🏆 '+(PF.trB[t]||0)+'</b>'+(loyLv(PF.trB[t]||0)?'<i class="ly">L'+loyLv(PF.trB[t]||0)+'</i>':'')+(t===featured()?'<i class="ft">⭐</i>':'')+'</button>';$('roster').innerHTML=h;
+function buildRoster(){let h='';for(const t of ORDER)h+='<button class="rc" data-t="'+t+'"><canvas data-t="'+t+'"></canvas><b>🏆 '+(PF.trB[t]||0)+'</b>'+(loyLv(PF.trB[t]||0)?'<i class="ly">L'+loyLv(PF.trB[t]||0)+'</i>':'')+(t===featured()?'<i class="ft">⭐</i>':'')+'<i class="og">'+origOf(t).i+'</i></button>';$('roster').innerHTML=h;
  $('roster').querySelectorAll('.rc').forEach(b=>b.onclick=()=>{sel=b.dataset.t;sfx('click');refreshUI()});rosterDirty=true}
 function refreshMeta(){try{mnSync()}catch(e){}
  if(state==='menu'&&!$('rewov').classList.contains('on')&&unlockCheck())setTimeout(showRQ,450);
