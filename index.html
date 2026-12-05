@@ -779,6 +779,9 @@ button.coins{font:inherit;cursor:pointer;position:relative;touch-action:manipula
 .rc .og{position:absolute;top:.2vh;left:.3vh;font-style:normal;font-size:1.7vh;filter:drop-shadow(0 .2vh 0 #000)}
 .ab.orig{border-left:.6vh solid var(--oc);background:linear-gradient(90deg,var(--og),transparent 70%)}
 .ab.orig b{color:var(--oc)}
+.pol.lum{background:#fff8dc!important;outline:.5vh solid #ffe27a;box-shadow:0 0 2.6vh rgba(255,226,122,.75),0 1.4vh 3vh rgba(0,0,0,.6)!important}.pol.lum::after{content:'🌠';position:absolute;right:.9vh;bottom:.5vh;font-size:2vh}
+.memlb.lum .memlbf{background:#fff8dc;outline:.8vh solid #ffe27a;box-shadow:0 0 6vh rgba(255,226,122,.75),0 2vh 6vh rgba(0,0,0,.8)}
+#memVid.lum #memVidC{outline:1vh solid #ffe27a;outline-offset:-1vh}
 </style>
 </head>
 <body>
@@ -11558,8 +11561,8 @@ function hSound(t){
  ev('h8',HT[5]+5.1,()=>{tone('sine',55,30,2,.8);noise(.5,.4,1200,200,'lowpass',1)});
 }
 
-const ORIG={zac:'hum',tome:'est',et:'est',kenzo:'est',raya:'est'};
-const ORIGD={rad:{i:'☢️',n:'RADIAÇÃO',c:'#7dff5a',g:'rgba(125,255,90,.28)',t:'Ganhou poderes na Noite Zero, atingido pela radiação do reator.'},est:{i:'🌠',n:'ESTRELA',c:'#ffd84a',g:'rgba(255,216,74,.28)',t:'Não foi atingido pela explosão. Já tinha um dom, e a estrela que caiu na Zona despertou o poder.'},hum:{i:'🛡️',n:'HUMANO',c:'#8cc8ff',g:'rgba(140,200,255,.28)',t:'Escapou da radiação. Sem poderes: só coragem, armas e a gangue.'}};
+const ORIG={zac:'hum',tome:'estv',et:'est',kenzo:'est',raya:'est'};
+const ORIGD={rad:{i:'☢️',n:'RADIAÇÃO',c:'#7dff5a',g:'rgba(125,255,90,.28)',t:'Ganhou poderes na Noite Zero, atingido pela radiação do reator.'},est:{i:'🌠',n:'ESTRELA BRANCA',c:'#ffe27a',g:'rgba(255,226,122,.28)',t:'Não foi atingido pela explosão. A Estrela Branca não tem radiação: ela não cria poder, ela escuta. Amplifica o dom que a pessoa já tinha, sem mudar o corpo.'},estv:{i:'☄️',n:'ESTRELA VERDE',c:'#b6ff3a',g:'rgba(182,255,58,.28)',t:'Tocou a Estrela Verde, o “Item 7” que a Mesa escondia. Ela tem radiação: realiza o que você deseja reescrevendo a realidade, e contamina quem encosta.'},hum:{i:'🛡️',n:'HUMANO',c:'#8cc8ff',g:'rgba(140,200,255,.28)',t:'Escapou da radiação. Sem poderes: só coragem, armas e a gangue.'}};
 const origOf=t=>ORIGD[ORIG[t]||'rad'];
 const origSty=t=>{const o=origOf(t);return '--oc:'+o.c+';--og:'+o.g};
 function buildInfo(){
@@ -17802,7 +17805,7 @@ MEMS.et=[
  {id:'et:1',cap:'Era pra ser só uma volta pela galáxia. O disco pifou bem em cima da Zona Nuclear.',at:20,draw:memEt1},
  {id:'et:2',cap:'Ninguém aqui fala "bip". Mas todo mundo entende quando a gente olha de lado assim.',at:150,draw:memEt2},
  {id:'et:3',cap:'O Pintado apareceu do nada, cheio de manchas, e decidiu que eu era a casa dele.',at:400,draw:memEt3},
- {id:'et:4',rad:true,cap:'Quando a estrela caiu, minhas antenas acenderam. Agora eu escuto a galáxia inteira.',at:600,draw:memEt4}];
+ {id:'et:4',lum:true,cap:'Quando a estrela caiu, minhas antenas acenderam. Agora eu escuto a galáxia inteira.',at:600,draw:memEt4}];
 Object.assign(BANS,{'b:et':{n:'Contato Imediato'}});
 BAND['b:et']=function(g,W,H,t){bGrad(g,W,H,['#100a2a','#2a1a50'],1);for(let i=0;i<30;i++){g.fillStyle='rgba(255,255,255,'+(.3+.5*Math.abs(Math.sin(t*1.5+i)))+')';g.fillRect(W*seeded(i*2),H*seeded(i*2+1),2,2)}
  g.save();etBeam(g,W*.7,H*.42,H*.5,H*.58,t,false,.8);etUfo(g,W*.7,H*.34,H*.2,t,false,false);g.restore();g.save();etPet(g,W*.22,H*.98,H*.22,t,false,true,1);g.restore()};
@@ -17900,7 +17903,7 @@ MEMS.kenzo=[
  {id:'kenzo:1',cap:'Monte Kiri, antes do sol. Meu mestre me deu a Hoshi-giri e um aviso: só desembainhe quando já tiver decidido.',at:20,draw:memKz1},
  {id:'kenzo:2',cap:'Cortei uma pétala em duas antes de ela tocar o chão. Meu mestre sorriu. Foi a única vez.',at:150,draw:memKz2},
  {id:'kenzo:3',cap:'Alguém contou de uma estrela que cai na Zona Nuclear e corta até a névoa. Peguei a estrada na mesma noite.',at:400,draw:memKz3},
- {id:'kenzo:4',rad:true,cap:'Quando a estrela me tocou, a lâmina ficou transparente. E eu ouvi meu mestre dizer: "agora".',at:600,draw:memKz4}];
+ {id:'kenzo:4',lum:true,cap:'Quando a estrela me tocou, a lâmina ficou transparente. E eu ouvi meu mestre dizer: "agora".',at:600,draw:memKz4}];
 Object.assign(BANS,{'b:kenzo':{n:'Névoa e Aço'}});
 BAND['b:kenzo']=function(g,W,H,t){bGrad(g,W,H,['#0e1a30','#3a4e6e'],1);g.fillStyle='rgba(255,240,210,.9)';g.beginPath();g.arc(W*.78,H*.3,H*.22,0,TAU);g.fill();g.fillStyle='rgba(255,240,210,.2)';g.beginPath();g.arc(W*.78,H*.3,H*.34,0,TAU);g.fill();
  g.fillStyle='#0a1018';g.beginPath();g.moveTo(0,H);g.lineTo(0,H*.7);for(let i=0;i<=10;i++)g.lineTo(W*i/10,H*(.55+.15*seeded(i*3)));g.lineTo(W,H*.7);g.lineTo(W,H);g.closePath();g.fill();
@@ -17928,7 +17931,7 @@ MEMS.raya=[
  {id:'raya:1',cap:'Vila Faísca vive de tempestade. Quando o céu fecha, eu subo no telhado. Todo mundo corre pra dentro. Eu corro pra cima.',at:20,draw:memRy1},
  {id:'raya:2',cap:'Passei três noites soldando duas bobinas numa mochila velha. A vó disse que eu ia me eletrocutar. Eu disse que ia ser rápido.',at:150,draw:memRy2},
  {id:'raya:3',cap:'O raio caiu. Meu cabelo ficou em pé até amanhecer. Eu não senti medo nenhum. Senti vontade de pegar de novo.',at:400,draw:memRy3},
- {id:'raya:4',rad:true,cap:'A estrela caiu e a tempestade me reconheceu. Agora ela vem comigo, onde eu for. Eu só preciso pedir direito.',at:600,draw:memRy4}];
+ {id:'raya:4',lum:true,cap:'A estrela caiu e a tempestade me reconheceu. Agora ela vem comigo, onde eu for. Eu só preciso pedir direito.',at:600,draw:memRy4}];
 Object.assign(BANS,{'b:raya':{n:'Dia de Tempestade'}});
 BAND['b:raya']=function(g,W,H,t){bGrad(g,W,H,['#1a1636','#4a3a8a'],1);for(let i=0;i<6;i++){g.fillStyle='rgba(40,34,80,.9)';g.beginPath();g.ellipse(W*(.05+i*.2),H*(.12+(i%2)*.08),W*.2,H*.13,0,0,TAU);g.fill()}
  for(let k=0;k<3;k++){const ph=Math.floor(t*2.2+k*.7);if(ph%2===0){const x=W*(.25+k*.25+seeded(ph+k)*.08);ryBolt(g,x,H*.2,x+W*.04,H*.9,t,H*.012,['rgba(255,220,40,.3)','rgba(255,245,150,.9)','#fff'],k*5+ph,11);g.save();g.globalCompositeOperation='lighter';zGlow(g,x,H*.3,W*.12,'255,235,120',.25);g.restore()}}
@@ -17959,11 +17962,11 @@ function buildMem(){
  $('memCnt').textContent=owned+' / '+L.length+' memórias';
  $('memBoard').classList.toggle('n4',L.length>=4);
  $('memBoard').innerHTML=L.map((m,i)=>{const own=memHas(m.id),rot=[-4,3,-2,5][i%4];
-  if(own)return'<div class="pol'+(m.secret?' sec':'')+(m.video?' vid':'')+(m.final?' fin':'')+(m.rad?' rad':'')+'" data-m="'+m.id+'" style="--r:'+rot+'deg;animation-delay:'+(.5+i*.35)+'s"><i class="ppin"></i><canvas data-mm="'+m.id+'"></canvas><div class="pcap">'+m.cap+'</div></div>';
+  if(own)return'<div class="pol'+(m.secret?' sec':'')+(m.video?' vid':'')+(m.final?' fin':'')+(m.rad?' rad':'')+(m.lum?' lum':'')+'" data-m="'+m.id+'" style="--r:'+rot+'deg;animation-delay:'+(.5+i*.35)+'s"><i class="ppin"></i><canvas data-mm="'+m.id+'"></canvas><div class="pcap">'+m.cap+'</div></div>';
   return'<div class="pol back'+(m.secret?' sec':'')+'" style="--r:'+rot+'deg;animation-delay:'+(.5+i*.35)+'s"><i class="ppin"></i><div class="pback">'+(m.secret?'<b>?</b><span>Memória secreta</span><small>'+({speaker:'Algumas lembranças só saem no volume máximo...',pot:'Tem alguém com sede no canto...',helmet:'Bombeiro sempre guarda uma foto dentro do capacete...',mirror:'Tem um rosto preso atrás do espelho...',core:'O Coração ainda está com fome...',watch:'O relógio parou às 23:59. Mas ainda guarda alguma coisa...',opala:'Dizem que o Opala ainda pega... se você souber dirigir.',coffin:'Bata no caixão. Educadamente.',mug:'O café ainda está quente. Desde 23:58.',dossie:'Quando ele tentar falar no menu... segure. Não solte.',mala:'A mala do Lua Nova. Alguém bate do lado de dentro.',spool:'O carretel da vó ainda tem linha... puxe com calma.'}[m.trig]||'Algumas lembranças se escondem nas palavras...')+'</small>':m.final?'<b>★</b><span>Memória final</span><small>Encontre todas as outras memórias de '+BR[t].name+'</small>':m.video?'<b>▶</b><span>Memória final</span><small>Encontre todas as outras memórias de '+BR[t].name+'</small>':'<b>🔒</b><span>Memória trancada</span><small>🏆 '+m.at+' troféus com '+BR[t].name+'</small>')+'</div></div>'}).join('');
  $('memBoard').querySelectorAll('[data-m]').forEach(p=>p.onclick=()=>{const m=memById(p.dataset.m);if(m&&m.video)memVid(m);else memOpen(p.dataset.m)});
 }
-function memOpen(id,secretFound){const m=memById(id);if(!m)return;MEMLB={m,t0:performance.now()};const lb=$('memLb');lb.classList.add('on');lb.classList.toggle('sec',!!secretFound);lb.classList.toggle('rad',!!m.rad);
+function memOpen(id,secretFound){const m=memById(id);if(!m)return;MEMLB={m,t0:performance.now()};const lb=$('memLb');lb.classList.add('on');lb.classList.toggle('sec',!!secretFound);lb.classList.toggle('rad',!!m.rad);lb.classList.toggle('lum',!!m.lum);
  $('memLbS').textContent=(secretFound?'✦ MEMÓRIA SECRETA ENCONTRADA ✦':'')+(m.audio?(secretFound?'  ·  ':'')+'♪ DEMO #1 TOCANDO ♪':'');if(m.audio)setTimeout(()=>{if(MEMLB&&MEMLB.m===m)memDemo()},secretFound?1800:500);
  const te=$('memLbT');te.textContent='';clearInterval(memOpen.iv);let i=0;setTimeout(()=>{memOpen.iv=setInterval(()=>{i++;te.textContent=m.cap.slice(0,i);if(i>=m.cap.length)clearInterval(memOpen.iv)},m.secret?110:60)},secretFound?2200:700);
  sfx('click');if(m.secret&&!m.audio){tone('sine',440,440,2.5,.05,.3);tone('sine',554,554,2.5,.04,.9);tone('sine',659,659,3,.04,1.5)}}
@@ -18122,7 +18125,7 @@ function memVidSound(t){if(!AU.ctx)return;const F=memVid.F,ev=(k,at,fn)=>{if(!F[
  [[30.2,440],[30.8,523],[31.4,659],[32.5,587],[33.2,440],[33.8,494],[34.4,523],[35.8,392],[36.6,440]].forEach(([a,f],i)=>ev('p'+i,a,()=>{tone('sine',f,f,2.4,.07);tone('triangle',f/2,f/2,2.4,.03)}));
  ev('pend',37.4,()=>{tone('sine',220,220,3,.06);tone('sine',330,330,3,.04);tone('sine',110,110,3.5,.06)});
 }
-function memVid(m){memVid.m=m||memById('kairo:4');const el=$('memVid');el.classList.add('on');el.classList.toggle('rad',!!memVid.m.rad);memVid.t0=performance.now();memVid.F={};clearInterval(memMusic.iv);AU.boost=0;sfx('click')}
+function memVid(m){memVid.m=m||memById('kairo:4');const el=$('memVid');el.classList.add('on');el.classList.toggle('rad',!!memVid.m.rad);el.classList.toggle('lum',!!memVid.m.lum);memVid.t0=performance.now();memVid.F={};clearInterval(memMusic.iv);AU.boost=0;sfx('click')}
 function memVidStop(){$('memVid').classList.remove('on');memVid.t0=null;if($('memov').classList.contains('on'))memMusic(true)}
 function memVidFrame(now){if(memVid.t0==null)return;const t=(now-memVid.t0)/1000;const c=$('memVidC');fitCanvas(c);const g=c.getContext('2d'),M=memVid.m||{},D=M.vdur||VDUR4;(M.vdraw||memVidDraw)(g,c.width,c.height,Math.min(t,D));(M.vsound||memVidSound)(t);
  $('memVidH').style.opacity=t>D-1?1:.0;if(t>D+4)memVidStop()}
