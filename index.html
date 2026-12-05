@@ -10678,17 +10678,17 @@ function tmF3(g,W,H,lt,t){const q=sse(0,1.2,lt);bGrad(g,W,H,['#20180a','#050402'
  for(let k=0;k<12;k++){tmCrack(g,W*.5,H*.5,W*.5*q,k/12*TAU,t,'rgba(255,226,26,.8)',3)}
  stChar(g,'tome',W*.5,H*.99,H*.34,t,{rim:'255,226,26',ls:1,fx:1,star:lt>2.2?1:0,gl:lt>2.2&&lt<4?.5:0,cast:1,emo:lt<2.2?'fear':''});
  vText(g,W,H,'Eu só queria que isso acabasse...',sse(.4,.8,lt)*(1-sse(2.2,2.6,lt)),H*.14,.055);
- vText(g,W,H,'...e acabou.',sse(4.2,4.6,lt)*(1-sse(7,7.5,lt)),H*.14,.07)}
+ vText(g,W,H,'...e a pilha de papel sumiu. Só ela.',sse(4.2,4.6,lt)*(1-sse(7,7.5,lt)),H*.14,.07)}
 function tmF4(g,W,H,lt,t){bGrad(g,W,H,['#0c0c04','#000'],1);g.save();g.globalCompositeOperation='lighter';zGlow(g,W*.5,H*.4,W*.5,'255,226,26',.25);g.restore();
  for(let i=0;i<14;i++){const x=W*seeded(i*5),y=H*seeded(i*5+2),w=W*(.04+.1*seeded(i*3));g.fillStyle='rgba(255,226,26,'+(.08+.12*Math.abs(Math.sin(t*3+i)))+')';g.fillRect(x,y,w,w*.4)}
  stChar(g,'tome',W*.5,H*1.02,H*.4,t,{rim:'255,226,26',ls:1,fx:1,star:1,gl:.3,cast:lt>3?1:0});
- zLine(g,W,H,'— É fácil. É só eu querer que seja assim.',sse(.8,1.2,lt)*(1-sse(4,4.5,lt)),'TOMÉ');
+ zLine(g,W,H,'— Só funciona perto. Por pouco tempo. E dói.',sse(.8,1.2,lt)*(1-sse(4,4.5,lt)),'TOMÉ');
  vText(g,W,H,'Eu sou o mais normal aqui.',sse(4.8,5.2,lt)*(1-sse(7.4,7.8,lt)),H*.14,.06)}
 function tmF5(g,W,H,lt,t){zSky(g,W,H,'#ffb070','#40304a',H*.7);fGround(g,W,H,H*.7,'#3a3436','#14120f');
  g.fillStyle='#8a8a90';g.fillRect(W*.7,H*.4,W*.012,H*.3);g.fillStyle='#d8b020';g.fillRect(W*.66,H*.36,W*.09,H*.07);
  stChar(g,'tome',W*.4,H*.98,H*.3,t,{rim:'255,200,140',ls:1,fx:1,mode:lt>1&&lt<4?'win':''});
  g.save();g.globalCompositeOperation='lighter';const gl=sse(3.6,4.4,lt);for(const s of[-1,1])zGlow(g,W*.4+s*H*.018+H*.012,H*.98-H*.3*1.9,H*.05,'255,226,26',gl*.9);g.restore();
- zLine(g,W,H,'— Hoje o ônibus vai chegar no horário. Eu cuido disso.',sse(1.4,1.8,lt)*(1-sse(4.6,5,lt)),'TOMÉ');
+ zLine(g,W,H,'— Puxei o ônibus das 18h três quarteirões. Minha cabeça vai explodir.',sse(1.4,1.8,lt)*(1-sse(4.6,5,lt)),'TOMÉ');
  fTitle(g,W,H,sse(5.6,6.3,lt),'TOMÉ','O COMUM','255,226,26')}
 function tmFilmDraw(g,W,H,t){g.setTransform(1,0,0,1,0,0);g.globalAlpha=1;g.globalCompositeOperation='source-over';g.shadowBlur=0;g.lineCap='butt';g.fillStyle='#000';g.fillRect(0,0,W,H);
  let sc=0;for(let i=1;i<5;i++)if(t>=TMT[i])sc=i;[tmF1,tmF2,tmF3,tmF4,tmF5][sc](g,W,H,t-TMT[sc],t);fCine(g,W,H,t,TMT,TMFDUR,[2])}
@@ -11562,7 +11562,7 @@ function hSound(t){
 }
 
 const ORIG={zac:'hum',tome:'estv',et:'est',kenzo:'est',raya:'est'};
-const ORIGD={rad:{i:'☢️',n:'RADIAÇÃO',c:'#7dff5a',g:'rgba(125,255,90,.28)',t:'Ganhou poderes na Noite Zero, atingido pela radiação do reator.'},est:{i:'🌠',n:'ESTRELA BRANCA',c:'#ffe27a',g:'rgba(255,226,122,.28)',t:'Não foi atingido pela explosão. A Estrela Branca não tem radiação: ela não cria poder, ela escuta. Amplifica o dom que a pessoa já tinha, sem mudar o corpo.'},estv:{i:'☄️',n:'ESTRELA VERDE',c:'#b6ff3a',g:'rgba(182,255,58,.28)',t:'Tocou a Estrela Verde, o “Item 7” que a Mesa escondia. Ela tem radiação: realiza o que você deseja reescrevendo a realidade, e contamina quem encosta.'},hum:{i:'🛡️',n:'HUMANO',c:'#8cc8ff',g:'rgba(140,200,255,.28)',t:'Escapou da radiação. Sem poderes: só coragem, armas e a gangue.'}};
+const ORIGD={rad:{i:'☢️',n:'RADIAÇÃO',c:'#7dff5a',g:'rgba(125,255,90,.28)',t:'Ganhou poderes na Noite Zero, atingido pela radiação do reator.'},est:{i:'🌠',n:'ESTRELA BRANCA',c:'#ffe27a',g:'rgba(255,226,122,.28)',t:'Não foi atingido pela explosão. A Estrela Branca não tem radiação: ela não cria poder, ela escuta. Amplifica o dom que a pessoa já tinha, sem mudar o corpo.'},estv:{i:'☄️',n:'ESTRELA VERDE',c:'#b6ff3a',g:'rgba(182,255,58,.28)',t:'Tocou a Estrela Verde, o “Item 7” que a Mesa escondia. Tem radiação e dá um poder pequeno: apagar ou trocar de lugar coisas por perto, por poucos segundos. Cada uso cobra do corpo.'},hum:{i:'🛡️',n:'HUMANO',c:'#8cc8ff',g:'rgba(140,200,255,.28)',t:'Escapou da radiação. Sem poderes: só coragem, armas e a gangue.'}};
 const origOf=t=>ORIGD[ORIG[t]||'rad'];
 const origSty=t=>{const o=origOf(t);return '--oc:'+o.c+';--og:'+o.g};
 function buildInfo(){
@@ -17711,8 +17711,8 @@ MEMQ.tome='Eu sou só o cara do reembolso. Era pra ser só isso.';
 MEMS.tome=[
  {id:'tome:1',cap:'Dezoito anos no mesmo cubículo. Ninguém lembrava meu nome. Eu também nunca reclamei.',at:20,draw:memTm1},
  {id:'tome:2',cap:'Chegou uma caixa errada no meu setor. "Item 7 · Não abrir". Eu abri. Era uma estrela.',at:150,draw:memTm2},
- {id:'tome:3',rad:true,cap:'Pensei "queria que isso acabasse" e o prédio inteiro sumiu. Foi tão fácil que eu tive medo.',at:400,draw:memTm3},
- {id:'tome:4',rad:true,cap:'Quando meus olhos acendem, não sou eu escolhendo. É a realidade pedindo desculpa.',at:600,draw:memTm4}];
+ {id:'tome:3',rad:true,cap:'Pensei "queria que isso acabasse" e a pilha de papel da minha mesa sumiu. Só ela. Meu nariz sangrou o resto do dia.',at:400,draw:memTm3},
+ {id:'tome:4',rad:true,cap:'Só funciona perto, por poucos segundos, no que cabe na minha vista. E toda vez a minha cabeça cobra.',at:600,draw:memTm4}];
 Object.assign(BANS,{'b:tome':{n:'18h em Ponto'}});
 BAND['b:tome']=function(g,W,H,t){bGrad(g,W,H,['#ffb070','#2a2236'],1);g.save();g.globalCompositeOperation='lighter';zGlow(g,W*.5,H*.4,W*.5,'255,226,26',.18);g.restore();
  for(let i=0;i<9;i++){const x=W*(.02+i*.12),h=H*(.35+.4*seeded(i));g.fillStyle='#16121c';g.fillRect(x,H-h,W*.09,h);for(let k=0;k<4;k++){g.fillStyle='rgba(255,226,26,'+(.2+.5*Math.abs(Math.sin(t*1.5+i+k)))+')';g.fillRect(x+W*.015,H-h+H*.06+k*H*.1,W*.02,H*.04)}}
