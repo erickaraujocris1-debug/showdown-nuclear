@@ -7260,7 +7260,7 @@ function drawTrico(c,o){
   const bl=Math.sin(t*1.7+1)>.985;
   for(const s of[-1,1]){const ex=s*R*.4,ey=-R*.04;
    if(bl||EM==='happy'||win){c.strokeStyle='#241820';c.lineWidth=.03;c.beginPath();c.arc(ex,ey+.02,R*.16,Math.PI*1.1,Math.PI*1.9);c.stroke()}
-   else{c.fillStyle=EYE;c.strokeStyle=INK;c.lineWidth=O*.8;c.beginPath();c.ellipse(ex,ey,R*.25,R*.28,0,0,TAU);c.fill();c.stroke();c.fillStyle='#14101c';c.beginPath();c.ellipse(ex+s*.004,ey,R*.095,R*.24,0,0,TAU);c.fill();c.fillStyle='#fff';c.beginPath();c.arc(ex-R*.07,ey-R*.1,R*.08,0,TAU);c.fill();
+   else{c.fillStyle=EYE;c.strokeStyle=INK;c.lineWidth=O*.8;c.beginPath();c.ellipse(ex,ey,R*.21,R*.24,0,0,TAU);c.fill();c.stroke();c.fillStyle='#14101c';c.beginPath();c.ellipse(ex+s*.004,ey,R*.08,R*.2,0,0,TAU);c.fill();c.fillStyle='#fff';c.beginPath();c.arc(ex-R*.06,ey-R*.08,R*.06,0,TAU);c.fill();c.strokeStyle=INK;c.lineWidth=.022;c.beginPath();c.moveTo(ex+s*R*.19,ey-R*.1);c.lineTo(ex+s*R*.38,ey-R*.24);c.moveTo(ex+s*R*.2,ey-R*.02);c.lineTo(ex+s*R*.4,ey-R*.08);c.stroke();c.fill();
     // pálpebra pesada: olhar sério
     c.fillStyle=P.fur;c.beginPath();c.moveTo(ex-R*.24,ey-R*.26);c.lineTo(ex+R*.24,ey-R*.26);c.lineTo(ex+R*.24,ey-R*(EM==='angry'?(s>0?-.02:.12):.22));c.lineTo(ex-R*.24,ey-R*(EM==='angry'?(s>0?.12:-.02):.22));c.closePath();c.fill()}}
   c.fillStyle=P.pk;c.beginPath();c.moveTo(-R*.07,R*.2);c.lineTo(R*.07,R*.2);c.lineTo(0,R*.29);c.closePath();c.fill();
