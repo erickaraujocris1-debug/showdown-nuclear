@@ -1304,10 +1304,10 @@ function gfxApply(){
  GQ={dpr:GOPT.res.v[r],fps:GOPT.fps.v[f],parts:GFXFX.parts[x],rings:GFXFX.rings[x],floats:GFXFX.floats[x],fxm:GFXFX.fxm[x],hfx:GFXFX.hfx[x],sfx:GFXFX.sfx[x],sfxN:GFXFX.sfxN[x],
   spr:GFXSP.spr[sp],sprAll:GFXSP.all[sp],sprP:GFXSP.pl[sp],fl};
 }
-function gfxSave(){try{localStorage.setItem('sn_gfx',JSON.stringify({auto:GFX.auto,lv:GFX.lv,ov:GFX.ov,fpsShow:GFX.fpsShow,camz:GFX.camz,cams:GFX.cams,camh:GFX.camh}))}catch(e){}}
+function gfxSave(){try{localStorage.setItem('sn_gfx',JSON.stringify({auto:GFX.auto,lv:GFX.lv,ov:GFX.ov,fpsShow:GFX.fpsShow,pc:!!GFX.pc,camz:GFX.camz,cams:GFX.cams,camh:GFX.camh}))}catch(e){}}
 function gfxLoad(){
  GFX.base=gfxDetect();let d=null;try{d=JSON.parse(localStorage.getItem('sn_gfx')||'null')}catch(e){}
- if(d&&typeof d.lv==='number'){GFX.auto=!!d.auto;GFX.lv=clamp(d.lv|0,0,5);GFX.ov=d.ov||{};GFX.fpsShow=!!d.fpsShow;if(d.camz!=null)GFX.camz=clamp(d.camz|0,0,3);if(d.cams!=null)GFX.cams=clamp(d.cams|0,0,2);if(d.camh!=null)GFX.camh=clamp(d.camh|0,0,2);}
+ if(d&&typeof d.lv==='number'){GFX.auto=!!d.auto;GFX.lv=clamp(d.lv|0,0,5);GFX.ov=d.ov||{};GFX.fpsShow=!!d.fpsShow;GFX.pc=!!d.pc;if(d.camz!=null)GFX.camz=clamp(d.camz|0,0,3);if(d.cams!=null)GFX.cams=clamp(d.cams|0,0,2);if(d.camh!=null)GFX.camh=clamp(d.camh|0,0,2);}
  else{GFX.auto=true;GFX.lv=GFX.base}
  gfxApply();
 }
@@ -8528,12 +8528,12 @@ const TILT=.72,ZH=.95,CHS=.95;
 const px=x=>(x-cam.x)*K+W/2+cam.sx;
 const py=(y,z)=>(y-cam.y)*K*TILT+H/2+cam.sy-(z||0)*K*ZH;
 function layout(){
- if(!innerWidth||!innerHeight)return;W=innerWidth;H=innerHeight;DPR=Math.min(window.devicePixelRatio||1,GQ.dpr||1.75);
+ if(!innerWidth||!innerHeight)return;W=innerWidth;H=innerHeight;DPR=Math.min(window.devicePixelRatio||1,GQ.dpr||1.75);if(GFX.pc)DPR=Math.max(DPR,Math.min(1.5,GQ.dpr||1));
  cv.width=Math.round(W*DPR);cv.height=Math.round(H*DPR);
  const big=clamp((Math.min(W,H*2)-700)/900,0,1);S=Math.min(H/(7.4+3*big),W/(15.5+5.5*big));
  const hs=Math.min(H,W*.5,620),A={x:W-hs*.24,y:H-hs*.26,r:hs*.14};
  L={A,Sb:{x:A.x-hs*.235,y:A.y-hs*.04,r:hs*.085},G:{x:A.x-hs*.1,y:A.y-hs*.28,r:hs*.065},G2:{x:A.x-hs*.3,y:A.y-hs*.21,r:hs*.055},G3:{x:A.x-hs*.24,y:A.y-hs*.38,r:hs*.055},RM:hs*.12};
- fitPreview();
+ try{pcLay(hs)}catch(e){}fitPreview();
 }
 function rrect(c,x,y,w,h,r){c.beginPath();c.moveTo(x+r,y);c.arcTo(x+w,y,x+w,y+h,r);c.arcTo(x+w,y+h,x,y+h,r);c.arcTo(x,y+h,x,y,r);c.arcTo(x,y,x+w,y,r);c.closePath()}
 function circ(c,x,y,r,col,stroke,lw){c.beginPath();c.arc(x,y,r,0,TAU);if(col){c.fillStyle=col;c.fill()}if(stroke){c.strokeStyle=stroke;c.lineWidth=lw;c.stroke()}}
@@ -10818,7 +10818,7 @@ cv.addEventListener('contextmenu',e=>e.preventDefault());
 addEventListener('keydown',e=>{
  const k=e.key.toLowerCase();inp.keys[k]=true;
  if(state==='play'&&player&&player.alive){
-  const md=()=>inp.mouseOn&&inp.mx0!=null?mouseStick({},inp.mx0,inp.my0):autoAim(player);
+  const md=()=>pcM()?pcDir():inp.mouseOn&&inp.mx0!=null?mouseStick({},inp.mx0,inp.my0):autoAim(player);
   if(k===' ')inp.fireReq=md();else if(k==='e')inp.supReq=md();else if(k==='q')inp.gadReq=true;else if(k==='f')inp.gad2Req=true;else if(k==='g')inp.gad3Req=true;
  }
 });
@@ -22341,7 +22341,7 @@ let PCB=false;
 function pcTitles(){try{$('roster').querySelectorAll('.rc').forEach(c=>{const t=c.dataset.t;if(BR[t])c.title=BR[t].name.charAt(0)+BR[t].name.slice(1).toLowerCase()})}catch(e){}}
 function pcBuild(){if(PCB)return;PCB=true;const M=$('menu');
  const kb=document.createElement('div');kb.id='pcKeys';
- kb.innerHTML='<button class="pcKb" tabindex="-1">⌨</button><div class="pcKl"><small>ATALHOS DO TECLADO</small>'+[['A D','personagem'],['Enter','jogar'],['M','modos'],['K','skins'],['T','troféus'],['P','perfil'],['L','loja'],['Esc','fechar']].map(x=>'<span>'+x[0].split(' ').map(q=>'<b>'+q+'</b>').join('')+' '+x[1]+'</span>').join('')+'<small>roda do mouse ou arrastar: desliza as listas</small></div>';
+ kb.innerHTML='<button class="pcKb" tabindex="-1">⌨</button><div class="pcKl"><small>ATALHOS DO TECLADO</small>'+[['A D','personagem'],['Enter','jogar'],['M','modos'],['K','skins'],['T','troféus'],['P','perfil'],['L','loja'],['1 2 3 4','modo'],['O','configurações'],['Esc','fechar']].map(x=>'<span>'+x[0].split(' ').map(q=>'<b>'+q+'</b>').join('')+' '+x[1]+'</span>').join('')+'<small>roda do mouse ou arrastar: desliza as listas</small></div>';
  (M.querySelector('.mnH')||M).appendChild(kb);
  const ro=$('roster'),box=ro.parentNode;for(const d of[-1,1]){const b=document.createElement('button');b.className='pcRs '+(d<0?'l':'r');b.textContent=d<0?'❮':'❯';b.onclick=e=>{e.stopPropagation();sfx('click');ro.scrollBy({left:d*ro.clientWidth*.7,behavior:'smooth'})};box.appendChild(b)}
  M.addEventListener('mousemove',e=>{if(!pcOn())return;const r=M.getBoundingClientRect();M.style.setProperty('--px',((e.clientX-r.left)/r.width-.5).toFixed(3));M.style.setProperty('--py',((e.clientY-r.top)/r.height-.5).toFixed(3))});
@@ -22362,7 +22362,7 @@ addEventListener('keydown',e=>{if(!pcOn()||state!=='menu'||e.ctrlKey||e.altKey||
  if(k==='escape'){if(sh&&sh.classList.contains('on')){sh.classList.remove('on');sfx('click')}else if(ov){const x=ov.querySelector('button[id$="X"],button[id$="Close"]');if(x)x.click();else{sfx('click');closeOv()}}e.preventDefault();return}
  if(ov||sh&&sh.classList.contains('on'))return;
  const go=id=>{const b=$(id);if(b){b.click();e.preventDefault()}};
- if(k==='arrowleft'||k==='a')go('bPrev');else if(k==='arrowright'||k==='d')go('bNext');else if(k==='enter')go('bPlay');else if(k==='m')go('mnMode');else if(k==='k')go('bSkins');else if(k==='t')go('bRoad');else if(k==='p')go('pProf');else if(k==='l')go('bShop')});
+ if(k==='arrowleft'||k==='a')go('bPrev');else if(k==='arrowright'||k==='d')go('bNext');else if(k==='enter')go('bPlay');else if(k==='m')go('mnMode');else if(k==='k')go('bSkins');else if(k==='t')go('bRoad');else if(k==='p')go('pProf');else if(k==='l')go('bShop');else if(k==='o')go('bGfx');else if(k>='1'&&k<='4'){const b=document.querySelector('.mode[data-m="'+['solo','duel','train','bet'][+k-1]+'"]');if(b){b.click();e.preventDefault()}}});
 {const st=document.createElement('style');st.textContent=
  'body.pcf button,body.pcf .rc,body.pcf [data-t]{cursor:pointer}body.pcf .btn{transition:transform .14s,filter .14s,box-shadow .2s}body.pcf .btn:hover{filter:brightness(1.16);transform:translateY(-.3vh)}body.pcf .btn:active{transform:translateY(0) scale(.97)}'+
  'body.pcf ::-webkit-scrollbar{width:1vh;height:1vh}body.pcf ::-webkit-scrollbar-track{background:rgba(255,255,255,.05);border-radius:1vh}body.pcf ::-webkit-scrollbar-thumb{background:rgba(77,255,214,.45);border-radius:1vh}body.pcf ::-webkit-scrollbar-thumb:hover{background:rgba(77,255,214,.8)}'+
@@ -22382,6 +22382,73 @@ addEventListener('keydown',e=>{if(!pcOn()||state!=='menu'||e.ctrlKey||e.altKey||
  'body.pcf .tab:hover,body.pcf .ptab:hover{filter:brightness(1.25)}';
  document.head.appendChild(st)}
 
+/* ================= MODO PC · controles, mira, HUD e gráfico pra computador ================= */
+const pcM=()=>!!(PF&&PF.pcMode);
+const PCAIM={assist:'ASSISTIDA',auto:'AUTOMÁTICA',mouse:'SÓ MOUSE'};
+const pcAimMode=()=>PCAIM[PF.pcAim]?PF.pcAim:'assist';
+/* mira com assistência: puxa de leve pro inimigo perto da linha do mouse */
+function pcAssist(m){const p=player;if(!p||!p.B)return m;const R=(p.B.range||6),rng=R*1.15;let best=null,ba=9;
+ for(const e of brawlers){if(e===p||!e.alive||e.team===p.team)continue;const dx=e.x-p.x,dy=e.y-p.y,d=hyp(dx,dy);if(d>rng||d<.05)continue;
+  if(e.inBush&&e.revealT<=0&&d>2.4)continue;try{if(trioHide(p,e,d))continue}catch(_){}
+  const a=Math.abs(Math.atan2(m.dx*dy-m.dy*dx,m.dx*dx+m.dy*dy)),tol=.3*(1-d/rng*.45);
+  if(a<tol&&a<ba){ba=a;best={dx:dx/d,dy:dy/d,mag:clamp(d/R,.26,1)}}}
+ return best||m}
+function pcDir(){const p=player;if(!p)return null;const am=pcAimMode(),hasM=inp.mouseOn&&inp.mx0!=null;
+ if(am==='auto'||!hasM){const a=autoAim(p);if(a&&a.mag==null)a.mag=1;return a}
+ const m=mouseStick({},inp.mx0,inp.my0);return am==='assist'?pcAssist(m):m}
+/* botões menores no canto quando é PC */
+function pcLay(hs){if(!pcM())return;const s=.7,A=L.A,ax=W-hs*.17,ay=H-hs*.18;
+ for(const k of['Sb','G','G2','G3']){const o=L[k];o.x=ax+(o.x-A.x)*s;o.y=ay+(o.y-A.y)*s;o.r*=s}A.x=ax;A.y=ay;A.r*=s}
+/* clique: atira na hora, segurar = rajada; botão direito = super; rodinha = gadget */
+cv.addEventListener('pointerdown',e=>{if(!pcM()||e.pointerType!=='mouse'||state!=='play'||!player||!player.alive||betting)return;
+ const x=e.clientX,y=e.clientY,u=H/100;inp.mouseOn=true;inp.mx0=x;inp.my0=y;
+ if(hyp(x-5*u,y-5*u)<4.5*u)return;if(training&&x<10*u&&y<40*u)return;
+ for(const k of['A','Sb','G','G2','G3']){const o=L[k];if(o&&hyp(x-o.x,y-o.y)<o.r*1.3)return}
+ e.stopImmediatePropagation();e.preventDefault();auInit();try{cv.setPointerCapture(e.pointerId)}catch(_){}
+ if(e.button===2){if(player.charge>=1)inp.supReq=pcDir();return}
+ if(e.button===1){inp.gadReq=true;return}
+ inp.fireReq=pcDir();inp.pcHold={id:e.pointerId,last:performance.now(),first:1}},{capture:true,passive:false});
+const pcUp=e=>{if(inp.pcHold&&inp.pcHold.id===e.pointerId)inp.pcHold=null};
+cv.addEventListener('pointerup',pcUp);cv.addEventListener('pointercancel',pcUp);addEventListener('blur',()=>{inp.pcHold=null});
+{const _pc=playerCtrl;playerCtrl=function(){const c=_pc.apply(this,arguments);
+ if(pcM()&&player&&player.alive){const now=performance.now(),H0=inp.pcHold;
+  if(H0&&!c.fire&&now-H0.last>(H0.first?330:240)&&player.ammo>=1){c.fire=pcDir();H0.last=now;H0.first=0}
+  if((H0||inp.keys[' '])&&inp.mouseOn&&inp.mx0!=null&&!c.face&&pcAimMode()!=='auto'){const m=mouseStick({},inp.mx0,inp.my0);c.face={dx:m.dx,dy:m.dy}}}
+ return c}}
+/* teclado: X troca a mira, Shift = super, 1/2/3 = gadgets */
+addEventListener('keydown',e=>{if(!pcM()||state!=='play'||!player||!player.alive||e.repeat)return;const k=e.key.toLowerCase();
+ if(k==='x'){const o=['assist','auto','mouse'];PF.pcAim=o[(o.indexOf(pcAimMode())+1)%3];savePF();toast('🎯 Mira: '+PCAIM[PF.pcAim]);sfx('click')}
+ else if(k==='shift'){if(player.charge>=1)inp.supReq=pcDir()}
+ else if(k==='1')inp.gadReq=true;else if(k==='2')inp.gad2Req=true;else if(k==='3')inp.gad3Req=true});
+/* HUD do PC: teclas nos botões, dica embaixo e mira no cursor */
+function pcCap(s,x,y,u,col){ctx.font='700 '+(1.45*u).toFixed(1)+'px Helvetica,Arial,sans-serif';const w=ctx.measureText(s).width+1.2*u,h=2.3*u;
+ ctx.fillStyle='rgba(8,10,18,.88)';rrect(ctx,x-w/2,y-h/2,w,h,.6*u);ctx.fill();ctx.strokeStyle=col||'rgba(255,255,255,.35)';ctx.lineWidth=Math.max(1,.15*u);ctx.stroke();
+ ctx.fillStyle='#fff';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(s,x,y+.1*u)}
+function pcHud(){const u=H/100,p=player;if(!p)return;ctx.save();ctx.globalAlpha=1;
+ pcCap('CLIQUE',L.A.x,L.A.y+L.A.r+1.9*u,u,'#ff6a4a');pcCap('DIR · SHIFT',L.Sb.x,L.Sb.y+L.Sb.r*1.15+1.7*u,u,'#ffd24a');pcCap('Q · 1',L.G.x,L.G.y-L.G.r-1.5*u,u,'#4dffd6');
+ const am=pcAimMode(),t='WASD mover · clique atirar (segure = rajada) · botão dir./Shift super · Q gadget · F/G ou 2/3 extras · X mira: '+PCAIM[am];
+ ctx.font='600 '+(1.45*u).toFixed(1)+'px Helvetica,Arial,sans-serif';const tw=ctx.measureText(t).width+2*u;ctx.fillStyle='rgba(8,10,18,.6)';rrect(ctx,1.2*u,H-3.6*u,tw,2.6*u,.8*u);ctx.fill();
+ ctx.fillStyle='rgba(225,232,245,.85)';ctx.textAlign='left';ctx.textBaseline='middle';ctx.fillText(t,2.2*u,H-2.3*u);
+ if(inp.mouseOn&&inp.mx0!=null&&p.alive){const x=inp.mx0,y=inp.my0,r=1.6*u,ready=p.ammo>=1,col=am==='auto'?'#7dffb0':ready?'#ff6a4a':'#8a8f9a';
+  ctx.strokeStyle='rgba(0,0,0,.6)';ctx.lineWidth=.55*u;ctx.beginPath();ctx.arc(x,y,r,0,TAU);ctx.stroke();
+  ctx.strokeStyle=col;ctx.lineWidth=.25*u;ctx.beginPath();ctx.arc(x,y,r,0,TAU);for(const[a,b]of[[1,0],[-1,0],[0,1],[0,-1]]){ctx.moveTo(x+a*r*.45,y+b*r*.45);ctx.lineTo(x+a*r*1.5,y+b*r*1.5)}ctx.stroke();
+  const nA=p.B.ammo;for(let i=0;i<nA;i++){const a0=-Math.PI/2+i*TAU/nA+.18,a1=a0+TAU/nA-.36,f=clamp(p.ammo-i,0,1);ctx.strokeStyle=f>=1?'#ffb13b':'rgba(255,255,255,.18)';ctx.lineWidth=.35*u;ctx.beginPath();ctx.arc(x,y,r*1.9,a0,a0+(a1-a0)*Math.max(f,.0001));ctx.stroke()}
+  if(p.charge>=1){ctx.strokeStyle='rgba(255,210,74,'+(.5+.4*Math.sin(T*8))+')';ctx.lineWidth=.3*u;ctx.beginPath();ctx.arc(x,y,r*2.5,0,TAU);ctx.stroke()}}
+ ctx.restore()}
+{const _dc=drawControls;drawControls=function(){if(pcM()){const m=inp.move;if(!m){const sv=stickVis;stickVis=()=>{};try{_dc.apply(this,arguments)}finally{stickVis=sv}}else _dc.apply(this,arguments);pcHud()}else _dc.apply(this,arguments)}}
+/* gráfico PC */
+function pcGfxPreset(){GFX.auto=false;GFX.lv=4;GFX.ov={res:4,fps:2,fx:4,spr:4,fl:3};GFX.pc=true}
+/* configurações */
+function pcGfxH(){const on=pcM(),am=pcAimMode();return'<div class="gs pcgs"><h4>🖥 JOGANDO NO PC</h4><button class="btn small gb'+(on?' on':'')+'" data-pcm="1">🖥 MODO PC: '+(on?'LIGADO':'DESLIGADO')+'</button>'+
+ (on?'<small>Mira</small>'+Object.keys(PCAIM).map(k=>'<button class="btn small gb'+(am===k?' on':'')+'" data-pca="'+k+'">'+({assist:'🎯',auto:'🤖',mouse:'🖱'})[k]+' '+PCAIM[k]+'</button>').join(''):'')+
+ '<small>'+(on?'Assistida: o tiro vai pro mouse e puxa de leve pro inimigo perto da mira. Automática: todo tiro vai no inimigo mais perto. Só mouse: exatamente onde você clicar. No jogo, aperte X pra trocar.<br>Controles: WASD anda · clique atira na hora (segure pra rajada) · botão direito ou Shift = super · Q ou 1 = gadget · F/G ou 2/3 = extras · rodinha = gadget. Botões menores no canto, mira no cursor com munição em volta, menu PC Focus e gráfico PC.':'Liga controles de mouse e teclado de verdade: clique atira na hora, segurar dá rajada, botão direito solta o super, mira assistida ou automática, botões do celular escondidos e menu PC Focus.')+'</small></div>'}
+function pcGfxBind(){const G=$('gfxIn');
+ G.querySelectorAll('[data-pcm]').forEach(b=>b.onclick=()=>{sfx('click');PF.pcMode=!PF.pcMode;if(PF.pcMode){if(!PF.pcAim)PF.pcAim='assist';PF.menuSt='pc';if(!GFX.pc){pcGfxPreset();gfxSave()}toast('🖥 Modo PC ligado · menu PC Focus e gráfico PC ativados')}else{if(PF.menuSt==='pc')PF.menuSt='novo';toast('📱 Modo PC desligado')}
+  savePF();try{mnApply();pcApply()}catch(e){}gfxRelayout();gfxBuild()});
+ G.querySelectorAll('[data-pca]').forEach(b=>b.onclick=()=>{sfx('click');PF.pcAim=b.dataset.pca;savePF();gfxBuild()})}
+{const st=document.createElement('style');st.textContent='body.pcm #cv{cursor:none}.pcgs{border:.2vh solid rgba(77,255,214,.45);border-radius:1.2vh;padding:1vh 1.2vh;background:rgba(77,255,214,.06)}';document.head.appendChild(st)}
+setInterval(()=>{try{document.body.classList.toggle('pcm',pcM()&&state==='play')}catch(e){}},400);
+
 mnApply();pcApply();
 
 /* ---- mapas (por enquanto só a Zona Nuclear) ---- */
@@ -22392,9 +22459,9 @@ $('bMap').onclick=()=>{openOv('mapov');mapBuild()};$('mapX').onclick=()=>{sfx('c
 /* ---- menu de gráficos ---- */
 function gfxRelayout(){gfxApply();try{layout()}catch(e){}rosterDirty=true}
 function gfxBuild(){
- const lvName=GFX.auto?'AUTOMÁTICO ('+GFXN[GFX.lv]+')':GFXN[GFX.lv]+(Object.keys(GFX.ov).length?' · personalizado':'');
+ const lvName=GFX.pc?'PC (1,5× mais nítido · sem limite de FPS · tudo no máximo)':GFX.auto?'AUTOMÁTICO ('+GFXN[GFX.lv]+')':GFXN[GFX.lv]+(Object.keys(GFX.ov).length?' · personalizado':'');
  let h='<div class="gt">Agora: <b style="color:#4dffd6">'+lvName+'</b> · celulares fracos: use Mínimo ou Baixo · celulares fortes: Alto, Máximo ou Extremo</div>';
- h+='<div class="gs"><h4>PERFIL</h4><button class="btn small gb'+(GFX.auto?' on':'')+'" data-p="auto">🤖 AUTO</button>'+GFXN.map((n,i)=>'<button class="btn small gb'+(!GFX.auto&&GFX.lv===i&&!Object.keys(GFX.ov).length?' on':'')+'" data-p="'+i+'">'+['🥔','📱','⚖','🚀','💎'][i]+' '+n.toUpperCase()+'</button>').join('')+
+ h+='<div class="gs"><h4>PERFIL</h4><button class="btn small gb'+(GFX.auto?' on':'')+'" data-p="auto">🤖 AUTO</button>'+GFXN.map((n,i)=>'<button class="btn small gb'+(!GFX.auto&&GFX.lv===i&&!Object.keys(GFX.ov).length?' on':'')+'" data-p="'+i+'">'+['🥔','📱','⚖','🚀','💎','🔥'][i]+' '+n.toUpperCase()+'</button>').join('')+'<button class="btn small gb'+(GFX.pc?' on':'')+'" data-p="pc">🖥 PC</button>'+
   '<small>Auto escolhe pelo seu celular e baixa sozinho se o jogo ficar pesado (nunca passa de Alto). Extremo = além do Máximo: resolução até 3×, brilho/bloom, rastros, vinheta, raios de luz e partículas extras — só pra celular topo de linha (S24/S25 Ultra, iPhone Pro); esquenta e gasta mais bateria. Máximo = tudo ligado, sem cortes (só limita barulho e efeitos exagerados quando tem dezenas de acertos no mesmo instante).</small></div>';
  for(const k of ['res','fps','fx','spr','fl']){
   const o=GOPT[k],cur=gfxIdx(k);
@@ -22404,9 +22471,9 @@ function gfxBuild(){
   '<small>Movimento</small>'+CAMSN.map((n,i)=>'<button class="btn small gb'+(GFX.cams===i?' on':'')+'" data-cs="'+i+'">'+n+'</button>').join('')+
   '<small>Tremor de tela</small>'+CAMHN.map((n,i)=>'<button class="btn small gb'+(GFX.camh===i?' on':'')+'" data-ch="'+i+'">'+n+'</button>').join('')+'</div>';
  h+='<div class="gs"><h4>EXTRAS</h4><button class="btn small gb'+(GFX.fpsShow?' on':'')+'" data-x="fps">CONTADOR DE FPS: '+(GFX.fpsShow?'LIGADO':'DESLIGADO')+'</button></div>';
- $('gfxIn').innerHTML=mnGfxH()+h;mnGfxBind();
- $('gfxIn').querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>{sfx('click');const p=b.dataset.p;GFX.ov={};if(p==='auto'){GFX.auto=true;GFX.lv=Math.min(GFX.base,3)}else{GFX.auto=false;GFX.lv=+p}gfxSave();gfxRelayout();gfxBuild()});
- $('gfxIn').querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>{sfx('click');GFX.auto=false;GFX.ov[b.dataset.k]=+b.dataset.i;gfxSave();gfxRelayout();gfxBuild()});
+ $('gfxIn').innerHTML=pcGfxH()+mnGfxH()+h;mnGfxBind();pcGfxBind();
+ $('gfxIn').querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>{sfx('click');const p=b.dataset.p;GFX.ov={};GFX.pc=false;if(p==='auto'){GFX.auto=true;GFX.lv=Math.min(GFX.base,3)}else if(p==='pc'){pcGfxPreset()}else{GFX.auto=false;GFX.lv=+p}gfxSave();gfxRelayout();gfxBuild()});
+ $('gfxIn').querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>{sfx('click');GFX.auto=false;GFX.pc=false;GFX.ov[b.dataset.k]=+b.dataset.i;gfxSave();gfxRelayout();gfxBuild()});
  for(const[a,k]of[['cz','camz'],['cs','cams'],['ch','camh']])$('gfxIn').querySelectorAll('[data-'+a+']').forEach(b=>b.onclick=()=>{sfx('click');GFX[k]=+b.dataset[a];gfxSave();gfxBuild()});
  $('gfxIn').querySelectorAll('[data-x]').forEach(b=>b.onclick=()=>{sfx('click');GFX.fpsShow=!GFX.fpsShow;$('fpsbox').style.display=GFX.fpsShow?'block':'none';if(!GFX.fpsShow)$('fpsbox').textContent='';gfxSave();gfxBuild()});
 }
