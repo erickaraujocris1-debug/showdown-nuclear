@@ -14865,29 +14865,52 @@ const ROAD=[
  {at:100,r:{title:'Caçador de Estrelas'}},{at:130,r:{skin:'bia:garagem'}},{at:160,r:{c:150}},{at:180,r:{pic:'reator'}},{at:200,r:{box:2}},
  {at:250,r:{skin:'zac:chumbo'}},{at:300,r:{title:'Sobrevivente Radioativo'}},{at:350,r:{c:250}},{at:380,r:{pic:'gas'}},{at:420,r:{skin:'hera:jardim'}},
  {at:500,r:{box:3}},{at:600,r:{title:'Lenda da Zona'}},{at:650,r:{pic:'vale'}},{at:700,r:{c:400}},{at:800,r:{skin:'nulo:buraco'}},{at:900,r:{pic:'coroa'}},{at:1000,r:{title:'Rei do Reator',c:1000}},
- {at:110,r:{pic:'caixa'}},{at:260,r:{ban:'g:cesta'}},{at:410,r:{pic:'novelo'}},{at:620,r:{ban:'g:telhado'}},{at:820,r:{pic:'siamesp'}},{at:1050,r:{pic:'luagato'}},
+ {at:510,r:{pic:'caixa'}},{at:630,r:{ban:'g:cesta'}},{at:750,r:{pic:'novelo'}},{at:880,r:{ban:'g:telhado'}},{at:960,r:{pic:'siamesp'}},{at:1050,r:{pic:'luagato'}},
  {at:1250,r:{c:800}},{at:1500,r:{title:'Viajante do Novelo Temporal',c:600}},{at:1800,r:{box:3}},{at:2000,r:{pic:'magogato'}},{at:2500,r:{title:'Coração do Novelo',ban:'g:fio'}},
  {at:3000,r:{box:4,c:1500}},{at:4000,r:{title:'Guardião dos Mundos',pic:'fiomundo'}},{at:5000,r:{title:'Lenda do Fio',c:3000}}
 ];ROAD.sort((a,b)=>a.at-b.at);
 
-/* ---- zonas de troféus: cada faixa vira um lugar, com nomes cada vez mais importantes ---- */
+/* ---- zonas de troféus: cada faixa é um lugar, com fundo, cor e nome próprios ---- */
 const ZONES=[
- {at:0,w:'Zona Nuclear',n:'Periferia da Zona',ic:'☢',c:'77,255,214'},
- {at:100,w:'Mundo dos Gatinhos',n:'Vale Frio',ic:'🧶',c:'150,210,255'},
- {at:250,w:'Mundo dos Gatinhos',n:'Campos de Lã',ic:'🐑',c:'255,170,205'},
- {at:400,w:'Mundo dos Gatinhos',n:'Telhados do Gatil',ic:'🏮',c:'255,196,120'},
- {at:600,w:'Mundo dos Gatinhos',n:'Trilha do Fio',ic:'🧵',c:'255,110,140'},
- {at:800,w:'Mundo dos Gatinhos',n:'Torre dos Novelos',ic:'🗼',c:'196,140,255'},
- {at:1000,w:'Entre os Mundos',n:'Novelo Temporal',ic:'⏳',c:'255,214,90'},
- {at:1500,w:'Entre os Mundos',n:'Fio do Destino',ic:'🌌',c:'120,160,255'},
- {at:2500,w:'Entre os Mundos',n:'Coração do Novelo',ic:'💗',c:'255,90,150'},
- {at:4000,w:'Além dos Mundos',n:'Origem dos Mundos',ic:'✦',c:'255,236,160'}];
+ {at:0,w:'Zona Nuclear',n:'Periferia da Zona',ic:'☢',c:'77,255,214',dec:'☢⚠'},
+ {at:50,w:'Zona Nuclear',n:'Cerca Enferrujada',ic:'🚧',c:'255,170,60',dec:'🚧⚙'},
+ {at:100,w:'Zona Nuclear',n:'Posto Abandonado',ic:'⛽',c:'200,225,90',dec:'⛽🛢'},
+ {at:175,w:'Zona Nuclear',n:'Pátio dos Containers',ic:'📦',c:'255,150,90',dec:'📦🔩'},
+ {at:250,w:'Zona Nuclear',n:'Ruínas do Reator',ic:'🏚',c:'255,110,90',dec:'🏚☢'},
+ {at:350,w:'Zona Nuclear',n:'Bunker Selado',ic:'🔒',c:'150,175,215',dec:'🔒⚙'},
+ {at:430,w:'Zona Nuclear',n:'Núcleo do Reator',ic:'⚛',c:'255,60,100',dec:'⚛☢'},
+ {at:500,w:'Mundo dos Gatinhos',n:'Vale Frio',ic:'🧶',c:'150,210,255',dec:'❄🧶'},
+ {at:620,w:'Mundo dos Gatinhos',n:'Campos de Lã',ic:'🐑',c:'255,170,205',dec:'🐑🧶'},
+ {at:740,w:'Mundo dos Gatinhos',n:'Telhados do Gatil',ic:'🏮',c:'255,196,120',dec:'🏮🐾'},
+ {at:870,w:'Mundo dos Gatinhos',n:'Torre dos Novelos',ic:'🗼',c:'196,140,255',dec:'🗼🧶'},
+ {at:1000,w:'Entre os Mundos',n:'Novelo Temporal',ic:'⏳',c:'255,214,90',dec:'⏳✦'},
+ {at:1500,w:'Entre os Mundos',n:'Fio do Destino',ic:'🌌',c:'120,160,255',dec:'🌌✦'},
+ {at:2500,w:'Entre os Mundos',n:'Coração do Novelo',ic:'💗',c:'255,90,150',dec:'💗🧶'},
+ {at:4000,w:'Além dos Mundos',n:'Origem dos Mundos',ic:'✦',c:'255,236,160',dec:'✦🌟'}];
 function zoneOf(t){let z=ZONES[0];for(const q of ZONES)if(t>=q.at)z=q;return z}
 function zoneNext(t){return ZONES.find(q=>q.at>t)||null}
-function zoneMark(i){const a=i?ROAD[i-1].at:-1,b=ROAD[i].at,z=ZONES.find(q=>q.at>0&&q.at>a&&q.at<=b);if(!z)return'';
- return'<div class="zn" style="--zc:'+z.c+'"><div class="zi">'+z.ic+'</div><div class="zw">'+z.w.toUpperCase()+'</div><div class="zt">'+z.n+'</div><div class="zr">🏆 '+z.at+'</div></div>'}
-function zoneLine(t){const z=zoneOf(t),nx=zoneNext(t);return'Você está em <b style="color:rgb('+z.c+')">'+z.ic+' '+z.n+'</b> <small>· '+z.w+'</small>'+(nx?' · próxima zona: <b>'+nx.ic+' '+nx.n+'</b> aos '+nx.at+' 🏆':' · você chegou no fim dos mundos!')+''}
-{const st=document.createElement('style');st.textContent='.zn{position:relative;z-index:1;flex:0 0 17vh;min-height:15vh;margin:0 1vh;align-self:flex-start;display:flex;flex-direction:column;align-items:center;gap:.5vh;padding:1.2vh .8vh;border-radius:1.4vh;text-align:center;background:linear-gradient(rgba(var(--zc),.22),rgba(var(--zc),.05));border:.3vh solid rgba(var(--zc),.8);box-shadow:0 0 2vh rgba(var(--zc),.35)}.zn .zi{font-size:5vh;line-height:1}.zn .zw{font-size:1.25vh;letter-spacing:.12em;color:rgba(var(--zc),1);opacity:.85}.zn .zt{font-size:1.9vh;color:#fff;line-height:1.1}.zn .zr{font-size:1.7vh;color:#ffd84a}#roadZone{text-align:center;font-family:Helvetica,Arial,sans-serif;letter-spacing:0;font-size:2vh;color:#d6dcea;margin-top:.4vh}';document.head.appendChild(st)}
+function zoneMark(i){const a=i?ROAD[i-1].at:-1,b=ROAD[i].at;return ZONES.filter(q=>q.at>0&&q.at>a&&q.at<=b).map(z=>
+ '<div class="zn" data-n="'+z.n+'" style="--zc:'+z.c+'"><div class="zi">'+z.ic+'</div><div class="zw">'+z.w.toUpperCase()+'</div><div class="zt">'+z.n+'</div><div class="zr">🏆 '+z.at+'</div></div>').join('')}
+function zoneLine(t){const z=zoneOf(t),nx=zoneNext(t);return'Você está em <b style="color:rgb('+z.c+')">'+z.ic+' '+z.n+'</b> <small>· '+z.w+'</small>'+(nx?' · próxima zona: <b>'+nx.ic+' '+nx.n+'</b> aos '+nx.at+' 🏆':' · você chegou no fim dos mundos!')}
+function zoneCard(t){const z=zoneOf(t),nx=zoneNext(t),p=nx?Math.round((t-z.at)/(nx.at-z.at)*100):100,i=ZONES.indexOf(z);
+ return'<div class="pzone" style="--zc:'+z.c+'"><div class="pzi">'+z.ic+'</div><div class="pzt"><small>'+z.w.toUpperCase()+' · ZONA '+(i+1)+' DE '+ZONES.length+'</small><b>'+z.n+'</b><div class="pzb"><i style="width:'+p+'%"></i></div><small>'+(nx?'próxima: '+nx.ic+' '+nx.n+' aos '+nx.at+' 🏆':'fim dos mundos ✦')+'</small></div>'+
+ '<div class="pzs">'+ZONES.map((q,k)=>'<i class="'+(k<i?'d':k===i?'n':'')+'" style="--zc:'+q.c+'" title="'+q.n+'"></i>').join('')+'</div></div>'}
+function roadTheme(){const In=$('roadIn');if(!In)return;In.querySelectorAll('.zd,.zbg').forEach(e=>e.remove());
+ const Wd=In.scrollWidth,segs=[{z:ZONES[0],x:0}];
+ In.querySelectorAll('.zn').forEach(e=>{const z=ZONES.find(q=>q.n===e.dataset.n);if(z)segs.push({z,x:Math.max(0,e.offsetLeft-6)})});
+ segs.forEach((s,i)=>{s.x1=i<segs.length-1?segs[i+1].x:Wd});
+ for(let si=segs.length-1;si>=0;si--){const s=segs[si],w=s.x1-s.x,g=Array.from(s.z.dec);
+  const n=Math.max(3,Math.round(w/(innerHeight*.17)));
+  for(let k=n-1;k>=0;k--){const e=document.createElement('span');e.className='zd';e.textContent=g[k%g.length];const r=Math.abs(Math.sin(k*91.7+s.x))%1,q=Math.abs(Math.sin(k*47.3+s.x*.3))%1;
+   e.style.cssText='left:'+(s.x+(k+.15+r*.6)/n*w)+'px;top:'+(3+q*68)+'%;font-size:'+(3+r*4)+'vh;animation-delay:'+(-q*6)+'s';In.insertBefore(e,In.firstChild)}
+  const d=document.createElement('div');d.className='zbg';d.style.cssText='left:'+s.x+'px;width:'+w+'px;--zc:'+s.z.c;In.insertBefore(d,In.firstChild)}
+ const tr=$('roadFill'),L=tr.parentNode.offsetLeft;tr.style.backgroundImage='linear-gradient(90deg,'+segs.map(s=>'rgb('+s.z.c+') '+Math.max(0,s.x-L)+'px').join(',')+')';
+ const z=zoneOf(totalTr()),p=$('roadov').querySelector('.panel');p.style.boxShadow='0 0 4vh rgba('+z.c+',.45)';p.style.borderColor='rgba('+z.c+',.7)'}
+{const st=document.createElement('style');st.textContent='.zn{position:relative;z-index:1;flex:0 0 17vh;min-height:15vh;margin:0 1vh;align-self:flex-start;display:flex;flex-direction:column;align-items:center;gap:.5vh;padding:1.2vh .8vh;border-radius:1.4vh;text-align:center;background:linear-gradient(rgba(var(--zc),.3),rgba(var(--zc),.08));border:.3vh solid rgba(var(--zc),.85);box-shadow:0 0 2vh rgba(var(--zc),.4)}.zn .zi{font-size:5vh;line-height:1}.zn .zw{font-size:1.25vh;letter-spacing:.12em;color:rgba(var(--zc),1)}.zn .zt{font-size:1.9vh;color:#fff;line-height:1.1}.zn .zr{font-size:1.7vh;color:#ffd84a}#roadZone{text-align:center;font-family:Helvetica,Arial,sans-serif;letter-spacing:0;font-size:2vh;color:#d6dcea;margin-top:.4vh}'+
+ '.zbg{position:absolute;top:0;bottom:0;z-index:0;pointer-events:none;background:linear-gradient(180deg,rgba(var(--zc),.2),rgba(var(--zc),.04) 55%,rgba(var(--zc),.18));border-left:.2vh dashed rgba(var(--zc),.45)}.zd{position:absolute;z-index:0;opacity:.16;pointer-events:none;animation:zdb 6s ease-in-out infinite alternate}@keyframes zdb{from{transform:translateY(-.8vh) rotate(-6deg)}to{transform:translateY(.8vh) rotate(6deg)}}'+
+ '.rn[style*="--zc"] .ic{border-color:rgba(var(--zc),.65)}.rn.got[style*="--zc"] .ic,.rn.ready[style*="--zc"] .ic{box-shadow:0 0 1.6vh rgba(var(--zc),.7)}'+
+ '.pzone{display:flex;align-items:center;gap:1.4vh;flex-wrap:wrap;padding:1.2vh 1.4vh;border-radius:1.4vh;background:linear-gradient(100deg,rgba(var(--zc),.3),rgba(var(--zc),.06));border:.25vh solid rgba(var(--zc),.7);box-shadow:0 0 1.8vh rgba(var(--zc),.25)}.pzi{font-size:6vh;line-height:1;filter:drop-shadow(0 0 1vh rgba(var(--zc),.8))}.pzt{flex:1;min-width:14vh;display:flex;flex-direction:column;gap:.4vh;font-family:Helvetica,Arial,sans-serif;letter-spacing:0}.pzt small{font-size:1.3vh;color:#cfd6e6;letter-spacing:.04em}.pzt b{font-size:3vh;color:rgb(var(--zc));font-family:inherit;text-shadow:0 0 1vh rgba(var(--zc),.5)}.pzb{height:1vh;border-radius:1vh;background:rgba(0,0,0,.4);overflow:hidden}.pzb i{display:block;height:100%;background:rgb(var(--zc));box-shadow:0 0 1vh rgb(var(--zc))}.pzs{display:flex;gap:.5vh;width:100%;justify-content:center}.pzs i{flex:1;max-width:3vh;height:.8vh;border-radius:.4vh;background:rgba(255,255,255,.12)}.pzs i.d{background:rgba(var(--zc),.8)}.pzs i.n{background:rgb(var(--zc));box-shadow:0 0 .8vh rgb(var(--zc))}';
+ document.head.appendChild(st)}
 const roadReady=()=>ROAD.reduce((n,r)=>n+(totalTr()>=r.at&&!PF.road.includes(r.at)?1:0),0);
 function rwIcon(r){return r.skin?'👕':r.pic?'🖼':r.title?'🏅':r.ban?'🎌':r.box?'📦':'🪙'}
 function rwText(r){if(r.skin){const[t,id]=r.skin.split(':');return skinOf(t,id).n}if(r.pic)return'Foto: '+PICS[r.pic].n;if(r.title)return'Título: '+r.title;if(r.ban)return'Banner: '+BANS[r.ban].n;if(r.box)return(r.box>1?r.box+' Caixas':'Caixa')+' Nuclear';return r.c+' moedas'}
@@ -14981,7 +15004,7 @@ function buildRoad(){
  const tot=totalTr();let h='<div class="track"><i id="roadFill"></i></div>';
  h+='<div class="rn start"><div class="rt">🏆 0</div><div class="ic">☢</div><div class="rl">INÍCIO</div></div>';
  ROAD.forEach((r,i)=>{h+=zoneMark(i);const got=PF.road.includes(r.at),ready=!got&&tot>=r.at;
-  h+='<div class="rn '+(got?'got':ready?'ready':'lock')+'"><div class="rt">🏆 '+r.at+'</div><div class="ic">'+(r.r.skin?'<canvas data-sk="'+r.r.skin+'"></canvas>':r.r.pic?'<canvas data-pic="'+r.r.pic+'"></canvas>':rwIcon(r.r))+'</div><div class="rl">'+rwText(r.r)+'</div>'+(got?'<div class="ok">✓ PEGO</div>':ready?'<button class="btn small green" data-ri="'+i+'">PEGAR</button>':'<div class="lk">🔒</div>')+'</div>'});
+  h+='<div class="rn '+(got?'got':ready?'ready':'lock')+'" style="--zc:'+zoneOf(r.at).c+'"><div class="rt">🏆 '+r.at+'</div><div class="ic">'+(r.r.skin?'<canvas data-sk="'+r.r.skin+'"></canvas>':r.r.pic?'<canvas data-pic="'+r.r.pic+'"></canvas>':rwIcon(r.r))+'</div><div class="rl">'+rwText(r.r)+'</div>'+(got?'<div class="ok">✓ PEGO</div>':ready?'<button class="btn small green" data-ri="'+i+'">PEGAR</button>':'<div class="lk">🔒</div>')+'</div>'});
  $('roadIn').innerHTML=h;
  $('roadTot').textContent=tot;$('roadZone').innerHTML=zoneLine(tot);
  $('roadIn').querySelectorAll('[data-ri]').forEach(b=>b.onclick=()=>{const i=+b.dataset.ri;if(PF.road.includes(ROAD[i].at)||totalTr()<ROAD[i].at)return;PF.road.push(ROAD[i].at);grant(ROAD[i].r,'Caminho de Troféus');buildRoad();showRQ()});
@@ -14991,7 +15014,7 @@ function buildRoad(){
   const x=cx(a)+(cx(b)-cx(a))*f;$('roadFill').style.width=Math.max(0,x-cx(nodes[0]))+'px';$('roadFill').parentNode.style.left=cx(nodes[0])+'px';$('roadFill').parentNode.style.width=(cx(nodes[nodes.length-1])-cx(nodes[0]))+'px';
   $('roadIn').querySelectorAll('canvas[data-sk]').forEach(c=>{const[t,id]=c.dataset.sk.split(':');drawPreview(c,t,'',.6,id)});
   $('roadIn').querySelectorAll('canvas[data-pic]').forEach(c=>drawAvatar(c,c.dataset.pic));
-  const sc=$('roadSc');sc.scrollLeft=Math.max(0,x-sc.clientWidth*.4);
+  const sc=$('roadSc');sc.scrollLeft=Math.max(0,x-sc.clientWidth*.4);try{roadTheme()}catch(e){}
  });
 }
 function buildQuests(){questsEnsure();let h='';
@@ -15070,7 +15093,7 @@ function refreshMeta(){try{mnSync()}catch(e){}
  const tot=totalTr(),nx=ROAD.find(r=>r.at>tot),pv=[...ROAD].reverse().find(r=>r.at<=tot);
  $('pName').textContent=PF.name;$('pTitle').innerHTML=titleHTML(PF.title);$('pTr').textContent=tot+(tot!==totalTrR()?' 🧪':'');$('pCoins').textContent=PF.coins;
  $('pTrP').style.width=(nx?Math.round((tot-(pv?pv.at:0))/(nx.at-(pv?pv.at:0))*100):100)+'%';
- {const zz=zoneOf(tot);$('pTrN').textContent=zz.ic+' '+zz.n+' · '+(nx?'próx. '+rwIcon(nx.r)+' em '+nx.at:'completo!')}
+ {const zz=zoneOf(tot);$('pTrN').textContent=zz.ic+' '+zz.n+' · '+(nx?'próx. '+rwIcon(nx.r)+' em '+nx.at:'completo!');if(PF.zn&&PF.zn!==zz.n&&state==='menu')setTimeout(()=>toast(zz.ic+' Você chegou em '+zz.n+'!'),600);PF.zn=zz.n}
  const rr=roadReady();$('pTrC').textContent=rr?rr+' PRA PEGAR!':'';$('pTrC').style.display=rr?'block':'none';
  $('dDaily').classList.toggle('on',dailyState().can);$('dShop').classList.toggle('on',giftReady());if(PF.skRef){toast('Skins novas chegaram! As antigas viraram 🪙 '+PF.skRef);delete PF.skRef;savePF()}if(skCheckMem()&&state==='menu')setTimeout(showRQ,350);$('dQuests').classList.toggle('on',questReady()>0);
  const sk=skinOf(sel,PF.eq[sel]);$('bdTr').textContent='🏆 '+(PF.trB[sel]||0)+trTag(sel);{const tr=PF.trB[sel]||0,l=loyLv(tr);$('bdLy').textContent='💛 LEALDADE '+l+' · próx. '+loyAt(l+1)}drawAvatar($('pAv'),PF.pic);if(typeof memBackfill==='function')memBackfill();if(typeof drawMiniRank==='function')drawMiniRank();if(refreshMeta.bn!==PF.ban){refreshMeta.bn=PF.ban;drawBanner($('pBn'),PF.ban,2)}$('bdSk').textContent='👕 '+sk.n;$('bdSk').style.color=RARC[sk.r];$('bdDay').style.display=sel===featured()?'inline-block':'none';
@@ -17867,8 +17890,8 @@ function profTab(k){
    '<input class="pin" id="pNameIn" maxlength="14" value="'+escH(PF.name)+'" title="Toque pra mudar seu nome" readonly><div class="ptl">'+titleHTML(PF.title)+'</div>'+
    '<div class="pbtns"><button class="btn small blue" data-go="fotos">🖼 FOTO</button><button class="btn small" data-go="titulos">🏅 TÍTULO</button><button class="btn small gold" data-go="banners">🎌 BANNER</button><button class="btn small dark" id="pNmBtn">✏ NOME</button></div></div></div><div class="phban">🎌 '+BANS[PF.ban].n.toUpperCase()+'</div></div>'+
    '<div class="prow"><div class="pc" style="flex:0 0 36vw"><h3>VITRINE</h3><canvas class="pfav" id="pFav"></canvas><div class="pfn" style="--rc:'+RARC[sk.r]+'">'+sk.n+'<small>'+BR[PF.fav.t].name+' · 🕺 '+POSE_NAME(PF.pose)+' · 🏞 '+CEN_NAME(PF.cen)+'</small></div><div class="pvb"><button class="btn small gold" data-go="fav">⭐ SKIN</button><button class="btn small blue" data-go="poses">🕺 POSE</button><button class="btn small" data-go="cens">🏞 CENÁRIO</button></div></div>'+
-   '<div class="pcol"><div class="pc pcomp"><h3>ESTATÍSTICAS</h3><div class="pst">'+
-   [[tot,'TROFÉUS 🏆'],[zoneOf(tot).ic+' '+zoneOf(tot).n,'ZONA'],[st.games,'PARTIDAS'],[st.wins,'VITÓRIAS'],[st.games?Math.round(st.wins/st.games*100)+'%':'—','APROVEITAMENTO'],[st.kills,'ELIMINAÇÕES'],[colStats().score,'⭐ COLEÇÃO'],[PF.titles.length+'/'+allTitles().length,'TÍTULOS'],[PF.bans.length+'/'+allBans().length,'BANNERS']].map(x=>'<div><b>'+x[0]+'</b><span>'+x[1]+'</span></div>').join('')+
+   '<div class="pcol">'+zoneCard(tot)+'<div class="pc pcomp"><h3>ESTATÍSTICAS</h3><div class="pst">'+
+   [[tot,'TROFÉUS 🏆'],[st.games,'PARTIDAS'],[st.wins,'VITÓRIAS'],[st.games?Math.round(st.wins/st.games*100)+'%':'—','APROVEITAMENTO'],[st.kills,'ELIMINAÇÕES'],[colStats().score,'⭐ COLEÇÃO'],[PF.titles.length+'/'+allTitles().length,'TÍTULOS'],[PF.bans.length+'/'+allBans().length,'BANNERS']].map(x=>'<div><b>'+x[0]+'</b><span>'+x[1]+'</span></div>').join('')+
    '</div><div class="ptl" style="font-size:2vh;color:#ffcf4a;margin-top:auto">💛 MAIS LEAL: '+BR[best].name+' · LEALDADE '+loyLv(PF.trB[best]||0)+'</div></div>'+petRoomHTML()+'</div></div></div>';
   B.innerHTML=h;requestAnimationFrame(()=>drawAvatar($('pAvB'),PF.pic));petRoomBind();
   const ni=$('pNameIn');ni.onclick=()=>{sfx('click');nameDlg()};const nb=$('pNmBtn');if(nb)nb.onclick=()=>{sfx('click');nameDlg()};
@@ -18218,7 +18241,7 @@ function pvHTML(r){
  const col=pb.col&&typeof pb.col==='object'?pb.col:null,title=typeof pb.title==='string'?pb.title.slice(0,40):'Novato da Zona',P=PV.pet?PETS[PV.pet]:null,H=PHOUSES[PV.house];
  return'<div class="pg"><div class="phead"><canvas id="pvBan"></canvas><div class="phov"><canvas class="pbig" id="pvAv"></canvas><div class="phinfo"><div class="pvn">'+rNameH(r)+'<small>'+(r.username?'@'+escH(r.username)+' ':'')+'#'+clTag(r.user_id)+'</small></div>'+(col?'<div class="pvcol">📒 COLEÇÃO ⭐ '+numOr(col.s,0)+' · NÍVEL '+numOr(col.lv,1)+(numOr(col.m,0)?' · <b>✦ '+numOr(col.m,0)+' MÍTICO'+(numOr(col.m,0)>1?'S':'')+'</b>':'')+'</div>':'')+'<div class="ptl">'+titleHTML(title)+'</div><div class="pbtns" id="pvAct"></div></div></div><div class="phban">🎌 '+BANS[PV.ban].n.toUpperCase()+' · 🎨 '+THEMES[PV.th].n.toUpperCase()+'</div></div>'+
   '<div class="prow"><div class="pc" style="flex:0 0 36vw"><div class="pvtg"><button class="on" id="pvTgF">⭐ FAVORITA</button><button id="pvTgT"'+(PV.top?'':' disabled')+'>🏆 MAIS TROFÉUS</button></div><canvas class="pfav" id="pvFav"></canvas><div class="pfn" id="pvFn"></div></div>'+
-  '<div class="pcol"><div class="pc pcomp"><h3>ESTATÍSTICAS</h3><div class="pst">'+[[numOr(r.trophies,0),'TROFÉUS 🏆'],[zoneOf(numOr(r.trophies,0)).ic+' '+zoneOf(numOr(r.trophies,0)).n,'ZONA'],[games,'PARTIDAS'],[wins,'VITÓRIAS'],[games?Math.round(wins/games*100)+'%':'—','APROVEITAMENTO'],[kills,'ELIMINAÇÕES'],[col?numOr(col.s,0):'—','⭐ COLEÇÃO'],[col?numOr(col.l,0)+numOr(col.m,0):'—','✦ LENDÁRIOS+']].map(x=>'<div><b>'+escH(x[0])+'</b><span>'+x[1]+'</span></div>').join('')+'</div>'+(best?'<div class="ptl" style="font-size:1.6vh;color:#ffcf4a">💛 MAIS LEAL: '+BR[best].name+' · LEALDADE '+loyLv(numOr(trB[best],0))+'</div>':'')+'</div>'+
+  '<div class="pcol">'+zoneCard(numOr(r.trophies,0))+'<div class="pc pcomp"><h3>ESTATÍSTICAS</h3><div class="pst">'+[[numOr(r.trophies,0),'TROFÉUS 🏆'],[games,'PARTIDAS'],[wins,'VITÓRIAS'],[games?Math.round(wins/games*100)+'%':'—','APROVEITAMENTO'],[kills,'ELIMINAÇÕES'],[col?numOr(col.s,0):'—','⭐ COLEÇÃO'],[col?numOr(col.l,0)+numOr(col.m,0):'—','✦ LENDÁRIOS+']].map(x=>'<div><b>'+escH(x[0])+'</b><span>'+x[1]+'</span></div>').join('')+'</div>'+(best?'<div class="ptl" style="font-size:1.6vh;color:#ffcf4a">💛 MAIS LEAL: '+BR[best].name+' · LEALDADE '+loyLv(numOr(trB[best],0))+'</div>':'')+'</div>'+
   '<div class="pc ppet"><h3>🐾 CANTINHO DO PET <small style="letter-spacing:.05em;color:#cfd6e4">· '+(P?escH(P.n):'vazio')+' · '+escH(H.n)+'</small></h3><div class="prm"><canvas id="pvPet"></canvas><div class="prh">toque no pet pra ele pular</div></div></div></div></div></div>'}
 function pvVit(){const sh=PV.show==='top'&&PV.top?PV.top:PV.fav,f=PV.f=sh;let sk;try{sk=skinOf(f.t,f.s)}catch(e){sk={n:BR[f.t].name,r:'comum'}}
  const tr=numOr(PV.trB[f.t],0);const fn=$('pvFn');if(!fn)return;
