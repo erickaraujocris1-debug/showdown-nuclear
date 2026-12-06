@@ -10373,7 +10373,7 @@ function drawOverlay(){
  if(!player.alive&&viewer&&viewer!==player)txt('Assistindo: '+viewer.name,W/2,H*.9,H*.045,'#fff');
  if(duel&&!training)duelOverlay();
  else if(!training&&player.alive&&T<3){ctx.globalAlpha=clamp(3-T,0,1);txt('SOBREVIVA',W/2,H*.78,H*.06,'rgba(255,255,255,.9)');ctx.globalAlpha=1}
- if(!training&&T<6&&inp.mouseOn){ctx.globalAlpha=clamp(6-T,0,1)*.85;txt('WASD: mover  ·  clique: atirar na mira  ·  botão direito: super  ·  Q / F / G: gadgets',W/2,H*.95,H*.026,'#dfe6f2');ctx.globalAlpha=1}
+ if(false){ctx.globalAlpha=clamp(6-T,0,1)*.85;txt('WASD: mover  ·  clique: atirar na mira  ·  botão direito: super  ·  Q / F / G: gadgets',W/2,H*.95,H*.026,'#dfe6f2');ctx.globalAlpha=1}
 }
 function render(){FRN++;ctx.globalCompositeOperation='source-over';ctx.globalAlpha=1;renderWorld();if(player){if(betting)betHUD();else{drawControls();drawOverlay()}}}
 
@@ -10425,6 +10425,101 @@ addEventListener('keydown',e=>{
 addEventListener('keyup',e=>{inp.keys[e.key.toLowerCase()]=false});
 function inScroller(el){for(;el&&el.nodeType===1&&el!==document.body;el=el.parentElement){const s=getComputedStyle(el);if((/(auto|scroll)/.test(s.overflowY)&&el.scrollHeight>el.clientHeight+1)||(/(auto|scroll)/.test(s.overflowX)&&el.scrollWidth>el.clientWidth+1))return true}return false}
 document.addEventListener('touchmove',e=>{if(e.target===cv||!inScroller(e.target))e.preventDefault()},{passive:false});
+
+/* ============ PC x CELULAR: detecção + controles de teclado/mouse ============ */
+const DEV={pc:false,mode:'auto',help:null,seen:false};
+try{DEV.mode=localStorage.getItem('sd_dev')||'auto';DEV.seen=!!localStorage.getItem('sd_pcseen')}catch(_){}
+function devDetect(){let f=false;try{f=matchMedia('(pointer:fine)').matches&&matchMedia('(hover:hover)').matches}catch(_){}const ua=navigator.userAgent||'',mob=/Android|iPhone|iPad|iPod|Mobile/i.test(ua)||(/Macintosh/.test(ua)&&navigator.maxTouchPoints>1);
+ if(mob)return false;let co=false;try{co=matchMedia('(pointer:coarse)').matches&&!matchMedia('(any-pointer:fine)').matches}catch(_){}return f&&!co}
+function setPC(v){DEV.pc=!!v;document.body.classList.toggle('pc',DEV.pc);if(!DEV.pc)cv.style.cursor='';pcBtnUpd()}
+function setDevMode(m){DEV.mode=m;try{localStorage.setItem('sd_dev',m)}catch(_){}setPC(m==='pc'?true:m==='mobile'?false:devDetect());pcPanelUpd()}
+cv.addEventListener('pointerdown',e=>{if(DEV.mode!=='auto')return;const p=e.pointerType==='mouse';if(p!==DEV.pc)setPC(p)},{capture:true,passive:true});
+addEventListener('pointermove',e=>{if(DEV.mode==='auto'&&e.pointerType==='mouse'&&!DEV.pc)setPC(true)},{passive:true});
+/* tira o cursor padrão e usa mira própria durante a partida */
+function pcInPlay(){return DEV.pc&&state==='play'&&player&&player.alive&&!betting}
+function pcKey(txt0,x,y,sz,draw){
+ ctx.font='bold '+sz+'px Arial,sans-serif';const w=Math.max(sz*1.5,ctx.measureText(txt0).width+sz*.9),h=sz*1.5;
+ if(draw){ctx.fillStyle='#252a38';ctx.strokeStyle='#7d89a8';ctx.lineWidth=Math.max(1,sz*.1);ctx.beginPath();const r=sz*.28,x0=x,y0=y-h/2;
+  ctx.moveTo(x0+r,y0);ctx.arcTo(x0+w,y0,x0+w,y0+h,r);ctx.arcTo(x0+w,y0+h,x0,y0+h,r);ctx.arcTo(x0,y0+h,x0,y0,r);ctx.arcTo(x0,y0,x0+w,y0,r);ctx.closePath();ctx.fill();ctx.stroke();
+  ctx.fillStyle='#fff';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(txt0,x+w/2,y+sz*.04)}
+ return w}
+function pcRow(items,cy,sz,draw){
+ const gap=sz*.35,sep=sz*1.6;let tot=0;const ws=[];
+ for(const[keys,lab]of items){let w=0;keys.forEach((k,i)=>{w+=pcKey(k,0,0,sz,0)+(i?gap:0)});ctx.font=sz+'px Arial,sans-serif';const lw=ctx.measureText(' '+lab).width;ws.push([w,lw]);tot+=w+lw+sep}
+ tot-=sep;let x=W/2-tot/2;
+ if(draw)items.forEach(([keys,lab],j)=>{keys.forEach((k,i)=>{x+=pcKey(k,x,cy,sz,1)+gap});x-=gap;ctx.font=sz+'px Arial,sans-serif';ctx.fillStyle='#e8edf7';ctx.textAlign='left';ctx.textBaseline='middle';ctx.fillText(' '+lab,x,cy);x+=ws[j][1]+sep});
+ return tot}
+const PC_R1=[[['W','A','S','D'],'mover'],[['CLIQUE ESQ.','ESPAÇO'],'atirar na mira'],[['CLIQUE DIR.','E'],'super']];
+const PC_R2=[[['Q'],'gadget'],[['F'],'gadget 2'],[['G'],'gadget 3 / estrela'],[['M'],'som'],[['H'],'esconder ajuda']];
+const _dcPC=drawControls;
+drawControls=function(){
+ const a=inp.aim,s=inp.sup;let hid=0;
+ if(DEV.pc){if(a&&a.mouse){inp.aim=null;hid|=1}if(s&&s.mouse){inp.sup=null;hid|=2}}
+ _dcPC();
+ if(hid&1)inp.aim=a;if(hid&2)inp.sup=s;
+ if(DEV.pc&&state==='play'&&player&&!betting)pcBadges();
+};
+const _svPC=stickVis;stickVis=function(s,x,y,c){if(DEV.pc&&(!s||s.mouse))return;_svPC(s,x,y,c)};
+function pcBadges(){
+ const p=player,sz=H*.019;ctx.save();ctx.globalAlpha=.95;
+ const put=(k,B,dx,dy)=>{const w=pcKey(k,0,0,sz,0);pcKey(k,B.x+B.r*dx-w/2,B.y+B.r*dy,sz,1)};
+ put('ESPAÇO',L.A,0,1.32);put('E',L.Sb,.1,1.05);put('Q',L.G,.1,1.05);
+ if(p.eco||isNulo(p))put('F',L.G2,.1,1.05);
+ if(exStar(p)||triStar(p)||nvStar(p)||kzStar(p)||ryStar(p))put('G',L.G3,.1,1.05);
+ ctx.restore()}
+const _doPC=drawOverlay;
+drawOverlay=function(){
+ _doPC();
+ if(!DEV.pc||state!=='play'||!player||betting)return;
+ const on=DEV.help==null?(!training&&T<(DEV.seen?5:11))||(training&&T<8):DEV.help;
+ ctx.save();
+ if(on){
+  const sz=H*.021,al=DEV.help==null?clamp((DEV.seen?5:11)-T,0,1):1;
+  ctx.globalAlpha=al*.92;const w=Math.min(W*.96,Math.max(pcRow(PC_R1,0,sz,0),pcRow(PC_R2,0,sz,0))+sz*3),cy=H*.925;
+  ctx.fillStyle='rgba(8,10,16,.72)';ctx.fillRect(W/2-w/2,cy-sz*1.7,w,sz*4.2);
+  pcRow(PC_R1,cy-sz*.55,sz,1);pcRow(PC_R2,cy+sz*1.2,sz,1)}
+ else{ctx.globalAlpha=.55;txt('H · controles',W*.5,H*.975,H*.02,'#cfd6e6')}
+ /* mira própria do mouse */
+ const mx=inp.mx0,my=inp.my0;
+ if(pcInPlay()&&mx!=null&&mx>=0&&my>=0){
+  const over=[L.A,L.Sb,L.G,L.G2,L.G3].some(B=>hyp(mx-B.x,my-B.y)<B.r*1.2);
+  if(over)cv.style.cursor='pointer';else{
+   cv.style.cursor='none';const r=H*.017,hot=player.charge>=1;ctx.globalAlpha=.95;ctx.lineCap='round';
+   ctx.strokeStyle='rgba(0,0,0,.65)';ctx.lineWidth=H*.007;
+   for(let k=0;k<2;k++){if(k)ctx.strokeStyle=inp.sup?'#ffd24a':inp.aim?'#ff6a4a':'#ffffff',ctx.lineWidth=H*.003;
+    ctx.beginPath();ctx.arc(mx,my,r,0,TAU);ctx.moveTo(mx-r*1.7,my);ctx.lineTo(mx-r*.55,my);ctx.moveTo(mx+r*1.7,my);ctx.lineTo(mx+r*.55,my);ctx.moveTo(mx,my-r*1.7);ctx.lineTo(mx,my-r*.55);ctx.moveTo(mx,my+r*1.7);ctx.lineTo(mx,my+r*.55);ctx.stroke()}
+   ctx.fillStyle=inp.sup?'#ffd24a':'#ff4a3a';ctx.beginPath();ctx.arc(mx,my,H*.003,0,TAU);ctx.fill()}
+ }else cv.style.cursor=state==='play'&&DEV.pc?'default':'';
+ ctx.restore()};
+/* atalhos extras */
+addEventListener('keydown',e=>{
+ const t=e.target,typing=t&&(t.tagName==='INPUT'||t.tagName==='TEXTAREA'||t.tagName==='SELECT'||t.isContentEditable);if(typing)return;
+ const k=e.key.toLowerCase();
+ if(state==='play'&&(k===' '||k.startsWith('arrow')||k==='tab'))e.preventDefault();
+ if(state==='play'){
+  if(k==='m'){AU.muted=!AU.muted;if(AU.out)AU.out.gain.value=AU.muted?0:1}
+  else if(k==='h'||k==='f1'){DEV.help=DEV.help==null?!((!training&&T<(DEV.seen?5:11))||(training&&T<8)):!DEV.help;if(k==='f1')e.preventDefault()}
+ }else if(state==='menu'&&(k==='enter')&&!document.querySelector('.ov.on')&&!$('pcPanel').classList.contains('on')&&$('menu').classList.contains('on')&&(!t||t===document.body)){const b=$('bPlay');if(b)b.click()}
+ else if(k==='h'&&state==='menu'&&!document.querySelector('.ov.on')&&(!t||t===document.body))pcPanelToggle();
+ else if(k==='escape'&&$('pcPanel').classList.contains('on'))pcPanelToggle(false);
+});
+/* painel "Controles" no menu */
+(function(){
+ const st=document.createElement('style');st.textContent='#pcBtn{position:fixed;left:10px;bottom:10px;z-index:11;background:rgba(10,14,24,.82);color:#e8edf7;border:2px solid #5a6788;border-radius:999px;padding:7px 13px;font:700 13px Arial,sans-serif;cursor:pointer;display:none}#pcBtn:hover{border-color:#8fd0ff;color:#fff}body.pc #pcBtn.show,#pcBtn.show{display:block}#pcPanel{position:fixed;inset:0;z-index:30;display:none;align-items:center;justify-content:center;background:rgba(3,4,8,.82)}#pcPanel.on{display:flex}#pcPanel .box{background:#12151f;border:2px solid #4a5675;border-radius:16px;padding:18px 20px;max-width:560px;width:92vw;max-height:92vh;overflow:auto;color:#e8edf7;font:14px Arial,sans-serif}#pcPanel h2{margin:0 0 4px;font:22px Impact,sans-serif;letter-spacing:1px}#pcPanel .md{display:flex;gap:6px;margin:10px 0}#pcPanel .md button{flex:1;padding:9px 4px;border-radius:10px;border:2px solid #4a5675;background:#1b2030;color:#cfd6e6;font:700 13px Arial,sans-serif;cursor:pointer}#pcPanel .md button.sel{background:#2d6cdf;border-color:#8fd0ff;color:#fff}#pcPanel table{width:100%;border-collapse:collapse}#pcPanel td{padding:6px 4px;border-top:1px solid #262c3f;vertical-align:middle}#pcPanel kbd{display:inline-block;background:#252a38;border:1px solid #7d89a8;border-bottom-width:3px;border-radius:6px;padding:2px 7px;margin:1px 2px;font:700 12px Arial,sans-serif;color:#fff}#pcPanel .x{float:right;background:#3a2226;border:2px solid #ff6a4a;color:#fff;border-radius:8px;padding:4px 10px;cursor:pointer;font:700 13px Arial,sans-serif}#pcPanel small{color:#98a3bd}';
+ document.head.appendChild(st);
+ const b=document.createElement('button');b.id='pcBtn';b.onclick=()=>pcPanelToggle();document.body.appendChild(b);
+ const p=document.createElement('div');p.id='pcPanel';p.onclick=e=>{if(e.target===p)pcPanelToggle(false)};
+ p.innerHTML='<div class="box"><button class="x" id="pcX">✕</button><h2>🎮 CONTROLES</h2><div id="pcDet"></div><div class="md"><button data-m="auto">🔄 Automático</button><button data-m="pc">🖥️ Computador</button><button data-m="mobile">📱 Celular</button></div><table><tr><td><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> ou <kbd>↑</kbd><kbd>←</kbd><kbd>↓</kbd><kbd>→</kbd></td><td>Mover</td></tr><tr><td>🖱️ <b>Mouse</b></td><td>Mira segue o cursor</td></tr><tr><td><kbd>Clique esquerdo</kbd> ou <kbd>Espaço</kbd></td><td>Atirar na direção do mouse</td></tr><tr><td><kbd>Clique direito</kbd> ou <kbd>E</kbd></td><td>Super (quando carregado)</td></tr><tr><td><kbd>Q</kbd></td><td>Gadget</td></tr><tr><td><kbd>F</kbd></td><td>Gadget 2 (Eco / Nulo / ordens)</td></tr><tr><td><kbd>G</kbd></td><td>Gadget de estrela</td></tr><tr><td><kbd>M</kbd></td><td>Ligar / desligar som</td></tr><tr><td><kbd>H</kbd> / <kbd>F1</kbd></td><td>Mostrar / esconder ajuda na partida</td></tr><tr><td><kbd>Enter</kbd></td><td>JOGAR (no menu)</td></tr></table><p><small>Também dá para clicar nos botões da tela. No celular: joystick esquerdo move, direito mira e atira, botões amarelo/verde são super e gadget.</small></p></div>';
+ document.body.appendChild(p);
+ p.querySelectorAll('.md button').forEach(x=>x.onclick=()=>setDevMode(x.dataset.m));
+ p.querySelector('#pcX').onclick=()=>pcPanelToggle(false);
+})();
+function pcBtnUpd(){const b=$('pcBtn');if(b)b.textContent=(DEV.pc?'🖥️ PC':'📱 Celular')+' · controles (H)'}
+function pcPanelUpd(){const d=$('pcDet');if(!d)return;d.innerHTML='Detectado: <b>'+(devDetect()?'🖥️ Computador':'📱 Celular / tablet')+'</b> · usando: <b>'+(DEV.pc?'modo PC':'modo celular')+'</b>';$('pcPanel').querySelectorAll('.md button').forEach(x=>x.classList.toggle('sel',x.dataset.m===DEV.mode))}
+function pcPanelToggle(v){const p=$('pcPanel'),on=v==null?!p.classList.contains('on'):v;p.classList.toggle('on',on);if(on)pcPanelUpd();sfx&&sfx('click')}
+setInterval(()=>{const b=$('pcBtn');if(!b)return;b.classList.toggle('show',state==='menu'&&$('menu').classList.contains('on')&&!document.querySelector('.ov.on'));
+ if(state==='play'&&!DEV.seen&&T>11){DEV.seen=true;try{localStorage.setItem('sd_pcseen','1')}catch(_){}}},400);
+setPC(DEV.mode==='pc'?true:DEV.mode==='mobile'?false:devDetect());
 
 /* ============ 9) UI, PREVIEW E LOOP ============ */
 const pvc=$('pvc'),rvc=$('rvc'),fb={};
