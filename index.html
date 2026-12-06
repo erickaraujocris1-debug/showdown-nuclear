@@ -935,7 +935,7 @@ button.coins{font:inherit;cursor:pointer;position:relative;touch-action:manipula
 <div id="story"><canvas id="stc"></canvas><button class="btn small dark" id="bSkip">PULAR ▸</button></div>
 
 <div id="roadov" class="ov"><div class="panel wide"><button class="btn small dark x">✕</button>
-  <h2>CAMINHO DE <span>TROFÉUS</span></h2><div class="sub">Você tem <b id="roadTot">0</b> 🏆 · ganhe troféus ficando bem colocado e desbloqueie prêmios</div>
+  <h2>CAMINHO DE <span>TROFÉUS</span></h2><div class="sub">Você tem <b id="roadTot">0</b> 🏆 · ganhe troféus ficando bem colocado e desbloqueie prêmios</div><div id="roadZone"></div>
   <div class="roadsc" id="roadSc"><div class="roadin" id="roadIn"></div></div></div></div>
 <div id="qov" class="ov"><div class="panel"><button class="btn small dark x">✕</button>
   <h2>MISSÕES <span>DO DIA</span></h2><div class="sub" id="qReset"></div><div id="qList" class="qlist"></div></div></div>
@@ -14864,11 +14864,33 @@ const ROAD=[
  {at:10,r:{c:60}},{at:15,r:{pic:'cubo'}},{at:25,r:{box:1}},{at:40,r:{skin:'kairo:quadra'}},{at:60,r:{c:100}},{at:70,r:{pic:'estrela'}},{at:80,r:{box:1}},
  {at:100,r:{title:'Caçador de Estrelas'}},{at:130,r:{skin:'bia:garagem'}},{at:160,r:{c:150}},{at:180,r:{pic:'reator'}},{at:200,r:{box:2}},
  {at:250,r:{skin:'zac:chumbo'}},{at:300,r:{title:'Sobrevivente Radioativo'}},{at:350,r:{c:250}},{at:380,r:{pic:'gas'}},{at:420,r:{skin:'hera:jardim'}},
- {at:500,r:{box:3}},{at:600,r:{title:'Lenda da Zona'}},{at:650,r:{pic:'vale'}},{at:700,r:{c:400}},{at:800,r:{skin:'nulo:buraco'}},{at:900,r:{pic:'coroa'}},{at:1000,r:{title:'Rei do Reator',c:1000}}
-];
+ {at:500,r:{box:3}},{at:600,r:{title:'Lenda da Zona'}},{at:650,r:{pic:'vale'}},{at:700,r:{c:400}},{at:800,r:{skin:'nulo:buraco'}},{at:900,r:{pic:'coroa'}},{at:1000,r:{title:'Rei do Reator',c:1000}},
+ {at:110,r:{pic:'caixa'}},{at:260,r:{ban:'g:cesta'}},{at:410,r:{pic:'novelo'}},{at:620,r:{ban:'g:telhado'}},{at:820,r:{pic:'siamesp'}},{at:1050,r:{pic:'luagato'}},
+ {at:1250,r:{c:800}},{at:1500,r:{title:'Viajante do Novelo Temporal',c:600}},{at:1800,r:{box:3}},{at:2000,r:{pic:'magogato'}},{at:2500,r:{title:'Coração do Novelo',ban:'g:fio'}},
+ {at:3000,r:{box:4,c:1500}},{at:4000,r:{title:'Guardião dos Mundos',pic:'fiomundo'}},{at:5000,r:{title:'Lenda do Fio',c:3000}}
+];ROAD.sort((a,b)=>a.at-b.at);
+
+/* ---- zonas de troféus: cada faixa vira um lugar, com nomes cada vez mais importantes ---- */
+const ZONES=[
+ {at:0,w:'Zona Nuclear',n:'Periferia da Zona',ic:'☢',c:'77,255,214'},
+ {at:100,w:'Mundo dos Gatinhos',n:'Vale Frio',ic:'🧶',c:'150,210,255'},
+ {at:250,w:'Mundo dos Gatinhos',n:'Campos de Lã',ic:'🐑',c:'255,170,205'},
+ {at:400,w:'Mundo dos Gatinhos',n:'Telhados do Gatil',ic:'🏮',c:'255,196,120'},
+ {at:600,w:'Mundo dos Gatinhos',n:'Trilha do Fio',ic:'🧵',c:'255,110,140'},
+ {at:800,w:'Mundo dos Gatinhos',n:'Torre dos Novelos',ic:'🗼',c:'196,140,255'},
+ {at:1000,w:'Entre os Mundos',n:'Novelo Temporal',ic:'⏳',c:'255,214,90'},
+ {at:1500,w:'Entre os Mundos',n:'Fio do Destino',ic:'🌌',c:'120,160,255'},
+ {at:2500,w:'Entre os Mundos',n:'Coração do Novelo',ic:'💗',c:'255,90,150'},
+ {at:4000,w:'Além dos Mundos',n:'Origem dos Mundos',ic:'✦',c:'255,236,160'}];
+function zoneOf(t){let z=ZONES[0];for(const q of ZONES)if(t>=q.at)z=q;return z}
+function zoneNext(t){return ZONES.find(q=>q.at>t)||null}
+function zoneMark(i){const a=i?ROAD[i-1].at:-1,b=ROAD[i].at,z=ZONES.find(q=>q.at>0&&q.at>a&&q.at<=b);if(!z)return'';
+ return'<div class="zn" style="--zc:'+z.c+'"><div class="zi">'+z.ic+'</div><div class="zw">'+z.w.toUpperCase()+'</div><div class="zt">'+z.n+'</div><div class="zr">🏆 '+z.at+'</div></div>'}
+function zoneLine(t){const z=zoneOf(t),nx=zoneNext(t);return'Você está em <b style="color:rgb('+z.c+')">'+z.ic+' '+z.n+'</b> <small>· '+z.w+'</small>'+(nx?' · próxima zona: <b>'+nx.ic+' '+nx.n+'</b> aos '+nx.at+' 🏆':' · você chegou no fim dos mundos!')+''}
+{const st=document.createElement('style');st.textContent='.zn{position:relative;z-index:1;flex:0 0 17vh;min-height:15vh;margin:0 1vh;align-self:flex-start;display:flex;flex-direction:column;align-items:center;gap:.5vh;padding:1.2vh .8vh;border-radius:1.4vh;text-align:center;background:linear-gradient(rgba(var(--zc),.22),rgba(var(--zc),.05));border:.3vh solid rgba(var(--zc),.8);box-shadow:0 0 2vh rgba(var(--zc),.35)}.zn .zi{font-size:5vh;line-height:1}.zn .zw{font-size:1.25vh;letter-spacing:.12em;color:rgba(var(--zc),1);opacity:.85}.zn .zt{font-size:1.9vh;color:#fff;line-height:1.1}.zn .zr{font-size:1.7vh;color:#ffd84a}#roadZone{text-align:center;font-family:Helvetica,Arial,sans-serif;letter-spacing:0;font-size:2vh;color:#d6dcea;margin-top:.4vh}';document.head.appendChild(st)}
 const roadReady=()=>ROAD.reduce((n,r)=>n+(totalTr()>=r.at&&!PF.road.includes(r.at)?1:0),0);
-function rwIcon(r){return r.skin?'👕':r.pic?'🖼':r.title?'🏅':r.box?'📦':'🪙'}
-function rwText(r){if(r.skin){const[t,id]=r.skin.split(':');return skinOf(t,id).n}if(r.pic)return'Foto: '+PICS[r.pic].n;if(r.title)return'Título: '+r.title;if(r.box)return(r.box>1?r.box+' Caixas':'Caixa')+' Nuclear';return r.c+' moedas'}
+function rwIcon(r){return r.skin?'👕':r.pic?'🖼':r.title?'🏅':r.ban?'🎌':r.box?'📦':'🪙'}
+function rwText(r){if(r.skin){const[t,id]=r.skin.split(':');return skinOf(t,id).n}if(r.pic)return'Foto: '+PICS[r.pic].n;if(r.title)return'Título: '+r.title;if(r.ban)return'Banner: '+BANS[r.ban].n;if(r.box)return(r.box>1?r.box+' Caixas':'Caixa')+' Nuclear';return r.c+' moedas'}
 
 /* ---- missões diárias ---- */
 const QPOOL=[
@@ -14958,10 +14980,10 @@ function closeOv(){document.querySelectorAll('.ov').forEach(o=>{if(o.id!=='rewov
 function buildRoad(){
  const tot=totalTr();let h='<div class="track"><i id="roadFill"></i></div>';
  h+='<div class="rn start"><div class="rt">🏆 0</div><div class="ic">☢</div><div class="rl">INÍCIO</div></div>';
- ROAD.forEach((r,i)=>{const got=PF.road.includes(r.at),ready=!got&&tot>=r.at;
+ ROAD.forEach((r,i)=>{h+=zoneMark(i);const got=PF.road.includes(r.at),ready=!got&&tot>=r.at;
   h+='<div class="rn '+(got?'got':ready?'ready':'lock')+'"><div class="rt">🏆 '+r.at+'</div><div class="ic">'+(r.r.skin?'<canvas data-sk="'+r.r.skin+'"></canvas>':r.r.pic?'<canvas data-pic="'+r.r.pic+'"></canvas>':rwIcon(r.r))+'</div><div class="rl">'+rwText(r.r)+'</div>'+(got?'<div class="ok">✓ PEGO</div>':ready?'<button class="btn small green" data-ri="'+i+'">PEGAR</button>':'<div class="lk">🔒</div>')+'</div>'});
  $('roadIn').innerHTML=h;
- $('roadTot').textContent=tot;
+ $('roadTot').textContent=tot;$('roadZone').innerHTML=zoneLine(tot);
  $('roadIn').querySelectorAll('[data-ri]').forEach(b=>b.onclick=()=>{const i=+b.dataset.ri;if(PF.road.includes(ROAD[i].at)||totalTr()<ROAD[i].at)return;PF.road.push(ROAD[i].at);grant(ROAD[i].r,'Caminho de Troféus');buildRoad();showRQ()});
  requestAnimationFrame(()=>{
   const nodes=[...$('roadIn').querySelectorAll('.rn')],ats=[0,...ROAD.map(r=>r.at)];let k=0;while(k<ats.length-1&&tot>=ats[k+1])k++;
@@ -15048,7 +15070,7 @@ function refreshMeta(){try{mnSync()}catch(e){}
  const tot=totalTr(),nx=ROAD.find(r=>r.at>tot),pv=[...ROAD].reverse().find(r=>r.at<=tot);
  $('pName').textContent=PF.name;$('pTitle').innerHTML=titleHTML(PF.title);$('pTr').textContent=tot+(tot!==totalTrR()?' 🧪':'');$('pCoins').textContent=PF.coins;
  $('pTrP').style.width=(nx?Math.round((tot-(pv?pv.at:0))/(nx.at-(pv?pv.at:0))*100):100)+'%';
- $('pTrN').textContent=nx?'próximo: '+rwIcon(nx.r)+' em '+nx.at:'caminho completo!';
+ {const zz=zoneOf(tot);$('pTrN').textContent=zz.ic+' '+zz.n+' · '+(nx?'próx. '+rwIcon(nx.r)+' em '+nx.at:'completo!')}
  const rr=roadReady();$('pTrC').textContent=rr?rr+' PRA PEGAR!':'';$('pTrC').style.display=rr?'block':'none';
  $('dDaily').classList.toggle('on',dailyState().can);$('dShop').classList.toggle('on',giftReady());if(PF.skRef){toast('Skins novas chegaram! As antigas viraram 🪙 '+PF.skRef);delete PF.skRef;savePF()}if(skCheckMem()&&state==='menu')setTimeout(showRQ,350);$('dQuests').classList.toggle('on',questReady()>0);
  const sk=skinOf(sel,PF.eq[sel]);$('bdTr').textContent='🏆 '+(PF.trB[sel]||0)+trTag(sel);{const tr=PF.trB[sel]||0,l=loyLv(tr);$('bdLy').textContent='💛 LEALDADE '+l+' · próx. '+loyAt(l+1)}drawAvatar($('pAv'),PF.pic);if(typeof memBackfill==='function')memBackfill();if(typeof drawMiniRank==='function')drawMiniRank();if(refreshMeta.bn!==PF.ban){refreshMeta.bn=PF.ban;drawBanner($('pBn'),PF.ban,2)}$('bdSk').textContent='👕 '+sk.n;$('bdSk').style.color=RARC[sk.r];$('bdDay').style.display=sel===featured()?'inline-block':'none';
@@ -17846,7 +17868,7 @@ function profTab(k){
    '<div class="pbtns"><button class="btn small blue" data-go="fotos">🖼 FOTO</button><button class="btn small" data-go="titulos">🏅 TÍTULO</button><button class="btn small gold" data-go="banners">🎌 BANNER</button><button class="btn small dark" id="pNmBtn">✏ NOME</button></div></div></div><div class="phban">🎌 '+BANS[PF.ban].n.toUpperCase()+'</div></div>'+
    '<div class="prow"><div class="pc" style="flex:0 0 36vw"><h3>VITRINE</h3><canvas class="pfav" id="pFav"></canvas><div class="pfn" style="--rc:'+RARC[sk.r]+'">'+sk.n+'<small>'+BR[PF.fav.t].name+' · 🕺 '+POSE_NAME(PF.pose)+' · 🏞 '+CEN_NAME(PF.cen)+'</small></div><div class="pvb"><button class="btn small gold" data-go="fav">⭐ SKIN</button><button class="btn small blue" data-go="poses">🕺 POSE</button><button class="btn small" data-go="cens">🏞 CENÁRIO</button></div></div>'+
    '<div class="pcol"><div class="pc pcomp"><h3>ESTATÍSTICAS</h3><div class="pst">'+
-   [[tot,'TROFÉUS 🏆'],[st.games,'PARTIDAS'],[st.wins,'VITÓRIAS'],[st.games?Math.round(st.wins/st.games*100)+'%':'—','APROVEITAMENTO'],[st.kills,'ELIMINAÇÕES'],[colStats().score,'⭐ COLEÇÃO'],[PF.titles.length+'/'+allTitles().length,'TÍTULOS'],[PF.bans.length+'/'+allBans().length,'BANNERS']].map(x=>'<div><b>'+x[0]+'</b><span>'+x[1]+'</span></div>').join('')+
+   [[tot,'TROFÉUS 🏆'],[zoneOf(tot).ic+' '+zoneOf(tot).n,'ZONA'],[st.games,'PARTIDAS'],[st.wins,'VITÓRIAS'],[st.games?Math.round(st.wins/st.games*100)+'%':'—','APROVEITAMENTO'],[st.kills,'ELIMINAÇÕES'],[colStats().score,'⭐ COLEÇÃO'],[PF.titles.length+'/'+allTitles().length,'TÍTULOS'],[PF.bans.length+'/'+allBans().length,'BANNERS']].map(x=>'<div><b>'+x[0]+'</b><span>'+x[1]+'</span></div>').join('')+
    '</div><div class="ptl" style="font-size:2vh;color:#ffcf4a;margin-top:auto">💛 MAIS LEAL: '+BR[best].name+' · LEALDADE '+loyLv(PF.trB[best]||0)+'</div></div>'+petRoomHTML()+'</div></div></div>';
   B.innerHTML=h;requestAnimationFrame(()=>drawAvatar($('pAvB'),PF.pic));petRoomBind();
   const ni=$('pNameIn');ni.onclick=()=>{sfx('click');nameDlg()};const nb=$('pNmBtn');if(nb)nb.onclick=()=>{sfx('click');nameDlg()};
@@ -18196,7 +18218,7 @@ function pvHTML(r){
  const col=pb.col&&typeof pb.col==='object'?pb.col:null,title=typeof pb.title==='string'?pb.title.slice(0,40):'Novato da Zona',P=PV.pet?PETS[PV.pet]:null,H=PHOUSES[PV.house];
  return'<div class="pg"><div class="phead"><canvas id="pvBan"></canvas><div class="phov"><canvas class="pbig" id="pvAv"></canvas><div class="phinfo"><div class="pvn">'+rNameH(r)+'<small>'+(r.username?'@'+escH(r.username)+' ':'')+'#'+clTag(r.user_id)+'</small></div>'+(col?'<div class="pvcol">📒 COLEÇÃO ⭐ '+numOr(col.s,0)+' · NÍVEL '+numOr(col.lv,1)+(numOr(col.m,0)?' · <b>✦ '+numOr(col.m,0)+' MÍTICO'+(numOr(col.m,0)>1?'S':'')+'</b>':'')+'</div>':'')+'<div class="ptl">'+titleHTML(title)+'</div><div class="pbtns" id="pvAct"></div></div></div><div class="phban">🎌 '+BANS[PV.ban].n.toUpperCase()+' · 🎨 '+THEMES[PV.th].n.toUpperCase()+'</div></div>'+
   '<div class="prow"><div class="pc" style="flex:0 0 36vw"><div class="pvtg"><button class="on" id="pvTgF">⭐ FAVORITA</button><button id="pvTgT"'+(PV.top?'':' disabled')+'>🏆 MAIS TROFÉUS</button></div><canvas class="pfav" id="pvFav"></canvas><div class="pfn" id="pvFn"></div></div>'+
-  '<div class="pcol"><div class="pc pcomp"><h3>ESTATÍSTICAS</h3><div class="pst">'+[[numOr(r.trophies,0),'TROFÉUS 🏆'],[games,'PARTIDAS'],[wins,'VITÓRIAS'],[games?Math.round(wins/games*100)+'%':'—','APROVEITAMENTO'],[kills,'ELIMINAÇÕES'],[col?numOr(col.s,0):'—','⭐ COLEÇÃO'],[col?numOr(col.l,0)+numOr(col.m,0):'—','✦ LENDÁRIOS+']].map(x=>'<div><b>'+escH(x[0])+'</b><span>'+x[1]+'</span></div>').join('')+'</div>'+(best?'<div class="ptl" style="font-size:1.6vh;color:#ffcf4a">💛 MAIS LEAL: '+BR[best].name+' · LEALDADE '+loyLv(numOr(trB[best],0))+'</div>':'')+'</div>'+
+  '<div class="pcol"><div class="pc pcomp"><h3>ESTATÍSTICAS</h3><div class="pst">'+[[numOr(r.trophies,0),'TROFÉUS 🏆'],[zoneOf(numOr(r.trophies,0)).ic+' '+zoneOf(numOr(r.trophies,0)).n,'ZONA'],[games,'PARTIDAS'],[wins,'VITÓRIAS'],[games?Math.round(wins/games*100)+'%':'—','APROVEITAMENTO'],[kills,'ELIMINAÇÕES'],[col?numOr(col.s,0):'—','⭐ COLEÇÃO'],[col?numOr(col.l,0)+numOr(col.m,0):'—','✦ LENDÁRIOS+']].map(x=>'<div><b>'+escH(x[0])+'</b><span>'+x[1]+'</span></div>').join('')+'</div>'+(best?'<div class="ptl" style="font-size:1.6vh;color:#ffcf4a">💛 MAIS LEAL: '+BR[best].name+' · LEALDADE '+loyLv(numOr(trB[best],0))+'</div>':'')+'</div>'+
   '<div class="pc ppet"><h3>🐾 CANTINHO DO PET <small style="letter-spacing:.05em;color:#cfd6e4">· '+(P?escH(P.n):'vazio')+' · '+escH(H.n)+'</small></h3><div class="prm"><canvas id="pvPet"></canvas><div class="prh">toque no pet pra ele pular</div></div></div></div></div></div>'}
 function pvVit(){const sh=PV.show==='top'&&PV.top?PV.top:PV.fav,f=PV.f=sh;let sk;try{sk=skinOf(f.t,f.s)}catch(e){sk={n:BR[f.t].name,r:'comum'}}
  const tr=numOr(PV.trB[f.t],0);const fn=$('pvFn');if(!fn)return;
