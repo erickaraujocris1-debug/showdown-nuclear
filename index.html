@@ -1220,10 +1220,11 @@ Object.assign(BR,{
         ['Mecânica · Nove Vidas','Quando levaria um golpe fatal, <em>sobrevive uma vez por partida</em> com <em>25% da vida</em>, fica <em>invulnerável por 1,4s</em> e ganha <em>30% do super</em>.'],
         ['Super · Emaranhado','Joga um <em>novelo gigante</em> no alvo. Cai após 0,6s e explode num raio de <em>3 casas</em>: <em>1300 de dano</em> e <em>atordoa 1s</em> quem estiver preso nos fios.'],
         ['Gadget · Pulo de Gato','Dá um <em>salto de 3,8 casas</em>, invulnerável por 0,5s. Quem estiver no caminho fica <em>enrolado no fio</em> (lento por 2s).'],
-        ['Gadget 2 · Laço de Lã','Lança o fio no inimigo mais perto (<em>9 casas</em>): <em>250 de dano</em> e o deixa <em>preso</em>. Aí o gato escolhe: <em>ENROLAR</em> (puxa até você: 650 + atordoa 0,7s), <em>DESENROLAR</em> (empurra 5 casas), ou puxar para o <em>lado esquerdo</em> / <em>direito</em>. Se o inimigo <em>bater na parede</em>: <em>900 de dano</em> e atordoa 0,9s. Recarga <em>9s</em>. Teclas: <em>F</em> lança · <em>1 2 3 4</em> escolhem.'],
+        ['Gadget 2 · Laço de Lã','Lança um <em>fio</em> em linha reta (8,5 casas): precisa <em>ACERTAR</em> o inimigo. Acertando: <em>450 de dano</em> e preso por 3,6s. Aí o gato escolhe: <em>ENROLAR</em> (puxa até você: <em>1100 de dano</em> + atordoa 0,9s), <em>DESENROLAR</em> (empurra 5,6 casas: 600), ou puxar para o <em>lado esquerdo/direito</em> (850). Se o inimigo <em>bater na parede</em>: <em>1500 de dano</em> + atordoa 1s. Recarga <em>14s</em>. Teclas: <em>F</em> lança (mira no mouse) · <em>1 2 3 4</em> escolhem.'],
         ['Estrela ✦ · Fio de Ouro','O fio e os olhos viram <em>ouro brilhante</em>. O novelo <em>quica</em> para um segundo inimigo (50%) e o Nove Vidas vira <em>2 vidas</em> (a segunda volta com 35%). <em>+20% de dano</em>. Libera <em>2 gadgets</em> novos.'],
         ['Gadget ✦ · Rede de Fios','Prende uma área de <em>3,1 casas</em> numa teia: <em>400 de dano</em> e <em>lentidão de 2,5s</em>. Recarga <em>10s</em>.'],
-        ['Gadget ✦ · Chuva de Novelos','Faz chover <em>6 novelos</em> em cima do inimigo mais perto: <em>450 de dano</em> cada e lentidão. Recarga <em>14s</em>.']],
+        ['Gadget ✦ · Chuva de Novelos','Faz chover <em>6 novelos</em> em cima do inimigo mais perto: <em>450 de dano</em> cada e lentidão. Recarga <em>14s</em>.'],
+        ['Gadget ✦ · Laço de Ouro','O Laço de Lã vira <em>fio dourado</em>: <em>atravessa</em> e prende até <em>2 inimigos</em> (11 casas), prende por 4,2s e tudo causa <em>+20%</em>. Ganha a escolha <em>UNIR</em>: puxa os dois um contra o outro — <em>CRASH de 1400 de dano</em> em cada e atordoa 1,2s. Recarga <em>12s</em>. Tecla <em>R</em> (botão novo).']],
   stats:[['Vida',3800/5000],['Velocidade',5.4/5.5],['Munição',3/3]],ammoTxt:'3 novelos · recarga média'}
 });
 Object.assign(BR,{
@@ -7039,9 +7040,9 @@ function nvLife(t){if(t.type!=='novelo'||t.eco||t.minion)return false;const mx=n
 function nvTick(b,c,dt){
  if(b.nvWas===undefined)b.nvWas=false;const s=nvStar(b);
  if(b.nvT>0)b.nvT-=dt;
- if(!s){const Z=b.nvTe;
-  if(Z&&Z.ph==='tie'){let ch=c.nvCh;if(!ch&&c.gad2)ch='pull';if(!ch&&c.gad3)ch='push';if(ch&&Z.t>.12)nvTeAct(b,ch)}
-  else if(c.gad2&&!Z&&!(b.nvLzCd>0))nvLaco(b)}
+ {const Z=b.nvTe;
+  if(Z&&Z.ph==='tie'){let ch=c.nvCh;if(!s){if(!ch&&c.gad2)ch='pull';if(!ch&&c.gad3)ch='push'}if(ch&&Z.t>.12)nvTeAct(b,ch)}
+  else if(!Z&&!(b.nvLzCd>0)&&((!s&&c.gad2)||(s&&c.nvLz)))nvLaco(b)}
  if(s&&!b.nvWas){b.nvWas=true;sfx('nvLife',b.x,b.y);shakeNear(b.x,b.y,.4);nvFx.push({k:'wave',x:b.x,y:b.y,t:0,life:.8,R:5});pburst(b.x,b.y,1.2,24,['#ffd34d','#fff','#fff0b0'],6,.8,.08,0);say(b,['O fio brilhou.','Os outros mundos estão chamando.','Agora o fio é de ouro.'][rint(0,2)])}
  else if(!s&&b.nvWas)b.nvWas=false;
  if(s&&Math.random()<dt*7)parts.push({x:b.x+rnd(-.4,.4),y:b.y+rnd(-.3,.3),z:rnd(.2,1.8),vx:0,vy:0,vz:rnd(.2,.7),grav:0,t:0,life:.6,col:Math.random()<.6?'#ffd34d':'#fff',size:.05})}
@@ -7051,9 +7052,9 @@ function stepNv(dt){stepNvB(dt);stepNvC(dt);stepNvFx(dt)}
 function nvBot(b,c,ai,D,tgt,td,los,nx,ny,dt,smart){const s=nvStar(b);
  if(b.charge>=1&&ai.reactT<=0&&td<7&&(los||td<4))c.sup={dx:nx,dy:ny,d:Math.min(td,7)};
  if(b.gadgets>0&&b.gadCd<=0&&(td<2.6||b.hp<b.maxhp*.35)&&Math.random()<D.gad*dt*2.2)c.gad=true;
- if(!s){const Z=b.nvTe;
-  if(Z&&Z.ph==='tie'){if(Z.t>.35){if(b.hp<b.maxhp*.4)c.nvCh='push';else{const r=Math.random();c.nvCh=r<.5?'pull':r<.75?'L':'R'}}}
-  else if(!Z&&!(b.nvLzCd>0)&&td>2&&td<8&&los&&Math.random()<dt*.7){c.gad2=true;b.fx=nx;b.fy=ny}}
+ {const Z=b.nvTe;
+  if(Z&&Z.ph==='tie'){if(Z.t>.35){const r=Math.random();if(Z.es.length>1&&r<.5)c.nvCh='join';else if(b.hp<b.maxhp*.4)c.nvCh='push';else c.nvCh=r<.5?'pull':r<.75?'L':'R'}}
+  else if(!Z&&!(b.nvLzCd>0)&&td>2&&td<(s?10:8)&&los&&Math.random()<dt*.7){if(s)c.nvLz=true;else c.gad2=true;b.fx=nx;b.fy=ny}}
  if(s){if(!(b.nvG2Cd>0)&&td>2&&td<8&&Math.random()<dt*.6){c.gad2=true;b.fx=nx;b.fy=ny}if(!(b.nvG3Cd>0)&&td<8&&Math.random()<dt*.45)c.gad3=true}
  return null}
 function drawNvItem(it){const o=it.o;ctx.save();ctx.lineCap='round';ctx.lineJoin='round';
@@ -7080,79 +7081,111 @@ function nvAim(p,a,s){const st=nvStar(p);ctx.save();
  if(a){const d=6.6;ctx.strokeStyle=st?'rgba(255,220,120,.85)':'rgba(255,130,160,.85)';ctx.lineWidth=Math.max(3,K*.2);ctx.globalAlpha=.5;ctx.beginPath();ctx.moveTo(px(p.x),py(p.y,.6));ctx.lineTo(px(p.x+a.dx*d),py(p.y+a.dy*d,.6));ctx.stroke();ctx.globalAlpha=1;ctx.lineWidth=2;ctx.setLineDash([K*.25,K*.18]);ctx.stroke();ctx.setLineDash([])}
  if(s){const R=7,d=clamp(s.mag*R*1.05,3.2,R),tx=p.x+s.dx*d,ty=p.y+s.dy*d,RR=st?3.6:3.0;ctx.strokeStyle='rgba(255,150,180,.9)';ctx.lineWidth=2;ctx.globalAlpha=.5;ctx.beginPath();ctx.moveTo(px(p.x),py(p.y,.4));ctx.lineTo(px(tx),py(ty,.4));ctx.stroke();ctx.globalAlpha=1;ctx.setLineDash([K*.25,K*.18]);ctx.stroke();ctx.setLineDash([]);ctx.fillStyle='rgba(255,90,120,.14)';ctx.beginPath();ctx.ellipse(px(tx),py(ty,0),K*RR,K*RR*TILT,0,0,TAU);ctx.fill();ctx.stroke()}
  ctx.restore();return true}
-function nvHUD(p){if(!nvStar(p)){nvHUD2(p);return}const G2=L.G2,G3=L.G3,on2=!(p.nvG2Cd>0),on3=!(p.nvG3Cd>0);
+function nvHUD(p){nvHUD2(p);if(!nvStar(p))return;const G2=L.G2,G3=L.G3,on2=!(p.nvG2Cd>0),on3=!(p.nvG3Cd>0);
  ringBtn(G2.x,G2.y,G2.r,on2?'#ff7a9a':'#444a50',['#3a0c1c','#180408']);ctx.save();ctx.strokeStyle=on2?'#ffd0dc':'#777';ctx.lineWidth=G2.r*.07;for(let k=0;k<4;k++){const a=k/4*Math.PI;ctx.beginPath();ctx.moveTo(G2.x-Math.cos(a)*G2.r*.4,G2.y-Math.sin(a)*G2.r*.4);ctx.lineTo(G2.x+Math.cos(a)*G2.r*.4,G2.y+Math.sin(a)*G2.r*.4);ctx.stroke()}ctx.beginPath();ctx.arc(G2.x,G2.y,G2.r*.22,0,TAU);ctx.stroke();ctx.restore();cdBtn(G2,on2,p.nvG2Cd);
  ringBtn(G3.x,G3.y,G3.r,on3?'#ff7a9a':'#444a50',['#3a0c1c','#180408']);ctx.save();ctx.fillStyle=on3?'#ffd0dc':'#777';for(const[x,y]of[[-.28,-.1],[.28,-.15],[0,.25]]){ctx.beginPath();ctx.arc(G3.x+G3.r*x,G3.y+G3.r*y,G3.r*.2,0,TAU);ctx.fill()}ctx.restore();cdBtn(G3,on3,p.nvG3Cd)}
 
-/* ===== Gadget extra (forma normal): LAÇO DE LÃ — prende, depois escolhe: enrolar / desenrolar / lado esq. / lado dir. ===== */
-Object.assign(SFX,{nvReel(v){for(let i=0;i<6;i++)tone('triangle',380+i*70,520+i*70,.07,.035*v,i*.05)},nvUnroll(v){noise(.3,.12*v,2600,600,'bandpass',1.4);tone('sine',700,260,.3,.05*v)}});
-const NVCH=[['L','ESQ.','3'],['pull','ENROLAR','1'],['push','DESENROLAR','2'],['R','DIR.','4']];
-function nvChLay(){const r=H*.062,y=H*.76,cx=W*.5,gap=r*2.5;return NVCH.map((c,i)=>[c[0],cx+(i-1.5)*gap,y,r,c[1],c[2]])}
+/* ===== LAÇO DE LÃ (gadget extra) — projétil que precisa ACERTAR; depois escolhe: enrolar / desenrolar / lado esq. / lado dir.
+   ✦ Estrela: LAÇO DE OURO — fio dourado atravessa e prende até 2 inimigos, com a escolha extra UNIR (batem um no outro) ===== */
+Object.assign(SFX,{nvReel(v){for(let i=0;i<6;i++)tone('triangle',380+i*70,520+i*70,.07,.035*v,i*.05)},nvUnroll(v){noise(.3,.12*v,2600,600,'bandpass',1.4);tone('sine',700,260,.3,.05*v)},nvSnapT(v){tone('sine',900,300,.12,.05*v);noise(.08,.08*v,3500,1500,'highpass',1)}});
+const NVCH0=[['L','ESQ.','3'],['pull','ENROLAR','1'],['push','DESENROLAR','2'],['R','DIR.','4']];
+function nvG4(){return{x:L.Sb.x-L.Sb.r*2.5,y:L.Sb.y+L.Sb.r*.15,r:L.G2.r}}
+function nvChLay(Z){const l=NVCH0.slice();if(Z&&Z.es&&Z.es.length>1)l.push(['join','UNIR','5']);const r=H*.058,y=H*.78,cx=W*.42,gap=r*2.45;return l.map((c,i)=>[c[0],cx+(i-(l.length-1)/2)*gap,y,r,c[1],c[2]])}
+function nvHand(o){const d=hyp(o.fx||1,o.fy||0)||1;return{x:o.x+(o.fx||1)/d*.34,y:o.y+(o.fy||0)/d*.34}}
 function nvLaco(b){
- let e=trioFoe(b,9);
- if(!e){const dx=b.fx||1,dy=b.fy||0,d0=hyp(dx,dy)||1,ux=dx/d0,uy=dy/d0;let bd=1e9;for(const f of brawlers){if(!f.alive||f===b||f.team===b.team||f.minion)continue;const px_=f.x-b.x,py_=f.y-b.y,al=px_*ux+py_*uy;if(al<.5||al>9)continue;if(Math.abs(px_*uy-py_*ux)<1.1+f.B.radius&&al<bd){bd=al;e=f}}}
- if(!e){b.nvLzCd=1.2;floatText(b.x,b.y,2,'ninguém por perto','#ffd0dc',false);return}
- b.nvLzCd=9;b.fx=e.x-b.x;b.fy=e.y-b.y;b.anim.atk=.3;
- const Z={k:'lasso',o:b,e,ph:'fly',t:0,x:e.x,y:e.y,mode:null};nvC.push(Z);b.nvTe=Z;sfx('nvToss',b.x,b.y);say(b,['Peguei!','Laço de lã!','Vem cá.'][rint(0,2)])}
-function nvTeAct(b,ch){const Z=b.nvTe;if(!Z||Z.ph!=='tie')return;const e=Z.e,dx=e.x-b.x,dy=e.y-b.y,d=hyp(dx,dy)||1;
- Z.ph='act';Z.t=0;Z.mode=ch;Z.last=0;Z.hit=0;Z.ux=dx/d;Z.uy=dy/d;
- Z.dur=ch==='pull'?.5:ch==='push'?.38:.55;Z.dist=ch==='push'?5:ch==='pull'?Math.max(0,d-1.2):4.6;
- Z.pxv=ch==='L'?Z.uy:-Z.uy;Z.pyv=ch==='L'?-Z.ux:Z.ux;
- sfx(ch==='pull'?'nvReel':'nvUnroll',b.x,b.y);
- floatText(e.x,e.y,2.4,{pull:'ENROLAR!',push:'DESENROLAR!',L:'← PUXA',R:'PUXA →'}[ch],'#ffb0c8',true)}
+ const s=nvStar(b);let dx=b.fx||1,dy=b.fy||0;
+ if(b===player){if(inp.aim&&inp.aim.mag>.18){dx=inp.aim.dx;dy=inp.aim.dy}else if(inp.mouseOn&&inp.mx0!=null){const m=mouseStick({},inp.mx0,inp.my0);dx=m.dx;dy=m.dy}}
+ const d0=hyp(dx,dy)||1,ux=dx/d0,uy=dy/d0;b.fx=ux;b.fy=uy;b.anim.atk=.32;b.nvLzCd=s?12:14;
+ const h=nvHand(b);
+ const Z={k:'lasso',o:b,es:[],ph:'fly',t:0,x:h.x,y:h.y,px:h.x,py:h.y,ux,uy,rng:s?11:8.5,run:0,st:s?1:0,mode:null};nvC.push(Z);b.nvTe=Z;sfx('nvToss',b.x,b.y);say(b,s?['Fio de ouro!','Peguei dois.','Vem cá, vem.'][rint(0,2)]:['Peguei!','Laço de lã!','Vem cá.'][rint(0,2)])}
+function nvTeAct(b,ch){const Z=b.nvTe;if(!Z||Z.ph!=='tie'||!Z.es.length)return;if(ch==='join'&&Z.es.length<2)ch='pull';
+ Z.ph='act';Z.t=0;Z.mode=ch;Z.dur=ch==='pull'?.5:ch==='push'?.4:ch==='join'?.55:.6;Z.as=[];
+ for(const e of Z.es){const dx=e.x-b.x,dy=e.y-b.y,d=hyp(dx,dy)||1,ux=dx/d,uy=dy/d;
+  Z.as.push({e,last:0,done:0,ux,uy,pxv:ch==='L'?uy:-uy,pyv:ch==='L'?-ux:ux,dist:ch==='push'?5.6:ch==='pull'?Math.max(0,d-1.2):5})
+  floatText(e.x,e.y,2.4,{pull:'ENROLAR!',push:'DESENROLAR!',L:'← PUXA',R:'PUXA →',join:'UNIR!'}[ch],Z.st?'#ffe07a':'#ffb0c8',true)}
+ sfx(ch==='pull'||ch==='join'?'nvReel':'nvUnroll',b.x,b.y)}
 function nvLzEase(p){return p<.5?2*p*p:1-Math.pow(-2*p+2,2)/2}
 function nvFoeMove(e,dx,dy){const nx=e.x+dx,ny=e.y+dy;if(nx<1.2||ny<1.2||nx>N-1.2||ny>N-1.2||solidCell(nx|0,ny|0))return false;e.x=nx;e.y=ny;return true}
-function nvLassoStep(Z,i,dt){const o=Z.o,e=Z.e;
- if(!e.alive){o.nvTe=null;nvC.splice(i,1);return}
- Z.x=e.x;Z.y=e.y;const mu=mult(o);
- if(Z.ph==='fly'){if(Z.t>=.2){Z.ph='tie';Z.t=0;hurt(e,250*mu,o,0,0,0);if(!e.alive){o.nvTe=null;nvC.splice(i,1);return}nvFx.push({k:'pop',x:e.x,y:e.y,t:0,life:.3});sfx('nvPop',e.x,e.y)}}
- else if(Z.ph==='tie'){e.slowT=Math.max(e.slowT||0,.5);e.nvT=Math.max(e.nvT||0,.5);const d=hyp(e.x-o.x,e.y-o.y);
-  if(o.stun>0||!o.alive||d>12.5){Z.ph='snap';Z.t=0;o.nvTe=null}
-  else if(Z.t>3.4){if(o===player)nvTeAct(o,'pull');else{Z.ph='snap';Z.t=0;o.nvTe=null}}}
- else if(Z.ph==='act'){
-  const p=clamp(Z.t/Z.dur,0,1),pe=nvLzEase(p),st=pe-Z.last;Z.last=pe;let mx,my;
-  if(Z.mode==='pull'){const dx=o.x-e.x,dy=o.y-e.y,d=hyp(dx,dy)||1,w=Math.min(Z.dist*st,Math.max(0,d-1.2));mx=dx/d*w;my=dy/d*w}
-  else if(Z.mode==='push'){mx=Z.ux*Z.dist*st;my=Z.uy*Z.dist*st}
-  else{const dx=o.x-e.x,dy=o.y-e.y,d=hyp(dx,dy)||1;let vx=Z.pxv+dx/d*.3,vy=Z.pyv+dy/d*.3;const vl=hyp(vx,vy)||1;mx=vx/vl*Z.dist*st;my=vy/vl*Z.dist*st}
-  let wall=false;if(!nvFoeMove(e,mx,my)){wall=true;if(!nvFoeMove(e,mx,0))nvFoeMove(e,0,my)}
-  e.charging=0;e.burst=null;e.nvT=Math.max(e.nvT||0,.4);
-  if(Math.random()<dt*40)parts.push({x:e.x+rnd(-.3,.3),y:e.y+rnd(-.3,.3),z:rnd(.3,1.2),vx:0,vy:0,vz:.2,grav:0,t:0,life:.4,col:'#ff9ab8',size:.06});
-  let fin=p>=1;
-  if(wall&&Z.mode!=='pull'&&Z.t>.05){Z.hit=1;fin=true;hurt(e,900*mu,o,0,0,0);e.stun=Math.max(e.stun||0,.9);nvFx.push({k:'burst',x:e.x,y:e.y,R:1.6,t:0,life:.5});shakeNear(e.x,e.y,.4);floatText(e.x,e.y,2.8,'BATEU!','#fff',true);sfx('nvBig',e.x,e.y)}
-  if(fin&&e.alive){
-   if(!Z.hit){const dm=Z.mode==='pull'?650:Z.mode==='push'?350:500;hurt(e,dm*mu,o,0,0,0);if(e.alive){if(Z.mode==='pull'){e.stun=Math.max(e.stun||0,.7)}else e.slowT=Math.max(e.slowT||0,1.2)}}
-   nvFx.push({k:'pop',x:e.x,y:e.y,t:0,life:.3})}
-  if(fin){Z.ph='snap';Z.t=0;o.nvTe=null}}
- else if(Z.ph==='snap'){if(Z.t>.35)nvC.splice(i,1)}}
-function nvDrawLasso(Z){const o=Z.o,e=Z.e;ctx.save();ctx.lineCap='round';
- const ox=px(o.x),oy=py(o.y,.9),ex=px(e.x),ey=py(e.y,.9),snap=Z.ph==='snap';
- const ball=(X,Y,r,rot)=>{ctx.fillStyle='#ff5a7a';ctx.strokeStyle='#08090e';ctx.lineWidth=Math.max(1.5,r*.12);ctx.beginPath();ctx.arc(X,Y,r,0,TAU);ctx.fill();ctx.stroke();ctx.strokeStyle='#a8203f';ctx.lineWidth=Math.max(1,r*.12);for(let k=0;k<4;k++){ctx.beginPath();ctx.ellipse(X,Y,r*(1-k*.1),r*(.3+k*.17),rot+k*.7,0,TAU);ctx.stroke()}ctx.fillStyle='rgba(255,255,255,.45)';ctx.beginPath();ctx.arc(X-r*.3,Y-r*.35,r*.2,0,TAU);ctx.fill()};
- if(Z.ph==='fly'){const f=clamp(Z.t/.2,0,1),X=ox+(ex-ox)*f,Y=oy+(ey-oy)*f-Math.sin(f*Math.PI)*K*.8;ctx.strokeStyle='rgba(255,106,138,.8)';ctx.lineWidth=Math.max(2,K*.06);ctx.beginPath();ctx.moveTo(ox,oy);ctx.lineTo(X,Y);ctx.stroke();ball(X,Y,K*.26,Z.t*30)}
- else{
-  const al=snap?1-Z.t/.35:1;ctx.globalAlpha=Math.max(0,al);
-  const sag=Z.ph==='tie'?K*.35:snap?K*.7*(Z.t/.35):0;let cx=(ox+ex)/2,cy=(oy+ey)/2+sag;
-  if(Z.ph==='act'&&(Z.mode==='L'||Z.mode==='R')){const sx=px(o.x+Z.pxv*1.6)-px(o.x),sy=py(o.y+Z.pyv*1.6,0)-py(o.y,0);cx+=sx*(1-clamp(Z.t/Z.dur,0,1)*.4);cy+=sy*(1-clamp(Z.t/Z.dur,0,1)*.4)}
-  ctx.strokeStyle='#08090e';ctx.lineWidth=Math.max(3,K*.1);ctx.beginPath();ctx.moveTo(ox,oy);ctx.quadraticCurveTo(cx,cy,ex,ey);ctx.stroke();
-  ctx.strokeStyle='#ff6a8a';ctx.lineWidth=Math.max(1.8,K*.055);ctx.beginPath();ctx.moveTo(ox,oy);ctx.quadraticCurveTo(cx,cy,ex,ey);ctx.stroke();
-  /* nó em volta do inimigo */
-  ctx.strokeStyle='#ff9ab8';ctx.lineWidth=Math.max(1.5,K*.05);const wob=Z.t*6;for(let k=0;k<3;k++){ctx.beginPath();ctx.ellipse(ex,py(e.y,.35+k*.4),K*.42,K*.14,wob+k,0,TAU);ctx.stroke()}
-  /* novelo na mão do gato: enrola (cresce) ou desenrola (encolhe) */
-  let rr=K*.24;if(Z.ph==='act'){const p=clamp(Z.t/Z.dur,0,1);if(Z.mode==='pull')rr=K*(.24+.22*p);else if(Z.mode==='push')rr=K*(.24-.14*p)}
-  ball(ox,oy-K*.1,Math.max(K*.1,rr),Z.t*(Z.mode==='push'?-18:18))}
+function nvLzEnd(Z,i,o){Z.ph='snap';Z.t=0;o.nvTe=null}
+function nvLassoStep(Z,i,dt){const o=Z.o,mu=mult(o)*nvMul(o);
+ if(Z.ph==='fly'){
+  const sp=20*dt;Z.run+=sp;Z.px+=Z.ux*sp;Z.py+=Z.uy*sp;Z.x=Z.px;Z.y=Z.py;
+  for(const f of brawlers){if(!f.alive||f===o||f.team===o.team||f.minion||Z.es.includes(f))continue;
+   if(hyp(f.x-Z.px,f.y-Z.py)<.8+f.B.radius){Z.es.push(f);hurt(f,450*mu,o,0,0,0);nvFx.push({k:'pop',x:f.x,y:f.y,t:0,life:.3});sfx('nvPop',f.x,f.y);if(!f.alive)Z.es.pop()}}
+  const hitWall=solidCell(Z.px|0,Z.py|0)||Z.px<1||Z.py<1||Z.px>N-1||Z.py>N-1;
+  if((!Z.st&&Z.es.length>=1)||Z.es.length>=2||((hitWall||Z.run>=Z.rng)&&Z.es.length)){Z.ph='tie';Z.t=0;sfx('nvSnapT',o.x,o.y);return}
+  if(hitWall||Z.run>=Z.rng){o.nvLzCd=Math.min(o.nvLzCd,6);floatText(o.x,o.y,2,'errou o fio','#ffd0dc',false);nvLzEnd(Z,i,o)}
+  return}
+ Z.es=Z.es.filter(e=>e.alive);
+ if(Z.ph==='tie'){
+  if(!Z.es.length||o.stun>0||!o.alive){nvLzEnd(Z,i,o);return}
+  for(const e of Z.es){e.slowT=Math.max(e.slowT||0,.5);e.nvT=Math.max(e.nvT||0,.5)}
+  Z.es=Z.es.filter(e=>hyp(e.x-o.x,e.y-o.y)<12.5);if(!Z.es.length){nvLzEnd(Z,i,o);return}
+  Z.x=Z.es[0].x;Z.y=Z.es[0].y;
+  if(Z.t>(Z.st?4.2:3.6)){if(o===player)nvTeAct(o,'pull');else nvLzEnd(Z,i,o)}return}
+ if(Z.ph==='act'){
+  const p=clamp(Z.t/Z.dur,0,1),pe=nvLzEase(p);let all=true;
+  const live=Z.as.filter(a=>a.e.alive&&!a.done);if(!live.length){nvLzEnd(Z,i,o);return}
+  Z.x=live[0].e.x;Z.y=live[0].e.y;
+  for(const a of live){const e=a.e,stp=pe-a.last;a.last=pe;let mx=0,my=0;
+   if(Z.mode==='pull'){const dx=o.x-e.x,dy=o.y-e.y,d=hyp(dx,dy)||1,w=Math.min(a.dist*stp,Math.max(0,d-1.2));mx=dx/d*w;my=dy/d*w}
+   else if(Z.mode==='push'){mx=a.ux*a.dist*stp;my=a.uy*a.dist*stp}
+   else if(Z.mode==='join'){const t2=Z.as.find(q=>q!==a)||a,dx=t2.e.x-e.x,dy=t2.e.y-e.y,d=hyp(dx,dy)||1,w=Math.min(hyp(dx,dy)*stp*1.6,Math.max(0,d-.9)*.5+.2);mx=dx/d*w;my=dy/d*w}
+   else{const dx=o.x-e.x,dy=o.y-e.y,d=hyp(dx,dy)||1;let vx=a.pxv+dx/d*.3,vy=a.pyv+dy/d*.3;const vl=hyp(vx,vy)||1;mx=vx/vl*a.dist*stp;my=vy/vl*a.dist*stp}
+   let wall=false;if(!nvFoeMove(e,mx,my)){wall=true;if(!nvFoeMove(e,mx,0))nvFoeMove(e,0,my)}
+   e.charging=0;e.burst=null;e.nvT=Math.max(e.nvT||0,.4);
+   if(Math.random()<dt*40)parts.push({x:e.x+rnd(-.3,.3),y:e.y+rnd(-.3,.3),z:rnd(.3,1.2),vx:0,vy:0,vz:.2,grav:0,t:0,life:.4,col:Z.st?'#ffd34d':'#ff9ab8',size:.06});
+   if(wall&&Z.mode!=='pull'&&Z.mode!=='join'&&Z.t>.05){a.done=1;hurt(e,1500*mu,o,0,0,0);e.stun=Math.max(e.stun||0,1);nvFx.push({k:'burst',x:e.x,y:e.y,R:1.8,t:0,life:.5});shakeNear(e.x,e.y,.45);floatText(e.x,e.y,2.8,'BATEU!','#fff',true);sfx('nvBig',e.x,e.y)}
+   else if(p>=1){a.done=1;const dm={pull:1100,push:600,L:850,R:850,join:0}[Z.mode];if(dm)hurt(e,dm*mu,o,0,0,0);if(e.alive){if(Z.mode==='pull')e.stun=Math.max(e.stun||0,.9);else if(Z.mode!=='join')e.slowT=Math.max(e.slowT||0,1.4)}nvFx.push({k:'pop',x:e.x,y:e.y,t:0,life:.3})}}
+  if(Z.mode==='join'&&Z.as.length>1&&!Z.crash&&hyp(Z.as[0].e.x-Z.as[1].e.x,Z.as[0].e.y-Z.as[1].e.y)<1.3){Z.crash=1;for(const a of Z.as){a.done=1;hurt(a.e,1400*mu,o,0,0,0);if(a.e.alive){a.e.stun=Math.max(a.e.stun||0,1.2);a.e.charging=0;a.e.burst=null}}const m0=Z.as[0].e,m1=Z.as[1].e,mx=(m0.x+m1.x)/2,my=(m0.y+m1.y)/2;nvFx.push({k:'burst',x:mx,y:my,R:2.4,t:0,life:.7});shakeNear(mx,my,.6);floatText(mx,my,3,'CRASH!','#ffe07a',true);sfx('nvBig',mx,my)}
+  if(Z.as.every(a=>a.done||!a.e.alive))nvLzEnd(Z,i,o);return}
+ if(Z.ph==='snap'){if(Z.t>.4)nvC.splice(i,1)}}
+function nvThread(x0,y0,x1,y1,sag,wob,gold,tw,al){
+ const n=22,dx=x1-x0,dy=y1-y0,L0=hyp(dx,dy)||1,nx=-dy/L0,ny=dx/L0,pts=[];
+ for(let k=0;k<=n;k++){const t=k/n,e=t*(1-t)*4,w=Math.sin(t*Math.PI*3+tw*8)*wob*e;pts.push([x0+dx*t+nx*w,y0+dy*t+ny*w+sag*e])}
+ ctx.save();ctx.globalAlpha=al;ctx.lineJoin='round';const path=()=>{ctx.beginPath();ctx.moveTo(pts[0][0],pts[0][1]);for(let k=1;k<=n;k++)ctx.lineTo(pts[k][0],pts[k][1])};
+ ctx.strokeStyle='#08090e';ctx.lineWidth=Math.max(3.5,K*.115);path();ctx.stroke();
+ ctx.strokeStyle=gold?'#ffc933':'#ff4f78';ctx.lineWidth=Math.max(2.2,K*.07);path();ctx.stroke();
+ ctx.strokeStyle=gold?'#fff3b8':'#ffc0d0';ctx.lineWidth=Math.max(1,K*.028);ctx.setLineDash([K*.09,K*.14]);ctx.lineDashOffset=-tw*K*1.4;path();ctx.stroke();ctx.setLineDash([]);ctx.restore()}
+function nvYBall(X,Y,r,rot,gold){const c=gold?['#ffc933','#a8731a']:['#ff5a7a','#a8203f'];ctx.fillStyle=c[0];ctx.strokeStyle='#08090e';ctx.lineWidth=Math.max(1.5,r*.12);ctx.beginPath();ctx.arc(X,Y,r,0,TAU);ctx.fill();ctx.stroke();ctx.strokeStyle=c[1];ctx.lineWidth=Math.max(1,r*.12);for(let k=0;k<4;k++){ctx.beginPath();ctx.ellipse(X,Y,r*(1-k*.1),r*(.3+k*.17),rot+k*.7,0,TAU);ctx.stroke()}ctx.fillStyle='rgba(255,255,255,.5)';ctx.beginPath();ctx.arc(X-r*.3,Y-r*.35,r*.2,0,TAU);ctx.fill()}
+function nvDrawLasso(Z){const o=Z.o,g=!!Z.st,h=nvHand(o),hx=px(h.x),hy=py(h.y,1.0);ctx.save();ctx.lineCap='round';
+ if(Z.ph==='fly'){const bx=px(Z.px),by=py(Z.py,1.0+Math.sin(Z.run*.5)*.15);
+  nvThread(hx,hy,bx,by,K*.25,K*.05,g,Z.t,1);
+  if(g){ctx.globalCompositeOperation='lighter';ctx.fillStyle='rgba(255,220,120,.35)';ctx.beginPath();ctx.arc(bx,by,K*.5,0,TAU);ctx.fill();ctx.globalCompositeOperation='source-over'}
+  nvYBall(bx,by,K*.27,Z.t*30,g);ctx.restore();return}
+ const snap=Z.ph==='snap',al=snap?Math.max(0,1-Z.t/.4):1,act=Z.ph==='act',p=act?clamp(Z.t/Z.dur,0,1):0;
+ const es=act?Z.as.map(a=>a.e):Z.es;
+ for(let i=0;i<es.length;i++){const e=es[i],ex=px(e.x),ey=py(e.y,.9);
+  let sag=K*.45*(1-Math.min(1,Z.t*1.5)*.6),wob=K*.1*Math.max(0,1-Z.t*.6);
+  if(act){sag=0;wob=K*.04}
+  if(snap){sag=K*1.1*(Z.t/.4);wob=K*.1}
+  if(act&&Z.mode==='push'){sag=K*.12*Math.sin(p*Math.PI);wob=K*.14*(1-p)}
+  if(act&&(Z.mode==='L'||Z.mode==='R')){const a=Z.as[i];if(a){sag=K*.5*(Z.mode==='L'?-1:1)*Math.sin(p*Math.PI)*.0;wob=K*.3*Math.sin(p*Math.PI)*(Z.mode==='L'?-1:1)}}
+  nvThread(hx,hy,ex,ey,sag,wob,g,Z.t,al);
+  /* nó no inimigo: laços ao redor e um pompom do novelo preso */
+  ctx.globalAlpha=al;ctx.strokeStyle=g?'#ffd34d':'#ff9ab8';ctx.lineWidth=Math.max(1.6,K*.05);const wb=Z.t*5+i;
+  for(let k=0;k<3;k++){ctx.beginPath();ctx.ellipse(ex,py(e.y,.3+k*.4),K*(.4+.03*Math.sin(wb+k)),K*.13,wb*.3+k,0,TAU);ctx.stroke()}
+  nvYBall(ex+K*.2,ey-K*.05,K*.13,Z.t*8,g)}
+ /* novelo na mão do gato: enrola (cresce) ou desenrola (encolhe) */
+ let rr=K*.22;if(act){if(Z.mode==='pull'||Z.mode==='join')rr=K*(.22+.2*p);else if(Z.mode==='push')rr=K*(.22-.12*p)}
+ ctx.globalAlpha=al;
+ ctx.strokeStyle=g?'#ffd34d':'#ff6a8a';ctx.lineWidth=Math.max(1.6,K*.05);for(let k=0;k<2;k++){ctx.beginPath();ctx.ellipse(hx,hy+K*.02,K*.2,K*.09,k*.9+Z.t*3,0,TAU);ctx.stroke()}
+ nvYBall(hx,hy-K*.12,Math.max(K*.1,rr),Z.t*(Z.mode==='push'?-18:18),g);
  ctx.restore()}
-function nvHUD2(p){if(p.type!=='novelo'||p.eco||p.minion)return;const G2=L.G2,on2=!(p.nvLzCd>0)&&!p.nvTe;
- ringBtn(G2.x,G2.y,G2.r,on2?'#ff7a9a':'#444a50',['#3a0c1c','#180408']);ctx.save();ctx.strokeStyle=on2?'#ffd0dc':'#777';ctx.fillStyle=on2?'#ff7a9a':'#555';ctx.lineWidth=G2.r*.08;ctx.beginPath();ctx.arc(G2.x-G2.r*.12,G2.y+G2.r*.1,G2.r*.3,0,TAU);ctx.fill();ctx.stroke();ctx.beginPath();ctx.moveTo(G2.x+G2.r*.1,G2.y-G2.r*.12);ctx.quadraticCurveTo(G2.x+G2.r*.4,G2.y-G2.r*.5,G2.x+G2.r*.62,G2.y-G2.r*.3);ctx.stroke();ctx.restore();
- if(!on2&&!p.nvTe)cdBtn(G2,false,p.nvLzCd);
- const Z=p.nvTe;if(Z&&Z.ph==='tie'){const pc=typeof DEV!=='undefined'&&DEV.pc,lay=nvChLay(),r0=lay[0][3];
-  ctx.save();ctx.fillStyle='rgba(8,10,16,.55)';ctx.fillRect(lay[0][1]-r0*1.5,lay[0][2]-r0*1.5,lay[3][1]-lay[0][1]+r0*3,r0*3.6);
-  txt('ESCOLHA O QUE FAZER COM O FIO',W*.5,lay[0][2]-r0*1.15,H*.026,'#ffd0dc');
-  for(const[k,x,y,r,lab,num]of lay){ringBtn(x,y,r,'#ff7a9a',['#3a0c1c','#180408']);
-   ctx.strokeStyle='#ffd0dc';ctx.fillStyle='#ffd0dc';ctx.lineWidth=r*.1;ctx.beginPath();
+function nvHUD2(p){if(p.type!=='novelo'||p.eco||p.minion)return;const s=nvStar(p),B=s?nvG4():L.G2,on=!(p.nvLzCd>0)&&!p.nvTe,gc=s?['#ffd34d','#ffe9a0','#3a2a08','#180f02']:['#ff7a9a','#ffd0dc','#3a0c1c','#180408'];
+ ringBtn(B.x,B.y,B.r,on?gc[0]:'#444a50',[gc[2],gc[3]]);ctx.save();ctx.strokeStyle=on?gc[1]:'#777';ctx.fillStyle=on?gc[0]:'#555';ctx.lineWidth=B.r*.08;ctx.beginPath();ctx.arc(B.x-B.r*.12,B.y+B.r*.1,B.r*.3,0,TAU);ctx.fill();ctx.stroke();ctx.beginPath();ctx.moveTo(B.x+B.r*.1,B.y-B.r*.12);ctx.quadraticCurveTo(B.x+B.r*.4,B.y-B.r*.5,B.x+B.r*.62,B.y-B.r*.3);ctx.stroke();ctx.restore();
+ if(!on&&!p.nvTe)cdBtn(B,false,p.nvLzCd);
+ const Z=p.nvTe;if(Z&&Z.ph==='tie'){const pc=typeof DEV!=='undefined'&&DEV.pc,lay=nvChLay(Z),r0=lay[0][3],xa=lay[0][1]-r0*1.5,wd=lay[lay.length-1][1]-lay[0][1]+r0*3;
+  ctx.save();ctx.fillStyle='rgba(8,10,16,.55)';ctx.fillRect(xa,lay[0][2]-r0*1.5,wd,r0*3.6);
+  txt(Z.st?'FIO DE OURO · ESCOLHA':'ESCOLHA O QUE FAZER COM O FIO',W*.42,lay[0][2]-r0*1.15,H*.025,Z.st?'#ffe07a':'#ffd0dc');
+  for(const[k,x,y,r,lab,num]of lay){ringBtn(x,y,r,Z.st?'#ffd34d':'#ff7a9a',Z.st?['#3a2a08','#180f02']:['#3a0c1c','#180408']);
+   ctx.strokeStyle=ctx.fillStyle=Z.st?'#ffe9a0':'#ffd0dc';ctx.lineWidth=r*.1;ctx.beginPath();
    if(k==='pull'){ctx.arc(x,y,r*.36,.4,TAU-.9);ctx.stroke();ctx.beginPath();ctx.moveTo(x+r*.1,y-r*.5);ctx.lineTo(x+r*.38,y-r*.3);ctx.lineTo(x+r*.06,y-r*.14);ctx.closePath();ctx.fill()}
    else if(k==='push'){ctx.moveTo(x-r*.4,y+r*.35);ctx.lineTo(x+r*.35,y-r*.35);ctx.stroke();ctx.beginPath();ctx.moveTo(x+r*.45,y-r*.45);ctx.lineTo(x+r*.1,y-r*.4);ctx.lineTo(x+r*.4,y-r*.1);ctx.closePath();ctx.fill()}
-   else{const s=k==='L'?-1:1;ctx.moveTo(x-s*r*.4,y);ctx.lineTo(x+s*r*.3,y);ctx.stroke();ctx.beginPath();ctx.moveTo(x+s*r*.5,y);ctx.lineTo(x+s*r*.15,y-r*.3);ctx.lineTo(x+s*r*.15,y+r*.3);ctx.closePath();ctx.fill()}
-   txt(lab,x,y+r*1.28,H*.021,'#fff');if(pc)txt(num,x,y-r*1.0,H*.024,'#ffd24a');}
-  const f=1-clamp(Z.t/3.4,0,1);ctx.fillStyle='rgba(255,255,255,.18)';ctx.fillRect(lay[0][1]-r0,lay[0][2]+r0*1.75,lay[3][1]-lay[0][1]+r0*2,H*.008);ctx.fillStyle='#ff6a8a';ctx.fillRect(lay[0][1]-r0,lay[0][2]+r0*1.75,(lay[3][1]-lay[0][1]+r0*2)*f,H*.008);ctx.restore()}}
+   else if(k==='join'){for(const sg of[-1,1]){ctx.beginPath();ctx.moveTo(x+sg*r*.55,y);ctx.lineTo(x+sg*r*.12,y);ctx.stroke();ctx.beginPath();ctx.moveTo(x+sg*r*.05,y);ctx.lineTo(x+sg*r*.3,y-r*.25);ctx.lineTo(x+sg*r*.3,y+r*.25);ctx.closePath();ctx.fill()}}
+   else{const sg=k==='L'?-1:1;ctx.moveTo(x-sg*r*.4,y);ctx.lineTo(x+sg*r*.3,y);ctx.stroke();ctx.beginPath();ctx.moveTo(x+sg*r*.5,y);ctx.lineTo(x+sg*r*.15,y-r*.3);ctx.lineTo(x+sg*r*.15,y+r*.3);ctx.closePath();ctx.fill()}
+   txt(lab,x,y+r*1.28,H*.02,'#fff');if(pc)txt(num,x,y-r*1.0,H*.024,'#ffd24a')}
+  const f=1-clamp(Z.t/(Z.st?4.2:3.6),0,1);ctx.fillStyle='rgba(255,255,255,.18)';ctx.fillRect(xa+r0*.5,lay[0][2]+r0*1.75,wd-r0,H*.008);ctx.fillStyle=Z.st?'#ffd34d':'#ff6a8a';ctx.fillRect(xa+r0*.5,lay[0][2]+r0*1.75,(wd-r0)*f,H*.008);ctx.restore()}}
 
 function drawTrico(c,o){
  const t=o.t,run=o.run||0,sit=o.mode==='lose',win=o.mode==='win',mv=run>.15,ph=t*10,O=.024,st=!!o.star,EM=o.emo||'';
@@ -10543,6 +10576,7 @@ function pcBadges(){
  const put=(k,B,dx,dy)=>{const w=pcKey(k,0,0,sz,0);pcKey(k,B.x+B.r*dx-w/2,B.y+B.r*dy,sz,1)};
  put('ESPAÇO',L.A,0,1.32);put('E',L.Sb,.1,1.05);put('Q',L.G,.1,1.05);
  if(p.eco||isNulo(p)||(p.type==='novelo'&&!nvStar(p)))put('F',L.G2,.1,1.05);
+ if(nvStar(p))put('R',nvG4(),.1,1.05);
  if(exStar(p)||triStar(p)||nvStar(p)||kzStar(p)||ryStar(p))put('G',L.G3,.1,1.05);
  ctx.restore()}
 const _doPC=drawOverlay;
@@ -10587,7 +10621,7 @@ addEventListener('keydown',e=>{
  document.head.appendChild(st);
  const b=document.createElement('button');b.id='pcBtn';b.onclick=()=>pcPanelToggle();document.body.appendChild(b);
  const p=document.createElement('div');p.id='pcPanel';p.onclick=e=>{if(e.target===p)pcPanelToggle(false)};
- p.innerHTML='<div class="box"><button class="x" id="pcX">✕</button><h2>🎮 CONTROLES</h2><div id="pcDet"></div><div class="md"><button data-m="auto">🔄 Automático</button><button data-m="pc">🖥️ Computador</button><button data-m="mobile">📱 Celular</button></div><table><tr><td><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> ou <kbd>↑</kbd><kbd>←</kbd><kbd>↓</kbd><kbd>→</kbd></td><td>Mover</td></tr><tr><td>🖱️ <b>Mouse</b></td><td>Mira segue o cursor</td></tr><tr><td><kbd>Clique esquerdo</kbd> ou <kbd>Espaço</kbd></td><td>Atirar na direção do mouse</td></tr><tr><td><kbd>Clique direito</kbd> ou <kbd>E</kbd></td><td>Super (quando carregado)</td></tr><tr><td><kbd>Q</kbd></td><td>Gadget</td></tr><tr><td><kbd>F</kbd></td><td>Gadget 2 (Eco / Nulo / ordens)</td></tr><tr><td><kbd>G</kbd></td><td>Gadget de estrela</td></tr><tr><td><kbd>1</kbd><kbd>2</kbd><kbd>3</kbd><kbd>4</kbd></td><td>Novelo preso no fio: enrolar · desenrolar · esq. · dir.</td></tr><tr><td><kbd>M</kbd></td><td>Ligar / desligar som</td></tr><tr><td><kbd>H</kbd> / <kbd>F1</kbd></td><td>Mostrar / esconder ajuda na partida</td></tr><tr><td><kbd>Enter</kbd></td><td>JOGAR (no menu)</td></tr></table><p><small>Também dá para clicar nos botões da tela. No celular: joystick esquerdo move, direito mira e atira, botões amarelo/verde são super e gadget.</small></p></div>';
+ p.innerHTML='<div class="box"><button class="x" id="pcX">✕</button><h2>🎮 CONTROLES</h2><div id="pcDet"></div><div class="md"><button data-m="auto">🔄 Automático</button><button data-m="pc">🖥️ Computador</button><button data-m="mobile">📱 Celular</button></div><table><tr><td><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> ou <kbd>↑</kbd><kbd>←</kbd><kbd>↓</kbd><kbd>→</kbd></td><td>Mover</td></tr><tr><td>🖱️ <b>Mouse</b></td><td>Mira segue o cursor</td></tr><tr><td><kbd>Clique esquerdo</kbd> ou <kbd>Espaço</kbd></td><td>Atirar na direção do mouse</td></tr><tr><td><kbd>Clique direito</kbd> ou <kbd>E</kbd></td><td>Super (quando carregado)</td></tr><tr><td><kbd>Q</kbd></td><td>Gadget</td></tr><tr><td><kbd>F</kbd></td><td>Gadget 2 (Eco / Nulo / ordens)</td></tr><tr><td><kbd>G</kbd></td><td>Gadget de estrela</td></tr><tr><td><kbd>1</kbd><kbd>2</kbd><kbd>3</kbd><kbd>4</kbd><kbd>5</kbd></td><td>Novelo preso no fio: enrolar · desenrolar · esq. · dir. · unir (estrela)</td></tr><tr><td><kbd>R</kbd></td><td>Novelo estrela: Laço de Ouro</td></tr><tr><td><kbd>M</kbd></td><td>Ligar / desligar som</td></tr><tr><td><kbd>H</kbd> / <kbd>F1</kbd></td><td>Mostrar / esconder ajuda na partida</td></tr><tr><td><kbd>Enter</kbd></td><td>JOGAR (no menu)</td></tr></table><p><small>Também dá para clicar nos botões da tela. No celular: joystick esquerdo move, direito mira e atira, botões amarelo/verde são super e gadget.</small></p></div>';
  document.body.appendChild(p);
  p.querySelectorAll('.md button').forEach(x=>x.onclick=()=>setDevMode(x.dataset.m));
  p.querySelector('#pcX').onclick=()=>pcPanelToggle(false);
@@ -10600,11 +10634,14 @@ setInterval(()=>{const b=$('pcBtn');if(!b)return;b.classList.toggle('show',state
 setPC(DEV.mode==='pc'?true:DEV.mode==='mobile'?false:devDetect());
 
 /* entrada: toque nos botões de escolha e no botão do laço; teclas 1-4 */
-cv.addEventListener('pointerdown',e=>{if(state!=='play'||!player||!player.alive||player.type!=='novelo'||nvStar(player)||player.eco)return;const x=e.clientX,y=e.clientY,Z=player.nvTe;
- if(Z&&Z.ph==='tie')for(const[k,X,Y,R]of nvChLay())if(hyp(x-X,y-Y)<R*1.15){inp.nvCh=k;e.stopImmediatePropagation();e.preventDefault();sfx('click');return}
- if(hyp(x-L.G2.x,y-L.G2.y)<L.G2.r*1.3){inp.gad2Req=true;e.stopImmediatePropagation();e.preventDefault()}},{capture:true,passive:false});
-addEventListener('keydown',e=>{if(state!=='play'||!player||!player.alive||player.type!=='novelo'||nvStar(player))return;const Z=player.nvTe;if(!Z||Z.ph!=='tie')return;const m={'1':'pull','2':'push','3':'L','4':'R'}[e.key];if(m)inp.nvCh=m});
-{const _pcl=playerCtrl;playerCtrl=function(){const c=_pcl();c.nvCh=inp.nvCh||null;inp.nvCh=null;return c}}
+cv.addEventListener('pointerdown',e=>{if(state!=='play'||!player||!player.alive||player.type!=='novelo'||player.eco)return;const x=e.clientX,y=e.clientY,Z=player.nvTe;
+ if(Z&&Z.ph==='tie')for(const[k,X,Y,R]of nvChLay(Z))if(hyp(x-X,y-Y)<R*1.15){inp.nvCh=k;e.stopImmediatePropagation();e.preventDefault();sfx('click');return}
+ const nsr=nvStar(player);if(!nsr&&hyp(x-L.G2.x,y-L.G2.y)<L.G2.r*1.3){inp.gad2Req=true;e.stopImmediatePropagation();e.preventDefault()}
+ else if(nsr){const G4=nvG4();if(hyp(x-G4.x,y-G4.y)<G4.r*1.3){inp.nvLzReq=true;e.stopImmediatePropagation();e.preventDefault()}}},{capture:true,passive:false});
+addEventListener('keydown',e=>{if(state!=='play'||!player||!player.alive||player.type!=='novelo')return;
+ if(e.key.toLowerCase()==='r'&&nvStar(player)&&!player.nvTe){inp.nvLzReq=true;return}
+ const Z=player.nvTe;if(!Z||Z.ph!=='tie')return;const m={'1':'pull','2':'push','3':'L','4':'R','5':'join'}[e.key];if(m)inp.nvCh=m});
+{const _pcl=playerCtrl;playerCtrl=function(){const c=_pcl();c.nvCh=inp.nvCh||null;inp.nvCh=null;c.nvLz=!!inp.nvLzReq;inp.nvLzReq=false;return c}}
 
 /* ============ 9) UI, PREVIEW E LOOP ============ */
 const pvc=$('pvc'),rvc=$('rvc'),fb={};
