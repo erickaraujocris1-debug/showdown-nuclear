@@ -18426,7 +18426,7 @@ function nHostEnd(){if(!NET.on)return;NET.seq++;nSend('end',{mn:NET.mn,s:nSnap()
 function nApply(S){
  if(S.mn!==NET.mapMn||S.n<=NET.applied)return;NET.applied=S.n;NET.lastSnap=performance.now();
  const L=S.b.map(nBrD),M=new Map();for(const b of L){b.isPlayer=b.id===NET.myId;M.set(b.id,b)}
- for(const b of L){nFix(b,M);const o=NET.sm.get(b.id);b.tx=b.x;b.ty=b.y;b.tt=0;if(o&&hyp(o.x-b.x,o.y-b.y)<3){b.x=o.x;b.y=o.y}}
+ for(const b of L){nFix(b,M);const o=NET.sm.get(b.id);b.tx=b.x;b.ty=b.y;b.tt=0;if(o&&hyp(o.x-b.x,o.y-b.y)<3){b.x=o.x;b.y=o.y;if(o.fx!==undefined&&b.id===NET.myId){b.fx=o.fx;b.fy=o.fy}}}
  NET.sm=M;brawlers=L;player=M.get(NET.myId)||player;
  const w=nFix(S.w||{},M);NW.set(w);
  if(Math.abs(T-S.T)>.25)T=S.T;endT=S.e;wflash=Math.max(wflash,S.wf||0);Object.assign(smoke,S.sm);
@@ -18441,7 +18441,7 @@ function nApply(S){
  if(state==='netwait'){state='play';closeOv();$('menu').classList.remove('on');$('result').classList.remove('on');$('dset').classList.remove('on')}}
 function nGuestStep(dt){
  T+=dt;
- for(const b of brawlers){if(b.anim)b.anim.t+=dt;if(b.tx!==undefined){b.tt+=dt;const e=Math.min(b.tt,.12),tx=b.tx+(b.vx||0)*e,ty=b.ty+(b.vy||0)*e,k=Math.min(1,dt*16);b.x+=(tx-b.x)*k;b.y+=(ty-b.y)*k}}
+ for(const b of brawlers){if(b.anim)b.anim.t+=dt;if(b===player&&b.alive)continue;if(b.tx!==undefined){b.tt+=dt;const e=Math.min(b.tt,.12),tx=b.tx+(b.vx||0)*e,ty=b.ty+(b.vy||0)*e,k=Math.min(1,dt*16);b.x+=(tx-b.x)*k;b.y+=(ty-b.y)*k}}
  for(const p of projs){if(typeof p.vx==='number'&&typeof p.vy==='number'){p._e=(p._e||0)+dt;if(p._e<.15){p.x+=p.vx*dt;p.y+=p.vy*dt}}}
  for(let i=parts.length-1;i>=0;i--){const p=parts[i];p.t+=dt;p.x+=p.vx*dt;p.y+=p.vy*dt;p.z+=p.vz*dt;p.vz-=p.grav*dt;if(p.z<0){p.z=0;p.vz*=-.4;p.vx*=.6;p.vy*=.6}if(p.t>p.life)parts.splice(i,1)}
  for(let i=rings.length-1;i>=0;i--){rings[i].t+=dt;if(rings[i].t>rings[i].life)rings.splice(i,1)}
@@ -18452,11 +18452,23 @@ function nGuestStep(dt){
  const c=playerCtrl(),now=performance.now();
  if(DU.cb>0&&duel){c.fire=c.sup=null;c.gad=c.gad2=c.gad3=false}
  for(const k of['fire','sup'])if(c[k])NET.evq.push([++NET.evs,k,c[k]]);for(const k of['gad','gad2','gad3'])if(c[k])NET.evq.push([NET.evs+1,k]),NET.evs++;
+ nPredict(c,dt);
  const mv=Math.round(c.mx*100)+','+Math.round(c.my*100)+','+(c.face?Math.round(c.face.dx*50)+','+Math.round(c.face.dy*50):'');
  const iv=NET.p2p?1/20:1/10,fresh=NET.evq.length&&NET.evq[NET.evq.length-1][0]>NET.evSent;
  if(now-NET.lastInSent>iv*1000&&(mv!==NET.mvLast||fresh||now-NET.lastInSent>400)||fresh&&now-NET.lastInSent>40){
   NET.lastInSent=now;NET.mvLast=mv;NET.evSent=NET.evs;nSend('in',{g:(NET.party?PT.myGid:NET.myId),mx:c.mx,my:c.my,f:c.face,ev:NET.evq.slice(-6)},false)}
  if(NET.lastSnap&&now-NET.lastSnap>9000){toast('📡 Conexão com o host perdida');nClose(false);toMenu()}}
+
+/* previsão local do próprio lutador do convidado: o controle responde na hora, mesmo com ping alto */
+function nPredict(c,dt){const b=player;if(!b||!b.alive||b.tx===undefined)return;b.tt=(b.tt||0)+dt;
+ const lat=Math.min(.35,(NET.rtt||120)/2000+(NET.p2p?.05:.1)),sx=b.tx+(b.vx||0)*lat,sy=b.ty+(b.vy||0)*lat;
+ let mx=c.mx||0,my=c.my||0;const m=hyp(mx,my),B=b.B||BR[b.type]||BR.kairo;
+ const can=!(b.stun>0)&&!b.dash&&!(b.charging>0)&&!b.grabbed&&!b.dig&&!(b.bat>0)&&!b.car&&!b.jet&&!b.burst;
+ if(can&&m>.05){if(m>1){mx/=m;my/=m}const sp=B.speed*(b.show>0?1.45:1)*(b.speedMul||1)*(b.unst>0?1.25:1)*(b.cSpd||1)*(b.slowT>0?.5:1)*(b.spdFx===undefined?1:b.spdFx);
+  try{moveEnt(b,mx*sp*dt,my*sp*dt,B.radius)}catch(e){}if(!c.face){b.fx=mx;b.fy=my}}
+ if(c.face){b.fx=c.face.dx;b.fy=c.face.dy}
+ const ex=sx-b.x,ey=sy-b.y,e=hyp(ex,ey);
+ if(!can||e>2.2){const k=Math.min(1,dt*16);b.x+=ex*k;b.y+=ey*k}else{const k=Math.min(1,dt*(m>.05?2.2:7));b.x+=ex*k;b.y+=ey*k}}
 
 /* --- mensagens --- */
 function nHandle(ev,o){
@@ -22113,6 +22125,7 @@ function frame(now){
  if(state==='play'){
   if(slow>0){slow-=rdt;tscale=lerp(tscale,.3,.3)}else tscale=lerp(tscale,1,.15);
   let dt=Math.min(rdt,.066)*tscale*(ADM.spd||1);if(hitstop>0){hitstop-=rdt;dt=0}
+  if(NET.on&&NET.role==='host'){const hl=NET.hostLast||0,gap=now-hl;dt=(hl&&gap<600?Math.min(.3,gap/1000):rdt)*(ADM.spd||1);NET.hostLast=now;hitstop=0}
   if(NET.role==='guest'&&NET.on)nGuestStep(Math.min(rdt,.066));else if(dt>0){NUPD=1;try{const ns=Math.ceil(dt/.034),h=dt/ns;for(let i=0;i<ns;i++)update(h)}finally{NUPD=0}}
   if(NET.role==='host'&&NET.on)try{nHostTick(rdt)}catch(e){console.warn(e)}
   if(NET.role!=='guest'&&endT>=0){endT-=rdt;if(endT<0&&!(duel&&duelNext())){if(NET.role==='host')try{nHostEnd()}catch(e){}showResult()}}
