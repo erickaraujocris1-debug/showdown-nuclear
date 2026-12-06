@@ -18417,10 +18417,16 @@ function nCtrl(b){const c=NET.ctrl,o={mx:c.mx||0,my:c.my||0,fire:null,sup:null,g
  return o}
 function nHostTick(rdt){
  if(!NET.on)return;
- if(performance.now()-Math.max(NET.lastIn,NET.heard||0)>9000&&!NET.lost){NET.lost=true;const g=brawlers.find(b=>b.remote);if(g){g.remote=false}toast('📡 '+(NET.peer&&NET.peer.name||'Seu amigo')+' caiu — um bot assumiu o lugar');nClose(true)}
+ if(performance.now()-Math.max(NET.lastIn,NET.heard||0)>7000&&!NET.lost){NET.lost=true;nGone();toast('📡 '+(NET.peer&&NET.peer.name||'Seu amigo')+' caiu'+(duel?' — você venceu o duelo':' — um bot assumiu o lugar'));nClose(true)}
  NET.snapAcc+=rdt;const iv=NET.p2p?1/20:1/10;
  if(NET.snapAcc>=iv&&state==='play'){NET.snapAcc=0;nSend('st',nSnap(),false)}}
 function nHostEnd(){if(!NET.on)return;NET.seq++;nSend('end',{mn:NET.mn,s:nSnap(),w:DU.wins},true);NET.phase='post';setTimeout(nPost,60)}
+
+/* o outro saiu no meio da partida: no 1v1 quem ficou vence, nos outros modos um bot assume */
+function nGone(){const g=brawlers.find(b=>b.remote);if(!g)return;g.remote=false;
+ try{if(duel){DU.wins[0]=Math.max(DU.wins[0],1);if(player&&player.alive&&g.alive){g.invuln=0;g.shield=0;hurt(g,1e9,player,0,0,0);if(g.alive){g.alive=false;g.hp=0}}
+   else if(endT<0){endT=.6}}
+  else{if(!g.ai)botInit(g)}}catch(e){}}
 
 /* --- CONVIDADO: recebe e desenha --- */
 function nApply(S){
@@ -18457,7 +18463,7 @@ function nGuestStep(dt){
  const iv=NET.p2p?1/20:1/10,fresh=NET.evq.length&&NET.evq[NET.evq.length-1][0]>NET.evSent;
  if(now-NET.lastInSent>iv*1000&&(mv!==NET.mvLast||fresh||now-NET.lastInSent>400)||fresh&&now-NET.lastInSent>40){
   NET.lastInSent=now;NET.mvLast=mv;NET.evSent=NET.evs;nSend('in',{g:(NET.party?PT.myGid:NET.myId),mx:c.mx,my:c.my,f:c.face,ev:NET.evq.slice(-6)},false)}
- if(NET.lastSnap&&now-NET.lastSnap>9000){toast('📡 Conexão com o host perdida');nClose(false);toMenu()}}
+ if(NET.lastSnap&&now-NET.lastSnap>7000){toast('📡 Conexão com o host perdida');nClose(false);toMenu()}}
 
 /* previsão local do próprio lutador do convidado: o controle responde na hora, mesmo com ping alto */
 function nPredict(c,dt){const b=player;if(!b||!b.alive||b.tx===undefined)return;b.tt=(b.tt||0)+dt;
@@ -18496,7 +18502,7 @@ function nHandle(ev,o){
  if(ev==='map'&&NET.role==='guest'){nMapApply(o);return}
  if(ev==='st'&&NET.role==='guest'){nApply(o);return}
  if(ev==='end'&&NET.role==='guest'){NET.applied=-1;NET.mapMn=o.mn;try{nApply(o.s)}catch(e){}if(o.w)DU.wins=[o.w[1],o.w[0]];endT=-1;NET.wasGuest=true;state='play';showResult();NET.phase='post';nPost();return}
- if(ev==='bye'){if(NET.phase!=='game'&&NET.on){const n=NET.peer&&NET.peer.name||'Seu amigo';toast('🚪 '+n+' saiu da sala');nlClose();nClose(false);nPostRender();return}if(NET.role==='guest'&&state==='play'){toast('📡 O host saiu da partida');nClose(false);toMenu()}else if(NET.role==='host'&&state==='play'&&NET.on){const g=brawlers.find(b=>b.remote);if(g)g.remote=false;if(NET.on)toast('📡 '+(NET.peer&&NET.peer.name||'Seu amigo')+' saiu — um bot assumiu');nClose(true)}}
+ if(ev==='bye'){if(NET.phase!=='game'&&NET.on){const n=NET.peer&&NET.peer.name||'Seu amigo';toast('🚪 '+n+' saiu da sala');nlClose();nClose(false);nPostRender();return}if(NET.role==='guest'&&state==='play'){toast('📡 O host saiu da partida');nClose(false);toMenu()}else if(NET.role==='host'&&state==='play'&&NET.on){nGone();if(NET.on)toast('📡 '+(NET.peer&&NET.peer.name||'Seu amigo')+' saiu'+(duel?' — você venceu o duelo':' — um bot assumiu'));nClose(true)}}
  if(ev==='no'&&NET.role==='host'&&!NET.on){nLobby('😕 '+(NET.inv&&NET.inv.tn||'Seu amigo')+' recusou o convite.',true);nClose(false)}}
 function nGuestStart(mode){
  training=false;betting=false;duel=mode==='duel';auInit();AU.mode='game';
@@ -18604,14 +18610,16 @@ function nPostRender(){const d=$('nlRes');if(!d)return;if(!NET.on||NET.phase!=='
  const w=NET.peer&&NET.peer.in;d.innerHTML='<button class="btn gold'+(w?' pulse':'')+'" id="nlRm">🔁 REVANCHE'+(w?' · '+escH(NET.peer.name)+' já está na sala':'')+'</button><button class="btn dark" id="nlOut">🚪 SAIR DA SALA</button>';
  $('nlRm').onclick=()=>{sfx('click');nSend('rm',{},true);nlOpen()};$('nlOut').onclick=()=>{sfx('click');nClose(false);nPostRender();toMenu()}}
 /* HUD online: ping e frases rápidas */
-(function(){const h=document.createElement('div');h.id='nhud';h.innerHTML='<span id="nhPing"></span><button id="nhEmo">💬</button><div id="nhList">'+NEMO.map((x,i)=>'<button data-i="'+i+'">'+x+'</button>').join('')+'</div>';document.body.appendChild(h);
+(function(){const h=document.createElement('div');h.id='nhud';h.innerHTML='<span id="nhPing"></span><button id="nhEmo">💬</button><button id="nhOut">🚪</button><div id="nhList">'+NEMO.map((x,i)=>'<button data-i="'+i+'">'+x+'</button>').join('')+'</div>';document.body.appendChild(h);
  $('nhEmo').onclick=e=>{e.stopPropagation();h.classList.toggle('open')};
+ {let ask=0;$('nhOut').onclick=e=>{e.stopPropagation();const n=performance.now();if(n-ask>3000){ask=n;toast('🚪 Toque de novo pra sair da partida'+(duel?' (você perde o duelo)':''));return}ask=0;nClose(false);toMenu()}}
  h.querySelectorAll('#nhList button').forEach(b=>b.onclick=e=>{e.stopPropagation();h.classList.remove('open');const i=+b.dataset.i;if(!NET.on||state!=='play'||(NET.emT>performance.now()))return;NET.emT=performance.now()+1500;sfx('click');
   if(NET.role==='host'){if(player&&player.alive)say(player,NEMO[i])}else nSend('emo',{i},true)});
  ['pointerdown','touchstart'].forEach(k=>h.addEventListener(k,e=>e.stopPropagation()));})();
 setInterval(()=>{const h=$('nhud');const on=NET.on&&NET.phase==='game'&&state==='play';h.style.display=on?'flex':'none';if(on){const r=NET.rtt?Math.round(NET.rtt):0;$('nhPing').textContent='📶 '+(r?r+'ms':'…')+' · '+(NET.p2p?'direta':'servidor')+' · '+(NET.peer?NET.peer.name:'')}
  if(NET.on)nSend('pg',{t:performance.now()},true);
  if(NET.on&&NET.phase!=='game'&&NET.heard&&performance.now()-NET.heard>15000){const n=NET.peer&&NET.peer.name||'Seu amigo';toast('📡 Conexão com '+n+' perdida');nClose(false);nPostRender()}
+ if(NET.role==='guest'&&state==='netwait'&&NET.lastSnap&&performance.now()-NET.lastSnap>12000){toast('📡 Não deu pra entrar na partida');nClose(false)}
  if($('nlov').classList.contains('on'))nlPing()},2000);
 
 /* regulador de qualidade online: se o aparelho engasga, baixa os gráficos só durante a partida (não salva) */
