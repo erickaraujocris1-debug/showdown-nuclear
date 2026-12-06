@@ -14324,7 +14324,7 @@ function showResult(){if(betting){betResult();return}
  $('rStats').innerHTML=duel?'Placar: <span>'+DU.wins[0]+' × '+DU.wins[1]+'</span><br>Oponente: <span>'+(op?op.name+' ('+(op.eco?BR.eco:BR[op.type]).name+')':'')+'</span><br>Dano causado: <span>'+Math.round(p.dmgDealt)+'</span><br>Cubos coletados: <span>'+p.cubesGot+'</span>':'Posição final: <span>'+place+'º</span>';
  $('rStats').innerHTML='<div class="rq">“'+escH(vicResQuote(p,place,duel&&op))+'”</div>'+$('rStats').innerHTML+resTiles(p)+resBtns();resWire();
  const aw=NET.party&&PT.cur&&PT.kind!=='team'?null:awardMatch(p,NET.party&&PT.cur&&NET.duo?Math.min(9,(place-1)*(PT.tsz||2)+1):NET.duo?Math.min(9,place*2-1):place);if(NET.duo&&!NET.on&&!NET.party)NET.duo=false;let rh='';
- if(aw){rh+='<div class="rline '+(aw.d>=0?'up':'dn')+'">🏆 '+(aw.d>0?'+':'')+aw.d+' <small style="font-size:2vh;color:#aab3c4">('+BR[p.type].name+': '+aw.tb+')</small></div>';
+ if(aw&&duel&&!aw.d){rh+='<div class="rline">🏆 1v1 não vale troféus</div>'}else if(aw){rh+='<div class="rline '+(aw.d>=0?'up':'dn')+'">🏆 '+(aw.d>0?'+':'')+aw.d+' <small style="font-size:2vh;color:#aab3c4">('+BR[p.type].name+': '+aw.tb+')</small></div>';
   rh+='<div class="rline co" style="animation-delay:.15s">🪙 +'+aw.coins+(aw.feat?' <small style="font-size:2vh;color:#7dffb0">⭐ lutador do dia</small>':'')+'</div>';
   for(const q of aw.done)rh+='<div class="rchip" style="animation-delay:.3s">📜 Missão completa: '+qText(q)+'</div>';
   rh+='<div class="rchip" style="animation-delay:.4s">💛 Lealdade '+aw.lv+(aw.lvUp?' · SUBIU!':'')+' <small style="color:#8a93a6">(vitória ×'+loyGain(aw.lv).toFixed(1)+' · derrota −'+aw.lv+' extra)</small></div>';
@@ -14931,7 +14931,7 @@ function awardMatch(p,place){
  if(training)return null;
  const t=p.type,tb=PF.trB[t]||0,dm=DIFFM[diffKey]||1;
  const lv=loyLv(tb),gm=loyGain(lv);
- let d=duel?(place===1?8:-3):(TRS[place]||0);if(d>0)d=Math.max(1,Math.round(d*dm*gm));else if(duel||place>=6)d-=lv;if(d<0&&tb<15)d=0;
+ let d=duel?0:(TRS[place]||0);if(d>0)d=Math.max(1,Math.round(d*dm*gm));else if(!duel&&place>=6)d-=lv;if(d<0&&tb<15)d=0;
  PF.trB[t]=Math.max(0,tb+d);if(!admCheat())PF.trR[t]=Math.max(0,(PF.trR[t]||0)+d);const nt=PF.trB[t],lv2=loyLv(nt);
  if(lv2>lv)grant({loy:{t,l:lv2}},'Lealdade');
  if(tb<50&&nt>=50)grant({pic:'c:'+t},'50 troféus com '+BR[t].name);
@@ -15051,7 +15051,7 @@ function refreshMeta(){try{mnSync()}catch(e){}
  document.querySelectorAll('.mode').forEach(m=>m.classList.toggle('sel',m.dataset.m===PF.mode));
  {questsEnsure();const L=PF.q.list,dn=L.filter(q=>q.prog>=q.n).length,nx=L.find(q=>q.prog<q.n);$('mQb').style.width=Math.round(L.reduce((a,q)=>a+q.prog/q.n,0)/3*100)+'%';$('mQt').textContent=nx?qText(nx)+' ('+(nx.n>=1000?Math.round(nx.prog/1000)+'/'+nx.n/1000+' mil':nx.prog+'/'+nx.n)+')':dn+'/3 completas!';
   const f=featured();$('mFt').textContent=BR[f].name+' · +50% moedas hoje'}
- const dm=DIFFM[diffKey]||1;$('playSub').textContent=PF.mode==='bet'?'💵 caixa: '+money(betCash()):PF.mode==='train'?'sem troféus':PF.mode==='duel'?'vitória: +'+Math.round(8*dm)+' 🏆':'1º lugar: +'+Math.round(10*dm)+' 🏆';
+ const dm=DIFFM[diffKey]||1;$('playSub').textContent=PF.mode==='bet'?'💵 caixa: '+money(betCash()):PF.mode==='train'?'sem troféus':PF.mode==='duel'?'1v1 · sem troféus':'1º lugar: +'+Math.round(10*dm)+' 🏆';
  document.querySelectorAll('#roster .rc').forEach(b=>{b.classList.toggle('sel',b.dataset.t===sel);b.querySelector('b').textContent='🏆 '+(PF.trB[b.dataset.t]||0)+trTag(b.dataset.t)});
  const own=SKINS[sel].filter(s=>ownSkin(sel,s.id)).length;$('bSkins').innerHTML='👕 SKINS <small>'+own+'/'+SKINS[sel].length+'</small>';
 }
@@ -18841,7 +18841,7 @@ const TGM={solo:'☢ SHOWDOWN (como time)',duel:'⚔ DUELO (um contra o outro)',
 })();
 function tOpen(){if(NET.party&&PT.kind!=='team'){toast('Saia da sala da galera primeiro.');return}if(NET.role&&!NET.party){toast('Você já está numa sala online.');return}openOv('tmov');tPop()}
 function tPop(){const B=$('tmPop');if(!B)return;
- if(!tIn()){B.innerHTML='<p class="tmTxt">Chame amigos pro <b>seu menu</b>: você vira o dono, escolhe o modo e vocês jogam juntos (Showdown como time, Duelo, Treino e até Aposta), ganhando troféus.</p>'+
+ if(!tIn()){B.innerHTML='<p class="tmTxt">Chame amigos pro <b>seu menu</b>: você vira o dono, escolhe o modo e vocês jogam juntos (Showdown como time, Duelo, Treino e até Aposta). Só o Showdown vale troféus.</p>'+
   '<div class="tmOps"><div class="tmOp"><h4>👑 CRIAR EQUIPE</h4><p>Você vira o dono e ganha um código pra passar.</p><button class="btn gold" id="tmNew">CRIAR MINHA EQUIPE</button></div>'+
   '<div class="tmOp"><h4>🔑 ENTRAR COM CÓDIGO</h4><p>Peça o código pro dono da equipe.</p><div class="clb"><input class="clin tmCode" id="tmCode" maxlength="8" placeholder="EX: AB12CD34" autocomplete="off"><button class="btn small blue" id="tmJoin">ENTRAR</button></div></div></div>';
   $('tmNew').onclick=()=>{sfx('click');tCreate()};const ci=$('tmCode');ci.onkeydown=e=>{e.stopPropagation();if(e.key==='Enter')$('tmJoin').click()};ci.onkeyup=e=>e.stopPropagation();ci.oninput=()=>{ci.value=ci.value.toUpperCase().replace(/[^A-Z0-9]/g,'')};
