@@ -996,6 +996,10 @@ button.coins{font:inherit;cursor:pointer;position:relative;touch-action:manipula
    ===================================================================== */
 (()=>{
 'use strict';
+/* blindagem do canvas: valores inválidos (NaN/infinito/raio negativo) não derrubam mais o desenho do mundo */
+{const P=CanvasRenderingContext2D.prototype,fx=(o,k,rad,nf)=>{const f=o[k];if(!f)return;o[k]=function(){for(let i=0;i<arguments.length;i++){const v=arguments[i];if(typeof v==='number'){if(!isFinite(v)){if(nf)arguments[i]=0}else if(rad.includes(i)&&v<0)arguments[i]=0}}return f.apply(this,arguments)}};
+ fx(P,'createLinearGradient',[],1);fx(P,'createRadialGradient',[2,5],1);fx(P,'arc',[2],0);fx(P,'ellipse',[2,3],0)}
+
 /* ============ 1) UTILIDADES ============ */
 const $=id=>document.getElementById(id);
 const TAU=Math.PI*2,hyp=Math.hypot;
@@ -10527,7 +10531,7 @@ if(DA)duelFloor();
  for(const p of projs)dr.push({y:p.y+.2,t:6,p});
  dr.sort((a,b)=>a.y-b.y);
  for(const it of dr){
-  switch(it.t){case 1:zlBlock(it.cx,it.cy,it.v);break;case 2:zlBush(it.cx,it.cy);break;case 3:drawBoxEnt(it.b);break;case 4:skRun(it.b,drawBr,it.b);if(it.b.chg)drawChg(it.b);if(it.b.bm)drawBeamChg(it.b);break;case 5:drawCubeEnt(it.c);break;case 6:skRun(it.p.owner,drawProj,it.p);break;case 7:drawStarEnt(it.s);break;case 8:drawRadEnt(it.r);break;case 9:drawNZ(it.z);break;case 10:drawSpk(it.s);break;case 11:skRun(it.b,drawCar,it.b);break;default:if(it.t>=12)skRun(it.o&&it.o.owner,bhDraw,it)}
+  try{switch(it.t){case 1:zlBlock(it.cx,it.cy,it.v);break;case 2:zlBush(it.cx,it.cy);break;case 3:drawBoxEnt(it.b);break;case 4:skRun(it.b,drawBr,it.b);if(it.b.chg)drawChg(it.b);if(it.b.bm)drawBeamChg(it.b);break;case 5:drawCubeEnt(it.c);break;case 6:skRun(it.p.owner,drawProj,it.p);break;case 7:drawStarEnt(it.s);break;case 8:drawRadEnt(it.r);break;case 9:drawNZ(it.z);break;case 10:drawSpk(it.s);break;case 11:skRun(it.b,drawCar,it.b);break;default:if(it.t>=12)skRun(it.o&&it.o.owner,bhDraw,it)}}catch(e){try{safeCtx();ctx.setTransform(DPR,0,0,DPR,0,0);safeErr('item',e)}catch(_){}}
  }
  if(starItem&&!starItem.landed&&!starItem.silent)drawStarComet(starItem);
  for(const r of rads)if(r.st===0)drawRadFly(r);
