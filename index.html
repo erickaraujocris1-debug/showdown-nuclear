@@ -22332,9 +22332,57 @@ function mnBgDraw(g,w,h,t,k,dt,lo){const c=MN.col.map(Math.round).join(','),G=MN
  // vinheta
  g.globalCompositeOperation='source-over';gr=g.createRadialGradient(w/2,h*.55,h*.3,w/2,h*.55,Math.max(w,h)*.75);gr.addColorStop(0,'rgba(0,0,0,0)');gr.addColorStop(1,'rgba(0,0,0,.6)');g.fillStyle=gr;g.fillRect(0,0,w,h)}
 /* configurações: estilo do menu */
-function mnGfxH(){const n=mnNew();return'<div class="gs"><h4>🎨 ESTILO DO MENU</h4><button class="btn small gb'+(n?' on':'')+'" data-mn="novo">✨ NOVO</button><button class="btn small gb'+(n?'':' on')+'" data-mn="classico">🕹 CLÁSSICO</button><small>Novo: personagem em destaque num palco animado, modo e JOGAR grandões. Clássico: o menu antigo, com tudo à mostra.</small></div>'}
-function mnGfxBind(){$('gfxIn').querySelectorAll('[data-mn]').forEach(b=>b.onclick=()=>{sfx('click');PF.menuSt=b.dataset.mn;savePF();mnApply();gfxBuild();toast(mnNew()?'✨ Menu novo ativado':'🕹 Menu clássico ativado')})}
-mnApply();
+function mnGfxH(){const n=mnNew();return'<div class="gs"><h4>🎨 ESTILO DO MENU</h4><button class="btn small gb'+(n&&PF.menuSt!=='pc'?' on':'')+'" data-mn="novo">✨ NOVO</button><button class="btn small gb'+(n&&PF.menuSt==='pc'?' on':'')+'" data-mn="pc">🖥 PC FOCUS</button><button class="btn small gb'+(n?'':' on')+'" data-mn="classico">🕹 CLÁSSICO</button><small>Novo: personagem em destaque num palco animado, modo e JOGAR grandões. PC Focus: o menu novo feito pra computador — roda do mouse e arrastar deslizam as listas, setas no roster, atalhos de teclado (A/D, Enter, M, K, T, P, L, Esc), efeitos ao passar o mouse e fundo que acompanha o cursor. Clássico: o menu antigo, com tudo à mostra.</small></div>'}
+function mnGfxBind(){$('gfxIn').querySelectorAll('[data-mn]').forEach(b=>b.onclick=()=>{sfx('click');PF.menuSt=b.dataset.mn;savePF();mnApply();pcApply();gfxBuild();toast(PF.menuSt==='pc'?'🖥 Menu PC Focus ativado':mnNew()?'✨ Menu novo ativado':'🕹 Menu clássico ativado')})}
+/* ================= MENU "PC FOCUS" · feito pra mouse e teclado ================= */
+const pcOn=()=>PF.menuSt==='pc';
+function pcApply(){const on=pcOn();document.body.classList.toggle('pcf',on);$('menu').classList.toggle('pcf',on);if(on)pcBuild();pcTitles()}
+let PCB=false;
+function pcTitles(){try{$('roster').querySelectorAll('.rc').forEach(c=>{const t=c.dataset.t;if(BR[t])c.title=BR[t].name.charAt(0)+BR[t].name.slice(1).toLowerCase()})}catch(e){}}
+function pcBuild(){if(PCB)return;PCB=true;const M=$('menu');
+ const kb=document.createElement('div');kb.id='pcKeys';
+ kb.innerHTML='<button class="pcKb" tabindex="-1">⌨</button><div class="pcKl"><small>ATALHOS DO TECLADO</small>'+[['A D','personagem'],['Enter','jogar'],['M','modos'],['K','skins'],['T','troféus'],['P','perfil'],['L','loja'],['Esc','fechar']].map(x=>'<span>'+x[0].split(' ').map(q=>'<b>'+q+'</b>').join('')+' '+x[1]+'</span>').join('')+'<small>roda do mouse ou arrastar: desliza as listas</small></div>';
+ (M.querySelector('.mnH')||M).appendChild(kb);
+ const ro=$('roster'),box=ro.parentNode;for(const d of[-1,1]){const b=document.createElement('button');b.className='pcRs '+(d<0?'l':'r');b.textContent=d<0?'❮':'❯';b.onclick=e=>{e.stopPropagation();sfx('click');ro.scrollBy({left:d*ro.clientWidth*.7,behavior:'smooth'})};box.appendChild(b)}
+ M.addEventListener('mousemove',e=>{if(!pcOn())return;const r=M.getBoundingClientRect();M.style.setProperty('--px',((e.clientX-r.left)/r.width-.5).toFixed(3));M.style.setProperty('--py',((e.clientY-r.top)/r.height-.5).toFixed(3))});
+ const mm=$('mnMode');mm.addEventListener('mousemove',e=>{if(!pcOn())return;const r=mm.getBoundingClientRect();mm.style.setProperty('--tx',((e.clientX-r.left)/r.width-.5).toFixed(3));mm.style.setProperty('--ty',((e.clientY-r.top)/r.height-.5).toFixed(3))});
+ mm.addEventListener('mouseleave',()=>{mm.style.setProperty('--tx',0);mm.style.setProperty('--ty',0)})}
+{const _b=buildRoster;buildRoster=function(){const r=_b.apply(this,arguments);pcTitles();return r}}
+function pcHScroller(el){for(;el&&el.nodeType===1&&el!==document.body;el=el.parentElement){const s=getComputedStyle(el);if(/(auto|scroll)/.test(s.overflowY)&&el.scrollHeight>el.clientHeight+1)return null;if(/(auto|scroll)/.test(s.overflowX)&&el.scrollWidth>el.clientWidth+1)return el}return null}
+/* roda do mouse rola listas horizontais (roster, caminho de troféus, abas, lojas) */
+addEventListener('wheel',e=>{if(!pcOn()||state==='play'||e.ctrlKey)return;const el=pcHScroller(e.target);if(!el)return;const d=Math.abs(e.deltaY)>Math.abs(e.deltaX)?e.deltaY:e.deltaX;el.scrollLeft+=d*(e.deltaMode===1?40:1)*1.3;e.preventDefault()},{passive:false});
+/* arrastar com o mouse pra deslizar listas */
+{let D=null;
+ addEventListener('mousedown',e=>{if(!pcOn()||state==='play'||e.button!==0)return;if(/INPUT|TEXTAREA|SELECT/.test(e.target.tagName))return;const el=pcHScroller(e.target);if(el)D={el,x:e.clientX,sl:el.scrollLeft,mv:0}});
+ addEventListener('mousemove',e=>{if(!D)return;const dx=e.clientX-D.x;if(!D.mv&&Math.abs(dx)>6){D.mv=1;D.el.classList.add('pcDrag')}if(D.mv)D.el.scrollLeft=D.sl-dx});
+ addEventListener('mouseup',()=>{if(D&&D.mv){D.el.classList.remove('pcDrag');const k=ev=>{ev.stopPropagation();ev.preventDefault()};addEventListener('click',k,true);setTimeout(()=>removeEventListener('click',k,true),80)}D=null})}
+/* atalhos de teclado no menu */
+addEventListener('keydown',e=>{if(!pcOn()||state!=='menu'||e.ctrlKey||e.altKey||e.metaKey||e.repeat&&e.key!=='ArrowLeft'&&e.key!=='ArrowRight')return;
+ const ae=document.activeElement;if(ae&&/INPUT|TEXTAREA|SELECT/.test(ae.tagName))return;const k=e.key.toLowerCase(),ov=document.querySelector('.ov.on'),sh=$('mnSheet');
+ if(k==='escape'){if(sh&&sh.classList.contains('on')){sh.classList.remove('on');sfx('click')}else if(ov){const x=ov.querySelector('button[id$="X"],button[id$="Close"]');if(x)x.click();else{sfx('click');closeOv()}}e.preventDefault();return}
+ if(ov||sh&&sh.classList.contains('on'))return;
+ const go=id=>{const b=$(id);if(b){b.click();e.preventDefault()}};
+ if(k==='arrowleft'||k==='a')go('bPrev');else if(k==='arrowright'||k==='d')go('bNext');else if(k==='enter')go('bPlay');else if(k==='m')go('mnMode');else if(k==='k')go('bSkins');else if(k==='t')go('bRoad');else if(k==='p')go('pProf');else if(k==='l')go('bShop')});
+{const st=document.createElement('style');st.textContent=
+ 'body.pcf button,body.pcf .rc,body.pcf [data-t]{cursor:pointer}body.pcf .btn{transition:transform .14s,filter .14s,box-shadow .2s}body.pcf .btn:hover{filter:brightness(1.16);transform:translateY(-.3vh)}body.pcf .btn:active{transform:translateY(0) scale(.97)}'+
+ 'body.pcf ::-webkit-scrollbar{width:1vh;height:1vh}body.pcf ::-webkit-scrollbar-track{background:rgba(255,255,255,.05);border-radius:1vh}body.pcf ::-webkit-scrollbar-thumb{background:rgba(77,255,214,.45);border-radius:1vh}body.pcf ::-webkit-scrollbar-thumb:hover{background:rgba(77,255,214,.8)}'+
+ '.pcDrag{cursor:grabbing!important;user-select:none;scroll-behavior:auto!important}.pcDrag *{pointer-events:none}'+
+ '#menu.pcf #mnBg{transform:translate(calc(var(--px,0)*-1.4vw),calc(var(--py,0)*-1.2vh)) scale(1.05);transition:transform .25s ease-out}'+
+ '#menu.pcf .mnH .stage2{transform:translate(calc(var(--px,0)*1vw),calc(var(--py,0)*.6vh));transition:transform .25s ease-out}'+
+ '#menu.pcf #mnMode{transform:perspective(70vh) rotateY(calc(var(--tx,0)*12deg)) rotateX(calc(var(--ty,0)*-12deg));transition:transform .15s ease-out,box-shadow .2s}#menu.pcf #mnMode:hover{box-shadow:0 0 4vh rgba(var(--mo),.55),inset 0 0 3vh rgba(var(--mo),.15)}'+
+ '#menu.pcf .mnL>*{transition:transform .16s,box-shadow .2s,filter .16s}#menu.pcf .mnL>*:hover{transform:translateX(.7vw);filter:brightness(1.18);box-shadow:-.5vw 0 2vh rgba(var(--mc),.35)}'+
+ '#menu.pcf .mnRo{position:relative}#menu.pcf .roster{scroll-behavior:smooth;cursor:grab;scrollbar-width:thin}#menu.pcf .rc{transition:transform .16s,box-shadow .16s,border-color .16s}#menu.pcf .rc:hover{transform:translateY(-1.1vh) scale(1.07);border-color:rgba(var(--mc),.95);box-shadow:0 1vh 2.4vh rgba(var(--mc),.45);z-index:2}'+
+ '.pcRs{display:none}#menu.pcf .pcRs{display:flex;align-items:center;justify-content:center;position:absolute;top:50%;width:4.4vh;height:4.4vh;margin-top:-2.2vh;border-radius:50%;border:.2vh solid rgba(var(--mc),.7);background:rgba(8,11,20,.88);color:#fff;font-size:2.2vh;z-index:3;opacity:0;transition:opacity .2s,transform .15s}#menu.pcf .pcRs.l{left:-1vh}#menu.pcf .pcRs.r{right:-1vh}#menu.pcf .mnRo:hover .pcRs{opacity:1}#menu.pcf .pcRs:hover{transform:scale(1.15);background:rgba(var(--mc),.35)}'+
+ '#menu.pcf #bPlay{transition:transform .16s,box-shadow .2s,filter .16s}#menu.pcf #bPlay:hover{transform:scale(1.03);filter:brightness(1.08);box-shadow:0 0 5vh rgba(255,190,40,.75),0 1vh 0 #8a4a00}'+
+ '#menu.pcf #bPrev,#menu.pcf #bNext{transition:transform .15s,box-shadow .2s}#menu.pcf #bPrev:hover,#menu.pcf #bNext:hover{transform:scale(1.15);box-shadow:0 0 2.4vh rgba(var(--mc),.7)}'+
+ '#pcKeys{display:none}#menu.pcf #pcKeys{display:block;position:absolute;top:1.2vh;right:calc(.6vw + 6.6vh);z-index:7}#pcKeys .pcKb{width:4.4vh;height:4.4vh;border-radius:50%;border:.2vh solid rgba(var(--mc),.6);background:rgba(8,11,20,.85);color:#fff;font-size:2.2vh}'+
+ '#pcKeys .pcKl{display:none;position:absolute;right:0;top:5vh;width:26vh;flex-direction:column;gap:.7vh;padding:1.2vh 1.4vh;border-radius:1.4vh;background:rgba(8,11,20,.95);border:.2vh solid rgba(var(--mc),.6);box-shadow:0 1vh 3vh rgba(0,0,0,.6);font-family:Helvetica,Arial,sans-serif;letter-spacing:0;font-size:1.6vh;color:#dfe6f4}#pcKeys:hover .pcKl{display:flex}#pcKeys .pcKl small{font-size:1.2vh;letter-spacing:.12em;color:rgb(var(--mc))}#pcKeys .pcKl small:last-child{letter-spacing:0;color:#9aa6bc;font-size:1.25vh}'+
+ '#pcKeys b{display:inline-block;min-width:2.4vh;padding:.15vh .6vh;margin-right:.4vh;border-radius:.5vh;border:.15vh solid rgba(var(--mc),.6);border-bottom-width:.35vh;background:rgba(20,26,40,.9);color:#fff;font-weight:700;text-align:center;font-size:1.3vh}'+
+ 'body.pcf .rn{transition:transform .15s}body.pcf .rn:hover{transform:translateY(-.8vh)}body.pcf .zn{transition:transform .15s}body.pcf .zn:hover{transform:translateY(-.6vh) scale(1.02)}'+
+ 'body.pcf .tab:hover,body.pcf .ptab:hover{filter:brightness(1.25)}';
+ document.head.appendChild(st)}
+
+mnApply();pcApply();
 
 /* ---- mapas (por enquanto só a Zona Nuclear) ---- */
 const MAPS=[{id:'zona',n:'ZONA NUCLEAR',d:'A arena clássica: arbustos, caixas e gás radioativo.',ic:'☢',c:'77,255,214',ok:1},{id:'s1',n:'???',d:'Em breve',ic:'🏭',c:'255,150,60'},{id:'s2',n:'???',d:'Em breve',ic:'🌃',c:'150,120,255'},{id:'s3',n:'???',d:'Em breve',ic:'🧪',c:'140,255,120'}];
