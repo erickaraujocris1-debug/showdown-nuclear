@@ -6988,6 +6988,7 @@ function drawNovelo(c,o){
   c.fillStyle=P.wh;c.beginPath();c.arc(hand[0],hand[1],.08,0,TAU);c.fill();c.stroke();c.fillStyle=P.pk;c.beginPath();c.arc(hand[0]+.02,hand[1]+.015,.025,0,TAU);c.fill();
   if(!shoot&&!win)nvYarnBall(c,hand[0]+.14,hand[1]-.03+Math.sin(t*3)*.01,.12,RED,REDD,t,mv?4:1);
   if(shoot&&pr<.45)nvYarnBall(c,hand[0]+.12,hand[1],.11*(1-pr),RED,REDD,t,10)}
+ o.cb={BX,OY,SHB,SHF,HIP};skHook(c,o,'torso');
  // cabeça
  c.save();c.translate(HX,HYY);const HS=.9,HR=sit?.25:Math.sin(t*1.5)*.02+(win?-.08:0)-(cast?.06:0)+(shoot?.04:0);c.scale(HS/SX,HS/SY);c.rotate(HR);
  {const R=.3;
@@ -7003,6 +7004,7 @@ function drawNovelo(c,o){
   // cicatriz de fio na bochecha
   c.strokeStyle=RED;c.lineWidth=.016;c.beginPath();c.moveTo(R*.5,R*.0);c.lineTo(R*.78,R*.3);c.stroke();for(const d of[.1,.2]){c.beginPath();c.moveTo(R*(.5+d*.8)-.02,R*(.0+d*1.1)+.03);c.lineTo(R*(.5+d*.8)+.03,R*(.0+d*1.1)-.02);c.stroke()}
  }
+ skHook(c,o,'head');
  c.restore();
  c.restore();c.restore()}
 
@@ -7263,6 +7265,7 @@ function drawTrico(c,o){
   c.fillStyle=P.wh;c.beginPath();c.arc(hand[0],hand[1],.08,0,TAU);c.fill();c.stroke();c.fillStyle=P.pk;c.beginPath();c.arc(hand[0]+.02,hand[1]+.015,.025,0,TAU);c.fill();
   if(!shoot){c.strokeStyle='#d8d8e8';c.lineWidth=.026;for(const k of[-1,1]){c.beginPath();c.moveTo(hand[0]-.12,hand[1]+k*.1+.05);c.lineTo(hand[0]+.42,hand[1]-k*.22-.05);c.stroke();c.fillStyle=RED;c.beginPath();c.arc(hand[0]+.42,hand[1]-k*.22-.05,.032,0,TAU);c.fill()}nvYarnBall(c,hand[0]-.03,hand[1]+.12,.09,RED,REDD,t,mv?4:1)}
   if(shoot){c.strokeStyle='#eeeeff';c.lineWidth=.035;c.beginPath();c.moveTo(hand[0]-.1,hand[1]);c.lineTo(hand[0]+.55*(.4+pr),hand[1]-.02);c.stroke();c.fillStyle=RED;c.beginPath();c.arc(hand[0]+.55*(.4+pr),hand[1]-.02,.04,0,TAU);c.fill()}}
+ o.cb={BX,OY,SHB,SHF,HIP};skHook(c,o,'torso');
  // cabeça
  c.save();c.translate(HX,HYY);const HS=1.0,HR=sit?.25:Math.sin(t*1.5)*.02+(win?-.08:0)-(cast?.06:0)+(shoot?.04:0);c.scale(HS/SX,HS/SY);c.rotate(HR);
  {const R=.3;
@@ -7278,6 +7281,7 @@ function drawTrico(c,o){
   c.strokeStyle='rgba(240,240,255,.65)';c.lineWidth=.011;for(const s of[-1,1])for(let k=-1;k<=1;k++){c.beginPath();c.moveTo(s*R*.46,R*(.3+k*.07));c.lineTo(s*R*1.05,R*(.22+k*.15));c.stroke()}
   c.fillStyle='#08060c';c.beginPath();c.arc(R*.34,R*.3,R*.025,0,TAU);c.fill();c.fillStyle=RED;c.strokeStyle=INK;c.lineWidth=O*.8;c.beginPath();c.moveTo(R*.62,-R*.82);c.lineTo(R*.98,-R*.98);c.lineTo(R*.9,-R*.6);c.closePath();c.fill();c.stroke();c.beginPath();c.moveTo(R*.62,-R*.82);c.lineTo(R*.26,-R*.98);c.lineTo(R*.34,-R*.62);c.closePath();c.fill();c.stroke();c.strokeStyle='#241820';c.lineWidth=.02;for(const sd of[-1,1]){c.beginPath();c.moveTo(sd*R*.58,-R*.06);c.lineTo(sd*R*.7,-R*.14);c.stroke()}
  }
+ skHook(c,o,'head');
  c.restore();
  c.restore();c.restore()}
 
@@ -20688,6 +20692,49 @@ SKINS.trico.push({id:'caramelo',n:'Gata de Telhado',r:'ÉPICA',cat:'estilo',d:'C
  S('inverno',d=>d.replace('pelo de neve','pelo cinza-azulado de fumaça'));
  S('sakura',d=>d.replace('Pelo de algodão-doce','Pelo lilás de algodão-doce'));
  for(const s of SKINS.trico)if(s.d)s.d=s.d.replace('Combina com a Novelo','Combina com o Novelo')}
+
+/* ===== Casal Gótico: acessórios ===== */
+function gRose(c,x,y,r){c.fillStyle='#5a0818';c.strokeStyle='#0a0408';c.lineWidth=r*.18;c.beginPath();c.arc(x,y,r,0,TAU);c.fill();c.stroke();c.strokeStyle='#b01030';c.lineWidth=r*.16;for(let i=0;i<3;i++){c.beginPath();c.arc(x+r*.08*i,y-r*.05*i,r*(.75-i*.22),i*1.7,i*1.7+Math.PI*1.4);c.stroke()}
+ c.fillStyle='#1e3a1e';for(const s of[-1,1]){c.beginPath();c.ellipse(x+s*r*1.05,y+r*.6,r*.55,r*.25,s*.6,0,TAU);c.fill()}}
+function gCross(c,x,y,r,col){c.fillStyle=col||'#d8d8e8';c.strokeStyle='#0a0408';c.lineWidth=r*.12;c.beginPath();c.rect(x-r*.16,y-r*.5,r*.32,r*1.3);c.rect(x-r*.48,y-r*.2,r*.96,r*.3);c.fill();c.stroke()}
+function gBat(c,x,y,s,col){c.fillStyle=col||'#140a14';c.beginPath();c.moveTo(x,y-s*.15);c.quadraticCurveTo(x-s*.5,y-s*.7,x-s*1.2,y-s*.2);c.quadraticCurveTo(x-s*.9,y-s*.05,x-s*.8,y+s*.2);c.quadraticCurveTo(x-s*.45,y-s*.05,x,y+s*.35);c.quadraticCurveTo(x+s*.45,y-s*.05,x+s*.8,y+s*.2);c.quadraticCurveTo(x+s*.9,y-s*.05,x+s*1.2,y-s*.2);c.quadraticCurveTo(x+s*.5,y-s*.7,x,y-s*.15);c.fill();c.beginPath();c.moveTo(x-s*.12,y-s*.1);c.lineTo(x-s*.2,y-s*.4);c.lineTo(x,y-s*.15);c.lineTo(x+s*.2,y-s*.4);c.lineTo(x+s*.12,y-s*.1);c.fill()}
+function gLace(c,x0,x1,y,r){c.fillStyle='#120812';c.strokeStyle='#5a2a4a';c.lineWidth=r*.18;const n=Math.max(2,Math.round((x1-x0)/(r*2)));for(let k=0;k<n;k++){const x=x0+(k+.5)*(x1-x0)/n;c.beginPath();c.arc(x,y,r,0,Math.PI);c.fill();c.stroke();c.fillStyle='#5a2a4a';c.beginPath();c.arc(x,y+r*.45,r*.18,0,TAU);c.fill();c.fillStyle='#120812'}}
+{const NG=SKINS.novelo.find(s=>s.id==='gotico'),TG=SKINS.trico.find(s=>s.id==='gotico');
+ if(NG){NG.d='CASAL · Combina com a Tricô. Sobretudo de veludo com gola vitoriana alta, rosa negra no peito, corrente e cruz de prata e piercings. Em dupla com as skins combinando, o fio vermelho liga os dois.';
+  NG.torso=(c,o)=>{const b=o.cb;if(!b)return;const{BX,OY,SHB,SHF,HIP}=b,t=o.t||0;
+   // gola vitoriana alta atrás da cabeça
+   c.fillStyle='#140a14';c.strokeStyle='#0a0408';c.lineWidth=.025;c.beginPath();c.moveTo(SHB[0]-.12,SHB[1]+.04);c.lineTo(SHB[0]-.3,SHB[1]-.62);c.lineTo(SHB[0]-.05,SHB[1]-.34);c.lineTo(BX,SHB[1]-.5);c.lineTo(SHF[0]+.05,SHF[1]-.34);c.lineTo(SHF[0]+.3,SHF[1]-.62);c.lineTo(SHF[0]+.12,SHF[1]+.04);c.closePath();c.fill();c.stroke();
+   c.fillStyle='#6a0a22';c.beginPath();c.moveTo(SHB[0]-.08,SHB[1]);c.lineTo(SHB[0]-.22,SHB[1]-.48);c.lineTo(SHB[0]-.02,SHB[1]-.28);c.closePath();c.fill();c.beginPath();c.moveTo(SHF[0]+.08,SHF[1]);c.lineTo(SHF[0]+.22,SHF[1]-.48);c.lineTo(SHF[0]+.02,SHF[1]-.28);c.closePath();c.fill();
+   // corrente de prata com cruz
+   c.strokeStyle='#c8c8d8';c.lineWidth=.016;c.setLineDash([.03,.018]);c.beginPath();c.moveTo(BX-.2,-1.42+OY*.8);c.quadraticCurveTo(BX,-1.1+OY*.7,BX+.22,-1.36+OY*.8);c.stroke();c.setLineDash([]);gCross(c,BX+.01,-1.12+OY*.7+Math.sin(t*3)*.01,.11);
+   // barra de renda
+   gLace(c,HIP[0]-.3,HIP[0]+.3,-.5+OY*.4,.045);
+   gRose(c,BX+.15,-1.5+OY*.8,.07)};
+  NG.head=(c,o)=>{const R=.3;c.strokeStyle='#d8d8e8';c.lineWidth=.014;for(const[x,y]of[[R*.8,-R*.62],[R*.74,-R*.84]]){c.beginPath();c.arc(x,y,R*.06,0,TAU);c.stroke()}
+   c.strokeStyle='#d8d8e8';c.lineWidth=.01;c.beginPath();c.moveTo(-R*.78,-R*.12);c.lineTo(-R*.8,R*.02);c.stroke();gCross(c,-R*.8,R*.12,R*.15);
+   c.fillStyle='rgba(60,0,30,.35)';for(const s of[-1,1]){c.beginPath();c.ellipse(s*R*.4,R*.13,R*.2,R*.06,0,0,TAU);c.fill()}}}
+ if(TG){TG.d='CASAL · Combina com o Novelo. Vestido de veludo com corset de renda, gargantilha com camafeu, tiara de rosas com véu, morceguinho no cabelo e batom vinho. Em dupla com as skins combinando, o fio vermelho liga os dois.';
+  TG.torso=(c,o)=>{const b=o.cb;if(!b)return;const{BX,OY,SHB,HIP}=b,t=o.t||0;
+   // corset com cadarço
+   c.fillStyle='#120812';c.strokeStyle='#0a0408';c.lineWidth=.02;c.beginPath();c.moveTo(BX-.17,-1.5+OY*.8);c.quadraticCurveTo(BX-.1,-1.15+OY*.65,BX-.19,-.86+OY*.55);c.lineTo(BX+.19,-.86+OY*.55);c.quadraticCurveTo(BX+.1,-1.15+OY*.65,BX+.17,-1.5+OY*.8);c.closePath();c.fill();c.stroke();
+   c.strokeStyle='#b01030';c.lineWidth=.014;for(let i=0;i<6;i++){const y=-1.44+i*.1+OY*.75;c.beginPath();c.moveTo(BX-.07,y);c.lineTo(BX+.07,y+.08);c.moveTo(BX+.07,y);c.lineTo(BX-.07,y+.08);c.stroke()}
+   c.fillStyle='#d8d8e8';for(let i=0;i<7;i++){const y=-1.44+i*.1+OY*.75;for(const s of[-1,1]){c.beginPath();c.arc(BX+s*.08,y,.013,0,TAU);c.fill()}}
+   // renda na barra
+   gLace(c,HIP[0]-.4,HIP[0]+.4,-.66+OY*.5,.05);
+   // gargantilha com camafeu
+   const ny=SHB[1]-.07;c.fillStyle='#120812';c.strokeStyle='#5a2a4a';c.lineWidth=.012;c.fillRect(BX-.16,ny-.03,.34,.06);c.strokeRect(BX-.16,ny-.03,.34,.06);c.fillStyle='#e8d8c8';c.strokeStyle='#c8a050';c.lineWidth=.016;c.beginPath();c.ellipse(BX+.01,ny+.06,.045,.06,0,0,TAU);c.fill();c.stroke();c.fillStyle='#5a0818';c.beginPath();c.ellipse(BX+.01,ny+.06,.018,.03,0,0,TAU);c.fill();
+   gRose(c,BX-.16,-.9+OY*.55,.06)};
+  TG.head=(c,o)=>{const R=.3,t=o.t||0;
+   // tiara de rosas com véu
+   c.save();c.translate(R*.25,-R*.9);c.rotate(.25);c.strokeStyle='#120812';c.lineWidth=.03;c.beginPath();c.arc(0,R*.55,R*.62,Math.PI*1.15,Math.PI*1.85);c.stroke();
+   c.fillStyle='rgba(20,8,20,.5)';c.beginPath();c.moveTo(-R*.2,-R*.02);c.quadraticCurveTo(R*.35,-R*.05,R*.62,R*.32);c.lineTo(R*.3,R*.38);c.quadraticCurveTo(R*.05,R*.15,-R*.2,-R*.02);c.fill();
+   c.strokeStyle='rgba(140,70,110,.55)';c.lineWidth=.006;for(let i=0;i<5;i++){c.beginPath();c.moveTo(-R*.12+i*R*.16,0);c.lineTo(R*.1+i*R*.12,R*.34);c.stroke()}
+   gRose(c,-R*.12,-R*.02,R*.14);gRose(c,R*.14,-R*.1,R*.11);c.restore();
+   gBat(c,-R*.5,-R*.86+Math.sin(t*4)*.005,R*.24,'#8a0f2a');
+   // batom vinho e sombra
+   c.fillStyle='#6a0a22';c.beginPath();c.ellipse(0,R*.385,R*.06,R*.026,0,0,TAU);c.fill();
+   c.fillStyle='rgba(90,0,40,.35)';for(const s of[-1,1]){c.beginPath();c.ellipse(s*R*.44,-R*.14,R*.2,R*.07,s*-.2,0,TAU);c.fill()}
+   c.strokeStyle='#d8d8e8';c.lineWidth=.01;c.beginPath();c.moveTo(R*.8,-R*.12);c.lineTo(R*.82,R*.02);c.stroke();gCross(c,R*.82,R*.12,R*.13)}}}
 
 function memMusic(on){clearInterval(memMusic.iv);clearTimeout(memDemo.tm);if(!on){AU.boost=1;return}auInit();AU.boost=0;if(MEMT==='bia'){memMusicBia();return}if(MEMT==='hera'){memMusicHera();return}if(MEMT==='brasa'){memMusicBrasa();return}if(MEMT==='eco'){memMusicEco();return}if(MEMT==='nulo'){memMusicNulo();return}if(MEMT==='ordon'){memMusicOrdon();return}if(MEMT==='zac'){memMusicZac();return}if(MEMT==='vamp'){memMusicVamp();return}if(MEMT==='rupt'){memMusicRupt();return}if(MEMT==='tarja'){memMusicTarja();return}if(MEMT==='tico'){memMusicTico();return}if(MEMT==='agulha'){memMusicAgulha();return}
  const P=[[220,262,330,392],[175,220,262,349],[131,196,262,330],[196,247,294,392]];let k=0;
