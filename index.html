@@ -8213,7 +8213,8 @@ function newMatch(){
  if(NET.role==='host')nHostNewMatch();
  state='play';
 }
-function update(dt){
+function update(dt){try{update_(dt)}catch(e){safeErr('jogo',e)}}
+function update_(dt){
  HFX=0;T+=dt;smoke.t+=dt;if(ADM.sup&&player&&player.alive)player.charge=1;
  if(training)trainStep(dt);if(betting)betStep(dt);
  if(smoke.t>smoke.delay){if(!smoke.warned){smoke.warned=1;sfx('smoke')}smoke.r=Math.max(smoke.min,smoke.r-smoke.speed*dt)}
@@ -8257,7 +8258,7 @@ const TILT=.72,ZH=.95,CHS=.95;
 const px=x=>(x-cam.x)*K+W/2+cam.sx;
 const py=(y,z)=>(y-cam.y)*K*TILT+H/2+cam.sy-(z||0)*K*ZH;
 function layout(){
- W=innerWidth;H=innerHeight;DPR=Math.min(window.devicePixelRatio||1,GQ.dpr||1.75);
+ if(!innerWidth||!innerHeight)return;W=innerWidth;H=innerHeight;DPR=Math.min(window.devicePixelRatio||1,GQ.dpr||1.75);
  cv.width=Math.round(W*DPR);cv.height=Math.round(H*DPR);
  const big=clamp((Math.min(W,H*2)-700)/900,0,1);S=Math.min(H/(7.4+3*big),W/(15.5+5.5*big));
  const hs=Math.min(H,W*.5,620),A={x:W-hs*.24,y:H-hs*.26,r:hs*.14};
@@ -10493,7 +10494,15 @@ function drawOverlay(){
  else if(!training&&player.alive&&T<3){ctx.globalAlpha=clamp(3-T,0,1);txt('SOBREVIVA',W/2,H*.78,H*.06,'rgba(255,255,255,.9)');ctx.globalAlpha=1}
  if(false){ctx.globalAlpha=clamp(6-T,0,1)*.85;txt('WASD: mover  ·  clique: atirar na mira  ·  botão direito: super  ·  Q / F / G: gadgets',W/2,H*.95,H*.026,'#dfe6f2');ctx.globalAlpha=1}
 }
-function render(){FRN++;ctx.globalCompositeOperation='source-over';ctx.globalAlpha=1;renderWorld();if(player){if(betting)betHUD();else{drawControls();drawOverlay()}}}
+let SAFE={n:0,last:'',t:0,rec:0};
+function safeErr(where,e){SAFE.n++;const m=where+': '+(e&&e.message||e);try{console.error('[safe]',m,e&&e.stack)}catch(_){}
+ if(m!==SAFE.last||performance.now()-SAFE.t>8000){SAFE.last=m;SAFE.t=performance.now();try{toast('⚠️ '+m.slice(0,90))}catch(_){}}}
+function safeCtx(){try{ctx.setTransform(1,0,0,1,0,0);ctx.globalAlpha=1;ctx.globalCompositeOperation='source-over';ctx.setLineDash([]);ctx.shadowBlur=0;ctx.filter='none'}catch(_){}}
+function render(){FRN++;safeCtx();
+ try{renderWorld()}catch(e){safeErr('mundo',e);if(++SAFE.rec>3){SAFE.rec=0;try{layout()}catch(_){}}safeCtx()}
+ if(player){if(betting){try{betHUD()}catch(e){safeErr('aposta',e)}}else{
+  try{drawControls()}catch(e){safeErr('controles',e);safeCtx();try{inp.aim=inp.aim&&inp.aim.mouse?inp.aim:inp.aim}catch(_){}}
+  try{drawOverlay()}catch(e){safeErr('hud',e);safeCtx()}}}}
 
 
 /* ============ 8) INPUT ============ */
@@ -21575,6 +21584,10 @@ function frame(now){
  }
 }
 addEventListener('resize',()=>{layout();rosterDirty=true});addEventListener('orientationchange',()=>setTimeout(layout,200));
+try{if(window.visualViewport)visualViewport.addEventListener('resize',()=>setTimeout(layout,60))}catch(e){}
+cv.addEventListener('webglcontextlost',e=>e.preventDefault());cv.addEventListener('contextlost',e=>{e.preventDefault()});cv.addEventListener('contextrestored',()=>{try{layout()}catch(e){}});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden){try{layout();last=performance.now()}catch(e){}}});
+addEventListener('error',e=>{try{safeErr('js',e.error||e.message)}catch(_){}});addEventListener('unhandledrejection',e=>{try{safeErr('promessa',e.reason)}catch(_){}});
 try{const d=localStorage.getItem('sn_diff');if(d&&DIFF[d])diffKey=d}catch(e){}
 buildSkins();questsEnsure();layout();refreshUI();requestAnimationFrame(frame);
 })();
