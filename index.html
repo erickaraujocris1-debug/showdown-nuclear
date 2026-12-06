@@ -10156,7 +10156,7 @@ function betOffer(i){const m=BTBL[i],f=m.fav;if(!f.alive||m.asked||BET.busted)re
 /* ---------- desenho ---------- */
 function bBtn(x,y,w,h,label,sub,col,fn,dis){const r=h*.25;ctx.save();ctx.globalAlpha=dis?.42:1;ctx.fillStyle='rgba(10,12,18,.84)';rrect(ctx,x,y,w,h,r);ctx.fill();ctx.strokeStyle=col;ctx.lineWidth=Math.max(1.5,h*.05);ctx.stroke();
  ctx.fillStyle=col;ctx.font='bold '+Math.round(h*(sub?.38:.46))+"px Impact,'Arial Narrow',sans-serif";ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(label,x+w/2,y+h*(sub?.36:.52),w-h*.2);
- if(sub){ctx.fillStyle='rgba(255,255,255,.85)';ctx.font='bold '+Math.round(h*.27)+'px sans-serif';ctx.fillText(sub,x+w/2,y+h*.76,w-h*.2)}ctx.restore();BET.hit.push({x,y,w,h,fn})}
+ if(sub){ctx.fillStyle='rgba(255,255,255,.85)';ctx.font='bold '+Math.round(h*.27)+'px sans-serif';ctx.fillText(sub,x+w/2,y+h*.76,w-h*.2)}ctx.restore();BET.hit.push({x,y,w,h,fn,lb:label,dis:!!dis})}
 /* rosto que não aparece, mas expressivo */
 function bMood(x,y,r,m,t,seed,talk){ctx.save();const md=m.mood;let ox=0,oy=0,rot=0;
  if(md==='alegre')oy=-Math.abs(Math.sin(t*8+seed))*r*.14;else if(md==='bravo')ox=Math.sin(t*45)*r*.05;else if(md==='triste')oy=r*.16;else if(md==='curioso')rot=.22*Math.sin(t*1.2+seed)+.12;
@@ -10173,7 +10173,7 @@ function bMood(x,y,r,m,t,seed,talk){ctx.save();const md=m.mood;let ox=0,oy=0,rot
   ctx.shadowBlur=0;ctx.fillStyle='rgba(255,255,255,.9)';ctx.font='bold '+Math.round(r*.6)+'px Georgia,serif';ctx.textAlign='center';ctx.fillText('?',r*.75,-r*.6)}
  else{const bl=Math.sin(t*1.3+seed*3)>.96?.15:1;for(const s of[-1,1]){ctx.beginPath();ctx.ellipse(s*ex,ey,r*.14,r*.08*bl,0,0,TAU);ctx.fill()}}
  ctx.restore()}
-function betHUD(){const u=H/100;BET.hit=[];ctx.save();ctx.textBaseline='middle';
+function betHUD(){const u=betU();BET.hit=[];ctx.save();ctx.textBaseline='middle';
  circ(ctx,5*u,5*u,3.4*u,'rgba(8,10,16,.72)','rgba(255,255,255,.2)',1.5);txt(AU.muted?'🔇':'🔊',5*u,5.2*u,3*u,'#fff');
  circ(ctx,5*u,14*u,3.4*u,'rgba(8,10,16,.72)','rgba(255,255,255,.2)',1.5);txt('✕',5*u,14.2*u,3*u,'#ff8a8a');txt('SAIR',5*u,18.6*u,1.6*u,'rgba(255,255,255,.7)');
  // caixa e suspeita
@@ -10217,7 +10217,7 @@ function betHUD(){const u=H/100;BET.hit=[];ctx.save();ctx.textBaseline='middle';
   ctx.fillStyle=b.alive?'#7dffb0':'#ff8a8a';ctx.font='bold '+Math.round(2.5*u)+"px Impact,'Arial Narrow',sans-serif";ctx.fillText(b.alive?'x'+betOdds(b).toFixed(1):'FORA',x+cw/2,y0+11.6*u);
   if(b.alive){ctx.fillStyle='rgba(0,0,0,.5)';ctx.fillRect(x+1*u,y0+ch-1.2*u,cw-2*u,.6*u);ctx.fillStyle='#e5484d';ctx.fillRect(x+1*u,y0+ch-1.2*u,(cw-2*u)*b.hp/b.maxhp,.6*u)}
   let mk='';if(BET.bets.some(q=>q.f===b))mk+='💵';if(BET.deals.some(q=>q.f===b))mk+='🤝';if(b.star)mk+='☢';if(mk){ctx.font=Math.round(1.8*u)+'px sans-serif';ctx.fillText(mk,x+cw/2,y0+.2*u)}
-  ctx.globalAlpha=1;BET.hit.push({x,y:y0,w:cw,h:ch,fn:()=>{BET.fol=b;BET.folT=0;sfx('click')}})});
+  ctx.globalAlpha=1;BET.hit.push({x,y:y0,w:cw,h:ch,card:b,fn:()=>{BET.fol=b;BET.folT=0;sfx('click')}})});
  // ficha de um apostador da mesa
  if(BET.info>=0){const i=BET.info,m=BTBL[i],fv=m.fav,pw=62*u,ph=34*u,px0=W/2-pw/2-8*u,py0=20*u;ctx.fillStyle='rgba(14,10,8,.95)';rrect(ctx,px0,py0,pw,ph,1.4*u);ctx.fill();ctx.strokeStyle='rgba('+m.eye+',.7)';ctx.lineWidth=2;ctx.stroke();
   ctx.save();ctx.beginPath();ctx.arc(px0+8*u,py0+9*u,6*u,0,TAU);ctx.clip();ctx.fillStyle='#14110e';ctx.fillRect(px0,py0,16*u,18*u);bMood(px0+8*u,py0+9.5*u,3.8*u,m,T,i,m.talk);ctx.restore();
@@ -10241,8 +10241,9 @@ function betHUD(){const u=H/100;BET.hit=[];ctx.save();ctx.textBaseline='middle';
  if(BET.msg&&BET.info<0){const m=BET.msg,a=Math.min(1,m.t*2);ctx.globalAlpha=clamp(a,0,1);ctx.textAlign='center';const yy=p?44*u:30*u;txt(m.txt,W/2-6*u,yy,4*u,m.col);if(m.sub)txt(m.sub,W/2-6*u,yy+4*u,2.1*u,'rgba(255,255,255,.88)');ctx.globalAlpha=1}
  if(starBanner&&starBanner.t<3&&BET.info<0){ctx.globalAlpha=clamp(3-starBanner.t,0,1);txt(starBanner.txt,W/2-6*u,52*u,2.6*u,'#c8ff3a');ctx.globalAlpha=1}
  for(const e of BET.emo){if(e.t<0)continue;ctx.globalAlpha=clamp(2-e.t,0,1);ctx.font=Math.round(6*u)+'px sans-serif';ctx.textAlign='center';ctx.fillText(e.e,W*e.x,H*.72-e.t*25*u);ctx.globalAlpha=1}
+ try{betPcPass(u)}catch(e){}
  ctx.restore()}
-function betPointer(x,y){const u=H/100;if(hyp(x-5*u,y-14*u)<3.8*u){toMenu();return}
+function betPointer(x,y){const u=betU();if(hyp(x-5*u,y-14*u)<3.8*u){toMenu();return}
  for(let i=BET.hit.length-1;i>=0;i--){const r=BET.hit[i];if(x>=r.x&&x<=r.x+r.w&&y>=r.y&&y<=r.y+r.h){r.fn();return}}
  if(BET.info>=0){BET.info=-1;return}
  let best=null,bd=1.6;for(const b of living()){const d=hyp(x-px(b.x),y-(py(b.y)-K*.9))/K;if(d<bd){bd=d;best=b}}if(best){BET.fol=best;sfx('click')}}
@@ -22447,7 +22448,42 @@ function pcGfxBind(){const G=$('gfxIn');
   savePF();try{mnApply();pcApply()}catch(e){}gfxRelayout();gfxBuild()});
  G.querySelectorAll('[data-pca]').forEach(b=>b.onclick=()=>{sfx('click');PF.pcAim=b.dataset.pca;savePF();gfxBuild()})}
 {const st=document.createElement('style');st.textContent='body.pcm #cv{cursor:none}.pcgs{border:.2vh solid rgba(77,255,214,.45);border-radius:1.2vh;padding:1vh 1.2vh;background:rgba(77,255,214,.06)}';document.head.appendChild(st)}
-setInterval(()=>{try{document.body.classList.toggle('pcm',pcM()&&state==='play')}catch(e){}},400);
+setInterval(()=>{try{document.body.classList.toggle('pcm',pcM()&&state==='play'&&!betting);if(!betting&&cv.style.cursor)cv.style.cursor=''}catch(e){}},400);
+
+/* ================= APOSTA NO PC: hover, teclas, roda do mouse e HUD mais enxuto ================= */
+function betU(){return pcM()?Math.min(H/100,W/170)*.84:H/100}
+function betCards(){return brawlers.filter(b=>!b.minion).sort((a,b)=>(b.alive-a.alive))}
+function betCycle(d){const L=betCards().filter(b=>b.alive);if(!L.length)return;let i=L.indexOf(BET.fol);i=i<0?0:(i+d+L.length)%L.length;BET.fol=L[i];BET.folT=0;sfx('click')}
+function betTip(x,y,lines,u,col){ctx.save();ctx.font='700 '+(1.7*u).toFixed(1)+'px Helvetica,Arial,sans-serif';const w=Math.max(...lines.map(s=>ctx.measureText(s).width))+2.4*u,h=lines.length*2.3*u+1.4*u;
+ let bx=clamp(x-w/2,.6*u,W-w-.6*u),by=y-h;if(by<.6*u)by=y+3*u;ctx.fillStyle='rgba(8,10,18,.95)';rrect(ctx,bx,by,w,h,.8*u);ctx.fill();ctx.strokeStyle=col||'#ffd76a';ctx.lineWidth=Math.max(1.5,.18*u);ctx.stroke();
+ ctx.textAlign='left';ctx.textBaseline='middle';lines.forEach((s,i)=>{ctx.fillStyle=i?'rgba(230,236,248,.9)':(col||'#ffd76a');ctx.fillText(s,bx+1.2*u,by+1.85*u+i*2.3*u)});ctx.restore()}
+function betPcPass(u){if(!pcM()){cv.style.cursor='';return}
+ const KN={'💵 APOSTAR':'Espaço','⭐ ESTRELA':'E','📦 CAIXAS':'B','👏':'G','👎':'H','ACEITAR':'Y','RECUSAR':'N','🤝 PROPOR AJUDA':'P','FECHAR':'Esc'};let ab=0;BET.pk={};
+ for(const h of BET.hit){if(h.lb==null)continue;let k=KN[h.lb];if(!k&&h.lb.indexOf('FICHA')===0)k='C';if(!k&&h.x>W*.55&&ab<2)k=['Z','X'][ab++];if(!k)continue;
+  BET.pk[k==='Espaço'?' ':k.toLowerCase()]=h;ctx.save();ctx.globalAlpha=h.dis?.45:1;pcCap(k,h.x+Math.max(2.2,k.length*.55+1.1)*u,h.y+.2*u,u*.85,'rgba(255,215,106,.8)');ctx.restore()}
+ const c0=BET.hit.find(h=>h.card);if(c0){ctx.save();ctx.textAlign='right';ctx.textBaseline='middle';ctx.font='600 '+(1.5*u).toFixed(1)+'px Helvetica,Arial,sans-serif';ctx.fillStyle='rgba(225,232,245,.75)';
+  ctx.fillText('1–0 / Tab / A D / roda do mouse: trocar lutador · M: mesa · Esc: fechar',W-24.5*betU()*1,c0.y-2*u);ctx.restore()}
+ const mx=inp.mx0,my=inp.my0;if(!(inp.mouseOn&&mx!=null)){cv.style.cursor='';return}
+ let hv=null;for(let i=BET.hit.length-1;i>=0;i--){const r=BET.hit[i];if(mx>=r.x&&mx<=r.x+r.w&&my>=r.y&&my<=r.y+r.h){hv=r;break}}
+ if(hv){ctx.save();ctx.globalCompositeOperation='lighter';ctx.fillStyle='rgba(255,255,255,.07)';rrect(ctx,hv.x,hv.y,hv.w,hv.h,Math.min(hv.w,hv.h)*.25);ctx.fill();ctx.restore();
+  ctx.save();ctx.strokeStyle=hv.dis?'rgba(255,120,120,.8)':'rgba(255,255,255,.95)';ctx.lineWidth=Math.max(2,.25*u);rrect(ctx,hv.x-.3*u,hv.y-.3*u,hv.w+.6*u,hv.h+.6*u,Math.min(hv.w,hv.h)*.27);ctx.stroke();ctx.restore();
+  cv.style.cursor=hv.dis?'not-allowed':'pointer';
+  if(hv.card){const b=hv.card;betTip(hv.x+hv.w/2,hv.y-1*u,[b.name+' · '+(BR[b.type]?BR[b.type].name:''),b.alive?'Vida '+Math.ceil(b.hp)+'/'+b.maxhp+' · paga x'+betOdds(b).toFixed(1):'Fora da partida',b===BET.fol?'você está seguindo':'clique pra seguir'],u)}
+  else if(hv.lb==null&&hv.y<16*u)betTip(hv.x+hv.w/2,hv.y+hv.h+4.5*u,['Apostador da mesa','clique ou M: ver a ficha e propor ajuda'],u)
+  return}
+ let best=null,bd=1.6;for(const b of living()){const d=hyp(mx-px(b.x),my-(py(b.y)-K*.9))/K;if(d<bd){bd=d;best=b}}
+ if(best){const X=px(best.x),Y=py(best.y)-K*.9;ctx.save();ctx.strokeStyle='rgba(255,215,106,.9)';ctx.lineWidth=Math.max(2,.25*u);ctx.beginPath();ctx.ellipse(px(best.x),py(best.y),K*.7,K*.32,0,0,TAU);ctx.stroke();ctx.restore();
+  betTip(X,Y-K*.9,[best.name+' · '+(BR[best.type]?BR[best.type].name:''),'Vida '+Math.ceil(best.hp)+'/'+best.maxhp+' · paga x'+betOdds(best).toFixed(1),best===BET.fol?'você está seguindo':'clique pra seguir'],u);cv.style.cursor='pointer'}
+ else cv.style.cursor='default'}
+addEventListener('keydown',e=>{if(!pcM()||!betting||state!=='play'||e.ctrlKey||e.metaKey||e.altKey)return;const ae=document.activeElement;if(ae&&/INPUT|TEXTAREA/.test(ae.tagName))return;if(document.querySelector('.ov.on'))return;
+ const k=e.key.toLowerCase();
+ if(/^[0-9]$/.test(k)){const L=betCards(),i=k==='0'?9:+k-1;if(L[i]){BET.fol=L[i];BET.folT=0;sfx('click')}e.preventDefault();return}
+ if(k==='tab'||k==='arrowright'||k==='arrowleft'||k==='d'||k==='a'){betCycle(k==='arrowleft'||k==='a'||(k==='tab'&&e.shiftKey)?-1:1);e.preventDefault();return}
+ if(k==='m'){BET.info=BET.info>=3?-1:BET.info+1;sfx('click');e.preventDefault();return}
+ if(k==='escape'){if(BET.info>=0){BET.info=-1;sfx('click')}e.preventDefault();return}
+ const h=BET.pk&&BET.pk[k];if(h&&!e.repeat){if(!h.dis)h.fn();else sfx('click');e.preventDefault()}});
+{let acc=0,lt=0;addEventListener('wheel',e=>{if(!pcM()||!betting||state!=='play'||document.querySelector('.ov.on'))return;e.preventDefault();const n=performance.now();acc+=e.deltaY;if(n-lt<110||Math.abs(acc)<20)return;lt=n;const d=Math.sign(acc);acc=0;
+ const ch=BET.pk&&BET.pk.c,mx=e.clientX,my=e.clientY;if(ch&&mx>=ch.x&&mx<=ch.x+ch.w&&my>=ch.y&&my<=ch.y+ch.h){ch.fn();return}betCycle(d)},{passive:false})}
 
 mnApply();pcApply();
 
