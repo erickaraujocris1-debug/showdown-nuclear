@@ -19191,7 +19191,7 @@ function rtOpen(room){return new Promise(async(res,rej)=>{
 function rtSend(ev,p){const ws=NET.ws;if(!ws||ws.readyState!==1)return false;try{ws.send(JSON.stringify({topic:NET.topic,event:'broadcast',payload:{type:'broadcast',event:ev,payload:p},ref:String(NET.ref++),join_ref:NET.jref}));return true}catch(e){return false}}
 
 /* --- WebRTC direto entre os aparelhos (sem gastar o servidor) --- */
-const NICE={iceServers:[{urls:['stun:stun.l.google.com:19302','stun:stun1.l.google.com:19302']},{urls:'stun:stun.cloudflare.com:3478'}]};
+const NICE={iceServers:[{urls:['stun:stun.l.google.com:19302','stun:stun1.l.google.com:19302']},{urls:'stun:stun.cloudflare.com:3478'},{urls:['turn:openrelay.metered.ca:80','turn:openrelay.metered.ca:443','turn:openrelay.metered.ca:443?transport=tcp'],username:'openrelayproject',credential:'openrelayproject'}]};
 function rtcDc(ch){ch.binaryType='arraybuffer';
  ch.onopen=()=>{if(NET.du&&NET.du.readyState==='open'&&NET.dr&&NET.dr.readyState==='open'){NET.p2p=true;NET.stat='direta'}};
  ch.onclose=()=>{NET.p2p=false;NET.stat='servidor'};
@@ -19296,7 +19296,7 @@ function nApply(S){
  if(S.mn!==NET.mapMn||S.n<=NET.applied)return;NET.applied=S.n;NET.lastSnap=performance.now();
  const L=S.b.map(nBrD),M=new Map();for(const b of L){b.isPlayer=b.id===NET.myId;M.set(b.id,b)}
  for(const b of L){nFix(b,M);const o=NET.sm.get(b.id);b.tx=b.x;b.ty=b.y;b.tt=0;if(o&&hyp(o.x-b.x,o.y-b.y)<3){b.x=o.x;b.y=o.y;if(o.fx!==undefined&&b.id===NET.myId){b.fx=o.fx;b.fy=o.fy}}}
- NET.sm=M;brawlers=L;player=M.get(NET.myId)||player;
+ NET.sm=M;brawlers=L;player=M.get(NET.myId)||player;viewer=player;
  const w=nFix(S.w||{},M);NW.set(w);
  if(Math.abs(T-S.T)>.25)T=S.T;endT=S.e;wflash=Math.max(wflash,S.wf||0);Object.assign(smoke,S.sm);
  boxes=[];boxAt=new Map();for(const q of S.bx||[]){const b={cx:q[0],cy:q[1],x:q[0]+.5,y:q[1]+.5,hp:q[2],hit:q[3],max:q[4]};boxes.push(b);boxAt.set(idx(q[0],q[1]),b)}
@@ -19310,8 +19310,8 @@ function nApply(S){
  if(state==='netwait'){state='play';closeOv();$('menu').classList.remove('on');$('result').classList.remove('on');$('dset').classList.remove('on')}}
 function nGuestStep(dt){
  T+=dt;
- for(const b of brawlers){if(b.anim)b.anim.t+=dt;if(b===player&&b.alive)continue;if(b.tx!==undefined){b.tt+=dt;const e=Math.min(b.tt,.12),tx=b.tx+(b.vx||0)*e,ty=b.ty+(b.vy||0)*e,k=Math.min(1,dt*16);b.x+=(tx-b.x)*k;b.y+=(ty-b.y)*k}}
- for(const p of projs){if(typeof p.vx==='number'&&typeof p.vy==='number'){p._e=(p._e||0)+dt;if(p._e<.15){p.x+=p.vx*dt;p.y+=p.vy*dt}}}
+ for(const b of brawlers){if(b.anim)b.anim.t+=dt;if(b===player&&b.alive)continue;if(b.tx!==undefined){b.tt+=dt;const e=Math.min(b.tt,NET.p2p?.12:.2),tx=b.tx+(b.vx||0)*e,ty=b.ty+(b.vy||0)*e,k=1-Math.exp(-dt*(NET.p2p?18:12));b.x+=(tx-b.x)*k;b.y+=(ty-b.y)*k}}
+ for(const p of projs){if(typeof p.vx==='number'&&typeof p.vy==='number'){p._e=(p._e||0)+dt;if(p._e<(NET.p2p?.15:.25)){p.x+=p.vx*dt;p.y+=p.vy*dt}}}
  for(let i=parts.length-1;i>=0;i--){const p=parts[i];p.t+=dt;p.x+=p.vx*dt;p.y+=p.vy*dt;p.z+=p.vz*dt;p.vz-=p.grav*dt;if(p.z<0){p.z=0;p.vz*=-.4;p.vx*=.6;p.vy*=.6}if(p.t>p.life)parts.splice(i,1)}
  for(let i=rings.length-1;i>=0;i--){rings[i].t+=dt;if(rings[i].t>rings[i].life)rings.splice(i,1)}
  for(let i=floats.length-1;i>=0;i--){const f=floats[i];f.t+=dt;f.z+=1.2*dt;if(f.t>.9)floats.splice(i,1)}
@@ -19337,7 +19337,7 @@ function nPredict(c,dt){const b=player;if(!b||!b.alive||b.tx===undefined)return;
   try{moveEnt(b,mx*sp*dt,my*sp*dt,B.radius)}catch(e){}if(!c.face){b.fx=mx;b.fy=my}}
  if(c.face){b.fx=c.face.dx;b.fy=c.face.dy}
  const ex=sx-b.x,ey=sy-b.y,e=hyp(ex,ey);
- if(!can||e>2.2){const k=Math.min(1,dt*16);b.x+=ex*k;b.y+=ey*k}else{const k=Math.min(1,dt*(m>.05?2.2:7));b.x+=ex*k;b.y+=ey*k}}
+ if(!can||e>2.2){const k=1-Math.exp(-dt*16);b.x+=ex*k;b.y+=ey*k}else{const k=1-Math.exp(-dt*(m>.05?2.4:7.5));b.x+=ex*k;b.y+=ey*k}}
 
 /* --- mensagens --- */
 function nHandle(ev,o){
