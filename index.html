@@ -931,12 +931,14 @@ button.coins{font:inherit;cursor:pointer;position:relative;touch-action:manipula
 <div id="chap" class="screen">
   <div class="title">CRÔNICAS <span>DA ZONA</span></div>
   <div id="ctabs"><button class="btn small blue" data-t="cap">📜 HISTÓRIA</button><button class="btn small blue" data-t="pers">👥 PERSONAGENS</button><span id="chCount"></span></div>
+  <div id="qzRow"><button class="btn small gold" id="bQuiz">🧠 DESAFIO DA LORE</button><span id="qzCount"></span></div>
   <div class="clist" id="clist"></div>
   <button class="btn small dark chback" id="bChapBack">◀ VOLTAR</button>
 </div>
 
 <div id="story"><canvas id="stc"></canvas><button class="btn small dark" id="bSkip">PULAR ▸</button></div>
 
+<div id="qzov" class="ov"><div class="panel"><button class="btn small dark x">✕</button><h2>🧠 DESAFIO <span>DA LORE</span></h2><div class="sub" id="qzSub"></div><div id="qzBody"></div></div></div>
 <div id="unlov" class="ov"><div class="panel"><div id="unlIn"></div></div></div>
 <div id="avov" class="ov"><div class="panel"><button class="btn small dark x">✕</button><h2>🔔 <span>AVISOS</span></h2><div id="avList"></div></div></div>
 <div id="roadov" class="ov"><div class="panel wide"><button class="btn small dark x">✕</button>
@@ -14873,13 +14875,13 @@ function buildChaps(){
  L.forEach((c,i)=>{const key=cap?(c.k||'noite'):c.t,col=cap?'255,210,74':CHCOL[c.t],seen=PF.seen.includes(key);
   h+='<button class="ch'+(seen?' seen':'')+'" data-c="'+i+'" style="--cc:'+col+'">'+
    (cap?'<div class="chart">☢</div>':'<canvas class="chv" data-t="'+c.t+'"></canvas>')+
-   '<div class="chplay">▶</div><div class="chtop"><span>⏱ '+Math.round(CHDUR[key]||45)+'s</span>'+(seen?'<span class="chok">✓ VISTO</span>':'<span class="chnew">🪙 +20</span>')+'</div>'+
+   '<div class="chplay">▶</div><div class="chtop"><span>⏱ '+Math.round(CHDUR[key]||45)+'s</span>'+(seen?'<span class="chok">✓ VISTO</span>':'<span class="chnew">🪙 +'+(cap?50:20)+'</span>')+'</div>'+
    '<div class="chinfo"><div class="chn">'+(cap?'CAPÍTULO '+c.n:c.n)+'</div><div class="cht">'+c.name+'</div><div class="chd">'+c.desc+'</div></div></button>'});
  if(cap)h+='<div class="ch lock"><div class="chart">🔒</div><div class="chinfo"><div class="chn">CAPÍTULO '+(CHAPS.length+1)+'</div><div class="cht">EM BREVE</div><div class="chd">A história da Zona continua.</div></div></div>';
  const el=$('clist');el.className='chgrid'+(cap?' cap':'');el.innerHTML=h;
- const tot=cap?CHAPS.length:PERS.length,sn=L.filter(c=>PF.seen.includes(cap?(c.k||'noite'):c.t)).length;$('chCount').textContent='🎬 '+sn+'/'+tot+' assistidas';
+ const tot=cap?CHAPS.length:PERS.length,sn=L.filter(c=>PF.seen.includes(cap?(c.k||'noite'):c.t)).length;$('chCount').textContent='🎬 '+sn+'/'+tot+' assistidas'+(cap?chHint(sn):'');try{qzCountUpd()}catch(e){}
  el.querySelectorAll('.ch[data-c]').forEach(b=>b.onclick=()=>{sfx('click');const c=L[+b.dataset.c],key=cap?(c.k||'noite'):c.t;
-  if(!PF.seen.includes(key)){PF.seen.push(key);PF.coins+=20;savePF();setTimeout(()=>toast('🪙 +20 por assistir pela primeira vez!'),300)}
+  ST.wk=null;if(!PF.seen.includes(key)){ST.wk=key;ST.wc=cap?50:20;ST.tw=0;setTimeout(()=>toast('Assista até o fim para ganhar 🪙 +'+ST.wc),300)}
   $('chap').classList.remove('on');c.play()});
  document.querySelectorAll('#ctabs .btn').forEach(b=>b.classList.toggle('sel',b.dataset.t===chapTab));
 }
@@ -14887,7 +14889,86 @@ function drawChapPreviews(t){document.querySelectorAll('#clist .chv').forEach((c
 document.querySelectorAll('#ctabs .btn').forEach(b=>b.onclick=()=>{chapTab=b.dataset.t;sfx('click');buildChaps()});
 $('bStory').onclick=()=>{sfx('click');$('menu').classList.remove('on');$('chap').classList.add('on');buildChaps()};
 $('bChapBack').onclick=()=>{sfx('click');$('chap').classList.remove('on');$('menu').classList.add('on');refreshUI()};
-$('bSkip').onclick=stStop;
+/* ================= BENEFÍCIOS DAS CRÔNICAS + DESAFIO DA LORE ================= */
+const CHM=[[3,{box:1},'3 crônicas'],[6,{c:300,box:1},'6 crônicas'],[9,{box:2},'9 crônicas'],['all',{title:'Arquivista da Zona',box:2},'todas as crônicas']];
+function chNeed(m){return m==='all'?CHAPS.length:m}
+function chHint(sn){const m=CHM.find(x=>sn<chNeed(x[0]));return m?' · 🎁 prêmio em '+chNeed(m[0])+' crônicas':' · 🎁 todos os prêmios pegos'}
+function chMile(){PF.chMile=PF.chMile||[];const n=CHAPS.filter(c=>PF.seen.includes(c.k||'noite')).length;CHM.forEach(([k,r,l])=>{if(n>=chNeed(k)&&!PF.chMile.includes(k)){PF.chMile.push(k);grant(r,'Marco: '+l+' assistidas')}})}
+function chWatched(k,v){PF.seen=PF.seen||[];if(PF.seen.includes(k))return;PF.seen.push(k);PF.coins+=v;RQ.push({ic:'🪙',t:'+'+v+' MOEDAS',s:'Crônica assistida até o fim'});chMile();savePF();buildChaps();showRQ()}
+{const _sf=stFrame;stFrame=function(now){if(ST.t0)ST.tw=Math.max(ST.tw||0,(now-ST.t0)/1000);return _sf(now)}}
+{const _ss=stStop;stStop=function(){const k=ST.wk,need=(CHDUR[k]||45)*.7,ok=!!k&&(ST.tw||0)>=need,v=ST.wc||20;ST.wk=null;_ss();ST.tw=0;if(k){if(ok)chWatched(k,v);else setTimeout(()=>toast('Assista até o fim para ganhar a recompensa'),300)}}}
+const QZ_COINS=15;
+const QZB=[
+['noite','Como é chamada a noite em que o reator explodiu?','Noite Zero','Noite Verde','Noite Sete','Noite Branca','A explosão que apagou Vale Brilhante aconteceu na Noite Zero.'],
+['noite','Qual cidade foi apagada pela explosão?','Vale Brilhante','Porto Verde','Vila Nuclear','Zona Norte','Vale Brilhante foi a cidade apagada.'],
+['noite','O que explodiu na Noite Zero?','O reator','Uma boate','Um navio','Uma usina de gás','Foi o reator que explodiu e espalhou radiação.'],
+['cap2','O que veio pela fenda aberta no céu?','Fios de outros mundos e duas estrelas','Só chuva radioativa','Uma frota de naves','Um segundo reator','Pela Rachadura vieram fios de outros mundos e duas estrelas.'],
+['cap2','Quais eram as cores das duas estrelas?','Verde e branca','Azul e vermelha','Dourada e preta','Verde e azul','Uma estrela verde (radioativa) e uma branca (sem radiação).'],
+['cap2','O que a Estrela Branca faz com quem ela atinge?','Só amplifica um dom que a pessoa já tinha','Cria poder do nada e irradia','Apaga a memória','Transforma em gato','A Branca não cria poder: ela só amplifica o que a pessoa já tinha.'],
+['cap2','E a Estrela Verde?','Dá poder e também amplifica, mas é radioativa','Só cura ferimentos','Só apaga memórias','Não faz nada','A Verde dá poder, amplifica, e carrega radiação.'],
+['cap3','Qual é o prêmio do torneio?','A Estrela que desfaz','Uma fortuna em moedas','A chave da Zona','Um reator novo','O prêmio é a Estrela que desfaz.'],
+['cap3','Quem organiza o torneio?','Ordon','Tarja','Kenzo','Ruptura','Ordon é quem organiza o Showdown.'],
+['cap3','O que mantém o Ordon organizando o torneio?','A promessa de achar a filha dele','Ele gosta de lutas','Uma dívida com o Zac','Medo da Brasa','Alguém desconhecido promete encontrar a filha dele.'],
+['cap4','Segundo a história, quem é culpado pela explosão?','A Mesa de investidores','O Ruptura','O Kairo','O Zac','A culpa é da Mesa, não do Ruptura.'],
+['cap4','Kenzo e Raya não foram atingidos pela explosão. O que os fortaleceu?','A Estrela Branca','A radiação','A máscara','A Rachadura','Eles já tinham o dom e a estrela sem radiação o amplificou.'],
+['cap5','Quantas cadeiras tinha a Mesa?','Sete','Cinco','Seis','Dez','A Mesa tinha sete cadeiras.'],
+['cap5','Quantas pessoas assinaram?','Seis','Sete','Cinco','Três','Seis assinaram. A sétima cadeira ficou vazia.'],
+['cap5','Quem manda a partir da sétima cadeira?','A Central, de identidade desconhecida','Ordon','Áureo','Celeste','A sétima cadeira manda em todos, e ninguém sabe quem é.'],
+['cap6','A que horas o portal se abriu na Noite Zero?','23:59','17:58','00:00','23:41','A porta se abriu às 23:59, torta.'],
+['cap6','Qual era a chave do plano da Mesa?','A estrela (Item 7)','Uma chave de metal','O reator','A máscara','A chave era a estrela, o Item 7.'],
+['cap6','Quem eram as sete âncoras?','Crianças','Soldados','Investidores','Robôs','As âncoras eram sete crianças.'],
+['cap6','Quantas crianças atravessaram a porta?','Seis','Sete','Nenhuma','Cinco','Seis atravessaram. A sétima ficou do lado de cá.'],
+['cap7','Quem é a Sete de verdade?','Lia, filha do Ordon','Filha da Celeste','Irmã do Kairo','Neta do Áureo','Sete é a Lia.'],
+['cap7','Que idade a Sete tem?','7 anos','12 anos','5 anos','9 anos','Ela tem 7 anos, e o número 7 importa.'],
+['cap7','O que a máscara da Sete faz?','Apaga ela da memória de quem a ama','Dá superforça','Cura radiação','Faz voar','Quem a ama esquece dela.'],
+['cap7','Que cor era o vestido que ela nunca recebeu?','Amarelo','Azul','Verde','Branco','O vestido amarelo, feito no Ateliê Linhares.'],
+['cap8','Quais quatro a máscara não consegue apagar?','Tarja, Eco, Nulo e Agulha','Kairo, Bia, Zac e Ruptura','Brasa, Hera, Tico e Zelo','Áureo, Celeste, Tomé e Sete','Tarja, Eco, Nulo e Agulha lembram dela.'],
+['cap8','Quem lembra com as mãos e sabe as medidas da Sete?','Agulha','Eco','Nulo','Tarja','A Agulha lembra com as mãos.'],
+['cap8','Quem é feito de tudo o que foi esquecido?','Nulo','Eco','Tarja','Tico','O Nulo é feito das memórias esquecidas.'],
+['cap9','Para onde vão as memórias apagadas?','Para o Coração','Para o reator','Para a Rachadura','Somem para sempre','As lembranças apagadas fluem para o Coração.'],
+['cap9','Por que os quatro devolvem a memória do Ordon em pedaços?','Um pedaço não é apagado; a verdade inteira apaga quem ouve','Para cobrar do Ordon','Por ordem da Mesa','Porque eles esquecem o resto','Só a verdade inteira apaga quem ouve, então vai um pedaço por vez.'],
+['cap9','Que objeto do Ordon a máscara não consegue apagar?','A foto (a âncora)','Um relógio','O contrato','A máscara','A foto é a âncora: objetos não são apagados.'],
+['cap9','O que dizia a Cláusula 9 do contrato?','O investidor esquece o que assina','O torneio nunca termina','A Mesa é eterna','Ninguém pode sair','A Cláusula 9: o investidor esquece o que assina.'],
+['cap10','O que o Zac viu às 23:50?','Vans brancas levando crianças','Duas estrelas caindo','O painel travado','A Casa Bass','Ele viu vans levando crianças de chapéu de festa e foi embora.'],
+['cap10','Quem ouviu uma frequência estranha às 23:58?','Bia','Kairo','Zac','Ruptura','A Bia, na última noite da Casa Bass.'],
+['cap10','Qual estrela atingiu o Kairo às 23:59?','A verde','A branca','As duas','Nenhuma','A verde o acertou.'],
+['cap10','De onde veio a trava do painel do reator?','Da Central, por fora','Do próprio Ruptura','Do Zac','De um raio','A origem registrada foi a Central, e o painel travou às 23:41.'],
+['cap11','Quantos jogadores entram em cada partida do Showdown?','10','6','20','5','São dez, cada um por si.'],
+['cap11','Quantos dos caídos voltam à vida por partida?','5','3','9','Nenhum','Cinco fios da Rachadura, cinco voltam.'],
+['cap11','Quantos saem vivos de uma partida normal?','6','5','10','4','O vencedor mais os cinco que voltaram: seis.'],
+['cap11','O que acontece com o vencedor de uma partida?','Continua vivo e espera com mordomias','Morre e depois revive','É apagado da memória','Luta de novo na hora','O vencedor espera na Sala dos Vencedores até a final.'],
+['cap11','Na partida 23, quantas baixas cada um contou?','Central 3, Tarja 4','Central 4, Tarja 3','Os dois contaram 4','Os dois contaram 3','Voltou um sexto, e a Central não consegue ler o nome dele.']
+];
+QZB.forEach((q,i)=>{q.id=q[0]+'#'+i});
+let QS=null;
+function qzShuf(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function qzAvail(){PF.seen=PF.seen||[];return QZB.filter(q=>PF.seen.includes(q[0]))}
+function qzCap(k){const c=CHAPS.find(c=>(c.k||'noite')===k);return c?'CAP. '+c.n+' · '+c.name:k}
+function qzCountUpd(){const a=qzAvail(),Q=PF.quiz||{},d=a.filter(q=>Q[q.id]).length,e=$('qzCount');if(e)e.textContent=a.length?'🧠 '+d+'/'+a.length+' respondidas · +'+QZ_COINS+' 🪙 por acerto novo':'Assista uma crônica até o fim para liberar perguntas'}
+function qzStart(){PF.quiz=PF.quiz||{};const a=qzAvail();if(!a.length){toast('🔒 Assista alguma crônica até o fim para liberar perguntas');return}
+ const nw=qzShuf(a.filter(q=>!PF.quiz[q.id])),old=qzShuf(a.filter(q=>PF.quiz[q.id]));let L=nw.slice(0,5);const nNew=L.length;if(L.length<5)L=L.concat(old.slice(0,5-L.length));
+ QS={L,i:0,ok:0,nNew,newOk:0,coins:0,ans:false,cur:null};$('qzov').classList.add('on');qzShow()}
+function qzShow(){const S=QS,q=S.L[S.i],prac=!!PF.quiz[q.id];S.cur={q,prac};S.ans=false;const opts=qzShuf([q[2],q[3],q[4],q[5]]);
+ $('qzSub').textContent='Pergunta '+(S.i+1)+'/'+S.L.length+' · '+qzCap(q[0])+(prac?' · treino (sem prêmio)':' · 🪙 +'+QZ_COINS);
+ let h='<div class="qzq">'+q[1]+'</div>';opts.forEach((o,i)=>{h+='<button class="btn dark qzo" data-o="'+i+'">'+o+'</button>'});h+='<div id="qzFb"></div>';
+ $('qzBody').innerHTML=h;$('qzBody').querySelectorAll('.qzo').forEach(b=>b.onclick=()=>qzPick(b,opts))}
+function qzMastery(k){const all=QZB.filter(q=>q[0]===k);PF.qzM=PF.qzM||[];if(!PF.qzM.includes(k)&&all.every(q=>PF.quiz[q.id])){PF.qzM.push(k);grant({c:100},'Crônica dominada: '+qzCap(k))}
+ if(!PF.qzAll&&QZB.every(q=>PF.quiz[q.id])){PF.qzAll=1;grant({title:'Mestre da Lore',box:2},'Todas as perguntas da lore')}}
+function qzPick(b,opts){const S=QS;if(S.ans)return;S.ans=true;const q=S.cur.q,good=opts[+b.dataset.o]===q[2];
+ $('qzBody').querySelectorAll('.qzo').forEach(x=>{const ok=opts[+x.dataset.o]===q[2];x.disabled=true;x.style.opacity=ok||x===b?1:.45;if(ok)x.style.background='#1f7a3a';else if(x===b)x.style.background='#8a2230'});
+ let fb='<div class="qzx">'+(good?'✅ Certo! ':'❌ Quase. ')+q[6]+'</div>';
+ if(good){S.ok++;if(!S.cur.prac){PF.quiz[q.id]=1;S.newOk++;S.coins+=QZ_COINS;PF.coins+=QZ_COINS;qzMastery(q[0]);savePF();try{refreshMeta()}catch(e){}fb+='<div class="qzx" style="color:#ffd84a">🪙 +'+QZ_COINS+'</div>'}}
+ else if(!S.cur.prac)fb+='<div class="qzx">Reveja o '+qzCap(q[0])+' nas crônicas e tente de novo.</div>';
+ fb+='<button class="btn green" id="qzNext">'+(S.i+1<S.L.length?'PRÓXIMA ▸':'VER RESULTADO')+'</button>';$('qzFb').innerHTML=fb;sfx(good?'claim':'click');$('qzNext').onclick=()=>{S.i++;S.i<S.L.length?qzShow():qzEnd()}}
+function qzEnd(){const S=QS;let bonus='';if(S.nNew>=3&&S.newOk===S.nNew&&S.ok===S.L.length){grant({box:1},'Desafio da Lore perfeito');bonus='<div class="qzx" style="color:#ffd84a">🎁 Rodada perfeita: +1 Caixa Nuclear!</div>'}
+ const msg=S.ok===S.L.length?'Você entendeu a história!':S.ok>=3?'Quase lá. Reveja as crônicas para pegar o resto.':'Assista de novo as crônicas e tente outra vez.';
+ $('qzSub').textContent='Resultado';
+ $('qzBody').innerHTML='<div class="qzq">'+S.ok+' / '+S.L.length+' certas</div><div class="qzx">🪙 +'+S.coins+' moedas nesta rodada</div>'+bonus+'<div class="qzx">'+msg+'</div>'+(RQ.length?'<button class="btn gold" id="qzFin">RESGATAR PRÊMIOS</button>':'<button class="btn gold" id="qzAgain">JOGAR DE NOVO</button><button class="btn dark" id="qzFin">FECHAR</button>');
+ const ag=$('qzAgain');if(ag)ag.onclick=()=>{qzStart()};$('qzFin').onclick=qzClose}
+function qzClose(){$('qzov').classList.remove('on');qzCountUpd();if(RQ.length)showRQ();else refreshUI()}
+{const x=$('qzov').querySelector('.x');if(x)x.onclick=qzClose;$('bQuiz').onclick=()=>{sfx('click');qzStart()}}
+
+$('bSkip').onclick=()=>stStop();
 $('bMute').onclick=()=>{AU.muted=!AU.muted;if(AU.out)AU.out.gain.value=AU.muted?0:1;refreshUI()};
 let DFN=false,duelFree=false;
 function startGame(tr,d,bt){
@@ -17515,6 +17596,7 @@ function bxStart(cv){cv.width=700;cv.height=560;cv.style.width='56vh';cv.style.h
 #qov .qrow.done{opacity:.6}
 .qbonus{background:linear-gradient(90deg,rgba(255,207,51,.18),rgba(255,138,61,.1))!important;border-color:rgba(255,207,51,.6)!important}
 .qcnt{display:flex;gap:.8vw;justify-content:center;margin:.6vh 0}.qcnt i{width:3.2vh;height:3.2vh;border-radius:50%;border:.3vh solid #ffffff44;background:#0006}.qcnt i.on{background:radial-gradient(circle,#b6fff0,#1f9f86);border-color:#4dffd6;box-shadow:0 0 1.2vh #4dffd6}
+#qzRow{display:flex;gap:2vw;align-items:center;justify-content:center;margin:.4vh 0}#qzCount{font-size:1.9vh;color:#9fb0cc}.qzq{font-size:2.6vh;font-weight:800;line-height:1.3;margin:.6vh 0}.qzo{width:100%;text-align:left;margin:.5vh 0;white-space:normal}.qzx{font-size:2.1vh;line-height:1.35;margin:.8vh 0;color:#cfd8e8}
 #dov .panel{background:radial-gradient(120% 90% at 50% -20%,rgba(255,200,80,.14),transparent 60%),linear-gradient(180deg,#10151f,#0a0d14);border-color:rgba(255,200,80,.35)}
 #dov .dlist{gap:.8vw}
 #dov .dd{max-width:none;padding:1.8vh .3vw;background:linear-gradient(180deg,rgba(255,255,255,.07),rgba(255,255,255,.02));position:relative}
