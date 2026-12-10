@@ -953,7 +953,7 @@ button.coins{font:inherit;cursor:pointer;position:relative;touch-action:manipula
 <div id="lojov" class="ov"><div class="panel lojp"><button class="btn small dark x">✕</button>
   <div class="skhd"><h2>🛒 LOJINHA <span>DA ZONA</span></h2><div class="lojt" id="lojT"></div><div class="skcoin">🪙 <b id="lojCoins">0</b></div></div>
   <div class="lojsec">OFERTAS DE HOJE · uma skin com 40% de desconto</div><div id="lojList" class="lojlist"></div>
-  <div class="lojsec">EXTRAS</div><div id="lojEx" class="lojex"></div>
+  <div class="lojsec">🎁 CAIXAS E LUTADORES</div><div id="lojEx" class="lojex"></div>
   <div class="lojtip">🪙 Moedas vêm das partidas (mais no top 3 e por eliminação), das missões, do presente diário, do Caminho de Troféus e do ⭐ Lutador do Dia (+50%). Skin de desafio também sai jogando!</div></div></div>
 <div id="profov" class="ov"><div class="panel prof2"><canvas id="pThBg"></canvas><button class="btn small dark x">✕</button><button id="pEye" title="Ver o fundo do tema">👁</button>
   <div class="ptabs" id="pTabs"><button data-pt="geral" class="on">👤 PERFIL</button><button data-pt="colecao">📒 COLEÇÃO</button><button data-pt="fotos">🖼 FOTOS</button><button data-pt="titulos">🏅 TÍTULOS</button><button data-pt="banners">🎌 BANNERS</button><button data-pt="fav">⭐ VITRINE</button><button data-pt="temas">🎨 TEMAS</button><button data-pt="pets">🐾 PETS</button><button data-pt="leal">💛 LEALDADE</button><button data-pt="conta">☁ CONTA</button></div>
@@ -15559,10 +15559,10 @@ function questsEnsure(){const dk=dayNum();if(PF.q&&PF.q.day===dk)return;const po
  while(list.length<3){const Q=pool.splice(Math.floor(seeded(s++)*pool.length),1)[0],lv=Math.floor(seeded(s++)*Q.n.length),q={id:Q.id,k:Q.k,n:Q.n[lv],rw:Q.rw[lv],prog:0,claimed:false};if(Q.k==='char')q.c=ORDER[Math.floor(seeded(s++)*ORDER.length)];list.push(q)}
  PF.q={day:dk,list};savePF()}
 function qText(q){const Q=QPOOL.find(x=>x.id===q.id);return Q.t.replace('{n}',q.n>=1000?(q.n/1000)+' mil':q.n).replace('{c}',q.c?BR[q.c].name:'')}
-const questReady=()=>{questsEnsure();return PF.q.list.filter(q=>q.prog>=q.n&&!q.claimed).length};
+const questReady=()=>{questsEnsure();return PF.q.list.filter(q=>q.prog>=q.n&&!q.claimed).length+((!PF.q.bonus&&PF.q.list.every(q=>q.claimed))?1:0)};
 
 /* ---- recompensa diária ---- */
-const DAILY=[{c:50},{c:80},{box:1},{c:120},{c:150},{box:2},{skinr:1}];
+const DAILY=[{c:80},{c:120},{box:1},{c:180},{c:250},{box:2},{skinr:1,box:1,c:300}];
 function dailyState(){const dn=dayNum(),d=PF.daily;let streak=d.streak||0;if(dn-d.last>1)streak=0;const can=d.last!==dn;return{can,streak,idx:can?streak%7:(streak-1+7)%7}}
 
 /* ---- recompensas e caixas ---- */
@@ -15679,15 +15679,17 @@ function buildRoad(){
 }
 function buildQuests(){questsEnsure();let h='';
  for(const [i,q] of PF.q.list.entries()){const ok=q.prog>=q.n;h+='<div class="qrow'+(q.claimed?' done':'')+'"><div class="qt">'+qText(q)+'<div class="qbar"><i style="width:'+Math.round(q.prog/q.n*100)+'%"></i><span>'+(q.n>=1000?Math.round(q.prog/100)/10+' mil / '+(q.n/1000)+' mil':q.prog+' / '+q.n)+'</span></div></div><div class="qr">🪙 '+q.rw+'</div>'+(q.claimed?'<div class="ok">✓</div>':ok?'<button class="btn small green" data-qi="'+i+'">PEGAR</button>':'<div class="lk">…</div>')+'</div>'}
+ const cl=PF.q.list.filter(q=>q.claimed).length,bt=PF.q.bonus;h='<div class="qcnt">'+PF.q.list.map(q=>'<i class="'+(q.claimed?'on':'')+'"></i>').join('')+'</div>'+h;
+ h+='<div class="qrow qbonus"><div class="qt">🎁 BÔNUS: complete as 3 missões<div class="qsub">ganhe uma <b>Caixa Nuclear</b> grátis (chance de lutador!)</div></div>'+(bt?'<div class="ok">✓</div>':cl>=PF.q.list.length?'<button class="btn small gold" id="qBonus">PEGAR CAIXA</button>':'<div class="lk">'+cl+'/'+PF.q.list.length+'</div>')+'</div>';
  const f=featured();h+='<div class="qrow feat"><div class="qt">⭐ LUTADOR DO DIA: <b>'+BR[f].name+'</b><div class="qsub">Jogando com ele hoje você ganha +50% de moedas.</div></div><button class="btn small blue" id="bFeat">ESCOLHER</button></div>';
  const ms=86400000-((Date.now()-new Date().getTimezoneOffset()*60000)%86400000);$('qReset').textContent='Novas missões em '+Math.floor(ms/3600000)+'h '+Math.floor(ms/60000)%60+'min';
  $('qList').innerHTML=h;
  $('qList').querySelectorAll('[data-qi]').forEach(b=>b.onclick=()=>{const q=PF.q.list[+b.dataset.qi];if(q.claimed||q.prog<q.n)return;q.claimed=true;grant({c:q.rw},'Missão completa');buildQuests();showRQ()});
- $('bFeat').onclick=()=>{sel=f;closeOv()};
+ $('bFeat').onclick=()=>{sel=f;closeOv()};{const qb=$('qBonus');if(qb)qb.onclick=()=>{if(PF.q.bonus)return;PF.q.bonus=1;grant({box:1},'Bônus das missões');savePF();buildQuests();showRQ()}}
 }
 function buildDaily(){const s=dailyState();let h='';
- DAILY.forEach((r,i)=>{const got=i<s.idx||(!s.can&&i===s.idx),now=s.can&&i===s.idx;h+='<div class="dd'+(got?' got':now?' now':'')+'"><div class="dn">DIA '+(i+1)+'</div><div class="di">'+(r.skinr?'👕':r.box?'📦'+(r.box>1?'×'+r.box:''):'🪙')+'</div><div class="dr">'+(r.skinr?'Skin surpresa':r.box?'Caixa':r.c+' moedas')+'</div>'+(got?'<div class="ok">✓</div>':'')+'</div>'});
- $('dList').innerHTML=h;$('dStreak').textContent='Sequência: '+(s.can?s.streak:s.streak)+' dia(s) seguidos 🔥';
+ DAILY.forEach((r,i)=>{const got=i<s.idx||(!s.can&&i===s.idx),now=s.can&&i===s.idx;h+='<div class="dd'+(got?' got':now?' now':'')+'"><div class="dn">DIA '+(i+1)+'</div><div class="di">'+(r.skinr?'👕':r.box?'📦'+(r.box>1?'×'+r.box:''):'🪙')+'</div><div class="dr">'+(r.skinr?'Skin + caixa + 🪙'+r.c:r.box?(r.box>1?r.box+' caixas':'Caixa'):r.c+' moedas')+'</div>'+(got?'<div class="ok">✓</div>':'')+'</div>'});
+ $('dList').innerHTML=h;$('dStreak').textContent='Sequência: '+s.streak+' dia(s) seguidos 🔥 · o 7º dia vale muito';{let k=document.getElementById('dstk');if(!k){k=document.createElement('div');k.id='dstk';k.className='dstk';$('dList').parentNode.insertBefore(k,$('dList'))}k.innerHTML=[0,1,2,3,4,5,6].map(i=>'<i class="'+((s.can?i<s.streak%7:i<=s.idx)?'on':'')+'"></i>').join('')}
  const b=$('bDClaim');b.classList.toggle('off',!s.can);b.textContent=s.can?'PEGAR RECOMPENSA':'VOLTE AMANHÃ';
 }
 $('bDClaim').onclick=()=>{const s=dailyState();if(!s.can)return;PF.daily={last:dayNum(),streak:s.streak+1};PF.maxStreak=Math.max(PF.maxStreak||0,s.streak+1);grant(DAILY[s.idx],'Recompensa diária');buildDaily();showRQ()};
@@ -17421,6 +17423,57 @@ function bxDraw(cv,now){
 function bxRR(g,x,y,w,h,r){g.beginPath();g.moveTo(x+r,y);g.arcTo(x+w,y,x+w,y+h,r);g.arcTo(x+w,y+h,x,y+h,r);g.arcTo(x,y+h,x,y,r);g.arcTo(x,y,x+w,y,r);g.closePath()}
 function bxLoop(){const cv=$('rwCv'),it=RQ[0];if(!cv||!$('rewov').classList.contains('on')||!it||!it.box||it.opened){BXA.raf=0;return}bxDraw(cv,performance.now());BXA.raf=requestAnimationFrame(bxLoop)}
 function bxStart(cv){cv.width=700;cv.height=560;cv.style.width='56vh';cv.style.height='44vh';cv.style.borderRadius='0';BXA.go=0;BXA.fired=0;BXA.P=[];BXA.col='#4dc8ff';cancelAnimationFrame(BXA.raf);BXA.raf=requestAnimationFrame(bxLoop)}
+
+{const st=document.createElement('style');st.textContent=`
+#lojov .lojp{overflow-y:auto;background:radial-gradient(120% 80% at 50% -10%,rgba(255,200,80,.12),transparent 60%),linear-gradient(180deg,#10151f,#0a0d14);border-color:rgba(255,200,80,.35)}
+#lojov .skhd h2{letter-spacing:.14em}
+#lojov .skcoin{background:linear-gradient(180deg,#3a2e0a,#241b05);border:.25vh solid #ffcf33;box-shadow:0 0 1.6vh rgba(255,200,60,.4);border-radius:3vh;padding:.3vh 1.4vw;font-size:3vh}
+#lojov .lojsec{display:flex;align-items:center;gap:1vw;font-size:2vh;color:#ffd24a;letter-spacing:.16em}
+#lojov .lojsec:after{content:"";flex:1;height:.2vh;background:linear-gradient(90deg,rgba(255,210,74,.5),transparent)}
+#lojov .lojc{transition:transform .15s,box-shadow .15s;box-shadow:0 .6vh 1.6vh rgba(0,0,0,.5),0 0 1.4vh color-mix(in srgb,var(--rc) 35%,transparent)}
+#lojov .lojc:active{transform:scale(.97)}
+#lojov .lojdeal{background:linear-gradient(90deg,#ff3d6a,#ff8a3d);color:#fff;text-shadow:0 .1vh .2vh #0008}
+.bxh{display:flex;flex-direction:column;gap:.2vh;margin-bottom:.4vh}.bxh b{font-weight:400;font-size:2.2vh;color:#ffe9a8;letter-spacing:.08em}.bxh small{font-size:1.5vh;color:#9fe8d6}
+.bxrow{display:flex;gap:1vw;align-items:stretch}
+.bxk{position:relative;flex:1;display:flex;flex-direction:column;align-items:center;gap:.5vh;padding:1vh .6vw;border-radius:1.4vh;background:linear-gradient(160deg,rgba(77,200,255,.13),rgba(255,255,255,.03));border:.25vh solid rgba(77,200,255,.4)}
+.bxk.best{border-color:#ffcf33;background:linear-gradient(160deg,rgba(255,207,51,.2),rgba(255,255,255,.03));box-shadow:0 0 1.8vh rgba(255,207,51,.35)}
+.bxk.gift{border-color:rgba(120,255,170,.45);background:linear-gradient(160deg,rgba(120,255,170,.14),rgba(255,255,255,.03))}
+.bxk .bxi{font-size:6vh;line-height:1;position:relative;filter:drop-shadow(0 .5vh .8vh #0008)}.bxk .bxi i{position:absolute;right:-1.6vh;bottom:-.4vh;font-style:normal;font-size:2.4vh;color:#fff;background:#0b0e16;border:.2vh solid #ffcf33;border-radius:2vh;padding:0 .6vh}
+.bxk .bxo{position:absolute;top:.5vh;left:.5vh;background:#ff3d6a;color:#fff;font-size:1.5vh;padding:.1vh .7vh;border-radius:1vh}
+.bxk b{font-weight:400;font-size:1.8vh;color:#cfe}
+.lojch{display:flex;gap:.8vw;overflow-x:auto;touch-action:pan-x;padding-bottom:.6vh}
+.lch{flex:0 0 14vw;display:flex;flex-direction:column;align-items:center;gap:.3vh;padding:.7vh .4vw;border-radius:1.2vh;background:rgba(255,255,255,.04);border:.2vh solid rgba(255,255,255,.12);position:relative}
+.lch canvas{width:9vh;height:9vh;filter:grayscale(.85) brightness(.6)}
+.lch:after{content:"🔒";position:absolute;top:.4vh;right:.6vh;font-size:2vh}
+.lch b{font-weight:400;font-size:1.7vh}.lch small{font-size:1.4vh;color:#ffd24a}
+#qov .qrow{background:linear-gradient(90deg,rgba(255,255,255,.06),rgba(255,255,255,.02));padding:1.4vh 1.6vw}
+#qov .qbar{height:2.8vh;border:.2vh solid rgba(255,255,255,.12)}#qov .qbar i{background:linear-gradient(90deg,#1f9f86,#4dffd6,#b6fff0);box-shadow:0 0 1.2vh #4dffd688}
+#qov .qrow.done{opacity:.6}
+.qbonus{background:linear-gradient(90deg,rgba(255,207,51,.18),rgba(255,138,61,.1))!important;border-color:rgba(255,207,51,.6)!important}
+.qcnt{display:flex;gap:.8vw;justify-content:center;margin:.6vh 0}.qcnt i{width:3.2vh;height:3.2vh;border-radius:50%;border:.3vh solid #ffffff44;background:#0006}.qcnt i.on{background:radial-gradient(circle,#b6fff0,#1f9f86);border-color:#4dffd6;box-shadow:0 0 1.2vh #4dffd6}
+#dov .panel{background:radial-gradient(120% 90% at 50% -20%,rgba(255,200,80,.14),transparent 60%),linear-gradient(180deg,#10151f,#0a0d14);border-color:rgba(255,200,80,.35)}
+#dov .dlist{gap:.8vw}
+#dov .dd{max-width:none;padding:1.8vh .3vw;background:linear-gradient(180deg,rgba(255,255,255,.07),rgba(255,255,255,.02));position:relative}
+#dov .dd .di{font-size:6.4vh;line-height:1;filter:drop-shadow(0 .5vh .8vh #0008)}#dov .dd .dr{font-size:1.5vh;color:#cfd6e4;text-align:center}
+#dov .dd:last-child{flex:1.35;border-color:#c88aff;background:linear-gradient(180deg,rgba(200,138,255,.22),rgba(255,255,255,.02))}
+#dov .dd.got{opacity:.55;filter:saturate(.6)}#dov .dd .ok{position:absolute;top:.4vh;right:.5vw;color:#7dffb0;font-size:2.6vh}
+.dstk{display:flex;justify-content:center;gap:.5vw;margin:.4vh 0 1vh}.dstk i{width:5vw;height:1vh;border-radius:1vh;background:#ffffff22}.dstk i.on{background:linear-gradient(90deg,#ff8a3d,#ffcf33);box-shadow:0 0 1vh #ffae3d99}
+`;document.head.appendChild(st)}
+const _bl0=buildLoja;
+buildLoja=function(){_bl0();lojPlus()};
+function lojPlus(){
+ const gr=giftReady(),pk=[[1,220,0],[5,990,10],[10,1760,20]];
+ let h='<div class="bxh"><b>📦 CAIXAS NUCLEARES</b><small>'+bxHint()+'</small></div><div class="bxrow">';
+ pk.forEach(([n,p,off])=>{h+='<div class="bxk'+(n===10?' best':'')+'">'+(off?'<div class="bxo">−'+off+'%</div>':'')+'<div class="bxi">📦'+(n>1?'<i>×'+n+'</i>':'')+'</div><b>'+(n>1?n+' caixas':'1 caixa')+'</b><button class="btn small '+(PF.coins>=p?'gold':'off')+'" data-bx="'+n+'" data-p="'+p+'">🪙 '+p+'</button></div>'});
+ h+='<div class="bxk gift"><div class="bxi">🎁</div><b>Presente grátis</b><button class="btn small '+(gr?'green':'off')+'" id="lojGift">'+(gr?'PEGAR':'AMANHÃ')+'</button></div></div>';
+ const lk=Object.keys(CHU).filter(t=>ORDER.includes(t)&&!(PF.unl||[]).includes(t));
+ h+='<div class="lojsec" style="margin-top:.8vh">🔓 LUTADORES</div>'+(lk.length?'<div class="lojch">'+lk.map(t=>{const u=CHU[t];return'<div class="lch" data-lc="'+t+'"><canvas data-t="'+t+'" width="96" height="96"></canvas><b>'+BR[t].name+'</b><small>'+(u.c?'🪙 '+u.c:'🏆 desafio')+(u.tr?' · 🏆'+u.tr:'')+'</small></div>'}).join('')+'</div>':'<div style="color:#7dffb0;font-size:2vh">🎉 Todos os lutadores desbloqueados!</div>');
+ const ex=$('lojEx');ex.innerHTML=h;ex.style.display='block';
+ requestAnimationFrame(()=>ex.querySelectorAll('.lch canvas').forEach((c,i)=>{try{drawPreview(c,c.dataset.t,'',.9+i*.13,'')}catch(e){}}));
+ ex.querySelectorAll('[data-lc]').forEach(d=>d.onclick=()=>{sfx('click');unlOpen(d.dataset.lc)});
+ $('lojGift').onclick=()=>{if(!giftReady())return;PF.gift=dayNum();const r=Math.random();grant(r<.25?{box:1}:{c:rint(60,160)},'Presente da Lojinha');savePF();showRQ();buildLoja()};
+ ex.querySelectorAll('[data-bx]').forEach(b=>b.onclick=()=>{const n=+b.dataset.bx,p=+b.dataset.p;if(PF.coins<p){toast('Faltam 🪙 '+(p-PF.coins));sfx('click');return}PF.coins-=p;for(let i=0;i<n;i++)grant({box:1},'Comprada na Lojinha');savePF();showRQ();buildLoja()});
+}
 const UNL=[
  U('pose','sentado','games',10),U('pose','lado',null,0,250),U('pose','correndo','games',25,400),U('pose','mira','kills',100),U('pose','levitando','wins',5,700),
  U('pose','heroi','top3',30),U('pose','pirueta',null,0,900),U('pose','estrela','stars',10),U('pose','instavel','kills',300,1600),U('pose','holograma','mem',10),U('pose','ouro','wins',50),
