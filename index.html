@@ -12001,6 +12001,7 @@ function stFrame(now){
  if(ST.scene==='cap8'){c8FilmDraw(c.getContext('2d'),w,h,t);c8Sound(t);if(t>=C8DUR+.3)stStop();return}
  if(ST.scene==='cap9'){c9FilmDraw(c.getContext('2d'),w,h,t);c9Sound(t);if(t>=C9DUR+.3)stStop();return}
  if(ST.scene==='cap10'){c10FilmDraw(c.getContext('2d'),w,h,t);c10Sound(t);if(t>=C10DUR+.3)stStop();return}
+ if(ST.scene==='cap11'){c11FilmDraw(c.getContext('2d'),w,h,t);c11Sound(t);if(t>=C11DUR+.3)stStop();return}
  if(ST.scene==='tico'){tcFilmDraw(c.getContext('2d'),w,h,t);tcFilmSound(t);if(t>=TCDUR+.3)stStop();return}
  if(ST.scene==='agulha'){agFilmDraw(c.getContext('2d'),w,h,t);agFilmSound(t);if(t>=AGDUR+.3)stStop();return}
  if(ST.scene==='ordon'){oDraw(c.getContext('2d'),w,h,t);oSound(t);if(t>=ODUR+.3)stStop();return}
@@ -13161,7 +13162,7 @@ $('bPrev').onclick=()=>swap(-1);$('bNext').onclick=()=>swap(1);
 document.querySelectorAll('#diff .btn').forEach(b=>b.onclick=()=>{diffKey=b.dataset.d;sfx('click');try{localStorage.setItem('sn_diff',diffKey)}catch(e){}refreshUI()});
 
 /* Para adicionar um capítulo novo: inclua um item em CHAPS com play:()=>função que roda a cena. */
-const CHAPS=[{n:1,k:'noite',name:'NOITE ZERO',desc:'A explosão que apagou Vale Brilhante.',play:()=>stStart()},{n:2,k:'cap2',name:'A RACHADURA',desc:'O céu partiu. Pela fenda vieram fios de outros mundos e duas estrelas.',play:()=>stStart('cap2')},{n:3,k:'cap3',name:'O TORNEIO',desc:'Por que existe o Showdown, e por que logo o Ordon.',play:()=>stStart('cap3')},{n:4,k:'cap4',name:'OS ESCOLHIDOS',desc:'Irradiados, apagados, os de fora e a Mesa: quem é quem na Zona.',play:()=>stStart('cap4')},{n:5,k:'cap5',name:'A SÉTIMA CADEIRA',desc:'A Mesa tinha sete cadeiras. Seis assinaram. A sétima manda em todos.',play:()=>stStart('cap5')},{n:6,k:'cap6',name:'O PROTOCOLO 23:59',desc:'A verdade da Noite Zero: a porta, a chave, as âncoras e quem mandou.',play:()=>stStart('cap6')},{n:7,k:'cap7',name:'SETE',desc:'A menina que ficou do lado de cá. Por que o número 7 importa.',play:()=>stStart('cap7')},{n:8,k:'cap8',name:'OS QUE LEMBRAM',desc:'Tarja, Eco, Nulo e Agulha: os quatro que a máscara não consegue apagar.',play:()=>stStart('cap8')},{n:9,k:'cap9',name:'UM PEDAÇO POR VEZ',desc:'Por que os que lembram conseguem devolver a memória do Ordon, e o que isso custa.',play:()=>stStart('cap9')},{n:10,k:'cap10',name:'O QUE CADA UM VIU',desc:'Kairo, Bia, Zac e Ruptura: quatro desconhecidos, uma mesma noite.',play:()=>stStart('cap10')}];
+const CHAPS=[{n:1,k:'noite',name:'NOITE ZERO',desc:'A explosão que apagou Vale Brilhante.',play:()=>stStart()},{n:2,k:'cap2',name:'A RACHADURA',desc:'O céu partiu. Pela fenda vieram fios de outros mundos e duas estrelas.',play:()=>stStart('cap2')},{n:3,k:'cap3',name:'O TORNEIO',desc:'Por que existe o Showdown, e por que logo o Ordon.',play:()=>stStart('cap3')},{n:4,k:'cap4',name:'OS ESCOLHIDOS',desc:'Irradiados, apagados, os de fora e a Mesa: quem é quem na Zona.',play:()=>stStart('cap4')},{n:5,k:'cap5',name:'A SÉTIMA CADEIRA',desc:'A Mesa tinha sete cadeiras. Seis assinaram. A sétima manda em todos.',play:()=>stStart('cap5')},{n:6,k:'cap6',name:'O PROTOCOLO 23:59',desc:'A verdade da Noite Zero: a porta, a chave, as âncoras e quem mandou.',play:()=>stStart('cap6')},{n:7,k:'cap7',name:'SETE',desc:'A menina que ficou do lado de cá. Por que o número 7 importa.',play:()=>stStart('cap7')},{n:8,k:'cap8',name:'OS QUE LEMBRAM',desc:'Tarja, Eco, Nulo e Agulha: os quatro que a máscara não consegue apagar.',play:()=>stStart('cap8')},{n:9,k:'cap9',name:'UM PEDAÇO POR VEZ',desc:'Por que os que lembram conseguem devolver a memória do Ordon, e o que isso custa.',play:()=>stStart('cap9')},{n:10,k:'cap10',name:'O QUE CADA UM VIU',desc:'Kairo, Bia, Zac e Ruptura: quatro desconhecidos, uma mesma noite.',play:()=>stStart('cap10')},{n:11,k:'cap11',name:'A CONTA',desc:'Revive tem limite de 5 por partida. Na partida 23, o sexto voltou, e a conta fechou diferente.',play:()=>stStart('cap11')}];
 /* ================= CRÔNICAS: BIA, VAMPINUCLE, RUPTURA, ECO, NULO ================= */
 function cBoom(g,W,H,lt,at,col){if(lt>=at){const a=Math.min(1,Math.exp(-(lt-at)*.9)*1.6);g.fillStyle='rgba('+(col||'240,255,245')+','+a+')';g.fillRect(0,0,W,H)}}
 function cDust(g,W,H,t,n,col,seed){seed=seed||1;for(let i=0;i<n;i++){const q=(t*.05+sr(i,seed))%1,x=W*sr(i,seed+1)+Math.sin(t*.7+i)*W*.02,y=H*q;g.fillStyle='rgba('+(col||'220,220,230')+','+(.3*Math.sin(q*Math.PI))+')';g.fillRect(x,y,2,2)}}
@@ -22386,6 +22387,101 @@ function c10Sound(t){if(!AU.ctx)return;const F=ST.fired,ev=(k,at,fn)=>{if(!F[k]&
  ev('j0',C10T[9]+3,()=>{for(let i=0;i<4;i++)tone('triangle',520,520,.12,.05,i*.35)});ev('j1',C10T[9]+8.6,()=>{tone('sine',55,40,3,.16);mel([262,247],.04,.8,2)});
  ev('k0',C10T[10]+.4,()=>{tone('square',880,880,.18,.04);tone('square',880,880,.18,.04,1.2);tone('square',880,880,.18,.04,2.4);tone('square',1320,1320,.5,.05,3.6)});ev('k1',C10T[10]+3.6,()=>noise(1.2,.3,6000,300,'bandpass',1));
  ev('k2',C10T[10]+6,()=>mel([392,494,587,784],.05,.7,2));ev('k3',C10T[10]+11.6,()=>{tone('sine',55,40,3.5,.22);[262,330,392,523].forEach((f,i)=>tone('triangle',f,f,3,.04,i*.15))})}
+/* ---- capítulo 11: A CONTA (revive, limite de 5, 10x10) ---- */
+const C11T=[0,10,20,31,42,53,64,75,86,97,108,122],C11DUR=C11T[11];
+function c11Tok(g,x,y,s,col,st,t,i){g.save();const pu=.6+.4*Math.sin(t*5+i);
+ if(st===2){g.globalAlpha=.55}
+ if(st===1){g.globalCompositeOperation='lighter';zGlow(g,x,y-s*.6,s*1.6,'200,255,220',.35*pu);g.globalCompositeOperation='source-over'}
+ g.fillStyle=st===2?'#3a3e44':col;g.beginPath();g.arc(x,y-s*1.05,s*.32,0,TAU);g.fill();
+ g.beginPath();g.moveTo(x-s*.34,y);g.lineTo(x-s*.26,y-s*.75);g.lineTo(x+s*.26,y-s*.75);g.lineTo(x+s*.34,y);g.closePath();g.fill();
+ if(st===1){g.strokeStyle='rgba(220,255,230,'+pu+')';g.lineWidth=2;g.beginPath();g.arc(x,y-s*1.05,s*.42,0,TAU);g.stroke()}
+ g.restore()}
+function c11Teams(g,W,H,t,o){o=o||{};const A='#4aa8ff',B='#ff6a5a';for(let i=0;i<10;i++){const r=i<5?0:1,c=i%5;const st=o.a&&o.a[i]||0,st2=o.b&&o.b[i]||0;
+ c11Tok(g,W*(.1+c*.06)+r*W*.03,H*(.7+r*.1),H*.07,A,st,t,i);c11Tok(g,W*(.9-c*.06)-r*W*.03,H*(.7+r*.1),H*.07,B,st2,t,i+9)}}
+function c11Arena(g,W,H,t){bGrad(g,W,H,['#0a1016','#030507'],1);g.fillStyle='#10181e';g.fillRect(0,H*.62,W,H*.38);g.strokeStyle='rgba(120,160,180,.25)';g.lineWidth=2;g.beginPath();g.moveTo(W/2,H*.62);g.lineTo(W/2,H);g.stroke();
+ for(let i=0;i<4;i++){g.save();g.globalCompositeOperation='lighter';zGlow(g,W*(.12+i*.26),H*.05,W*.16,'200,255,230',.06);g.restore()}}
+function c11Fio(g,x0,y0,x1,y1,t,a,col){g.save();g.globalAlpha=a;g.strokeStyle=col||'rgba(255,240,180,.9)';g.lineWidth=2;g.beginPath();for(let i=0;i<=20;i++){const q=i/20;g.lineTo(lerp(x0,x1,q)+Math.sin(q*9+t*4)*6*Math.sin(q*Math.PI),lerp(y0,y1,q))}g.stroke();g.restore()}
+function c11Count(g,W,H,txt,x,y,col,s){g.save();g.fillStyle='rgba(6,10,14,.9)';g.fillRect(x-W*.12,y-H*.05,W*.24,H*.1);g.strokeStyle=col;g.lineWidth=2;g.strokeRect(x-W*.12,y-H*.05,W*.24,H*.1);g.fillStyle=col;g.font='bold '+Math.round(H*(s||.04))+"px 'Courier New',monospace";g.textAlign='center';g.fillText(txt,x,y+H*.015);g.restore()}
+/* 1 */
+function c11a(g,W,H,lt,t){H_l2=H;c11Arena(g,W,H,t);c11Teams(g,W,H,t);const a=sse(1,2.6,lt);g.save();g.globalAlpha=a;g.textAlign='center';g.fillStyle='#e6ebf5';g.font='bold '+Math.round(H*.1)+"px 'Courier New',monospace";g.fillText('10 × 10',W/2,H*.3);g.font=Math.round(H*.026)+"px 'Courier New',monospace";g.fillStyle='rgba(93,255,138,.9)';g.fillText('SHOWDOWN · VINTE NA ARENA',W/2,H*.38);g.restore();
+ c7Say(g,W,H,'O Showdown não é uma luta só. São várias partidas.',lt,2.4,6,0,.047);c7Say(g,W,H,'Dez contra dez. E uma regra que ninguém explicava.',lt,6.2,9.8,0,.045)}
+/* 2 */
+function c11b(g,W,H,lt,t){H_l2=H;c11Arena(g,W,H,t);const dead=[0,0,0,0,0,0,0,0,0,0];const n=Math.min(5,Math.floor(Math.max(0,lt-2.4)/1.4));
+ const a=[];for(let i=0;i<10;i++)a.push(i<n?1:(i<5?2:0));c11Teams(g,W,H,t,{a:a});
+ g.fillStyle='rgba(255,240,180,.9)';g.beginPath();g.arc(W*.5,H*.1,H*.02,0,TAU);g.fill();
+ for(let i=0;i<5;i++){const k=sse(.4+i*.2,1+i*.2,lt);c11Fio(g,W*.5,H*.1,W*(.1+i*.06),H*(.58),t,k*.5,'rgba(255,240,180,.35)');if(i<n)c11Fio(g,W*.5,H*.1,W*(.1+i*.06),H*.6,t,.9)}
+ c11Count(g,W,H,'FIOS '+Math.max(0,5-n)+'/5',W*.5,H*.4,n>=5?'#ff6a5a':'#ffe08a');
+ c7Say(g,W,H,'Cada revivido gasta um fio da Rachadura.',lt,1,4.6,0,.047);c7Say(g,W,H,'São cinco por partida. Nem um a mais.',lt,7.2,9.8,0,.047)}
+/* 3 */
+function c11c(g,W,H,lt,t){H_l2=H;bGrad(g,W,H,['#0a0e14','#030406'],1);const P=[[.27,.3,'PARTIDA 7',3],[.73,.3,'PARTIDA 12',5],[.27,.62,'PARTIDA 19',4],[.73,.62,'PARTIDA 23',5]];
+ P.forEach(([x,y,nm,v],i)=>{const k=sse(.6+i*2,1.4+i*2,lt);g.save();g.globalAlpha=k;g.fillStyle='rgba(14,20,26,.95)';g.fillRect(W*(x-.2),H*(y-.1),W*.4,H*.22);g.strokeStyle='rgba(93,255,138,.4)';g.strokeRect(W*(x-.2),H*(y-.1),W*.4,H*.22);g.fillStyle='#e6ebf5';g.font='bold '+Math.round(H*.03)+"px 'Courier New',monospace";g.textAlign='center';g.fillText(nm,W*x,H*(y-.04));
+  for(let j=0;j<5;j++){g.fillStyle=j<v?'#ffe08a':'#2a3038';g.fillRect(W*(x-.14+j*.057),H*(y+.01),W*.045,H*.05)}g.fillStyle='rgba(230,230,240,.8)';g.font=Math.round(H*.024)+"px 'Courier New',monospace";g.fillText(v+' / 5 revividos',W*x,H*(y+.1));g.restore()});
+ c7Say(g,W,H,'Três, cinco, quatro. Nunca passava de cinco.',lt,1,5,H*.5,.047);c7Say(g,W,H,'Até a partida 23.',lt,8,10.8,H*.5,.06)}
+/* 4 — o sexto */
+function c11d(g,W,H,lt,t){H_l2=H;c11Arena(g,W,H,t);const six=lt>5;const a=[1,1,1,1,1,six?1:0,0,0,0,0];c11Teams(g,W,H,t,{a:a});
+ g.fillStyle='rgba(255,240,180,.9)';g.beginPath();g.arc(W*.5,H*.1,H*.02,0,TAU);g.fill();for(let i=0;i<5;i++)c11Fio(g,W*.5,H*.1,W*(.1+i*.06),H*.6,t,.7);
+ if(six){const k=sse(5,7,lt);const fl=.5+.5*Math.abs(Math.sin(t*9));c11Fio(g,W*.02,H*.3,W*.1+W*.3,H*.6,t,k,'rgba(220,235,255,'+(.4+.5*k)+')');g.save();g.fillStyle='rgba(255,40,50,'+(.12*fl*k)+')';g.fillRect(0,0,W,H);g.restore()}
+ c11Count(g,W,H,six?'FIOS 6/5':'FIOS 5/5',W*.5,H*.4,six?'#ff4a5a':'#ffe08a');
+ if(six){g.save();g.globalAlpha=sse(6,7,lt)*(.6+.4*Math.abs(Math.sin(t*7)));g.fillStyle='#ff4a5a';g.font='bold '+Math.round(H*.05)+"px 'Courier New',monospace";g.textAlign='center';g.fillText('LIMITE ULTRAPASSADO',W/2,H*.22);g.restore()}
+ c7Say(g,W,H,'Cinco fios gastos. E mesmo assim, o sexto levantou.',lt,.6,4.6,0,.045);c7Say(g,W,H,'O fio dele veio de fora da Rachadura. Sem dono.',lt,7.4,10.8,0,.045)}
+/* 5 — Áureo e a Central */
+function c11e(g,W,H,lt,t){H_l2=H;bGrad(g,W,H,['#0c1016','#020304'],1);g.fillStyle='#161c22';g.fillRect(0,H*.78,W,H*.22);try{stChar(g,'aureo',W*.3,H*.96,H*.32,t,{rim:'200,210,230',ls:1,fx:1})}catch(e){}
+ g.save();g.globalCompositeOperation='lighter';zGlow(g,W*.7,H*.5,H*.4,'255,70,60',.14+.06*Math.sin(t*6));g.restore();g.fillStyle='#0a0c10';g.fillRect(W*.6,H*.3,W*.22,H*.4);g.fillStyle='#ff4a3a';g.font='bold '+Math.round(H*.03)+"px 'Courier New',monospace";g.textAlign='center';g.fillText('CENTRAL',W*.71,H*.42);g.fillText('...',W*.71,H*.52);
+ zLine(g,W,H,'— Senhor, o sexto voltou.',c7A(lt,.6,3.4,.25),'ÁUREO');zLine(g,W,H,'— Quem trouxe o fio?',c7A(lt,3.6,6,.25),'CENTRAL');zLine(g,W,H,'— Ninguém. Não está no registro.',c7A(lt,6.2,8.6,.25),'ÁUREO');zLine(g,W,H,'— Então alguém cobrou por dentro.',c7A(lt,8.8,11,.25),'CENTRAL')}
+/* 6 — a balança */
+function c11f(g,W,H,lt,t){H_l2=H;bGrad(g,W,H,['#0a0a12','#020204'],1);const cx=W*.5,cy=H*.35;g.strokeStyle='#8a929c';g.lineWidth=4;g.beginPath();g.moveTo(cx,H*.15);g.lineTo(cx,H*.7);g.stroke();
+ const n=Math.min(5,Math.floor(Math.max(0,lt-3)/1.2)),tilt=-.12+.24*sse(2,9,lt)*(n/5);g.save();g.translate(cx,cy);g.rotate(tilt);g.beginPath();g.moveTo(-W*.3,0);g.lineTo(W*.3,0);g.stroke();
+ g.fillStyle='#1a2026';g.fillRect(-W*.34,H*.02,W*.16,H*.03);g.fillRect(W*.18,H*.02,W*.16,H*.03);
+ for(let i=0;i<6;i++){const k=sse(.5+i*.2,1+i*.2,lt);c11Tok(g,-W*.33+i*W*.028,H*.02,H*.045,'#ffe08a',1,t,i)}
+ for(let i=0;i<n;i++)c11Tok(g,W*.19+i*W*.028,H*.02,H*.045,'#3a3e44',2,t,i);g.restore();
+ c7Say(g,W,H,'Quem volta de graça, alguém paga.',lt,1,5,0,.05);c7Say(g,W,H,'A Rachadura equilibra a conta. Sempre.',lt,5.4,9.4,0,.047);c7Say(g,W,H,'Seis voltaram. Os que pagaram, não voltam mais.',lt,9.6,10.9,0,.043)}
+/* 7 — 5 ou 4 */
+function c11g(g,W,H,lt,t){H_l2=H;bGrad(g,W,H,['#0a0c10','#020304'],1);
+ const L=sse(.8,2,lt),R=sse(3.4,4.6,lt);
+ g.save();g.globalAlpha=L;g.fillStyle='rgba(14,18,24,.95)';g.fillRect(W*.06,H*.18,W*.4,H*.42);g.strokeStyle='#ff6a5a';g.strokeRect(W*.06,H*.18,W*.4,H*.42);g.fillStyle='#ff6a5a';g.textAlign='center';g.font='bold '+Math.round(H*.03)+"px 'Courier New',monospace";g.fillText('REGISTRO DA CENTRAL',W*.26,H*.26);g.font='bold '+Math.round(H*.14)+"px 'Courier New',monospace";g.fillText('4',W*.26,H*.45);g.font=Math.round(H*.026)+"px 'Courier New',monospace";g.fillText('BAIXAS',W*.26,H*.54);g.restore();
+ g.save();g.globalAlpha=R;g.fillStyle='rgba(20,18,12,.95)';g.fillRect(W*.54,H*.18,W*.4,H*.42);g.strokeStyle='#ffd65a';g.strokeRect(W*.54,H*.18,W*.4,H*.42);g.fillStyle='#ffd65a';g.textAlign='center';g.font='bold '+Math.round(H*.03)+"px 'Courier New',monospace";g.fillText('ATA DO TARJA',W*.74,H*.26);g.font='bold '+Math.round(H*.14)+"px 'Courier New',monospace";g.fillText('5',W*.74,H*.45);g.font=Math.round(H*.026)+"px 'Courier New',monospace";g.fillText('BAIXAS',W*.74,H*.54);g.restore();
+ try{stChar(g,'tarja',W*.74,H*.97,H*.13,t,{rim:'255,214,90',ls:-1,fx:-1,alpha:R})}catch(e){}
+ const q=sse(6.6,8,lt);if(q>0){g.save();g.globalAlpha=q*(.6+.4*Math.sin(t*5));g.fillStyle='#e6ebf5';g.font='bold '+Math.round(H*.07)+"px 'Courier New',monospace";g.textAlign='center';g.fillText('≠',W/2,H*.4);g.restore()}
+ c7Say(g,W,H,'A Central contou quatro. O Tarja anotou cinco.',lt,.6,5.6,0,.045);c7Say(g,W,H,'Um nome que ela não consegue ler.',lt,8.4,10.8,0,.05)}
+/* 8 — Ordon */
+function c11h(g,W,H,lt,t){H_l2=H;bGrad(g,W,H,['#0c0a10','#030204'],1);g.fillStyle='#17131c';g.fillRect(0,H*.78,W,H*.22);try{stChar(g,'ordon',W*.3,H*.97,H*.34,t,{rim:'200,190,170',ls:1,fx:1,emo:lt>5?'fear':''});stChar(g,'aureo',W*.68,H*.97,H*.3,t,{rim:'200,210,230',ls:-1,fx:-1})}catch(e){}
+ g.fillStyle='#f2ead8';g.fillRect(W*.4,H*.5,W*.1,H*.14);g.fillStyle='#8a7a5a';g.font=Math.round(H*.02)+"px 'Courier New',monospace";g.textAlign='center';g.fillText('RELATÓRIO',W*.45,H*.58);g.fillText('5 ou 4',W*.45,H*.62);
+ const p=sse(5,7,lt);if(p>0){g.save();g.strokeStyle='rgba(255,90,90,'+(.6*p)+')';g.lineWidth=2;for(let i=0;i<4;i++){g.beginPath();g.arc(W*.3,H*.5,H*(.12+i*.03)+Math.sin(t*6)*3,-.6,.6);g.stroke()}g.restore()}
+ zLine(g,W,H,'— Quem foram os que pagaram?',c7A(lt,.6,3.2,.25),'ORDON');zLine(g,W,H,'— Confidencial, senhor.',c7A(lt,3.4,5.6,.25),'ÁUREO');zLine(g,W,H,'— Eu assinava sem ler... nunca mais.',c7A(lt,5.8,9.4,.25),'ORDON');zLine(g,W,H,'— Então leia. E fique em silêncio.',c7A(lt,9.6,11,.25),'ÁUREO')}
+/* 9 — o aviso aos jogadores */
+function c11i(g,W,H,lt,t){H_l2=H;c11Arena(g,W,H,t);const sh=lt>4?Math.sin(t*30)*2:0;g.save();g.translate(sh,0);c11Teams(g,W,H,t);g.restore();
+ const a=sse(.8,2,lt);g.save();g.globalAlpha=a;g.fillStyle='rgba(6,10,14,.95)';g.fillRect(W*.2,H*.1,W*.6,H*.36);g.strokeStyle='rgba(93,255,138,.7)';g.lineWidth=2;g.strokeRect(W*.2,H*.1,W*.6,H*.36);g.textAlign='center';g.fillStyle='rgba(93,255,138,.95)';g.font='bold '+Math.round(H*.036)+"px 'Courier New',monospace";g.fillText('AVISO OFICIAL',W/2,H*.18);g.fillStyle='#e6ebf5';g.font=Math.round(H*.03)+"px 'Courier New',monospace";g.fillText('REVIVER: MÁXIMO 5 POR PARTIDA',W/2,H*.26);g.fillText('SEM EXCEÇÕES.',W/2,H*.32);
+ g.fillStyle='#ff9a6a';g.fillText('ALÉM DO LIMITE, A CONTA COBRA.',W/2,H*.4);g.restore();
+ c7Say(g,W,H,'Vinte jogadores leram o aviso.',lt,1,4.6,0,.05);c7Say(g,W,H,'Ninguém perguntou quanto custa passar do limite.',lt,5,8.8,0,.045)}
+/* 10 — pista */
+function c11j(g,W,H,lt,t){H_l2=H;bGrad(g,W,H,['#0c0a0e','#030204'],1);g.fillStyle='#1a1410';g.fillRect(0,H*.78,W,H*.22);g.save();g.globalCompositeOperation='lighter';zGlow(g,W*.4,H*.5,H*.45,'255,214,120',.12);g.restore();
+ try{stChar(g,'tarja',W*.25,H*.96,H*.3,t,{rim:'255,214,90',ls:1,fx:1});stChar(g,'eco',W*.5,H*.96,H*.28,t,{rim:'170,200,255',ls:1,fx:1})}catch(e){}
+ const f=(.4+.2*Math.sin(t*5))*sse(4,6,lt);try{stChar(g,'sete',W*.82,H*.97,H*.2,t,{rim:'93,255,138',ls:-1,fx:-1,alpha:f})}catch(e){}
+ zLine(g,W,H,'— Seis fios. Cinco na conta.',c7A(lt,.6,3.4,.25),'ECO');zLine(g,W,H,'— O sexto não tinha dono.',c7A(lt,3.6,6,.25),'TARJA');zLine(g,W,H,'— Alguém abriu uma porta por dentro.',c7A(lt,6.2,9.2,.25),'ECO');zLine(g,W,H,'— Não vamos falar disso. Ainda não.',c7A(lt,9.4,11,.25),'TARJA')}
+/* 11 — final */
+function c11k(g,W,H,lt,t){H_l2=H;c11Arena(g,W,H,t);const mv=sse(.5,7,lt);for(let i=0;i<10;i++){const r=i<5?0:1,c=i%5;const ax=lerp(-W*.1,W*(.1+c*.06)+r*W*.03,mv),bx=lerp(W*1.1,W*(.9-c*.06)-r*W*.03,mv);c11Tok(g,ax,H*(.7+r*.1),H*.07,'#4aa8ff',0,t,i);c11Tok(g,bx,H*(.7+r*.1),H*.07,'#ff6a5a',0,t,i+9)}
+ const sg=sse(.4,1.4,lt)*(1-sse(5,6,lt));if(sg>0){g.save();g.globalAlpha=sg;g.fillStyle='#050806';g.fillRect(W*.3,H*.1,W*.4,H*.2);g.strokeStyle='rgba(93,255,138,.8)';g.strokeRect(W*.3,H*.1,W*.4,H*.2);g.fillStyle='rgba(93,255,138,.95)';g.font='bold '+Math.round(H*.034)+"px 'Courier New',monospace";g.textAlign='center';g.fillText('PARTIDA 24',W/2,H*.18);g.fillText('10 × 10',W/2,H*.25);g.restore()}
+ c7Say(g,W,H,'A partida 24 começou. Dez contra dez.',lt,5.2,8.6,0,.05);c7Say(g,W,H,'E a conta continua aberta.',lt,8.8,11.6,0,.055);
+ fTitle(g,W,H,c7A(lt,11.8,14.4,.6),'CAPÍTULO 11','A CONTA','255,214,110')}
+const C11C=['ARENA · SHOWDOWN 10×10','CONTROLE DE FIOS','HISTÓRICO DE PARTIDAS','PARTIDA 23 · ARENA','SALA DA CENTRAL','A BALANÇA DA RACHADURA','REGISTROS DIVERGENTES','ESCRITÓRIO DO ORDON','AVISO AOS JOGADORES','ATA DOS QUE LEMBRAM','PORTÃO DA ARENA'];
+function c11FilmDraw(g,W,H,t){g.setTransform(1,0,0,1,0,0);g.globalAlpha=1;g.globalCompositeOperation='source-over';g.shadowBlur=0;g.lineCap='butt';g.setLineDash([]);g.fillStyle='#000';g.fillRect(0,0,W,H);
+ let sc=0;for(let i=1;i<11;i++)if(t>=C11T[i])sc=i;const lt=t-C11T[sc],D=C11T[sc+1]-C11T[sc],z=1+.04*Math.min(1,lt/D);
+ g.save();g.translate(W/2,H/2);g.scale(z,z);g.translate(-W/2,-H/2);[c11a,c11b,c11c,c11d,c11e,c11f,c11g,c11h,c11i,c11j,c11k][sc](g,W,H,lt,t);g.restore();
+ c7Cap(g,W,H,C11C[sc],c7A(lt,.3,D-.2,.5));fCine(g,W,H,t,C11T,C11DUR,[])}
+function c11Sound(t){if(!AU.ctx)return;const F=ST.fired,ev=(k,at,fn)=>{if(!F[k]&&t>=at){F[k]=1;try{fn()}catch(e){}}};
+ const mel=(ns,v,st,d)=>ns.forEach((f,i)=>tone('triangle',f,f,d||1,v||.045,i*(st||.55)));
+ ev('a0',0,()=>{tone('sine',58,58,10,.04);noise(10,.03,2200,500,'bandpass',.6)});
+ for(let i=0;i<5;i++)ev('b'+i,C11T[1]+2.4+i*1.4,()=>{tone('sine',520+i*60,900+i*60,.5,.07);tone('triangle',260,260,.8,.04)});
+ for(let i=0;i<4;i++)ev('c'+i,C11T[2]+.6+i*2,()=>tone('square',660,660,.1,.04));
+ ev('d0',C11T[3]+5,()=>{for(let i=0;i<8;i++)tone('square',880,700,.2,.06,i*.5);tone('sawtooth',60,58,5,.07)});
+ ev('e0',C11T[4],()=>{tone('sawtooth',50,52,11,.04);noise(11,.03,1500,400,'bandpass',.5)});
+ ev('f0',C11T[5]+3,()=>{for(let i=0;i<5;i++)tone('sine',90,50,.4,.14,i*1.2)});ev('f1',C11T[5]+9.6,()=>mel([262,247,196],.04,.8,2));
+ ev('g0',C11T[6]+6.6,()=>{tone('sine',110,60,.6,.15);tone('square',220,200,.4,.04)});
+ ev('h0',C11T[7]+5,()=>{tone('sine',70,40,2,.12)});
+ ev('i0',C11T[8]+1,()=>{for(let i=0;i<4;i++)tone('square',700,700,.12,.045,i*.25)});ev('i1',C11T[8]+4,()=>{tone('sawtooth',55,52,4,.08)});
+ ev('j0',C11T[9]+9.4,()=>{mel([392,370,330],.04,.8,2)});
+ ev('k0',C11T[10]+.4,()=>{tone('square',880,880,.18,.04);tone('square',880,880,.18,.04,1.2);tone('square',880,880,.18,.04,2.4);tone('square',1320,1320,.5,.05,3.6)});
+ ev('k1',C11T[10]+11.8,()=>{tone('sine',55,40,3.5,.22);[262,330,392,523].forEach((f,i)=>tone('triangle',f,f,3,.04,i*.15))})}
 /* ---- ZELO: crônica ---- */
 const ZLT=[0,7,14,21,28,35],ZLFDUR=ZLT[5];
 function zlBig(g,W,H,t){const cx=W*.72,cy=H*.6,r=H*.2;kYarn(g,cx,cy+r*.5,r,'#ff9ab8',t*.1,1);const cl=['#ff9ab8','#b48aff','#7ad8ff','#ffd34d','#7dffa0'];for(let i=0;i<5;i++){g.strokeStyle=cl[i];g.lineWidth=H*.006;g.beginPath();g.moveTo(cx+(i-2)*r*.2,cy-r*.3);g.lineTo(cx+(i-2)*r*.6+Math.sin(t+i)*H*.01,-H*.02);g.stroke()}}
@@ -22421,7 +22517,7 @@ function zlFilmSound(t){if(!AU.ctx)return;const F=ST.fired,ev=(k,at,fn)=>{if(!F[
  ev('z0',0,()=>{tone('sine',131,131,6,.02);SFX.nvPurr(.5)});ev('z1',ZLT[1]+.5,()=>{tone('sawtooth',60,200,2.4,.08);noise(1.2,.2,2500,200,'bandpass',2)});
  ev('z2',ZLT[1]+4.5,()=>SFX.nvToss(.7));ev('z3',ZLT[3]+1.5,()=>SFX.nvToss(.6));ev('z4',ZLT[4]+2.1,()=>SFX.nvLife(1));
  ev('z5',ZLT[4]+5.5,()=>{tone('triangle',392,392,.4,.04);tone('triangle',523,523,.6,.04,.3);tone('triangle',659,659,.9,.04,.6)})}
-Object.assign(CHDUR,{zelo:ZLFDUR,cap2:C2DUR,cap3:C3DUR,cap4:C4DUR,cap5:C5DUR,cap6:C6DUR,cap7:C7DUR,cap8:C8DUR,cap9:C9DUR,cap10:C10DUR});
+Object.assign(CHDUR,{zelo:ZLFDUR,cap2:C2DUR,cap3:C3DUR,cap4:C4DUR,cap5:C5DUR,cap6:C6DUR,cap7:C7DUR,cap8:C8DUR,cap9:C9DUR,cap10:C10DUR,cap11:C11DUR});
 PERS.splice(PERS.findIndex(p=>p.t==='trico')+1,0,{t:'zelo',n:'ZELO',name:'O FIO GRANDE',desc:'O zelador que segurou a ponta do céu rachado.',play:()=>stStart('zelo')});
 
 REACT.zelo={sfx:'zlToss',L:['Ei! Esse fio não é seu.','Zelador não costuma bater. Costuma.','Cuidado onde pisa. Tem teia.','Cada mundo tem o seu zelador. Esse aqui é o meu.'],
