@@ -935,7 +935,7 @@ button.coins{font:inherit;cursor:pointer;position:relative;touch-action:manipula
 <div id="story"><canvas id="stc"></canvas><button class="btn small dark" id="bSkip">PULAR ▸</button></div>
 
 <div id="roadov" class="ov"><div class="panel wide"><button class="btn small dark x">✕</button>
-  <h2>CAMINHO DE <span>TROFÉUS</span></h2><div class="sub">Você tem <b id="roadTot">0</b> 🏆 · ganhe troféus ficando bem colocado e desbloqueie prêmios</div><div id="roadZone"></div>
+  <h2>CAMINHO DE <span>TROFÉUS</span></h2><div class="sub">Você tem <b id="roadTot">0</b> 🏆 · ganhe troféus ficando bem colocado e desbloqueie prêmios</div><div id="roadZone"></div><div id="roadBar"></div>
   <div class="roadsc" id="roadSc"><div class="roadin" id="roadIn"></div></div></div></div>
 <div id="qov" class="ov"><div class="panel"><button class="btn small dark x">✕</button>
   <h2>MISSÕES <span>DO DIA</span></h2><div class="sub" id="qReset"></div><div id="qList" class="qlist"></div></div></div>
@@ -15444,7 +15444,10 @@ const ROAD=[
  {at:500,r:{box:3}},{at:600,r:{title:'Lenda da Zona'}},{at:650,r:{pic:'vale'}},{at:700,r:{c:400}},{at:800,r:{skin:'nulo:buraco'}},{at:900,r:{pic:'coroa'}},{at:1000,r:{title:'Rei do Reator',c:1000}},
  {at:510,r:{pic:'caixa'}},{at:630,r:{ban:'g:cesta'}},{at:750,r:{pic:'novelo'}},{at:880,r:{ban:'g:telhado'}},{at:960,r:{pic:'siamesp'}},{at:1050,r:{pic:'luagato'}},
  {at:1250,r:{c:800}},{at:1500,r:{title:'Viajante do Novelo Temporal',c:600}},{at:1800,r:{box:3}},{at:2000,r:{pic:'magogato'}},{at:2500,r:{title:'Coração do Novelo',ban:'g:fio'}},
- {at:3000,r:{box:4,c:1500}},{at:4000,r:{title:'Guardião dos Mundos',pic:'fiomundo'}},{at:5000,r:{title:'Lenda do Fio',c:3000}}
+ {at:3000,r:{box:4,c:1500}},{at:4000,r:{title:'Guardião dos Mundos',pic:'fiomundo'}},{at:5000,r:{title:'Lenda do Fio',c:3000}},
+ {at:1100,r:{skin:'mare:tropical'}},{at:1150,r:{c:500}},{at:1350,r:{skin:'zen:jade'}},{at:1400,r:{box:2}},{at:1650,r:{c:700}},{at:1900,r:{title:'Mestre dos Elementos'}},
+ {at:2250,r:{box:3,c:900}},{at:2750,r:{c:1200}},{at:3250,r:{box:3}},{at:3500,r:{title:'Quatro Ventos',c:1500}},{at:4500,r:{box:4,c:2000}},
+ {at:6000,r:{box:4,c:4000}},{at:7000,r:{title:'Além do Reator',c:3000}},{at:8000,r:{box:5}},{at:10000,r:{title:'Lenda Eterna',box:5,c:10000}}
 ];ROAD.sort((a,b)=>a.at-b.at);
 
 /* ---- zonas de troféus: cada faixa é um lugar, com fundo, cor e nome próprios ---- */
@@ -15486,6 +15489,18 @@ function roadTheme(){const In=$('roadIn');if(!In)return;In.querySelectorAll('.zd
  '.rn[style*="--zc"] .ic{border-color:rgba(var(--zc),.65)}.rn.got[style*="--zc"] .ic,.rn.ready[style*="--zc"] .ic{box-shadow:0 0 1.6vh rgba(var(--zc),.7)}'+
  '.pzone{display:flex;align-items:center;gap:1.4vh;flex-wrap:wrap;padding:1.2vh 1.4vh;border-radius:1.4vh;background:linear-gradient(100deg,rgba(var(--zc),.3),rgba(var(--zc),.06));border:.25vh solid rgba(var(--zc),.7);box-shadow:0 0 1.8vh rgba(var(--zc),.25)}.pzi{font-size:6vh;line-height:1;filter:drop-shadow(0 0 1vh rgba(var(--zc),.8))}.pzt{flex:1;min-width:14vh;display:flex;flex-direction:column;gap:.4vh;font-family:Helvetica,Arial,sans-serif;letter-spacing:0}.pzt small{font-size:1.3vh;color:#cfd6e6;letter-spacing:.04em}.pzt b{font-size:3vh;color:rgb(var(--zc));font-family:inherit;text-shadow:0 0 1vh rgba(var(--zc),.5)}.pzb{height:1vh;border-radius:1vh;background:rgba(0,0,0,.4);overflow:hidden}.pzb i{display:block;height:100%;background:rgb(var(--zc));box-shadow:0 0 1vh rgb(var(--zc))}.pzs{display:flex;gap:.5vh;width:100%;justify-content:center}.pzs i{flex:1;max-width:3vh;height:.8vh;border-radius:.4vh;background:rgba(255,255,255,.12)}.pzs i.d{background:rgba(var(--zc),.8)}.pzs i.n{background:rgb(var(--zc));box-shadow:0 0 .8vh rgb(var(--zc))}';
  document.head.appendChild(st)}
+function roadBar(tot){const bar=$('roadBar');if(!bar)return;
+ const rd=ROAD.filter(r=>tot>=r.at&&!PF.road.includes(r.at)),zr=typeof zoneReady==='function'?zoneReady():0,n=rd.length+zr,nx=ROAD.find(r=>r.at>tot),prev=[...ROAD].reverse().find(r=>r.at<=tot),pa=prev?prev.at:0,
+  pct=nx?Math.round((tot-pa)/(nx.at-pa)*100):100,tot2=ROAD.length,got=PF.road.length;
+ bar.innerHTML='<div class="rbx"><div class="rbi"><small>PRÓXIMO PRÊMIO</small><b>'+(nx?'🏆 '+nx.at+' · '+rwText(nx.r)+' <em>(faltam '+(nx.at-tot)+')</em>':'Você pegou o caminho inteiro! ✦')+'</b><div class="rbp"><i style="width:'+pct+'%"></i></div></div>'+
+  '<div class="rbc"><b>'+got+'/'+tot2+'</b><small>prêmios</small></div>'+
+  '<div class="rbb"><button class="btn small'+(n?' green':' dark off')+'" id="rbAll">PEGAR TUDO'+(n?' ('+n+')':'')+'</button><button class="btn small blue" id="rbNow">📍 ONDE ESTOU</button><button class="btn small dark" id="rbNx">PRÓXIMO ▸</button></div></div>';
+ $('rbAll').onclick=()=>{if(!n)return;sfx('claim');for(const r of ROAD)if(tot>=r.at&&!PF.road.includes(r.at)){PF.road.push(r.at);grant(r.r,'Caminho de Troféus')}
+  for(let i=1;i<ZONES.length;i++)if(tot>=ZONES[i].at&&!zClaimed(i)){PF.zrw=PF.zrw||[];PF.zrw.push(ZONES[i].at);grant(zBundle(i),'Zona '+ZONES[i].n)}savePF();buildRoad();try{refreshMeta()}catch(e){}showRQ()};
+ const goTo=sel=>{const sc=$('roadSc'),el=$('roadIn').querySelector(sel);if(el)sc.scrollTo({left:Math.max(0,el.offsetLeft-sc.clientWidth*.35),behavior:'smooth'})};
+ $('rbNow').onclick=()=>{const f=$('roadFill'),sc=$('roadSc');sc.scrollTo({left:Math.max(0,f.parentNode.offsetLeft+f.offsetWidth-sc.clientWidth*.4),behavior:'smooth'})};
+ $('rbNx').onclick=()=>{const ns=[...$('roadIn').querySelectorAll('.rn.ready,.rn.lock')];const a=ns.find(e=>e.classList.contains('ready'))||ns[0];if(a){const sc=$('roadSc');sc.scrollTo({left:Math.max(0,a.offsetLeft-sc.clientWidth*.35),behavior:'smooth'})}}}
+{const st=document.createElement('style');st.textContent='#roadBar{margin:.6vh 0 1vh}.rbx{display:flex;align-items:center;gap:1.4vh;flex-wrap:wrap;padding:1vh 1.4vh;border-radius:1.2vh;background:linear-gradient(100deg,rgba(255,216,74,.16),rgba(255,216,74,.04));border:.25vh solid rgba(255,216,74,.5);font-family:Helvetica,Arial,sans-serif;letter-spacing:0}.rbi{flex:1;min-width:20vh;display:flex;flex-direction:column;gap:.4vh;text-align:left}.rbi small{font-size:1.2vh;letter-spacing:.14em;color:#ffd84a}.rbi b{font-size:2vh;color:#fff}.rbi em{font-style:normal;color:#9fe;font-size:1.6vh}.rbp{height:1vh;border-radius:1vh;background:rgba(0,0,0,.45);overflow:hidden}.rbp i{display:block;height:100%;background:linear-gradient(90deg,#ffb13d,#ffe27a);border-radius:1vh;transition:width .5s}.rbc{text-align:center;color:#ffd84a;font-size:2.2vh;display:flex;flex-direction:column}.rbc small{font-size:1.2vh;color:#cfd6e6}.rbb{display:flex;gap:.8vh;flex-wrap:wrap}.rbb .off{opacity:.45;pointer-events:none}';document.head.appendChild(st)}
 const roadReady=()=>ROAD.reduce((n,r)=>n+(totalTr()>=r.at&&!PF.road.includes(r.at)?1:0),0)+(typeof zoneReady==='function'?zoneReady():0);
 function rwIcon(r){return r.skin?'👕':r.pic?'🖼':r.title?'🏅':r.ban?'🎌':r.box?'📦':'🪙'}
 function rwText(r){if(r.skin){const[t,id]=r.skin.split(':');return skinOf(t,id).n}if(r.pic)return'Foto: '+PICS[r.pic].n;if(r.title)return'Título: '+r.title;if(r.ban)return'Banner: '+BANS[r.ban].n;if(r.box)return(r.box>1?r.box+' Caixas':'Caixa')+' Nuclear';return r.c+' moedas'}
@@ -15581,7 +15596,7 @@ function buildRoad(){
  ROAD.forEach((r,i)=>{h+=zoneMark(i);const got=PF.road.includes(r.at),ready=!got&&tot>=r.at;
   h+='<div class="rn '+(got?'got':ready?'ready':'lock')+'" style="--zc:'+zoneOf(r.at).c+'"><div class="rt">🏆 '+r.at+'</div><div class="ic">'+(r.r.skin?'<canvas data-sk="'+r.r.skin+'"></canvas>':r.r.pic?'<canvas data-pic="'+r.r.pic+'"></canvas>':rwIcon(r.r))+'</div><div class="rl">'+rwText(r.r)+'</div>'+(got?'<div class="ok">✓ PEGO</div>':ready?'<button class="btn small green" data-ri="'+i+'">PEGAR</button>':'<div class="lk">🔒</div>')+'</div>'});
  $('roadIn').innerHTML=h;
- $('roadTot').textContent=tot;$('roadZone').innerHTML=zoneLine(tot);
+ $('roadTot').textContent=tot;$('roadZone').innerHTML=zoneLine(tot);roadBar(tot);
  $('roadIn').querySelectorAll('[data-ri]').forEach(b=>b.onclick=()=>{const i=+b.dataset.ri;if(PF.road.includes(ROAD[i].at)||totalTr()<ROAD[i].at)return;PF.road.push(ROAD[i].at);grant(ROAD[i].r,'Caminho de Troféus');buildRoad();showRQ()});
  requestAnimationFrame(()=>{
   const nodes=[...$('roadIn').querySelectorAll('.rn')],ats=[0,...ROAD.map(r=>r.at)];let k=0;while(k<ats.length-1&&tot>=ats[k+1])k++;
