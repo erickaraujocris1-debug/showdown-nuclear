@@ -1013,8 +1013,8 @@ const N=84,CX=N/2,CY=N/2,TO=CX-28;let MAPV=0;
 const BR={
  kairo:{id:'kairo',name:'KAIRO',title:'O Reflexo Nuclear',hp:3400,speed:4.9,ammo:3,reload:1.1,range:8.5,radius:.38,superNeed:8000,
   atk:{dmg:1100,spd:13.5},
-  desc:[['Ataque · Bola Nuclear','Arremessa a bola em linha reta, alcance médio-longo. <em>1100 de dano</em>. Quica 1 vez na parede.'],
-        ['Super · Instinto Superior','Esquiva em zigue-zague até a direção escolhida, <em>invulnerável</em>, e termina lançando uma bola <em>40% mais forte</em> no inimigo mais próximo.'],
+  desc:[['Ataque · Bola Nuclear','Arremessa a bola em linha reta, alcance médio-longo. <em>1100 de dano</em>. Quica <em>3 vezes</em> na parede.'],
+        ['Super · Instinto Superior','Esquiva em zigue-zague até a direção escolhida, <em>invulnerável</em>, e termina lançando uma bola <em>40% mais forte</em> no inimigo mais próximo, que quica <em>3 vezes</em> na parede.'],
         ['Gadget · Esquiva Total','Por <em>2s</em> desvia sozinho de todo ataque com passos laterais rápidos, sem sofrer dano. Recarga <em>11s</em>.'],
         ['Estrela ☢ · Contra-ataque Nuclear','Forma nuclear: a bola no fim da esquiva sai com <em>+90% de força</em>, brilho intenso e mais alcance, e libera <em>2 gadgets</em> novos.'],
         ['Gadget ☢ · Esquiva Radioativa','Por <em>3s</em> fica invulnerável e desvia de tudo numa área maior, com passos mais rápidos. Cada ataque desviado volta como <em>bola nuclear de 1650 de dano</em> direto em quem atirou. Recarga <em>16s</em>.'],
@@ -1662,7 +1662,7 @@ function doAttack(b,dx,dy){
  if(b.eco&&b.arm&&b.type==='eco'&&!b.form){ecoArmAttack(b,dx,dy);return}
  const d=hyp(dx,dy)||1;dx/=d;dy/=d;b.idle=0;b.regT=0;b.fx=dx;b.fy=dy;b.ammo-=1;b.revealT=1;
  if(b.type==='kairo'){
-  b.shotCd=.2;b.anim.atk=.28;spawnBall(b,dx,dy,b.B.atk.dmg*mult(b),1,false);sfx('throw',b.x,b.y);if(kStar(b)){rings.push({k:'shock',x:b.x+dx*.7,y:b.y+dy*.7,t:0,life:.28,col:'#c8ff3a',R:1.5});rings.push({k:'flash',x:b.x+dx*.7,y:b.y+dy*.7,t:0,life:.18,col:'200,255,60',R:1.1});pburst(b.x+dx*.7,b.y+dy*.7,1,12,['#c8ff3a','#f4ffb0','#fff'],5,.35,.06,0);if(b.isPlayer)cam.shake=Math.max(cam.shake,.1)}rings.push({k:'flash',x:b.x+dx*.6,y:b.y+dy*.6,t:0,life:.14,col:'120,255,210',R:.7});pburst(b.x+dx*.6,b.y+dy*.6,1,8,['#7dffd6','#fff'],5,.25,.05,0);
+  b.shotCd=.2;b.anim.atk=.28;spawnBall(b,dx,dy,b.B.atk.dmg*mult(b),3,false);sfx('throw',b.x,b.y);if(kStar(b)){rings.push({k:'shock',x:b.x+dx*.7,y:b.y+dy*.7,t:0,life:.28,col:'#c8ff3a',R:1.5});rings.push({k:'flash',x:b.x+dx*.7,y:b.y+dy*.7,t:0,life:.18,col:'200,255,60',R:1.1});pburst(b.x+dx*.7,b.y+dy*.7,1,12,['#c8ff3a','#f4ffb0','#fff'],5,.35,.06,0);if(b.isPlayer)cam.shake=Math.max(cam.shake,.1)}rings.push({k:'flash',x:b.x+dx*.6,y:b.y+dy*.6,t:0,life:.14,col:'120,255,210',R:.7});pburst(b.x+dx*.6,b.y+dy*.6,1,8,['#7dffd6','#fff'],5,.25,.05,0);
  }else{
   if(b.type==='zac'||b.type==='thug'||b.type==='guard'){const z=b.type==='zac';b.shotCd=z?.55:.5;b.anim.atk=z?.4:.3;b.burst={dx,dy,n:0,t:0,hit:new Set(),gun:true,max:z?3:2,gap:.09};if(z)zacSay(b)}
   else if(b.type==='eco')ecoAttack(b,dx,dy);
@@ -1772,7 +1772,7 @@ function stepDash(b,dt){
   let best=null,bd=14;for(const e of brawlers){if(e===b||!e.alive||e.team===b.team)continue;const dd=hyp(e.x-b.x,e.y-b.y);if(dd<bd&&lineClear(b.x,b.y,e.x,e.y,.2)){bd=dd;best=e}}
   let dx=d.dx,dy=d.dy;if(best){dx=best.x-b.x;dy=best.y-b.y;const m=hyp(dx,dy)||1;dx/=m;dy/=m}
   b.fx=dx;b.fy=dy;b.anim.atk=.28;
-  spawnBall(b,dx,dy,b.B.atk.dmg*(b.star?1.9:1.4)*mult(b),1,true,b.star?16:13);
+  spawnBall(b,dx,dy,b.B.atk.dmg*(b.star?1.9:1.4)*mult(b),3,true,b.star?16:13);
   rings.push({k:'flash',x:b.x+dx*.6,y:b.y+dy*.6,t:0,life:.2,col:b.star?'255,240,170':'120,255,210',R:1.1});
   pburst(b.x+dx*.6,b.y+dy*.6,1,26,['#fff','#7dffd6','#4dffd6'],8,.4,.07,0);sfx('throw',b.x,b.y);sfx('wave',b.x,b.y);rings.push({k:'shock',x:b.x,y:b.y,t:0,life:.5,col:b.star?'#c8ff3a':'#7dffe8',R:3.2});if(b.isPlayer)cam.shake=Math.max(cam.shake,.35);
  }
@@ -10027,7 +10027,7 @@ function drawAim0(){
  const a=inp.aim&&inp.aim.mag>.18?inp.aim:(inp.mouseOn&&!inp.sup&&inp.mx0!=null&&state==='play'?mouseStick(inp.hov||(inp.hov={}),inp.mx0,inp.my0):null),s=inp.sup&&inp.sup.mag>.18?inp.sup:null;
  if(bhAim(p,a,s))return;
  if(p.type==='kairo'){
-  if(a){const pts=tracePath(p.x,p.y,a.dx,a.dy,p.B.range,1);
+  if(a){const pts=tracePath(p.x,p.y,a.dx,a.dy,p.B.range,3);
    ctx.lineCap='round';ctx.lineJoin='round';
    ctx.setLineDash([]);ctx.lineWidth=K*.3;ctx.strokeStyle='rgba(255,255,255,.07)';ctx.beginPath();pts.forEach((q,i)=>{const X=px(q.x),Y=py(q.y,.05);i?ctx.lineTo(X,Y):ctx.moveTo(X,Y)});ctx.stroke();
    ctx.setLineDash([K*.28,K*.16]);ctx.lineWidth=2;ctx.strokeStyle='rgba(255,255,255,.8)';ctx.beginPath();pts.forEach((q,i)=>{const X=px(q.x),Y=py(q.y,.05);i?ctx.lineTo(X,Y):ctx.moveTo(X,Y)});ctx.stroke();ctx.setLineDash([]);
