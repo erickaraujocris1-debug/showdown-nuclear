@@ -11994,6 +11994,8 @@ function stFrame(now){
  if(ST.scene==='zelo'){zlFilmDraw(c.getContext('2d'),w,h,t);zlFilmSound(t);if(t>=ZLFDUR+.3)stStop();return}
  if(ST.scene==='cap2'){c2FilmDraw(c.getContext('2d'),w,h,t);c2Sound(t);if(t>=C2DUR+.3)stStop();return}
  if(ST.scene==='cap3'){c3FilmDraw(c.getContext('2d'),w,h,t);c3Sound(t);if(t>=C3DUR+.3)stStop();return}
+ if(ST.scene==='cap4'){c4FilmDraw(c.getContext('2d'),w,h,t);c4Sound(t);if(t>=C4DUR+.3)stStop();return}
+ if(ST.scene==='cap5'){c5FilmDraw(c.getContext('2d'),w,h,t);c5Sound(t);if(t>=C5DUR+.3)stStop();return}
  if(ST.scene==='tico'){tcFilmDraw(c.getContext('2d'),w,h,t);tcFilmSound(t);if(t>=TCDUR+.3)stStop();return}
  if(ST.scene==='agulha'){agFilmDraw(c.getContext('2d'),w,h,t);agFilmSound(t);if(t>=AGDUR+.3)stStop();return}
  if(ST.scene==='ordon'){oDraw(c.getContext('2d'),w,h,t);oSound(t);if(t>=ODUR+.3)stStop();return}
@@ -13154,7 +13156,7 @@ $('bPrev').onclick=()=>swap(-1);$('bNext').onclick=()=>swap(1);
 document.querySelectorAll('#diff .btn').forEach(b=>b.onclick=()=>{diffKey=b.dataset.d;sfx('click');try{localStorage.setItem('sn_diff',diffKey)}catch(e){}refreshUI()});
 
 /* Para adicionar um capítulo novo: inclua um item em CHAPS com play:()=>função que roda a cena. */
-const CHAPS=[{n:1,k:'noite',name:'NOITE ZERO',desc:'A explosão que apagou Vale Brilhante.',play:()=>stStart()},{n:2,k:'cap2',name:'A RACHADURA',desc:'O céu partiu. Pela fenda vieram fios de outros mundos e duas estrelas.',play:()=>stStart('cap2')},{n:3,k:'cap3',name:'A LISTA',desc:'Um ano depois, a Central manda a lista. O prêmio é a Estrela que desfaz.',play:()=>stStart('cap3')}];
+const CHAPS=[{n:1,k:'noite',name:'NOITE ZERO',desc:'A explosão que apagou Vale Brilhante.',play:()=>stStart()},{n:2,k:'cap2',name:'A RACHADURA',desc:'O céu partiu. Pela fenda vieram fios de outros mundos e duas estrelas.',play:()=>stStart('cap2')},{n:3,k:'cap3',name:'O TORNEIO',desc:'Por que existe o Showdown, e por que logo o Ordon.',play:()=>stStart('cap3')},{n:4,k:'cap4',name:'OS ESCOLHIDOS',desc:'Irradiados, apagados, os de fora e a Mesa: quem é quem na Zona.',play:()=>stStart('cap4')},{n:5,k:'cap5',name:'A SÉTIMA CADEIRA',desc:'A Mesa tinha sete cadeiras. Seis assinaram. A sétima manda em todos.',play:()=>stStart('cap5')}];
 /* ================= CRÔNICAS: BIA, VAMPINUCLE, RUPTURA, ECO, NULO ================= */
 function cBoom(g,W,H,lt,at,col){if(lt>=at){const a=Math.min(1,Math.exp(-(lt-at)*.9)*1.6);g.fillStyle='rgba('+(col||'240,255,245')+','+a+')';g.fillRect(0,0,W,H)}}
 function cDust(g,W,H,t,n,col,seed){seed=seed||1;for(let i=0;i<n;i++){const q=(t*.05+sr(i,seed))%1,x=W*sr(i,seed+1)+Math.sin(t*.7+i)*W*.02,y=H*q;g.fillStyle='rgba('+(col||'220,220,230')+','+(.3*Math.sin(q*Math.PI))+')';g.fillRect(x,y,2,2)}}
@@ -21643,36 +21645,88 @@ function c2Sound(t){if(!AU.ctx)return;const F=ST.fired,ev=(k,at,fn)=>{if(!F[k]&&
  ev('a',0,()=>{tone('sawtooth',55,55,9,.05);tone('sine',110,110,9,.06)});ev('a2',C2T[0]+3,()=>{tone('sine',80,300,3,.1);noise(1.5,.2,3000,300,'bandpass',2)});
  ev('b',C2T[1]+1,()=>{tone('sine',523,523,2,.04);tone('sine',659,659,2.4,.04,.3)});ev('c',C2T[2]+3.8,()=>{noise(1.5,.25,6000,800,'bandpass',2);tone('triangle',880,1320,1.8,.05)});
  ev('d',C2T[3]+3,()=>{tone('sine',523,523,1.5,.05);tone('sine',784,784,2,.04,.2)});ev('e',C2T[4]+4.5,()=>{tone('sine',330,330,5,.04);tone('sine',495,495,5,.03)})}
-/* ---- capítulo 3: A LISTA ---- */
-const C3T=[0,7,14,21,28,35],C3DUR=C3T[5];
+/* ---- capítulo 3: O TORNEIO (por que existe o Showdown e por que o Ordon) ---- */
+const C3T=[0,7,14,21,28,35,42],C3DUR=C3T[6];
 function c3Fighters(g,W,H,lt,t){const L=['kairo','bia','zac','vamp','rupt','brasa','hera','eco','kenzo','raya'],RC={kairo:'77,255,214',bia:'255,79,216',zac:'120,200,255',vamp:'93,255,122',rupt:'212,107,255',eco:'205,212,230',brasa:'255,150,60',hera:'140,255,120',kenzo:'200,210,255',raya:'255,210,58'};
  L.forEach((ty,i)=>{const a=sse(.8+i*.25,1.3+i*.25,lt),x=W*(.07+i*.093),by=H*(.88+(i%2)*.05);if(a<=0)return;try{stChar(g,ty,x,by,H*.17,t,{rim:RC[ty],ls:1,fx:1,sil:.05,alpha:a})}catch(e){}})}
-function c3a(g,W,H,lt,t){H_l2=H;bGrad(g,W,H,['#0c0e14','#050608'],1);g.fillStyle='#14161e';g.fillRect(0,H*.72,W,H*.28);g.fillStyle='#2a1c10';g.fillRect(W*.45,H*.64,W*.45,H*.04);
+function c3a(g,W,H,lt,t){H_l2=H;bGrad(g,W,H,['#100c08','#050403'],1);g.fillStyle='#1a1410';g.fillRect(0,H*.72,W,H*.28);
+ for(let i=0;i<3;i++){g.fillStyle='rgba(8,6,4,.9)';g.beginPath();g.arc(W*(.5+i*.12),H*.62,H*.06,0,TAU);g.fill();g.fillRect(W*(.5+i*.12)-H*.07,H*.66,H*.14,H*.12)}
+ stChar(g,'aureo',W*.3,H*.98,H*.34,t,{rim:'255,214,90',ls:1,fx:1});
+ zCap(g,W,H,'A MESA SETE','UM MÊS DEPOIS · BUNKER SOB A ZONA',sse(.5,1.2,lt)*(1-sse(3,3.6,lt)));
+ zLine(g,W,H,'— O Protocolo falhou. A fenda abriu sozinha.',sse(3.8,4.2,lt)*(1-sse(5.4,5.8,lt)),'ÁUREO');zLine(g,W,H,'— Precisamos juntar quem as estrelas escolheram.',sse(5.9,6.2,lt)*(1-sse(6.75,6.95,lt)),'ÁUREO')}
+function c3b(g,W,H,lt,t){H_l2=H;zSky(g,W,H,'#040806','#10241a',H*.72);l2Stars(g,W,H,t,30);zCity(g,W,H*.72,H*.16,209,'#060c08',30,false,t);fGround(g,W,H,H*.72,'#0c1a10','#020403');
+ for(let i=0;i<7;i++){const a=sse(.5+i*.3,1+i*.3,lt),x=W*(.1+i*.13+.03*Math.sin(t*.4+i)),by=H*(.86+(i%3)*.03);try{stChar(g,['kairo','vamp','hera','eco','kenzo','mare','zen'][i],x,by,H*.11,t,{rim:'160,170,170',ls:1,fx:i%2?1:-1,sil:.55,alpha:a*.8})}catch(e){}}
+ vText(g,W,H,'Os escolhidos estavam espalhados. Escondidos. Com medo.',sse(.8,1.2,lt)*(1-sse(3.8,4.2,lt)),H*.2,.05);vText(g,W,H,'Um torneio faz quem tem estrela se mostrar.',sse(4.6,5,lt),H*.2,.05)}
+function c3c(g,W,H,lt,t){H_l2=H;bGrad(g,W,H,['#14110c','#080604'],1);g.fillStyle='#1a1610';g.fillRect(0,H*.72,W,H*.28);
+ stChar(g,'ordon',W*.28,H*.98,H*.36,t,{rim:'255,214,140',ls:1,fx:1,emo:'sad'});
+ const pw=Math.min(W*.34,H*.8),ph=H*.52,a=sse(.6,1.4,lt);g.save();g.globalAlpha=a;g.translate(W*.66,H*.46);g.rotate(-.04);g.fillStyle='#e8dcc0';g.fillRect(-pw/2,-ph/2,pw,ph);g.fillStyle='#2a2418';g.font='bold '+Math.round(H*.03)+"px 'Courier New',monospace";g.textAlign='center';g.fillText('ATA DA MESA SETE',0,-ph*.38);
+ g.font=Math.round(H*.026)+"px 'Courier New',monospace";g.fillText('5. O investidor ORDON',0,-ph*.15);g.fillText('assina sem ler.',0,-ph*.15+H*.04);g.fillText('Depois, esquece.',0,-ph*.15+H*.08);
+ const st=sse(2.6,3.2,lt);if(st>0){g.globalAlpha=a*st;g.strokeStyle='#a01820';g.lineWidth=H*.008;g.font='bold '+Math.round(H*.05)+"px Impact,sans-serif";g.fillStyle='#a01820';g.save();g.rotate(-.2);g.fillText('ASSINADO',0,ph*.28);g.restore()}g.restore();
+ vText(g,W,H,'Faltava um rosto limpo, dinheiro e alguém desesperado.',sse(3.4,3.8,lt)*(1-sse(5.2,5.6,lt)),H*.15,.047);vText(g,W,H,'Ordon esqueceu a ata. Era o líder perfeito.',sse(5.8,6.2,lt),H*.15,.047)}
+function c3d(g,W,H,lt,t){H_l2=H;bGrad(g,W,H,['#0c0e14','#050608'],1);g.fillStyle='#14161e';g.fillRect(0,H*.72,W,H*.28);g.fillStyle='#2a1c10';g.fillRect(W*.45,H*.64,W*.45,H*.04);
  stChar(g,'ordon',W*.26,H*.98,H*.34,t,{rim:'255,214,140',ls:1,fx:1,emo:lt>4?'pain':''});
  const sg=sse(.8,1.4,lt);g.save();g.globalAlpha=sg;g.fillStyle='#050806';g.fillRect(W*.52,H*.26,W*.4,H*.26);g.strokeStyle='rgba(93,255,138,.7)';g.lineWidth=2;g.strokeRect(W*.52,H*.26,W*.4,H*.26);
  g.fillStyle='rgba(93,255,138,.9)';g.font='bold '+Math.round(H*.03)+"px 'Courier New',monospace";g.textAlign='center';g.fillText('▍ SINAL DA CENTRAL ▍',W*.72,H*.33);
  g.fillStyle='#e6ebf5';const m='Organize o torneio.',m2='Nós diremos onde ela está.';g.fillText(m.slice(0,Math.floor(m.length*sse(1.6,2.6,lt))),W*.72,H*.41);g.fillText(m2.slice(0,Math.floor(m2.length*sse(3,4.4,lt))),W*.72,H*.47);g.restore();
  zCap(g,W,H,'A CENTRAL','UM ANO DEPOIS DA NOITE ZERO',sse(.5,1.2,lt)*(1-sse(3,3.6,lt)));
  zLine(g,W,H,'— Quem é você? ...Tá. Eu organizo.',sse(5,5.4,lt)*(1-sse(6.6,6.9,lt)),'ORDON')}
-function c3b(g,W,H,lt,t){H_l2=H;zSky(g,W,H,'#040806','#10241a',H*.7);l2Stars(g,W,H,t,30);zCity(g,W,H*.72,H*.16,209,'#060c08',30,false,t);fGround(g,W,H,H*.72,'#0c1a10','#020403');
- const k=sse(.3,4,lt);g.fillStyle='#0a140e';g.beginPath();g.ellipse(W*.5,H*.8,W*.36,H*.07,0,0,TAU);g.fill();
+function c3e(g,W,H,lt,t){H_l2=H;zSky(g,W,H,'#040806','#10241a',H*.7);l2Stars(g,W,H,t,30);zCity(g,W,H*.72,H*.16,209,'#060c08',30,false,t);fGround(g,W,H,H*.72,'#0c1a10','#020403');
+ const k=sse(.3,3,lt);g.fillStyle='#0a140e';g.beginPath();g.ellipse(W*.5,H*.8,W*.36,H*.07,0,0,TAU);g.fill();
  for(let i=0;i<9;i++){const x=W*(.16+i*.085),h=H*.34*k*(.6+.4*seeded(i));g.fillStyle='#0c1810';g.fillRect(x,H*.78-h,W*.018,h);g.save();g.globalCompositeOperation='lighter';zGlow(g,x+W*.009,H*.78-h,H*.08,'93,255,138',.3*k);g.restore()}
- vText(g,W,H,'Com o dinheiro sujo, ele ergueu a arena.',sse(1,1.4,lt)*(1-sse(3.8,4.2,lt)),H*.16,.05);vText(g,W,H,'A Central mandou a lista.',sse(4.6,5,lt),H*.16,.055)}
-function c3c(g,W,H,lt,t){H_l2=H;zSky(g,W,H,'#040806','#10241a',H*.72);zCity(g,W,H*.72,H*.16,209,'#060c08',30,false,t);fGround(g,W,H,H*.72,'#0c1a10','#020403');zGlow(g,W*.5,H*.75,W*.6,'93,255,138',.18);c3Fighters(g,W,H,lt,t);
- vText(g,W,H,'Os atingidos. Os apagados. Os que vieram de fora.',sse(.4,.8,lt)*(1-sse(6.2,6.7,lt)),H*.2,.05)}
-function c3d(g,W,H,lt,t){H_l2=H;bGrad(g,W,H,['#06040e','#02010a'],1);l2Stars(g,W,H,t,40);const a=sse(.4,2,lt);g.save();g.globalCompositeOperation='lighter';zGlow(g,W*.5,H*.42,W*.4,'255,240,180',.35*a);g.restore();l2Star(g,W*.5,H*.42,H*.14*a,a,t*.4,'#fff6c0');
- vText(g,W,H,'O prêmio: a Estrela que desfaz.',sse(2.2,2.7,lt)*(1-sse(4.6,5,lt)),H*.82,.055);vText(g,W,H,'Quem vencer pode pedir de volta o que foi levado.',sse(5,5.4,lt),H*.82,.047)}
-function c3e(g,W,H,lt,t){H_l2=H;bGrad(g,W,H,['#14110c','#080604'],1);g.save();g.translate(W*.5,H*.5);const pw=Math.min(W*.5,H*1.1),ph=H*.78;g.fillStyle='#e8dcc0';g.fillRect(-pw/2,-ph/2,pw,ph);g.fillStyle='#2a2418';g.textAlign='left';g.font='bold '+Math.round(H*.038)+"px 'Courier New',monospace";g.fillText('LISTA DE INSCRITOS',-pw*.42,-ph*.4);
+ if(lt>3.4){const a=sse(3.4,4.4,lt);g.save();g.globalCompositeOperation='lighter';zGlow(g,W*.5,H*.4,W*.3,'255,240,180',.3*a);g.restore();l2Star(g,W*.5,H*.4,H*.1*a,a,t*.4,'#fff6c0')}
+ vText(g,W,H,'Com o dinheiro sujo, ele ergueu a arena.',sse(.8,1.2,lt)*(1-sse(3.2,3.6,lt)),H*.16,.05);vText(g,W,H,'O prêmio: a Estrela que desfaz.',sse(4,4.4,lt)*(1-sse(5.6,6,lt)),H*.16,.055);vText(g,W,H,'Quem vencer pode pedir de volta o que foi levado.',sse(6,6.3,lt),H*.16,.045)}
+function c3f(g,W,H,lt,t){H_l2=H;bGrad(g,W,H,['#14110c','#080604'],1);g.save();g.translate(W*.5,H*.5);const pw=Math.min(W*.5,H*1.1),ph=H*.78;g.fillStyle='#e8dcc0';g.fillRect(-pw/2,-ph/2,pw,ph);g.fillStyle='#2a2418';g.textAlign='left';g.font='bold '+Math.round(H*.038)+"px 'Courier New',monospace";g.fillText('LISTA DE INSCRITOS',-pw*.42,-ph*.4);
  const N=['KAIRO','BIA BAIXO PESADO','ZAC 2000','VAMPINUCLE','RUPTURA','BRASA'];g.font=Math.round(H*.036)+"px 'Courier New',monospace";N.forEach((n,i)=>{g.globalAlpha=sse(.5+i*.3,.9+i*.3,lt);g.fillText((i+1)+'. '+n,-pw*.42,-ph*.28+i*H*.075)});
  g.globalAlpha=sse(3,3.6,lt);const y7=-ph*.28+6*H*.075;g.fillText('7. ',-pw*.42,y7);g.fillStyle='#1a160e';g.fillRect(-pw*.3,y7-H*.032,pw*.6,H*.042);g.globalAlpha=1;g.restore();
  vText(g,W,H,'Ordon assinou a lista. Não leu o sétimo nome.',sse(4,4.5,lt)*(1-sse(5.6,6,lt)),H*.93,.046);
- fTitle(g,W,H,sse(5.8,6.5,lt),'CAPÍTULO 3','A LISTA','255,210,74')}
+ fTitle(g,W,H,sse(5.8,6.5,lt),'CAPÍTULO 3','O TORNEIO','255,210,74')}
 function c3FilmDraw(g,W,H,t){g.setTransform(1,0,0,1,0,0);g.globalAlpha=1;g.globalCompositeOperation='source-over';g.shadowBlur=0;g.lineCap='butt';g.fillStyle='#000';g.fillRect(0,0,W,H);
- let sc=0;for(let i=1;i<5;i++)if(t>=C3T[i])sc=i;[c3a,c3b,c3c,c3d,c3e][sc](g,W,H,t-C3T[sc],t);fCine(g,W,H,t,C3T,C3DUR,[])}
+ let sc=0;for(let i=1;i<6;i++)if(t>=C3T[i])sc=i;[c3a,c3b,c3c,c3d,c3e,c3f][sc](g,W,H,t-C3T[sc],t);fCine(g,W,H,t,C3T,C3DUR,[])}
 function c3Sound(t){if(!AU.ctx)return;const F=ST.fired,ev=(k,at,fn)=>{if(!F[k]&&t>=at){F[k]=1;try{fn()}catch(e){}}};
- ev('a',0,()=>{tone('sawtooth',55,55,9,.05);tone('sine',110,110,9,.06)});ev('a2',1.6,()=>{tone('square',440,440,.1,.04);tone('square',660,660,.18,.04,.14)});
- ev('b',C3T[1]+1,()=>{tone('sine',70,40,3,.2);noise(1,.2,900,100,'lowpass',1)});ev('c',C3T[2]+1,()=>{tone('triangle',330,330,2,.04);tone('triangle',392,392,2,.04,.3)});
- ev('d',C3T[3]+2,()=>{tone('sine',659,659,3,.05);tone('sine',988,988,3,.04,.3)});ev('e',C3T[4]+3,()=>{noise(.3,.3,2500,800,'bandpass',3);tone('sine',55,40,3,.2)})}
+ ev('a',0,()=>{tone('sawtooth',55,55,9,.05);tone('sine',110,110,9,.06)});ev('a2',C3T[3]+1.6,()=>{tone('square',440,440,.1,.04);tone('square',660,660,.18,.04,.14)});
+ ev('b',C3T[4]+1,()=>{tone('sine',70,40,3,.2);noise(1,.2,900,100,'lowpass',1)});ev('d',C3T[4]+4,()=>{tone('sine',659,659,3,.05);tone('sine',988,988,3,.04,.3)});ev('e',C3T[5]+3,()=>{noise(.3,.3,2500,800,'bandpass',3);tone('sine',55,40,3,.2)})}
+/* ---- capítulo 4: OS ESCOLHIDOS ---- */
+const C4T=[0,7,14,21,28,35],C4DUR=C4T[5];
+function c4Row(g,W,H,lt,t,L,rim,top,bot,cap,sub,l1,l2){H_l2=H;bGrad(g,W,H,[top,bot],1);l2Stars(g,W,H,t,30);g.fillStyle='rgba(0,0,0,.35)';g.fillRect(0,H*.7,W,H*.3);
+ const n=L.length,gap=Math.min(W*.13,(W*.9)/n);L.forEach((ty,i)=>{const a=sse(.6+i*.35,1.1+i*.35,lt),x=W*.5+(i-(n-1)/2)*gap,by=H*(.88+(i%2)*.04);if(a<=0)return;try{stChar(g,ty,x,by,H*.22,t,{rim:rim,ls:1,fx:1,sil:.05,alpha:a})}catch(e){}});
+ zCap(g,W,H,cap,sub,sse(.4,1,lt)*(1-sse(3.4,4,lt)));vText(g,W,H,l1,sse(3.8,4.2,lt)*(1-sse(5.4,5.8,lt)),H*.16,.048);vText(g,W,H,l2,sse(5.8,6.2,lt),H*.16,.048)}
+function c4a(g,W,H,lt,t){c4Row(g,W,H,lt,t,['kairo','bia','vamp','rupt','brasa','hera','mare','zen'],'93,255,138','#0a1a10','#020804','OS IRRADIADOS','A RADIAÇÃO DO REATOR','O reator os queimou por dentro.','A radiação dá poder. E cobra.')}
+function c4b(g,W,H,lt,t){c4Row(g,W,H,lt,t,['eco','nulo'],'205,212,230','#161a22','#06080c','OS APAGADOS','A ONDA QUE LEVOU OS NOMES','A onda levou nomes e rostos.','Sobrou o que ninguém lembra.')}
+function c4c(g,W,H,lt,t){c4Row(g,W,H,lt,t,['kenzo','raya','et','novelo','trico','zelo'],'255,236,170','#2a2418','#0a0806','OS DE FORA','VIERAM PELAS FENDAS','A estrela branca os escolheu.','Ela só amplia o que eles já eram.')}
+function c4d(g,W,H,lt,t){c4Row(g,W,H,lt,t,['ordon','aureo','celeste','tarja','tome','sete'],'255,214,140','#1c1408','#070402','A MESA E A MENINA','ASSINARAM, LERAM OU ABRIRAM A CAIXA','Quem assinou, quem leu, quem abriu.','E uma menina de máscara: o número sete.')}
+function c4e(g,W,H,lt,t){H_l2=H;bGrad(g,W,H,['#06040e','#02010a'],1);l2Stars(g,W,H,t,50);const a=sse(.4,2,lt);
+ g.save();g.globalCompositeOperation='lighter';zGlow(g,W*.34,H*.42,W*.25,'93,255,138',.3*a);zGlow(g,W*.66,H*.42,W*.25,'255,240,180',.3*a);g.restore();l2Star(g,W*.34,H*.42,H*.1*a,a,t*.4,'#8dff9e');l2Star(g,W*.66,H*.42,H*.1*a,a,-t*.4,'#fff6c0');
+ vText(g,W,H,'Todos querem a mesma coisa: o que foi levado.',sse(2.4,2.8,lt)*(1-sse(4.4,4.8,lt)),H*.82,.05);vText(g,W,H,'A estrela escolhe. O gás julga.',sse(4.9,5.3,lt)*(1-sse(5.7,6,lt)),H*.82,.055);
+ fTitle(g,W,H,sse(5.8,6.5,lt),'CAPÍTULO 4','OS ESCOLHIDOS','150,255,170')}
+function c4FilmDraw(g,W,H,t){g.setTransform(1,0,0,1,0,0);g.globalAlpha=1;g.globalCompositeOperation='source-over';g.shadowBlur=0;g.lineCap='butt';g.fillStyle='#000';g.fillRect(0,0,W,H);
+ let sc=0;for(let i=1;i<5;i++)if(t>=C4T[i])sc=i;[c4a,c4b,c4c,c4d,c4e][sc](g,W,H,t-C4T[sc],t);fCine(g,W,H,t,C4T,C4DUR,[])}
+function c4Sound(t){if(!AU.ctx)return;const F=ST.fired,ev=(k,at,fn)=>{if(!F[k]&&t>=at){F[k]=1;try{fn()}catch(e){}}};
+ ev('a',0,()=>{tone('sawtooth',55,55,9,.04);tone('sine',110,110,9,.05)});ev('b',C4T[1]+1,()=>tone('sine',196,196,3,.04));ev('c',C4T[2]+1,()=>{tone('triangle',523,523,2,.04);tone('triangle',659,659,2,.04,.3)});ev('d',C4T[3]+1,()=>tone('square',220,220,.3,.03));ev('e',C4T[4]+4.5,()=>{tone('sine',55,40,3,.2);tone('triangle',392,392,2,.05)})}
+/* ---- capítulo 5: A SÉTIMA CADEIRA ---- */
+const C5T=[0,7,14,21,28,35],C5DUR=C5T[5];
+function c5a(g,W,H,lt,t){H_l2=H;bGrad(g,W,H,['#100c08','#050403'],1);const cx=W*.5,cy=H*.52,rx=W*.2,ry=H*.2;g.fillStyle='#2a1c10';g.beginPath();g.ellipse(cx,cy,rx,ry,0,0,TAU);g.fill();
+ for(let i=0;i<7;i++){const an=-Math.PI/2+i*TAU/7,x=cx+Math.cos(an)*rx*1.35,y=cy+Math.sin(an)*ry*1.45,a=i===0?1:sse(.6+i*.4,1+i*.4,lt);g.fillStyle=i===0?'rgba(255,240,180,'+(.15+.1*Math.sin(t*2))+')':'rgba(70,56,40,'+(.95*a)+')';g.beginPath();g.arc(x,y,H*.055,0,TAU);g.fill();if(i===0){g.strokeStyle='rgba(255,240,180,.6)';g.lineWidth=2;g.setLineDash([6,6]);g.stroke();g.setLineDash([])}}
+ zCap(g,W,H,'A MESA SETE','SETE CADEIRAS',sse(.4,1,lt)*(1-sse(3,3.6,lt)));vText(g,W,H,'A Mesa Sete tinha sete cadeiras. Seis assinaram.',sse(3.8,4.2,lt),H*.9,.048)}
+function c5b(g,W,H,lt,t){H_l2=H;bGrad(g,W,H,['#100c08','#050403'],1);g.fillStyle='#1a1410';g.fillRect(0,H*.72,W,H*.28);const a=sse(.4,1.4,lt);g.save();g.globalCompositeOperation='lighter';zGlow(g,W*.7,H*.5,H*.4,'255,240,180',.2*a);g.restore();
+ g.strokeStyle='rgba(255,240,180,'+(.7*a)+')';g.lineWidth=2;g.setLineDash([8,8]);g.strokeRect(W*.62,H*.42,W*.16,H*.3);g.setLineDash([]);
+ stChar(g,'aureo',W*.28,H*.98,H*.34,t,{rim:'255,214,90',ls:1,fx:1});
+ vText(g,W,H,'A sétima nunca assinou. Nunca foi vista.',sse(1,1.4,lt)*(1-sse(3.4,3.8,lt)),H*.14,.05);vText(g,W,H,'Mandava por telefone.',sse(3.8,4.2,lt)*(1-sse(5,5.4,lt)),H*.14,.05);
+ zLine(g,W,H,'— Sim, senhor. O torneio continua.',sse(5.2,5.6,lt)*(1-sse(6.7,6.95,lt)),'ÁUREO')}
+function c5c(g,W,H,lt,t){H_l2=H;bGrad(g,W,H,['#14110c','#080604'],1);stChar(g,'rupt',W*.26,H*.98,H*.36,t,{rim:'93,255,138',ls:1,fx:1});
+ const pw=Math.min(W*.36,H*.8),ph=H*.5,a=sse(.4,1.2,lt);g.save();g.globalAlpha=a;g.translate(W*.68,H*.46);g.fillStyle='#e8dcc0';g.fillRect(-pw/2,-ph/2,pw,ph);g.fillStyle='#2a2418';g.textAlign='center';g.font='bold '+Math.round(H*.03)+"px 'Courier New',monospace";g.fillText('ATA DA MESA SETE',0,-ph*.36);g.font=Math.round(H*.026)+"px 'Courier New',monospace";g.fillText('2. Culpado designado:',0,-ph*.1);g.fillText('O OPERADOR DE PLANTÃO.',0,-ph*.1+H*.04);
+ const st=sse(2,2.8,lt);if(st>0){g.globalAlpha=a*st;g.fillStyle='#1a8a3a';g.font='bold '+Math.round(H*.07)+"px Impact,sans-serif";g.save();g.rotate(-.2);g.fillText('INOCENTE',0,ph*.3);g.restore()}g.restore();
+ vText(g,W,H,'Ruptura nunca teve culpa.',sse(1.6,2,lt)*(1-sse(3.6,4,lt)),H*.14,.055);vText(g,W,H,'Tarja datilografou. Celeste leu. Tomé abriu a caixa.',sse(4.2,4.6,lt)*(1-sse(6,6.4,lt)),H*.14,.045)}
+function c5d(g,W,H,lt,t){H_l2=H;zSky(g,W,H,'#060a14','#1a1a3a',H*.72);l2Stars(g,W,H,t,40);fGround(g,W,H,H*.72,'#0c1a10','#020403');
+ const k=1-sse(0,6,lt)*.8;l2Crack(g,W,H,k,W*.2,-H*.02,W*.62,H*.55,H*.008*(.4+k*.6),4);
+ vText(g,W,H,'A fenda está fechando.',sse(.8,1.2,lt)*(1-sse(2.8,3.2,lt)),H*.84,.055);vText(g,W,H,'A Central quer reabri-la.',sse(3.4,3.8,lt)*(1-sse(5,5.4,lt)),H*.84,.055);vText(g,W,H,'Falta uma âncora.',sse(5.4,5.8,lt),H*.84,.06)}
+function c5e(g,W,H,lt,t){H_l2=H;bGrad(g,W,H,['#0c0e14','#050608'],1);g.fillStyle='#14161e';g.fillRect(0,H*.72,W,H*.28);
+ const mv=sse(.5,4,lt);try{stChar(g,'ordon',lerp(-W*.1,W*.72,mv),H*.98,H*.32,t,{rim:'255,214,140',ls:1,fx:1,sil:.2,run:mv<1?.5:0});stChar(g,'sete',lerp(W*1.1,W*.28,mv),H*.98,H*.24,t,{rim:'157,255,90',ls:-1,fx:-1,sil:.4})}catch(e){}
+ vText(g,W,H,'Das crianças da Festa, só a sete ficou presa ao Protocolo.',sse(.8,1.2,lt)*(1-sse(3.4,3.8,lt)),H*.14,.045);vText(g,W,H,'Ele passou por ela. Nenhum dos dois virou.',sse(4.2,4.6,lt)*(1-sse(5.8,6.1,lt)),H*.14,.05);
+ fTitle(g,W,H,sse(6,6.7,lt),'CAPÍTULO 5','A SÉTIMA CADEIRA','255,230,150')}
+function c5FilmDraw(g,W,H,t){g.setTransform(1,0,0,1,0,0);g.globalAlpha=1;g.globalCompositeOperation='source-over';g.shadowBlur=0;g.lineCap='butt';g.fillStyle='#000';g.fillRect(0,0,W,H);
+ let sc=0;for(let i=1;i<5;i++)if(t>=C5T[i])sc=i;[c5a,c5b,c5c,c5d,c5e][sc](g,W,H,t-C5T[sc],t);fCine(g,W,H,t,C5T,C5DUR,[])}
+function c5Sound(t){if(!AU.ctx)return;const F=ST.fired,ev=(k,at,fn)=>{if(!F[k]&&t>=at){F[k]=1;try{fn()}catch(e){}}};
+ ev('a',0,()=>{tone('sawtooth',55,55,9,.05);tone('sine',110,110,9,.06)});ev('b',C5T[1]+5.2,()=>{tone('square',440,440,.1,.04);tone('square',660,660,.18,.04,.14)});ev('c',C5T[2]+2,()=>{noise(.3,.3,2500,800,'bandpass',3);tone('sine',55,40,3,.2)});ev('d',C5T[3]+1,()=>{tone('sine',80,40,4,.1)});ev('e',C5T[4]+4.5,()=>{tone('sine',330,330,4,.04);tone('sine',495,495,4,.03)})}
 /* ---- ZELO: crônica ---- */
 const ZLT=[0,7,14,21,28,35],ZLFDUR=ZLT[5];
 function zlBig(g,W,H,t){const cx=W*.72,cy=H*.6,r=H*.2;kYarn(g,cx,cy+r*.5,r,'#ff9ab8',t*.1,1);const cl=['#ff9ab8','#b48aff','#7ad8ff','#ffd34d','#7dffa0'];for(let i=0;i<5;i++){g.strokeStyle=cl[i];g.lineWidth=H*.006;g.beginPath();g.moveTo(cx+(i-2)*r*.2,cy-r*.3);g.lineTo(cx+(i-2)*r*.6+Math.sin(t+i)*H*.01,-H*.02);g.stroke()}}
@@ -21708,7 +21762,7 @@ function zlFilmSound(t){if(!AU.ctx)return;const F=ST.fired,ev=(k,at,fn)=>{if(!F[
  ev('z0',0,()=>{tone('sine',131,131,6,.02);SFX.nvPurr(.5)});ev('z1',ZLT[1]+.5,()=>{tone('sawtooth',60,200,2.4,.08);noise(1.2,.2,2500,200,'bandpass',2)});
  ev('z2',ZLT[1]+4.5,()=>SFX.nvToss(.7));ev('z3',ZLT[3]+1.5,()=>SFX.nvToss(.6));ev('z4',ZLT[4]+2.1,()=>SFX.nvLife(1));
  ev('z5',ZLT[4]+5.5,()=>{tone('triangle',392,392,.4,.04);tone('triangle',523,523,.6,.04,.3);tone('triangle',659,659,.9,.04,.6)})}
-Object.assign(CHDUR,{zelo:ZLFDUR,cap2:C2DUR,cap3:C3DUR});
+Object.assign(CHDUR,{zelo:ZLFDUR,cap2:C2DUR,cap3:C3DUR,cap4:C4DUR,cap5:C5DUR});
 PERS.splice(PERS.findIndex(p=>p.t==='trico')+1,0,{t:'zelo',n:'ZELO',name:'O FIO GRANDE',desc:'O zelador que segurou a ponta do céu rachado.',play:()=>stStart('zelo')});
 
 REACT.zelo={sfx:'zlToss',L:['Ei! Esse fio não é seu.','Zelador não costuma bater. Costuma.','Cuidado onde pisa. Tem teia.','Cada mundo tem o seu zelador. Esse aqui é o meu.'],
