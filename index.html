@@ -1224,7 +1224,7 @@ Object.assign(BR,{
         ['Mecânica · Nove Vidas','Quando levaria um golpe fatal, <em>sobrevive uma vez por partida</em> com <em>25% da vida</em>, fica <em>invulnerável por 1,4s</em> e ganha <em>30% do super</em>.'],
         ['Super · Emaranhado','Joga um <em>novelo gigante</em> no alvo. Cai após 0,6s e explode num raio de <em>3 casas</em>: <em>1300 de dano</em> e <em>atordoa 1s</em> quem estiver preso nos fios.'],
         ['Gadget · Pulo de Gato','Dá um <em>salto de 3,8 casas</em>, invulnerável por 0,5s. Quem estiver no caminho fica <em>enrolado no fio</em> (lento por 2s).'],
-        ['Gadget 2 · Laço de Lã','Lança um <em>fio</em> em linha reta (8,5 casas): precisa <em>ACERTAR</em> o inimigo. Acertando: <em>450 de dano</em> e preso por 3,6s. Aí o gato escolhe: <em>ENROLAR</em> (puxa até você: <em>1100 de dano</em> + atordoa 0,9s), <em>DESENROLAR</em> (empurra 5,6 casas: 600), ou puxar para o <em>lado esquerdo/direito</em> (850). Se o inimigo <em>bater na parede</em>: <em>1500 de dano</em> + atordoa 1s. Recarga <em>14s</em>. Teclas: <em>F</em> lança (mira no mouse) · <em>1 2 3 4</em> escolhem.'],
+        ['Gadget 2 · Laço de Lã','Lança um <em>fio</em> em linha reta (8,5 casas): precisa <em>ACERTAR</em> o inimigo, mas agora <em>mira sozinho</em> no mais próximo e <em>curva</em> um pouco atrás dele. Acertando: <em>450 de dano</em> e preso por 3,6s. Aí o gato escolhe: <em>ENROLAR</em> (puxa até você: <em>1100 de dano</em> + atordoa 0,9s), <em>DESENROLAR</em> (empurra 5,6 casas: 600), ou puxar para o <em>lado esquerdo/direito</em> (850). Se o inimigo <em>bater na parede</em>: <em>1500 de dano</em> + atordoa 1s. Recarga <em>14s</em>. Teclas: <em>F</em> lança (mira no mouse) · <em>1 2 3 4</em> escolhem.'],
         ['Estrela ✦ · Fio de Ouro','O fio e os olhos viram <em>ouro brilhante</em>. O novelo <em>quica</em> para um segundo inimigo (50%) e o Nove Vidas vira <em>2 vidas</em> (a segunda volta com 35%). <em>+20% de dano</em>. Libera <em>2 gadgets</em> novos.'],
         ['Gadget ✦ · Rede de Fios','Prende uma área de <em>3,1 casas</em> numa teia: <em>400 de dano</em> e <em>lentidão de 2,5s</em>. Recarga <em>10s</em>.'],
         ['Gadget ✦ · Chuva de Novelos','Faz chover <em>6 novelos</em> em cima do inimigo mais perto: <em>450 de dano</em> cada e lentidão. Recarga <em>14s</em>.'],
@@ -7145,7 +7145,7 @@ function nvBot(b,c,ai,D,tgt,td,los,nx,ny,dt,smart){const s=nvStar(b);
  if(b.charge>=1&&ai.reactT<=0&&td<7&&(los||td<4))c.sup={dx:nx,dy:ny,d:Math.min(td,7)};
  if(b.gadgets>0&&b.gadCd<=0&&(td<2.6||b.hp<b.maxhp*.35)&&Math.random()<D.gad*dt*2.2)c.gad=true;
  {const Z=b.nvTe;
-  if(Z&&Z.ph==='tie'){if(Z.t>.35){const r=Math.random();if(Z.es.length>1&&r<.5)c.nvCh='join';else if(b.hp<b.maxhp*.4)c.nvCh='push';else c.nvCh=r<.5?'pull':r<.75?'L':'R'}}
+  if(Z&&Z.ph==='tie'){if(Z.t>.35){const r=Math.random();if(Z.es.length>1&&r<.5)c.nvCh='join';else if(b.hp<b.maxhp*.4)c.nvCh='push';else c.nvCh='pull'}}
   else if(!Z&&!(b.nvLzCd>0)&&td>2&&td<(s?10:8)&&los&&Math.random()<dt*.7){if(s)c.nvLz=true;else c.gad2=true;b.fx=nx;b.fy=ny}}
  if(s){if(!(b.nvG2Cd>0)&&td>2&&td<8&&Math.random()<dt*.6){c.gad2=true;b.fx=nx;b.fy=ny}if(!(b.nvG3Cd>0)&&td<8&&Math.random()<dt*.45)c.gad3=true}
  return null}
@@ -7190,12 +7190,22 @@ const NVCH0=[['L','ESQ.','3'],['pull','ENROLAR','1'],['push','DESENROLAR','2'],[
 function nvG4(){return{x:L.Sb.x-L.Sb.r*2.5,y:L.Sb.y+L.Sb.r*.15,r:L.G2.r}}
 function nvChLay(Z){const l=NVCH0.slice();if(Z&&Z.es&&Z.es.length>1)l.push(['join','UNIR','5']);const r=H*.058,y=H*.78,cx=W*.42,gap=r*2.45;return l.map((c,i)=>[c[0],cx+(i-(l.length-1)/2)*gap,y,r,c[1],c[2]])}
 function nvHand(o){const d=hyp(o.fx||1,o.fy||0)||1;return{x:o.x+(o.fx||1)/d*.34,y:o.y+(o.fy||0)/d*.34}}
+function nvLzPick(b,dx,dy,manual,rng){
+ const d0=hyp(dx,dy)||1,ux=dx/d0,uy=dy/d0;let best=null,bs=-1e9;
+ for(const e of brawlers){if(!e.alive||e===b||e.team===b.team||e.minion||e.invuln>0)continue;
+  const ex=e.x-b.x,ey=e.y-b.y,d=hyp(ex,ey);if(d>rng+1.2||d<.4)continue;if(e.inBush&&(e.revealT||0)<=0&&d>2.4)continue;
+  const cs=(ex*ux+ey*uy)/d;if(manual&&cs<.8)continue;
+  let sc=manual?cs*3-d*.05:-d;if(!lineClear(b.x,b.y,e.x,e.y))sc-=6;
+  if(sc>bs){bs=sc;best=e}}
+ return best}
 function nvLaco(b){
- const s=nvStar(b);let dx=b.fx||1,dy=b.fy||0;
- if(b===player){if(inp.aim&&inp.aim.mag>.18){dx=inp.aim.dx;dy=inp.aim.dy}else if(inp.mouseOn&&inp.mx0!=null){const m=mouseStick({},inp.mx0,inp.my0);dx=m.dx;dy=m.dy}}
+ const s=nvStar(b);let dx=b.fx||1,dy=b.fy||0,man=false;
+ if(b===player){if(inp.aim&&inp.aim.mag>.18){dx=inp.aim.dx;dy=inp.aim.dy;man=true}else if(inp.mouseOn&&inp.mx0!=null){const m=mouseStick({},inp.mx0,inp.my0);dx=m.dx;dy=m.dy;man=true}}
+ const tg=nvLzPick(b,dx,dy,man,s?11:8.5);
+ if(tg){const d=hyp(tg.x-b.x,tg.y-b.y),tt=d/20;dx=tg.x+(tg.vx||0)*tt*.8-b.x;dy=tg.y+(tg.vy||0)*tt*.8-b.y}
  const d0=hyp(dx,dy)||1,ux=dx/d0,uy=dy/d0;b.fx=ux;b.fy=uy;b.anim.atk=.32;b.nvLzCd=s?12:14;
  const h=nvHand(b);
- const Z={k:'lasso',o:b,es:[],ph:'fly',t:0,x:h.x,y:h.y,px:h.x,py:h.y,ux,uy,rng:s?11:8.5,run:0,st:s?1:0,mode:null};nvC.push(Z);b.nvTe=Z;sfx('nvToss',b.x,b.y);say(b,s?['Fio de ouro!','Peguei dois.','Vem cá, vem.'][rint(0,2)]:['Peguei!','Laço de lã!','Vem cá.'][rint(0,2)])}
+ const Z={k:'lasso',o:b,es:[],ph:'fly',t:0,x:h.x,y:h.y,px:h.x,py:h.y,ux,uy,rng:s?11:8.5,run:0,st:s?1:0,mode:null,tg:tg||null};nvC.push(Z);b.nvTe=Z;sfx('nvToss',b.x,b.y);say(b,s?['Fio de ouro!','Peguei dois.','Vem cá, vem.'][rint(0,2)]:['Peguei!','Laço de lã!','Vem cá.'][rint(0,2)])}
 function nvTeAct(b,ch){const Z=b.nvTe;if(!Z||Z.ph!=='tie'||!Z.es.length)return;if(ch==='join'&&Z.es.length<2)ch='pull';
  Z.ph='act';Z.t=0;Z.mode=ch;Z.dur=ch==='pull'?.5:ch==='push'?.4:ch==='join'?.55:.6;Z.as=[];
  for(const e of Z.es){const dx=e.x-b.x,dy=e.y-b.y,d=hyp(dx,dy)||1,ux=dx/d,uy=dy/d;
@@ -7207,9 +7217,10 @@ function nvFoeMove(e,dx,dy){const nx=e.x+dx,ny=e.y+dy;if(nx<1.2||ny<1.2||nx>N-1.
 function nvLzEnd(Z,i,o){Z.ph='snap';Z.t=0;o.nvTe=null}
 function nvLassoStep(Z,i,dt){const o=Z.o,mu=mult(o)*nvMul(o);
  if(Z.ph==='fly'){
+  if(Z.tg&&Z.tg.alive&&!Z.es.includes(Z.tg)){const ex=Z.tg.x-Z.px,ey=Z.tg.y-Z.py,ed=hyp(ex,ey)||1,cr=Z.ux*ey/ed-Z.uy*ex/ed,dt2=Z.ux*ex/ed+Z.uy*ey/ed;if(dt2>.5){const turn=clamp(Math.asin(clamp(cr,-1,1)),-5*dt,5*dt),c=Math.cos(turn),sn=Math.sin(turn),nx=Z.ux*c-Z.uy*sn,ny=Z.ux*sn+Z.uy*c;Z.ux=nx;Z.uy=ny}}
   const sp=20*dt;Z.run+=sp;Z.px+=Z.ux*sp;Z.py+=Z.uy*sp;Z.x=Z.px;Z.y=Z.py;
   for(const f of brawlers){if(!f.alive||f===o||f.team===o.team||f.minion||Z.es.includes(f))continue;
-   if(hyp(f.x-Z.px,f.y-Z.py)<.8+f.B.radius){Z.es.push(f);hurt(f,450*mu,o,0,0,0);nvFx.push({st:nvStar(o)?1:0,k:'pop',x:f.x,y:f.y,t:0,life:.3});sfx('nvPop',f.x,f.y);if(!f.alive)Z.es.pop()}}
+   if(hyp(f.x-Z.px,f.y-Z.py)<1.15+f.B.radius){Z.es.push(f);hurt(f,450*mu,o,0,0,0);nvFx.push({st:nvStar(o)?1:0,k:'pop',x:f.x,y:f.y,t:0,life:.3});sfx('nvPop',f.x,f.y);if(!f.alive)Z.es.pop()}}
   const hitWall=solidCell(Z.px|0,Z.py|0)||Z.px<1||Z.py<1||Z.px>N-1||Z.py>N-1;
   if((!Z.st&&Z.es.length>=1)||Z.es.length>=2||((hitWall||Z.run>=Z.rng)&&Z.es.length)){Z.ph='tie';Z.t=0;sfx('nvSnapT',o.x,o.y);return}
   if(hitWall||Z.run>=Z.rng){o.nvLzCd=Math.min(o.nvLzCd,6);floatText(o.x,o.y,2,'errou o fio','#ffd0dc',false);nvLzEnd(Z,i,o)}
