@@ -858,6 +858,7 @@ button.coins{font:inherit;cursor:pointer;position:relative;touch-action:manipula
     <button class="coins" id="bShop">🪙 <b id="pCoins">0</b><span class="cshop">🛒</span><i class="dot" id="dShop"></i></button>
     <button class="btn ico" id="bDaily" title="Recompensa diária">🎁<i class="dot" id="dDaily"></i></button>
     <button class="btn ico" id="bQuests" title="Missões">📜<i class="dot" id="dQuests"></i></button>
+    <button class="btn ico" id="bNews" title="Avisos">🔔<i class="dot" id="dNews"></i></button>
     <button class="btn ico blue" id="bStory" title="Crônicas">📖</button>
     <button class="btn ico dark" id="bGfx" title="Configurações">⚙</button>
     <button class="btn ico dark" id="bMute">🔊</button>
@@ -935,6 +936,7 @@ button.coins{font:inherit;cursor:pointer;position:relative;touch-action:manipula
 <div id="story"><canvas id="stc"></canvas><button class="btn small dark" id="bSkip">PULAR ▸</button></div>
 
 <div id="unlov" class="ov"><div class="panel"><div id="unlIn"></div></div></div>
+<div id="avov" class="ov"><div class="panel"><button class="btn small dark x">✕</button><h2>🔔 <span>AVISOS</span></h2><div id="avList"></div></div></div>
 <div id="roadov" class="ov"><div class="panel wide"><button class="btn small dark x">✕</button>
   <h2>CAMINHO DE <span>TROFÉUS</span></h2><div class="sub">Você tem <b id="roadTot">0</b> 🏆 · ganhe troféus ficando bem colocado e desbloqueie prêmios</div><div id="roadZone"></div><div id="roadBar"></div>
   <div class="roadsc" id="roadSc"><div class="roadin" id="roadIn"></div></div></div></div>
@@ -15421,7 +15423,13 @@ const LOYT=[10,50,100,200];
 const loyLv=tr=>{let l=0;for(const x of LOYT)if(tr>=x)l++;if(tr>=300)l+=Math.floor((tr-200)/100);return l};
 const loyAt=l=>l<=0?0:l<=4?LOYT[l-1]:200+100*(l-4);
 const loyGain=l=>Math.max(.3,1-.1*l);
-function loadPF(){let p=null;try{p=JSON.parse(localStorage.getItem(PFK)||'null')}catch(e){}p=p&&typeof p==='object'?p:{};
+const RESET_EPOCH=1;
+function loadPF(){let p=null;
+ try{if(localStorage.getItem('sn_epoch')!==String(RESET_EPOCH)){const old=localStorage.getItem(PFK);if(old){localStorage.setItem('sn_prof_prereset',old);localStorage.setItem('sn_reset_note','1')}
+  ['sn_prof_v1','sn_prof_bak','sn_prof_bak2'].forEach(k=>localStorage.removeItem(k));
+  try{const c=JSON.parse(localStorage.getItem('sn_cloud_v1')||'null');if(c){c.dirty=false;localStorage.setItem('sn_cloud_v1',JSON.stringify(c))}}catch(e){}
+  localStorage.setItem('sn_epoch',String(RESET_EPOCH))}}catch(e){}
+ try{p=JSON.parse(localStorage.getItem(PFK)||'null')}catch(e){}p=p&&typeof p==='object'?p:{};
  p.trB=p.trB||{};if(!p.trR||typeof p.trR!=='object'){let sr=p.trB;if(Object.keys(p.trB).length){try{const bk=JSON.parse(localStorage.getItem('sn_prof_bak')||'null');if(bk&&bk.p&&bk.p.trB&&typeof bk.p.trB==='object')sr=bk.p.trB}catch(e){}}p.trR={};for(const t of ORDER)p.trR[t]=Math.max(0,Math.round(+sr[t]||0))}p.coins=p.coins||0;p.sc=p.sc||{};p.road=p.road||[];p.own=p.own||[];p.eq=p.eq||{};p.daily=p.daily||{last:-9,streak:0};p.st=p.st||{games:0,wins:0,kills:0};
  p.name=p.name||'Sobrevivente';p.titles=p.titles||['Novato da Zona'];p.title=p.title||'Novato da Zona';p.mode=p.mode||'solo';
  if(!p.roadV){const OLD=[10,25,40,60,80,100,130,160,200,250,300,350,420,500,600,700,800,1000];p.road=p.road.map(i=>OLD[i]).filter(x=>x!=null);p.roadV=2}
@@ -15430,7 +15438,7 @@ function loadPF(){let p=null;try{p=JSON.parse(localStorage.getItem(PFK)||'null')
  if(!Array.isArray(p.unl)){p.unl=CH_START.slice();for(const t of ORDER)if(((p.trB[t]||0)>0||(p.trR&&p.trR[t]>0))&&!p.unl.includes(t))p.unl.push(t)}
  if(!p.fav||!ORDER.includes(p.fav.t))p.fav={t:'kairo',s:p.eq.kairo||''};
  for(const t of ORDER){const tr=p.trB[t]||0;if(tr>=50&&!p.pics.includes('c:'+t))p.pics.push('c:'+t);if(tr>=100&&!p.titles.includes(CTITLE[t]))p.titles.push(CTITLE[t])}
- skMigrate(p);return p}
+ skMigrate(p);p.epoch=RESET_EPOCH;return p}
 let PF=loadPF();
 function savePF(){try{localStorage.setItem(PFK,JSON.stringify(PF))}catch(e){}try{cloudDirty()}catch(e){}}
 const totalTr=()=>ORDER.reduce((a,t)=>a+(PF.trB[t]||0),0);
@@ -15740,6 +15748,17 @@ document.querySelectorAll('.mode').forEach(m=>m.onclick=()=>{PF.mode=m.dataset.m
 $('bRoad').onclick=()=>{openOv('roadov');buildRoad()};
 $('mQ').onclick=()=>{openOv('qov');buildQuests()};$('mF').onclick=()=>{sel=featured();sfx('click');refreshUI()};
 $('bQuests').onclick=()=>{openOv('qov');buildQuests()};
+const AV_EMBED=[{"id": "reset-1", "date": "2026-12-10", "tag": "IMPORTANTE", "title": "Reset de todas as contas", "text": "Todas as contas foram resetadas: troféus, moedas, skins, memórias e progresso voltaram ao zero, inclusive a do criador do jogo.\n\nMotivo: agora os lutadores são trancados (você começa com 5) e o Caminho de Troféus ganhou prêmios novos. Recomeçar do zero deixa todo mundo na mesma largada.\n\nSeu nome, seu login e seus amigos foram mantidos. Bom jogo!"}];
+let AVL=AV_EMBED;
+const avRead=()=>{try{return JSON.parse(localStorage.getItem('sn_avread')||'[]')}catch(e){return[]}};
+const avDot=()=>{const r=avRead();$('dNews').classList.toggle('on',AVL.some(a=>!r.includes(a.id)))};
+function avBuild(){const r=avRead();$('avList').innerHTML=AVL.map(a=>{const nw=!r.includes(a.id);return'<div class="avc'+(nw?' new':'')+'"><div class="avh"><span class="avt">'+escH(a.tag||'AVISO')+'</span>'+(nw?'<span class="avn">NOVO</span>':'')+'<small>'+escH((a.date||'').split('-').reverse().join('/'))+'</small></div><b>'+escH(a.title||'')+'</b><p>'+escH(a.text||'').replace(/\n/g,'<br>')+'</p></div>'}).join('')||'<p style="text-align:center;color:#9ab">Sem avisos por enquanto.</p>';
+ try{localStorage.setItem('sn_avread',JSON.stringify(AVL.map(a=>a.id)))}catch(e){}avDot()}
+function avLoad(){try{fetch('avisos.json?'+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).then(j=>{if(Array.isArray(j)&&j.length&&j.every(a=>a&&typeof a.id==='string')){AVL=j;avDot()}}).catch(()=>{})}catch(e){}}
+$('bNews').onclick=()=>{sfx('click');openOv('avov');avBuild()};
+avDot();avLoad();setInterval(avLoad,300000);
+try{if(localStorage.getItem('sn_reset_note')){localStorage.removeItem('sn_reset_note');setTimeout(()=>{if(state==='menu'){openOv('avov');avBuild()}},1500)}}catch(e){}
+{const st=document.createElement('style');st.textContent='#avList{display:flex;flex-direction:column;gap:1.2vh;max-height:60vh;overflow:auto;font-family:Helvetica,Arial,sans-serif;letter-spacing:0;text-align:left;min-width:50vh}.avc{padding:1.2vh 1.6vh;border-radius:1.2vh;background:rgba(255,255,255,.05);border:.2vh solid rgba(255,255,255,.14)}.avc.new{border-color:#ffd84a;box-shadow:0 0 1.6vh rgba(255,216,74,.35)}.avh{display:flex;align-items:center;gap:1vh;margin-bottom:.6vh}.avh small{margin-left:auto;color:#9ab;font-size:1.4vh}.avt{font-size:1.2vh;letter-spacing:.14em;padding:.3vh 1vh;border-radius:1vh;background:#ff3a55;color:#fff}.avn{font-size:1.2vh;padding:.3vh 1vh;border-radius:1vh;background:#ffd84a;color:#2a1c00}.avc b{display:block;font-size:2.4vh;color:#fff;margin-bottom:.6vh}.avc p{margin:0;font-size:1.8vh;line-height:1.35;color:#dfe6f5}';document.head.appendChild(st)}
 $('bDaily').onclick=()=>{openOv('dov');buildDaily()};
 $('bSkins').onclick=()=>{openOv('skov');buildSkinsOv()};
 $('skPrev').onclick=()=>skSwitch(-1);$('skNext').onclick=()=>skSwitch(1);$('skShop').onclick=()=>{openOv('lojov');buildLoja()};$('bShop').onclick=()=>{openOv('lojov');buildLoja()};
