@@ -19175,6 +19175,7 @@ const nRnd=n=>{let s='';const a='abcdefghijklmnopqrstuvwxyz0123456789',r=new Uin
 const nMode=(m,f)=>m==='duo'?'👥 DUPLA':m==='party'?'🎉 SALA DA GALERA':m==='team'?'👥 EQUIPE (jogar junto)':((f===undefined?NET.free:f)?'⚔ 1v1 LIBERADO':(f===undefined&&NET.rk)?'🏆 RANQUEADA 1v1':'⚔ DUELO 1v1');
 
 /* --- Supabase Realtime (websocket Phoenix, sem biblioteca) --- */
+function nReco(room,n){if(!NET.on||NET.ws||n>6)return;setTimeout(()=>{if(!NET.on||NET.ws)return;rtOpen(room).catch(()=>nReco(room,n+1))},n?1500:400)}
 function rtOpen(room){return new Promise(async(res,rej)=>{
  let tok='';try{tok=await clTok()}catch(e){}
  let ws;try{ws=new WebSocket(SB.replace(/^http/,'ws')+'/realtime/v1/websocket?apikey='+encodeURIComponent(SBK)+'&vsn=1.0.0')}catch(e){rej(e);return}
@@ -19186,7 +19187,7 @@ function rtOpen(room){return new Promise(async(res,rej)=>{
  ws.onmessage=e=>{let m;try{m=JSON.parse(e.data)}catch(x){return}
   if(m.event==='phx_reply'&&m.ref===NET.jref){if(!done){done=true;clearTimeout(to);if(m.payload&&m.payload.status==='ok')res();else rej({message:'sala recusada'})}return}
   if(m.event==='broadcast'&&m.payload)nOnMsg(m.payload.event,m.payload.payload,'rt')};
- ws.onclose=()=>{if(!done){done=true;clearTimeout(to);rej({message:'conexão fechada'})}if(NET.ws===ws)NET.ws=null};
+ ws.onclose=()=>{if(!done){done=true;clearTimeout(to);rej({message:'conexão fechada'})}if(NET.ws===ws){NET.ws=null;if(done&&NET.on&&room)nReco(room,0)}};
  ws.onerror=()=>{}})}
 function rtSend(ev,p){const ws=NET.ws;if(!ws||ws.readyState!==1)return false;try{ws.send(JSON.stringify({topic:NET.topic,event:'broadcast',payload:{type:'broadcast',event:ev,payload:p},ref:String(NET.ref++),join_ref:NET.jref}));return true}catch(e){return false}}
 
@@ -19220,6 +19221,7 @@ async function nSend(ev,obj,rel){
  if(NET.p2p){const ch=rel?NET.dr:NET.du;if(ch&&ch.readyState==='open'&&ch.bufferedAmount<(rel?4e6:2e5)){
    try{if(js.length>1500&&NCS){const z=await nZip(js),u=new Uint8Array(z.length+1);u[0]=ev.charCodeAt(0);u.set(z,1);ch.send(u)}else ch.send(ev+'|'+js);return}catch(e){}}
   if(!rel)return}
+ if(!rel&&NET.ws&&NET.ws.bufferedAmount>40000)return;
  if(js.length>1500&&NCS){const z=await nZip(js);rtSend(ev,{z:b64e(z)})}else rtSend(ev,{j:js})}
 const NEVK={s:'st',m:'map',i:'in',e:'end',b:'bye',h:'hi',g:'go'};
 function nOnRaw(d){
@@ -19281,7 +19283,7 @@ function nCtrl(b){const c=NET.ctrl,o={mx:c.mx||0,my:c.my||0,fire:null,sup:null,g
 function nHostTick(rdt){
  if(!NET.on)return;
  if(performance.now()-Math.max(NET.lastIn,NET.heard||0)>7000&&!NET.lost){NET.lost=true;nGone();toast('📡 '+(NET.peer&&NET.peer.name||'Seu amigo')+' caiu'+(duel?' — você venceu o duelo':' — um bot assumiu o lugar'));nClose(true)}
- NET.snapAcc+=rdt;const iv=NET.p2p?1/20:1/10;
+ NET.snapAcc+=rdt;const iv=NET.p2p?1/20:1/15;
  if(NET.snapAcc>=iv&&state==='play'){NET.snapAcc=0;nSend('st',nSnap(),false)}}
 function nHostEnd(){if(!NET.on)return;NET.seq++;nSend('end',{mn:NET.mn,s:nSnap(),w:DU.wins},true);NET.phase='post';setTimeout(nPost,60)}
 
@@ -19323,8 +19325,8 @@ function nGuestStep(dt){
  for(const k of['fire','sup'])if(c[k])NET.evq.push([++NET.evs,k,c[k]]);for(const k of['gad','gad2','gad3','zlTog','nvLz'])if(c[k])NET.evq.push([NET.evs+1,k]),NET.evs++;if(c.nvCh)NET.evq.push([++NET.evs,'nvCh',String(c.nvCh)]);
  nPredict(c,dt);
  const mv=Math.round(c.mx*100)+','+Math.round(c.my*100)+','+(c.face?Math.round(c.face.dx*50)+','+Math.round(c.face.dy*50):'');
- const iv=NET.p2p?1/20:1/10,fresh=NET.evq.length&&NET.evq[NET.evq.length-1][0]>NET.evSent;
- if(now-NET.lastInSent>iv*1000&&(mv!==NET.mvLast||fresh||now-NET.lastInSent>400)||fresh&&now-NET.lastInSent>40){
+ const iv=NET.p2p?1/30:1/12,fresh=NET.evq.length&&NET.evq[NET.evq.length-1][0]>NET.evSent;
+ if(now-NET.lastInSent>iv*1000&&(mv!==NET.mvLast||fresh||NET.evq.length||now-NET.lastInSent>400)||fresh&&now-NET.lastInSent>25){
   NET.lastInSent=now;NET.mvLast=mv;NET.evSent=NET.evs;nSend('in',{g:(NET.party?PT.myGid:NET.myId),mx:c.mx,my:c.my,f:c.face,ev:NET.evq.slice(-6)},false)}
  if(NET.lastSnap&&now-NET.lastSnap>7000){toast('📡 Conexão com o host perdida');nClose(false);toMenu()}}
 
@@ -19344,10 +19346,10 @@ function nHandle(ev,o){
  if(ev==='hi'&&NET.role==='host'&&!NET.on){
   if(!NET.inv||o.uid!==NET.inv.target)return;
   NET.peer={name:nmFix(String(o.name||'Amigo')).slice(0,14)||'Amigo',type:BR[o.type]?o.type:'kairo',skin:typeof o.skin==='string'?o.skin.slice(0,24):'',vc:typeof o.vc==='string'?o.vc.slice(0,60):'',uid:o.uid};
-  NET.on=true;NET.lastIn=NET.heard=performance.now();clearInterval(NET.pollT);NET.phase='lobby';NET.pk={type:nOk(sel),skin:mySkin(nOk(sel)),ready:false};NET.peer.ready=false;NET.peer.in=true;
+  NET.on=true;NET.evAck=0;NET.evq=[];NET.lastIn=NET.heard=performance.now();clearInterval(NET.pollT);NET.phase='lobby';NET.pk={type:nOk(sel),skin:mySkin(nOk(sel)),ready:false};NET.peer.ready=false;NET.peer.in=true;
   rtSend('lobby',{mode:NET.mode,gid:NET.gid,name:PF.name,type:sel,skin:mySkin(sel),vc:vcStr(vicCfg(sel))});rtcStart(true);
   sfx('reward');toast('🎮 '+NET.peer.name+' entrou na sala!');nlOpen();return}
- if(ev==='lobby'&&NET.role==='guest'&&!NET.on){NET.on=true;NET.heard=performance.now();NET.myId=o.gid;NET.mode=o.mode==='duo'?'duo':'duel';NET.phase='lobby';clearInterval(NET.pollT);
+ if(ev==='lobby'&&NET.role==='guest'&&!NET.on){NET.on=true;NET.evs=0;NET.evSent=0;NET.evq=[];NET.heard=performance.now();NET.myId=o.gid;NET.mode=o.mode==='duo'?'duo':'duel';NET.phase='lobby';clearInterval(NET.pollT);
   NET.peer={name:nmFix(String(o.name||'Host')).slice(0,14)||'Host',type:BR[o.type]?o.type:'kairo',skin:typeof o.skin==='string'?o.skin.slice(0,24):'',vc:typeof o.vc==='string'?o.vc.slice(0,60):'',ready:false,in:true};
   let t=nOk(sel);if(t===NET.peer.type)t=ORDER.find(x=>x!==NET.peer.type&&(NET.free||unlHas(x)))||t;NET.pk={type:t,skin:mySkin(t),ready:false};rtcStart(false);nlOpen();nlSend();return}
  if(ev==='lb'&&NET.on){const P=NET.peer;if(!P)return;if(BR[o.type]&&ORDER.includes(o.type))P.type=o.type;P.skin=typeof o.skin==='string'?o.skin.slice(0,24):'';P.vc=typeof o.vc==='string'?o.vc.slice(0,60):'';P.ready=!!o.ready;P.in=!!o.in;
@@ -19382,7 +19384,7 @@ function nClose(keepGame){
  const ws=NET.ws;NET.ws=null;setTimeout(()=>{try{ws&&ws.close()}catch(e){}},300);
  try{NET.pc&&NET.pc.close()}catch(e){}
  const g=NET.role==='guest';
- Object.assign(NET,{phase:'',pk:null,cdT:0,rtt:0,on:false,role:'',pc:null,du:null,dr:null,p2p:false,inv:null,peer:null,evq:[],ice:[],rdone:false,lost:false,mapMn:0,mn:0,applied:-1,lastSnap:0,stat:''});
+ Object.assign(NET,{phase:'',pk:null,cdT:0,rtt:0,on:false,role:'',pc:null,du:null,dr:null,p2p:false,inv:null,peer:null,evq:[],evs:0,evAck:0,evSent:0,mvLast:'',ice:[],rdone:false,lost:false,mapMn:0,mn:0,applied:-1,lastSnap:0,stat:''});
  if(!keepGame||g)NET.duo=false;
  nlClose();const h=$('nhud');if(h)h.style.display='none';
  if(state==='netwait'){state='menu';closeOv();toMenu()}}
