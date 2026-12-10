@@ -939,6 +939,7 @@ button.coins{font:inherit;cursor:pointer;position:relative;touch-action:manipula
 <div id="story"><canvas id="stc"></canvas><button class="btn small dark" id="bSkip">PULAR ▸</button></div>
 
 <div id="qzov" class="ov"><div class="panel"><button class="btn small dark x">✕</button><h2>🧠 DESAFIO <span>DA LORE</span></h2><div class="sub" id="qzSub"></div><div id="qzBody"></div></div></div>
+<div id="admsel" class="ov"><div class="panel" style="text-align:center"><button class="btn small dark x">✕</button><h2>🔐 ACESSO <span>RESTRITO</span></h2><button class="btn gold" id="admGoTest">🧪 MENU DE TESTE</button><div class="sub">Conta separada: não mexe no online, no ranking nem no seu progresso.</div><button class="btn blue" id="admGoAdm">🛠 MENU DE ADMIN</button><div class="sub">Dar e tirar itens, torneios e acessos. Afeta o jogo de verdade.</div><div class="sub" id="admSelNote" style="display:none">O admin só abre na sua conta de verdade (toque em VOLTAR PRA MINHA).</div></div></div>
 <div id="unlov" class="ov"><div class="panel"><div id="unlIn"></div></div></div>
 <div id="avov" class="ov"><div class="panel"><button class="btn small dark x">✕</button><h2>🔔 <span>AVISOS</span></h2><div id="avList"></div></div></div>
 <div id="roadov" class="ov"><div class="panel wide"><button class="btn small dark x">✕</button>
@@ -1299,7 +1300,7 @@ const BOT_NAMES=['Tutu','Bolt','Mica','Zeca','Lulu','Rex','Nina','Dudu','Kiko','
 /* ============ 3) ÁUDIO (tudo sintetizado no navegador) ============ */
 const ADM=(()=>{try{return JSON.parse(localStorage.getItem('sn_adm')||'{}')||{}}catch(e){return{}}})();
 let ADMR=null,ADMGATE=null;
-function admCan(k){if(!ADMGATE)return true;if(!ADMR||(ADMR.exp&&ADMR.exp<=Date.now()))return false;const r=ADMR.role,P=ADMR.perms||[];if(k==='open')return r!=='staff'||P.includes('give');if(k==='test')return r!=='staff';if(k==='adm')return r==='owner'||r==='admin';if(k==='owner')return r==='owner';return r==='owner'||P.includes(k)}
+function admCan(k){if(!ADMGATE||TESTACC)return true;if(!ADMR||(ADMR.exp&&ADMR.exp<=Date.now()))return false;const r=ADMR.role,P=ADMR.perms||[];if(k==='open')return r!=='staff'||P.includes('give');if(k==='test')return r!=='staff';if(k==='adm')return r==='owner'||r==='admin';if(k==='owner')return r==='owner';return r==='owner'||P.includes(k)}
 function admEnter(){ADMGATE?ADMGATE(openAdm):openAdm()}
 const DUFZ=3,DU={opp:'rand',wins:[0,0],round:1,seed:1,side:1,ot:'kairo',on:'',os:'',acc:null,arena:null,cb:-9};
 let viewer=null,training=false,betting=false,duel=false,train={dps:0,total:0,last:0,win:[],gt:0},trainZones=[];
@@ -15885,7 +15886,7 @@ function avBuild(){const r=avRead();$('avList').innerHTML=AVL.map(a=>{const nw=!
 function avLoad(){try{fetch('avisos.json?'+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).then(j=>{if(Array.isArray(j)&&j.length&&j.every(a=>a&&typeof a.id==='string')){AVL=j;avDot()}}).catch(()=>{})}catch(e){}}
 if(TESTACC){
  if(!PF.tstSeed){PF.tstSeed=1;PF.name='Conta de Teste';PF.unl=ORDER.slice();PF.coins=999999;for(const t in SKINS)for(const s of SKINS[t])if(s.id&&!PF.own.includes(t+':'+s.id))PF.own.push(t+':'+s.id);savePF();try{refreshMeta()}catch(e){}}
- const bd=document.createElement('div');bd.id='tstBadge';bd.innerHTML='<span>🧪 CONTA DE TESTE · fora do ranking e da nuvem</span><button id="tstBack">↩ VOLTAR PRA MINHA</button><button id="tstZero">🗑 ZERAR TESTE</button>';document.body.appendChild(bd);
+ const bd=document.createElement('div');bd.id='tstBadge';bd.innerHTML='<span>🧪 CONTA DE TESTE · fora do ranking e da nuvem</span><button id="tstMenu">🧪 MENU</button><button id="tstBack">↩ VOLTAR PRA MINHA</button><button id="tstZero">🗑 ZERAR TESTE</button>';document.body.appendChild(bd);
  const st=document.createElement('style');st.textContent='#tstBadge{position:fixed;top:.5vh;left:50%;transform:translateX(-50%);z-index:99999;display:flex;gap:1vh;align-items:center;padding:.5vh 1.2vh;border-radius:2vh;background:rgba(40,10,70,.92);border:.25vh solid #c88aff;color:#f1dcff;font:700 1.5vh Helvetica,Arial,sans-serif;pointer-events:none;box-shadow:0 0 1.6vh rgba(200,138,255,.6)}#tstBadge button{pointer-events:auto;font:700 1.4vh Helvetica,Arial,sans-serif;padding:.4vh 1vh;border-radius:1vh;border:.2vh solid #fff5;background:#2a1450;color:#fff;cursor:pointer}';document.head.appendChild(st);
  $('tstBack').onclick=()=>{try{localStorage.removeItem('sn_testacc')}catch(e){}location.reload()};
  $('tstZero').onclick=()=>{if(!confirm('Zerar a conta de teste? (a sua conta normal não muda)'))return;try{localStorage.removeItem('sn_prof_test')}catch(e){}location.reload()}}
@@ -24262,6 +24263,39 @@ const MEMDECO={bia:{draw:(c,t)=>drawSpkDeco(c,t),tap:()=>memSpkTap()},hera:{draw
 function memBackfill(){for(const t in MEMS)for(const m of MEMS[t])if(m.at&&(PF.trB[t]||0)>=m.at&&!PF.mem.includes(m.id))PF.mem.push(m.id)}
 function openAdm(){if(ADMGATE&&!admCan('open')){toast('🔒 Sem acesso ao menu de teste');return}try{if(!TESTACC&&!localStorage.getItem('sn_prof_bak'))localStorage.setItem('sn_prof_bak',JSON.stringify({t:Date.now(),p:PF}))}catch(e){}openOv('admov');buildAdm()}
 $('admX').onclick=()=>{sfx('click');closeOv();if(RQ.length)showRQ()};
+/* ================= ACESSO FÁCIL: MENU DE TESTE (conta isolada) e MENU DE ADMIN ================= */
+let ADMV='test';
+const ADM_TESTH=/REINICIAR|MOEDAS|TROFÉUS POR PERSONAGEM|DESBLOQUEAR|RECOMPENSAS|NA PARTIDA|PERSONAGEM EM TESTE|MEU PERFIL|PERIGO|EDITOR DO PERFIL/;
+const admOk=()=>!!(ADMR&&(!ADMR.exp||ADMR.exp>Date.now()));
+function admView(){const box=$('admIn');if(!box)return;const adm=ADMV==='admin'&&!TESTACC;
+ box.querySelectorAll(':scope>.adsec').forEach(s=>{const h=s.querySelector('h4'),isT=h&&ADM_TESTH.test(h.textContent);s.style.display=(adm?!isT:(isT||!h))?'':'none'});
+ const h2=$('admov').querySelector('h2');if(h2)h2.innerHTML=adm?'MENU DE <span>ADMIN</span>':'MENU DE <span>TESTE</span>';
+ const st=box.querySelector('.adst');if(st)st.innerHTML=st.innerHTML.replace('⚙ modo teste',adm?'🛠 admin':(TESTACC?'🧪 conta de teste (isolada)':'⚙ teste'))}
+try{new MutationObserver(()=>admView()).observe($('admIn'),{childList:true})}catch(e){}
+{const _oa=openAdm;openAdm=function(){
+ if(TESTACC){ADMV='test';openOv('admov');buildAdm();admView();return}
+ if(ADMV==='test'){admOpenTest();return}
+ const r=_oa.apply(this,arguments);admView();return r}}
+function admOpenTest(){const ask=()=>{if(typeof admCan==='function'&&!admCan('test')){toast('🔒 Sem acesso ao menu de teste');return}
+  if(!confirm('Abrir o MENU DE TESTE?\n\nEle roda numa conta de teste separada: não mexe no seu progresso, no online nem no ranking. Para voltar toque em "VOLTAR PRA MINHA".'))return;
+  try{localStorage.setItem('sn_testacc','1');localStorage.setItem('sn_testopen','1')}catch(e){}location.reload()};
+ if(ADMGATE)ADMGATE(ask);else ask()}
+function admChoose(){const show=()=>{openOv('admsel');$('admGoAdm').style.display=TESTACC?'none':'';$('admGoAdm').nextElementSibling.style.display=TESTACC?'none':'';$('admSelNote').style.display=TESTACC?'':'none'};
+ if(TESTACC||!ADMGATE){show();return}ADMGATE(show)}
+admEnter=function(){admChoose()};
+$('admGoTest').onclick=()=>{ADMV='test';openAdm()};
+$('admGoAdm').onclick=()=>{ADMV='admin';if(ADMGATE&&!admCan('open')){toast('🔒 Sem acesso ao menu de admin');return}openAdm()};
+{const x=$('admsel').querySelector('.x');if(x)x.onclick=()=>{sfx('click');closeOv()}}
+/* segurar o nome do perfil por 2s abre a escolha (teste/admin) */
+{const nm=$('pName');let h=0,rd=0;nm.addEventListener('pointerdown',()=>{clearTimeout(h);rd=0;h=setTimeout(()=>{rd=1;try{navigator.vibrate&&navigator.vibrate([60,40,60])}catch(e){}},2000)});
+ ['pointerup','pointercancel','pointerleave'].forEach(ev=>nm.addEventListener(ev,()=>{clearTimeout(h);const go=rd&&ev==='pointerup';rd=0;if(go){nm.addEventListener('click',e=>{e.stopImmediatePropagation();e.preventDefault()},{capture:true,once:true});setTimeout(admChoose,60)}}))}
+/* botão na tela de configurações (só aparece pra quem tem acesso) */
+function admSetBtn(){const box=$('gfxIn');if(!box||box.querySelector('#admSetB'))return;if(!(TESTACC||!ADMGATE||admOk()))return;
+ const d=document.createElement('div');d.className='adsec';d.innerHTML='<h4>🔐 ACESSO RESTRITO</h4><button class="btn small gold" id="admSetB">🧪 MENU DE TESTE / 🛠 ADMIN</button>';box.appendChild(d);$('admSetB').onclick=()=>{sfx('click');admChoose()}}
+{const _g=gfxBuild;gfxBuild=function(){const r=_g.apply(this,arguments);try{admSetBtn()}catch(e){}return r}}
+if(TESTACC){try{$('tstMenu').onclick=()=>{ADMV='test';openAdm()}}catch(e){}
+ try{if(localStorage.getItem('sn_testopen')){localStorage.removeItem('sn_testopen');setTimeout(()=>{ADMV='test';openAdm()},1200)}}catch(e){}}
+
 /* acesso secreto: segure o nome do perfil 3s (vibra), depois toque 🎁 → 📜 → 📖 nessa ordem em até 8s */
 {let hold=0,armed=0,step=0,exp=0;const seq=['bDaily','bQuests','bStory'],nm=$('pName');
 const arm=()=>{armed=1;step=0;exp=performance.now()+8000;try{navigator.vibrate&&navigator.vibrate([60,40,60])}catch(e){}try{sfx('click')}catch(e){}};
