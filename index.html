@@ -1689,7 +1689,7 @@ function doAttack(b,dx,dy){
 }
 function spawnBall(b,dx,dy,dmg,bounces,big,range){
  const sp=b.B.atk.spd;
- projs.push({id:++projId,x:b.x+dx*.5,y:b.y+dy*.5,vx:dx*sp,vy:dy*sp,spd:sp,owner:b,dmg,range:range||b.B.range,dist:0,bounces,r:.3,big,refl:false,trail:[],rot:0,rad:kStar(b)});
+ projs.push({id:++projId,x:b.x+dx*.5,y:b.y+dy*.5,vx:dx*sp,vy:dy*sp,spd:sp,owner:b,dmg,range:range||b.B.range,dist:0,bounces,bmax:bounces,bx:5,r:.3,big,refl:false,trail:[],rot:0,rad:kStar(b)});
 }
 function stepBurst(b,dt){
  const u=b.burst;u.t+=dt;
@@ -2223,13 +2223,16 @@ function genTrainMap(){
  for(let y=26;y<=30;y++)put(34,y,2);
  put(27,34,1);put(28,34,1);
  for(let y=31;y<=34;y++)for(let x=36;x<=40;x++)put(x,y,5);MAPV++;
+ for(let x=43;x<=55;x++){put(x,39,1);put(x,53,1)}for(let y=39;y<=53;y++){put(55,y,1);if(y<44||y>48)put(43,y,1)}
+ for(let y=43;y<=49;y++){put(48,y,1);put(49,y,1)}
  for(const[x0,y0]of[[24,24],[32,24],[24,36],[32,36]]){const x=x0+TO,y=y0+TO;if(grid[idx(x,y)]===0){grid[idx(x,y)]=4;const b={cx:x,cy:y,x:x+.5,y:y+.5,hp:2500,max:2500,hit:0};boxes.push(b);boxAt.set(idx(x,y),b)}}
  bushList=[];for(let cy=0;cy<N;cy++)for(let cx=0;cx<N;cx++)if(grid[idx(cx,cy)]===3)bushList.push({x:cx+.5,y:cy+.5});
  trainZones=[
   {x0:18,y0:15,x1:40,y1:24,col:'255,220,120',label:'ALVOS PARADOS',lx:29,ly:15.8},
   {x0:37,y0:19,x1:48,y1:38,col:'255,100,100',label:'ATIRADORES',lx:42.5,ly:19.8},
   {x0:15,y0:37.5,x1:41,y1:46,col:'100,255,140',label:'ESCONDIDOS NO ARBUSTO',lx:28,ly:38.6},
-  {x0:7,y0:20.5,x1:21,y1:36.5,col:'120,170,255',label:'AMONTOADO',lx:14,ly:21.6}
+  {x0:7,y0:20.5,x1:21,y1:36.5,col:'120,170,255',label:'AMONTOADO',lx:14,ly:21.6},
+  {x0:43,y0:39,x1:55,y1:53,col:'77,255,214',label:'TESTE DE REBATE',lx:49,ly:37.8}
  ];
  for(const z of trainZones){z.x0+=TO;z.x1+=TO;z.y0+=TO;z.y1+=TO;z.lx+=TO;z.ly+=TO}
  mmDirty=true;
@@ -2244,6 +2247,7 @@ function newTraining(){
  for(const y of[22.5,28.5,34.5])addD(39.5,y,'shoot',6000,true,y===28.5?2.2:1.8);
  addD(20,41.5,'bush',6000,false);addD(36,41.5,'bush',6000,false);addD(28,42.5,'bush',6000,true,4);
  for(let i=0;i<10;i++){const a=i*2.4,r=.78*Math.sqrt(i);addD(14.5+Math.cos(a)*r,28.5+Math.sin(a)*r*.8,'cluster',3500,false)}
+ addD(53.5,41.5,'still',9000,false);addD(53.5,50.5,'still',9000,false);addD(51.5,46.5,'still',9000,false);
  train={dps:0,total:0,last:0,win:[],gt:0};trApply();
  cam.x=player.x;cam.y=player.y;cam.zoom=1;cam.zt=1;cam.shake=0;viewer=player;
  inp.move=inp.aim=inp.sup=null;inp.mx=inp.my=0;inp.fireReq=inp.supReq=null;inp.gadReq=inp.gad2Req=inp.gad3Req=false;
@@ -2418,7 +2422,7 @@ function updateProjs(dt){
    if(solidCell(p.x|0,p.y|0)){
     damageCell(p.x|0,p.y|0,p.dmg*.8,p.owner);
     if(p.bounces>0){
-     p.bounces--;const sx=solidCell(p.x|0,oy|0),sy=solidCell(ox|0,p.y|0);
+     p.bounces--;if(p.bx)p.range+=p.bx;if(training&&p.bmax&&p.owner&&p.owner.isPlayer)floatText(ox,oy,1.6,'↩ REBATE '+(p.bmax-p.bounces)+'/'+p.bmax,'#4dffd6',false);const sx=solidCell(p.x|0,oy|0),sy=solidCell(ox|0,p.y|0);
      if(sx&&!sy)p.vx=-p.vx;else if(sy&&!sx)p.vy=-p.vy;else{p.vx=-p.vx;p.vy=-p.vy}
      p.x=ox;p.y=oy;sfx('bounce',p.x,p.y);pburst(p.x,p.y,.8,8,['#4dffd6','#fff'],3,.3,.08);
     }else{dead=true;if(p.rad)radHitFx(p.x,p.y);pburst(p.x,p.y,.8,8,['#ff5a3d','#fff','#4dffd6'],3,.3,.08)}
@@ -10027,7 +10031,7 @@ function drawAim0(){
  const a=inp.aim&&inp.aim.mag>.18?inp.aim:(inp.mouseOn&&!inp.sup&&inp.mx0!=null&&state==='play'?mouseStick(inp.hov||(inp.hov={}),inp.mx0,inp.my0):null),s=inp.sup&&inp.sup.mag>.18?inp.sup:null;
  if(bhAim(p,a,s))return;
  if(p.type==='kairo'){
-  if(a){const pts=tracePath(p.x,p.y,a.dx,a.dy,p.B.range,3);
+  if(a){const pts=tracePath(p.x,p.y,a.dx,a.dy,p.B.range+(p.type==='kairo'?15:0),3);
    ctx.lineCap='round';ctx.lineJoin='round';
    ctx.setLineDash([]);ctx.lineWidth=K*.3;ctx.strokeStyle='rgba(255,255,255,.07)';ctx.beginPath();pts.forEach((q,i)=>{const X=px(q.x),Y=py(q.y,.05);i?ctx.lineTo(X,Y):ctx.moveTo(X,Y)});ctx.stroke();
    ctx.setLineDash([K*.28,K*.16]);ctx.lineWidth=2;ctx.strokeStyle='rgba(255,255,255,.8)';ctx.beginPath();pts.forEach((q,i)=>{const X=px(q.x),Y=py(q.y,.05);i?ctx.lineTo(X,Y):ctx.moveTo(X,Y)});ctx.stroke();ctx.setLineDash([]);
