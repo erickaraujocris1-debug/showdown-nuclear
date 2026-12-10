@@ -1154,7 +1154,7 @@ Object.assign(BR,{
  sete:{id:'sete',name:'SETE',title:'A Menina da Máscara',hp:3000,speed:5.1,ammo:3,reload:1.25,range:6.9,radius:.35,superNeed:7400,
   atk:{dmg:980,spd:12.5},
   desc:[['Ataque · Mão do Breu','Uma <em>mão de sombra</em> rasteja pelo chão até o alvo: <em>980 de dano</em> e deixa o inimigo um pouco lento.'],
-        ['Mecânica · Ninguém Vê','Depois de <em>2,2s</em> sem atacar nem levar dano ela some: fica <em>OCULTA</em> (só aparece bem de perto). O primeiro ataque saindo da sombra causa <em>+40%</em>.'],
+        ['História · Os Que Lembram','A máscara apaga a Sete da memória de quem a ama. Mas <em>quatro</em> não esquecem: <em>Tarja</em> (guarda tudo em pedaços, e pedaço não apaga), <em>Eco</em> (já foi apagado, não sobrou nada pra tirar), <em>Nulo</em> (é feito de tudo o que foi esquecido, inclusive o que o pai dela perdeu) e <em>Agulha</em> (lembra com as mãos).'],['Mecânica · Ninguém Vê','Depois de <em>2,2s</em> sem atacar nem levar dano ela some: fica <em>OCULTA</em> (só aparece bem de perto). O primeiro ataque saindo da sombra causa <em>+40%</em>.'],
         ['Super · Apagão','Joga um <em>apagão</em> no ponto mirado por 5s: quem está dentro <em>não enxerga nada</em> além de um palmo e leva dano aos poucos. Lá dentro a Sete fica oculta e <em>25% mais rápida</em>.'],
         ['Gadget · Passo na Sombra','Some e reaparece <em>4,5 casas</em> à frente (atravessa parede) já <em>oculta</em>. Recarga <em>14s</em>.'],
         ['Estrela ☢ · A Máscara Racha','Forma nuclear: a máscara racha (e só aparece um olho verde), e a sombra dela se levanta atrás. Joga <em>2 mãos</em>, some em <em>1,3s</em> e o ataque da sombra causa <em>+60%</em>. Libera <em>2 gadgets</em> novos.'],
@@ -11998,6 +11998,7 @@ function stFrame(now){
  if(ST.scene==='cap5'){c5FilmDraw(c.getContext('2d'),w,h,t);c5Sound(t);if(t>=C5DUR+.3)stStop();return}
  if(ST.scene==='cap6'){c6FilmDraw(c.getContext('2d'),w,h,t);c6Sound(t);if(t>=C6DUR+.3)stStop();return}
  if(ST.scene==='cap7'){c7FilmDraw(c.getContext('2d'),w,h,t);c7Sound(t);if(t>=C7DUR+.3)stStop();return}
+ if(ST.scene==='cap8'){c8FilmDraw(c.getContext('2d'),w,h,t);c8Sound(t);if(t>=C8DUR+.3)stStop();return}
  if(ST.scene==='tico'){tcFilmDraw(c.getContext('2d'),w,h,t);tcFilmSound(t);if(t>=TCDUR+.3)stStop();return}
  if(ST.scene==='agulha'){agFilmDraw(c.getContext('2d'),w,h,t);agFilmSound(t);if(t>=AGDUR+.3)stStop();return}
  if(ST.scene==='ordon'){oDraw(c.getContext('2d'),w,h,t);oSound(t);if(t>=ODUR+.3)stStop();return}
@@ -13158,7 +13159,7 @@ $('bPrev').onclick=()=>swap(-1);$('bNext').onclick=()=>swap(1);
 document.querySelectorAll('#diff .btn').forEach(b=>b.onclick=()=>{diffKey=b.dataset.d;sfx('click');try{localStorage.setItem('sn_diff',diffKey)}catch(e){}refreshUI()});
 
 /* Para adicionar um capítulo novo: inclua um item em CHAPS com play:()=>função que roda a cena. */
-const CHAPS=[{n:1,k:'noite',name:'NOITE ZERO',desc:'A explosão que apagou Vale Brilhante.',play:()=>stStart()},{n:2,k:'cap2',name:'A RACHADURA',desc:'O céu partiu. Pela fenda vieram fios de outros mundos e duas estrelas.',play:()=>stStart('cap2')},{n:3,k:'cap3',name:'O TORNEIO',desc:'Por que existe o Showdown, e por que logo o Ordon.',play:()=>stStart('cap3')},{n:4,k:'cap4',name:'OS ESCOLHIDOS',desc:'Irradiados, apagados, os de fora e a Mesa: quem é quem na Zona.',play:()=>stStart('cap4')},{n:5,k:'cap5',name:'A SÉTIMA CADEIRA',desc:'A Mesa tinha sete cadeiras. Seis assinaram. A sétima manda em todos.',play:()=>stStart('cap5')},{n:6,k:'cap6',name:'O PROTOCOLO 23:59',desc:'A verdade da Noite Zero: a porta, a chave, as âncoras e quem mandou.',play:()=>stStart('cap6')},{n:7,k:'cap7',name:'SETE',desc:'A menina que ficou do lado de cá. Por que o número 7 importa.',play:()=>stStart('cap7')}];
+const CHAPS=[{n:1,k:'noite',name:'NOITE ZERO',desc:'A explosão que apagou Vale Brilhante.',play:()=>stStart()},{n:2,k:'cap2',name:'A RACHADURA',desc:'O céu partiu. Pela fenda vieram fios de outros mundos e duas estrelas.',play:()=>stStart('cap2')},{n:3,k:'cap3',name:'O TORNEIO',desc:'Por que existe o Showdown, e por que logo o Ordon.',play:()=>stStart('cap3')},{n:4,k:'cap4',name:'OS ESCOLHIDOS',desc:'Irradiados, apagados, os de fora e a Mesa: quem é quem na Zona.',play:()=>stStart('cap4')},{n:5,k:'cap5',name:'A SÉTIMA CADEIRA',desc:'A Mesa tinha sete cadeiras. Seis assinaram. A sétima manda em todos.',play:()=>stStart('cap5')},{n:6,k:'cap6',name:'O PROTOCOLO 23:59',desc:'A verdade da Noite Zero: a porta, a chave, as âncoras e quem mandou.',play:()=>stStart('cap6')},{n:7,k:'cap7',name:'SETE',desc:'A menina que ficou do lado de cá. Por que o número 7 importa.',play:()=>stStart('cap7')},{n:8,k:'cap8',name:'OS QUE LEMBRAM',desc:'Tarja, Eco, Nulo e Agulha: os quatro que a máscara não consegue apagar.',play:()=>stStart('cap8')}];
 /* ================= CRÔNICAS: BIA, VAMPINUCLE, RUPTURA, ECO, NULO ================= */
 function cBoom(g,W,H,lt,at,col){if(lt>=at){const a=Math.min(1,Math.exp(-(lt-at)*.9)*1.6);g.fillStyle='rgba('+(col||'240,255,245')+','+a+')';g.fillRect(0,0,W,H)}}
 function cDust(g,W,H,t,n,col,seed){seed=seed||1;for(let i=0;i<n;i++){const q=(t*.05+sr(i,seed))%1,x=W*sr(i,seed+1)+Math.sin(t*.7+i)*W*.02,y=H*q;g.fillStyle='rgba('+(col||'220,220,230')+','+(.3*Math.sin(q*Math.PI))+')';g.fillRect(x,y,2,2)}}
@@ -22031,6 +22032,122 @@ function c7Sound(t){if(!AU.ctx)return;const F=ST.fired,ev=(k,at,fn)=>{if(!F[k]&&
  ev('m0',C7T[12]+.4,()=>tone('triangle',440,440,1.6,.05));ev('m1',C7T[12]+2.9,()=>tone('triangle',392,392,1.6,.05));ev('m2',C7T[12]+5.3,()=>tone('triangle',349,349,2,.055));
  ev('m3',C7T[12]+7.7,()=>{tone('sine',55,40,4,.25);[220,262,330,440].forEach((f,i)=>tone('triangle',f,f,3,.04,i*.15))});
  ev('m4',C7T[12]+10.8,()=>{for(let i=0;i<4;i++)tone('square',880,880,.16,.04,i*.45)})}
+/* ---- capítulo 8: OS QUE LEMBRAM ---- */
+const C8T=[0,9,18,29,38,49,58,69,78,87,96,109],C8DUR=C8T[11];
+const C8Q={tarja:'255,214,90',eco:'170,200,255',nulo:'93,255,138',agulha:'255,140,200'};
+function c8Pol(g,x,y,s,rot,k,a,t){if(a<=0)return;g.save();g.globalAlpha=a;g.translate(x,y);g.rotate(rot);g.fillStyle='#f4efe4';g.fillRect(-s*.5,-s*.55,s,s*1.18);g.fillStyle='#2a2430';g.fillRect(-s*.42,-s*.47,s*.84,s*.84);
+ g.save();g.beginPath();g.rect(-s*.42,-s*.47,s*.84,s*.84);g.clip();
+ if(k===0){g.fillStyle='#6a5040';g.fillRect(-s*.42,-s*.47,s*.84,s*.84);g.fillStyle='#ffd8e0';g.beginPath();g.ellipse(0,s*.02,s*.22,s*.14,0,0,TAU);g.fill();g.fillStyle='#3a2a30';g.beginPath();g.ellipse(-s*.05,-s*.2,s*.2,s*.26,.3,0,TAU);g.fill()}
+ else if(k===1){g.fillStyle='#4a2e2a';g.fillRect(-s*.42,-s*.47,s*.84,s*.84);g.fillStyle='#fff3e6';g.fillRect(-s*.3,-s*.02,s*.6,s*.2);g.fillStyle='#ff7a9a';g.fillRect(-s*.3,-s*.04,s*.6,s*.05);g.fillStyle='#fff3e6';g.beginPath();g.moveTo(s*.05,s*.3);g.lineTo(s*.34,s*.3);g.lineTo(s*.22,s*.12);g.fill();g.fillStyle='#ffb84a';for(let i=0;i<7;i++){g.fillRect(-s*.27+i*s*.085,-s*.16,s*.02,s*.12)}g.fillStyle='rgba(255,200,90,.9)';for(let i=0;i<7;i++){g.beginPath();g.arc(-s*.26+i*s*.085,-s*.19+Math.sin(t*12+i)*s*.006,s*.017,0,TAU);g.fill()}}
+ else{g.fillStyle='#3a4a5a';g.fillRect(-s*.42,-s*.47,s*.84,s*.84);g.fillStyle='#1a1418';g.fillRect(-s*.18,-s*.3,s*.14,s*.6);g.beginPath();g.arc(-s*.11,-s*.34,s*.08,0,TAU);g.fill();g.fillStyle='#5a7ac8';g.beginPath();g.moveTo(s*.1,s*.05);g.lineTo(s*.24,s*.05);g.lineTo(s*.3,s*.3);g.lineTo(s*.04,s*.3);g.fill();g.fillStyle='#1a1418';g.beginPath();g.arc(s*.17,-s*.04,s*.06,0,TAU);g.fill();g.strokeStyle='#1a1418';g.lineWidth=s*.03;g.beginPath();g.moveTo(-s*.04,-s*.05);g.lineTo(s*.1,s*.06);g.stroke()}
+ g.restore();g.restore()}
+function c8Orb(g,x,y,r,col,a,t){if(a<=0)return;g.save();g.globalCompositeOperation='lighter';zGlow(g,x,y,r*2.2,col,.4*a);g.restore();g.fillStyle='rgba('+col+','+(.85*a)+')';g.beginPath();g.arc(x,y+Math.sin(t*2+x)*r*.2,r,0,TAU);g.fill()}
+function c8Cord(g,x0,y0,x1,y1,col,a,t){if(a<=0)return;g.save();g.globalAlpha=a;g.strokeStyle='rgba('+col+',.85)';g.lineWidth=Math.max(2,H_l2*.006);g.beginPath();g.moveTo(x0,y0);g.quadraticCurveTo((x0+x1)/2,(y0+y1)/2-H_l2*.08+Math.sin(t*2)*H_l2*.02,x1,y1);g.stroke();
+ const q=(t*.6)%1,mx=(1-q)*(1-q)*x0+2*(1-q)*q*(x0+x1)/2+q*q*x1,my=(1-q)*(1-q)*y0+2*(1-q)*q*((y0+y1)/2-H_l2*.08)+q*q*y1;g.globalCompositeOperation='lighter';zGlow(g,mx,my,H_l2*.04,col,.9);g.restore()}
+/* 1 — alguém olhou de novo */
+function c8a(g,W,H,lt,t){H_l2=H;c7Hall(g,W,H,t);
+ for(let i=0;i<3;i++){const x=((lt*W*.1+i*W*.5)%(W*1.5))-W*.25;tcFaceless(g,x,H*1.02,H*.3,t+i,{col:'#0a1012',glow:.1})}
+ try{stChar(g,'sete',W*.5,H*.86,H*.2,t,{rim:'93,255,138',ls:1,fx:1})}catch(e){}
+ const ta=sse(4.6,5.6,lt);try{stChar(g,'tarja',W*.12,H*.98,H*.28,t,{rim:C8Q.tarja,ls:1,fx:1,alpha:ta})}catch(e){}
+ if(ta>0){g.save();g.globalAlpha=ta;g.fillStyle='#ffd65a';g.font='bold '+Math.round(H*.06)+'px sans-serif';g.textAlign='center';g.fillText('!',W*.12,H*.38);g.restore()}
+ c7Say(g,W,H,'Eu achava que todo mundo me esquecia.',lt,.6,4.2,0,.048);c7Say(g,W,H,'Até que um homem me olhou... e olhou de novo.',lt,5,8.9,0,.047)}
+/* 2 — a regra */
+function c8b(g,W,H,lt,t){H_l2=H;bGrad(g,W,H,['#0c0a12','#040306'],1);
+ const wv=sse(1,4.5,lt);try{seMask(g,W/2,H*.3,H*.06,{glow:.5})}catch(e){}
+ g.save();g.strokeStyle='rgba(240,240,255,'+(.5*(1-wv))+')';g.lineWidth=H*.008;g.beginPath();g.ellipse(W/2,H*.3,W*.6*wv,H*.6*wv,0,0,TAU);g.stroke();g.restore();
+ const P=[['',.1],['',.2],['tarja',.3],['',.4],['eco',.6],['',.7],['nulo',.8],['agulha',.9]];
+ P.forEach(([k,x],i)=>{tcFaceless(g,W*x,H*.9,H*.2,t+i,{col:k?'#141018':'#0a0a10',glow:k?.3:.05});const d=Math.abs(x-.5)*1.25,hit=wv>d;const col=k?C8Q[k]:'230,230,240';
+  if(!k&&hit){const f=sse(d,d+.15,wv);c8Orb(g,W*x,H*.5,H*.025,'130,130,140',1-f*.7,t);if(f>.5){g.fillStyle='rgba(140,140,150,'+(.4*(1-f))+')';g.beginPath();g.arc(W*x,H*.45-f*H*.1,H*.03*f,0,TAU);g.fill()}}
+  else c8Orb(g,W*x,H*.5,H*.025,col,1,t);
+  if(k&&lt>5){g.save();g.globalAlpha=sse(5,5.6,lt);g.fillStyle='rgb('+col+')';g.font='bold '+Math.round(H*.026)+"px 'Courier New',monospace";g.textAlign='center';g.fillText(k.toUpperCase(),W*x,H*.42);g.restore()}});
+ c7Say(g,W,H,'A máscara apaga a lembrança de quem me vê.',lt,.6,4.6,0,.047);c7Say(g,W,H,'Mas quatro pessoas... não esqueceram.',lt,5,8.9,0,.05)}
+/* 3 — Tarja */
+function c8c(g,W,H,lt,t){H_l2=H;bGrad(g,W,H,['#1c160e','#080604'],1);g.save();g.globalCompositeOperation='lighter';zGlow(g,W*.3,H*.4,H*.5,'255,210,140',.14);g.restore();
+ g.fillStyle='#2a1e10';g.fillRect(0,H*.7,W*.62,H*.05);g.fillStyle='#1a1a1e';g.fillRect(W*.3,H*.6,W*.16,H*.1);g.fillStyle='#0e0e12';for(let i=0;i<9;i++)g.fillRect(W*(.31+i*.016),H*.64,W*.01,H*.015);
+ g.fillStyle='#f2ead8';g.fillRect(W*.33,H*.38+Math.sin(t*20)*(lt<5?1:0),W*.1,H*.22);
+ try{stChar(g,'tarja',W*.18,H*.98,H*.32,t,{rim:C8Q.tarja,ls:1,fx:1});stChar(g,'sete',W*.8,H*.98,H*.24,t,{rim:'93,255,138',ls:-1,fx:-1})}catch(e){}
+ const pa=c7A(lt,3.6,6.8,.4);if(pa>0){g.save();g.globalAlpha=pa;g.fillStyle='rgba(0,0,0,.55)';g.fillRect(0,0,W,H);g.translate(W/2,H*.42);g.rotate(-.03);g.fillStyle='#f2ead8';g.fillRect(-H*.42,-H*.2,H*.84,H*.36);g.fillStyle='#2a2418';g.font=Math.round(H*.03)+"px 'Courier New',monospace";g.textAlign='left';
+  const L=['ATA DA MESA SETE · 23:00','Coleta: crianças da Festa','Âncora 7: L████████','Investidor O.: não informar.'];L.forEach((s,i)=>g.fillText(s,-H*.38,-H*.12+i*H*.065));g.restore()}
+ zLine(g,W,H,'— Eu te vi naquela noite. Eu escrevi teu número.',c7A(lt,.6,3.4,.3),'TARJA');
+ c7Say(g,W,H,'Tarja guarda tudo em pedaços. E pedaço a máscara não apaga.',lt,7,9.6,0,.042);
+ zLine(g,W,H,'— O nome inteiro eu não posso te dar. Mas nunca esqueci você.',c7A(lt,9.7,11,.25),'TARJA')}
+/* 4 — Eco */
+function c8d(g,W,H,lt,t){H_l2=H;zSky(g,W,H,'#0a1018','#1c2430',H*.72);zCity(g,W,H*.72,H*.12,55,'#05080c',22,true,t);fGround(g,W,H,H*.72,'#14181e','#05060a');c7Rain(g,W,H,t,90,.25*(1-sse(5,7,lt)));
+ g.fillStyle='#2a2e36';g.fillRect(W*.3,H*.4,W*.4,H*.025);g.fillRect(W*.31,H*.42,W*.01,H*.36);g.fillRect(W*.68,H*.42,W*.01,H*.36);g.fillStyle='#3a3020';g.fillRect(W*.33,H*.68,W*.34,H*.03);
+ g.fillStyle='#ffd65a';g.fillRect(W*.24,H*.22,W*.06,H*.08);g.fillStyle='#14100a';g.font='bold '+Math.round(H*.03)+'px sans-serif';g.textAlign='center';g.fillText('PONTO ??',W*.27,H*.275);
+ const sx=lerp(W*1.05,W*.58,sse(.5,3,lt));try{stChar(g,'eco',W*.42,H*.86,H*.24,t,{rim:C8Q.eco,ls:1,fx:1});stChar(g,'sete',sx,H*.86,H*.2,t,{rim:'93,255,138',ls:-1,fx:-1,run:lt<3?.5:0})}catch(e){}
+ const la=sse(6,8,lt);if(la>0){g.save();g.globalCompositeOperation='lighter';zGlow(g,W*.5,H*.62,H*.3,'255,240,200',.2*la);g.restore()}
+ zLine(g,W,H,'— Eu não lembro quem eu sou.',c7A(lt,3.2,5.2,.25),'ECO');zLine(g,W,H,'— Mas você... eu vejo.',c7A(lt,5.4,7,.25),'ECO');
+ c7Say(g,W,H,'Eco já foi apagado. Não sobrou nada pra máscara tirar.',lt,7.2,8.95,0,.043)}
+/* 5 — Agulha */
+function c8e(g,W,H,lt,t){H_l2=H;bGrad(g,W,H,['#2a1c14','#120c08'],1);g.fillStyle='#1a120c';g.fillRect(0,H*.82,W,H*.18);
+ g.save();g.globalCompositeOperation='lighter';zGlow(g,W/2,H*.5,H*.5,'255,200,140',.14);g.restore();
+ try{stChar(g,'agulha',W*.3,H*.94,H*.3,t,{rim:C8Q.agulha,ls:1,fx:1});stChar(g,'sete',W*.64,H*.94,H*.24,t,{rim:'255,220,140',ls:-1,fx:-1})}catch(e){}
+ const tp=c7A(lt,.8,4.4,.4);if(tp>0){g.save();g.globalAlpha=tp;g.strokeStyle='#ffd34d';g.lineWidth=H*.012;g.beginPath();g.moveTo(W*.38,H*.6);g.quadraticCurveTo(W*.5,H*.55+Math.sin(t*3)*H*.01,W*.6,H*.62);g.stroke();g.fillStyle='#3a2a10';g.font='bold '+Math.round(H*.02)+"px 'Courier New',monospace";g.textAlign='center';for(let i=0;i<6;i++)g.fillText(''+(10+i*5),W*(.4+i*.035),H*(.6-Math.sin(i/5*Math.PI)*.03));g.restore()}
+ const dr=sse(5.2,6.2,lt);if(dr>0){const sp=sse(8,11,lt);g.save();g.globalAlpha=dr;g.translate(W*.47,H*.38);g.fillStyle='#ffd34d';g.beginPath();g.moveTo(-H*.04,0);g.lineTo(H*.04,0);g.lineTo(H*.035,H*.1);const fl=H*(.1+.05*Math.abs(Math.sin(sp*12)));g.lineTo(fl,H*.3);g.quadraticCurveTo(0,H*.34,-fl,H*.3);g.lineTo(-H*.035,H*.1);g.closePath();g.fill();g.strokeStyle='#9a7a20';g.lineWidth=2;g.stroke();g.restore()}
+ zLine(g,W,H,'— Não lembro teu rosto. Mas minhas mãos lembram a tua medida.',c7A(lt,1,4.4,.3),'AGULHA');
+ c7Say(g,W,H,'Agulha lembra com as mãos.',lt,4.6,6,0,.05);
+ zLine(g,W,H,'— Ficou curto. Você cresceu... e eu não vi.',c7A(lt,6.2,8.4,.25),'AGULHA');zLine(g,W,H,'— Mas eu prometi que a saia ia rodar.',c7A(lt,8.6,11,.25),'AGULHA')}
+/* 6 — o Coração */
+function c8f(g,W,H,lt,t){H_l2=H;bGrad(g,W,H,['#06140a','#010402'],1);const pu=.8+.2*Math.sin(t*3);g.save();g.globalCompositeOperation='lighter';zGlow(g,W*.5,H*.45,H*.6*pu,'93,255,138',.3);g.restore();
+ for(let i=0;i<10;i++){const a=t*.35+i/10*TAU,r=H*(.28+.04*Math.sin(t+i));c8Pol(g,W*.5+Math.cos(a)*r*1.5,H*.42+Math.sin(a)*r*.6,H*.09,Math.sin(t+i)*.3,i%3,.5+.4*Math.sin(t*2+i),t)}
+ try{stChar(g,'nulo',W*.5,H*.86,H*.3,t,{rim:C8Q.nulo,ls:1,fx:1});stChar(g,'sete',lerp(W*-.05,W*.16,sse(.4,3,lt)),H*.94,H*.22,t,{rim:'93,255,138',ls:1,fx:1,run:lt<3?.5:0})}catch(e){}
+ c7Say(g,W,H,'Tudo o que a máscara apaga não some. Escorre pro Coração.',lt,.6,4.4,0,.043);c7Say(g,W,H,'Nulo é feito disso. De tudo o que foi esquecido.',lt,4.8,8.9,0,.045)}
+/* 7 — o pedaço maior */
+function c8g(g,W,H,lt,t){H_l2=H;bGrad(g,W,H,['#06140a','#010402'],1);g.save();g.globalCompositeOperation='lighter';zGlow(g,W*.3,H*.45,H*.5,'93,255,138',.2);g.restore();
+ try{stChar(g,'nulo',W*.24,H*.92,H*.3,t,{rim:C8Q.nulo,ls:1,fx:1});stChar(g,'sete',W*.78,H*.94,H*.22,t,{rim:'255,220,160',ls:-1,fx:-1})}catch(e){}
+ const fly=sse(2.4,5,lt),big=sse(5,6.5,lt),px=lerp(W*.33,W*.5,fly),py=lerp(H*.5,H*.42,fly),ps=H*(.1+.22*big);
+ g.save();g.globalCompositeOperation='lighter';zGlow(g,px,py,ps*1.4,'255,220,150',.35);g.restore();c8Pol(g,px,py,ps,Math.sin(t)*.05*(1-big),1,1,t);
+ zLine(g,W,H,'— Eu carrego o que teu pai esqueceu.',c7A(lt,.6,2.6,.25),'NULO');
+ c7Say(g,W,H,'Sete anos. Ele chegou atrasado. Ela guardou o maior pedaço pra ele.',lt,6.8,9.4,0,.04);
+ zLine(g,W,H,'— ...Eu lembro disso.',c7A(lt,9.5,11,.25),'SETE')}
+/* 8 — os quatro */
+function c8h(g,W,H,lt,t){H_l2=H;bGrad(g,W,H,['#0a0a14','#020204'],1);l2Stars(g,W,H,t,40);fGround(g,W,H,H*.84,'#0c0c14','#020203');
+ const cx=W*.5,cy=H*.5;const S=[['tarja',.14],['eco',.32],['nulo',.68],['agulha',.86]];
+ S.forEach(([k,x],i)=>{const a=sse(.4+i*.5,1.4+i*.5,lt);try{stChar(g,k,W*x,H*.95,H*.24,t,{rim:C8Q[k],ls:x<.5?1:-1,fx:x<.5?1:-1,alpha:a})}catch(e){}c8Cord(g,W*x,H*.6,cx,cy+H*.08,C8Q[k],sse(2.6+i*.3,3.4+i*.3,lt),t+i)});
+ try{stChar(g,'sete',cx,H*.95,H*.26,t,{rim:'255,255,255',ls:1,fx:1})}catch(e){}
+ c7Say(g,W,H,'Quatro que lembram.',lt,.6,3.4,H*.2,.06);c7Say(g,W,H,'Se as lembranças estão no Nulo... dá pra devolver.',lt,3.8,6.6,0,.045);
+ zLine(g,W,H,'— Mas nunca inteiras. Um pedaço por vez.',c7A(lt,6.8,8.95,.25),'TARJA')}
+/* 9 — devolvendo */
+function c8i(g,W,H,lt,t){H_l2=H;bGrad(g,W,H,['#1a120a','#0a0704'],1);g.save();g.globalCompositeOperation='lighter';zGlow(g,W*.36,H*.55,H*.4,'255,190,110',.18);g.restore();
+ g.fillStyle='#2a1a0c';g.fillRect(W*.05,H*.7,W*.7,H*.05);try{stChar(g,'ordon',W*.3,H*.98,H*.32,t,{rim:'255,200,120',ls:1,fx:1})}catch(e){}
+ g.fillStyle='rgba(255,255,255,.7)';g.font='italic '+Math.round(H*.035)+'px '+HANDF;g.textAlign='center';for(let i=0;i<3;i++){const q=(lt*.4+i/3)%1;g.globalAlpha=(1-q)*.7;g.fillText('z',W*.36+q*H*.08,H*.3-q*H*.12)}g.globalAlpha=1;
+ const f=sse(1.5,4.5,lt),px=lerp(W*.85,W*.31,f),py=lerp(H*.3,H*.36,f);if(f<1){g.save();g.globalCompositeOperation='lighter';zGlow(g,px,py,H*.1,'255,220,150',.6);g.restore();c8Pol(g,px,py,H*.07*(1-f*.6),t,1,1-sse(4,4.6,lt),t)}
+ if(lt>4.5){g.save();g.globalCompositeOperation='lighter';zGlow(g,W*.31,H*.36,H*.15,'255,220,150',.5*(1-sse(4.5,6,lt)));g.restore()}
+ zLine(g,W,H,'— ...bolo de morango...',c7A(lt,5.2,7,.25),'ORDON (DORMINDO)');
+ c7Say(g,W,H,'Um pedaço por vez. Pra não apagar ninguém.',lt,7.2,8.95,0,.047)}
+/* 10 — a Central sabe */
+function c8j(g,W,H,lt,t){H_l2=H;bGrad(g,W,H,['#100c08','#050403'],1);g.fillStyle='#1a1208';g.fillRect(0,H*.75,W,H*.25);
+ g.fillStyle='#050806';g.fillRect(W*.5,H*.18,W*.42,H*.36);g.strokeStyle='rgba(255,60,50,.8)';g.lineWidth=2;g.strokeRect(W*.5,H*.18,W*.42,H*.36);g.fillStyle='#ff4a3a';g.font='bold '+Math.round(H*.026)+"px 'Courier New',monospace";g.textAlign='center';
+ g.fillText('▍ SINAL DA CENTRAL ▍',W*.71,H*.25);const L=['TESTEMUNHAS: 4','TARJA · ECO · NULO · AGULHA','ORDEM: APAGAR'];L.forEach((s,i)=>{const m=Math.floor(s.length*sse(1+i*1.2,2+i*1.2,lt));g.fillStyle=i===2?'#ff4a3a':'#e6ebf5';g.fillText(s.slice(0,m),W*.71,H*(.33+i*.07))});
+ try{stChar(g,'aureo',W*.22,H*.98,H*.32,t,{rim:'255,214,90',ls:1,fx:1})}catch(e){}
+ zLine(g,W,H,'— Sim, senhor. Os quatro.',c7A(lt,5.2,7,.25),'ÁUREO');c7Beat(g,W,H,lt,.4);
+ c7Say(g,W,H,'Mas a Central também sabe quem lembra.',lt,7.2,8.95,0,.05)}
+/* 11 — final */
+function c8k(g,W,H,lt,t){H_l2=H;const d=sse(0,8,lt);zSky(g,W,H,'#1a1230','#ff9a6a',H*.7);g.fillStyle='rgba(10,8,20,'+(.6*(1-d))+')';g.fillRect(0,0,W,H);
+ g.save();g.globalCompositeOperation='lighter';zGlow(g,W*.5,H*.72,W*.4,'255,170,110',.3*d);g.restore();zCity(g,W,H*.72,H*.12,101,'#0a0610',28,false,t);g.fillStyle='#08060c';g.fillRect(0,H*.8,W,H*.2);
+ const S=[['tarja',.2],['eco',.34],['sete',.5],['nulo',.66],['agulha',.8]];S.forEach(([k,x])=>{try{stChar(g,k,W*x,H*.9,H*.2,t,{sil:1,rim:k==='sete'?'255,255,255':C8Q[k],ls:x<.5?1:-1,fx:x<.5?1:-1})}catch(e){}});
+ zLine(g,W,H,'— Sete.',c7A(lt,1.2,3,.25),'ECO');
+ c7Say(g,W,H,'Pela primeira vez desde a Noite Zero...',lt,3.2,5.6,H*.2,.05);c7Say(g,W,H,'alguém disse meu nome e não esqueceu logo depois.',lt,5.6,8.4,H*.27,.045);
+ fTitle(g,W,H,c7A(lt,8.6,12.4,.6),'CAPÍTULO 8','OS QUE LEMBRAM','255,190,140')}
+const C8C=['ALA 7','A REGRA DA MÁSCARA','SALA DE DATILOGRAFIA','PONTO ??','ATELIÊ LINHARES','O CORAÇÃO DO REATOR','O CORAÇÃO DO REATOR','OS QUATRO','ESCRITÓRIO DE ORDON · MADRUGADA','BUNKER DA MESA','AMANHECER'];
+function c8FilmDraw(g,W,H,t){g.setTransform(1,0,0,1,0,0);g.globalAlpha=1;g.globalCompositeOperation='source-over';g.shadowBlur=0;g.lineCap='butt';g.setLineDash([]);g.fillStyle='#000';g.fillRect(0,0,W,H);
+ let sc=0;for(let i=1;i<11;i++)if(t>=C8T[i])sc=i;const lt=t-C8T[sc],D=C8T[sc+1]-C8T[sc],z=1+.045*Math.min(1,lt/D);
+ g.save();g.translate(W/2,H/2);g.scale(z,z);g.translate(-W/2,-H/2);[c8a,c8b,c8c,c8d,c8e,c8f,c8g,c8h,c8i,c8j,c8k][sc](g,W,H,lt,t);g.restore();
+ c7Cap(g,W,H,C8C[sc],c7A(lt,.3,D-.2,.5)*(sc===10?1-sse(8,8.6,lt):1));fCine(g,W,H,t,C8T,C8DUR,[])}
+function c8Sound(t){if(!AU.ctx)return;const F=ST.fired,ev=(k,at,fn)=>{if(!F[k]&&t>=at){F[k]=1;try{fn()}catch(e){}}};
+ const mel=(ns,v,st,d)=>ns.forEach((f,i)=>tone('triangle',f,f,d||1,v||.045,i*(st||.55)));
+ ev('a0',0,()=>{mel([330,392,349,330],.035);noise(9,.02,9000,6000,'highpass',1)});ev('a1',C8T[0]+4.6,()=>tone('triangle',880,1100,.25,.05));
+ ev('b0',C8T[1]+1,()=>noise(2.5,.2,3000,300,'bandpass',1));ev('b1',C8T[1]+5,()=>[440,554,659,880].forEach((f,i)=>tone('triangle',f,f,.8,.04,i*.25)));
+ for(let i=0;i<14;i++)ev('cty'+i,C8T[2]+.2+i*.28,()=>noise(.05,.25,3000,1500,'bandpass',3));ev('c1',C8T[2]+9.7,()=>mel([392,440,494,523],.045,.5,1.4));
+ ev('d0',C8T[3],()=>noise(7,.06,3500,700,'bandpass',.6));ev('d1',C8T[3]+5.4,()=>mel([523,494,440],.04,.7,1.4));
+ ev('e0',C8T[4]+1,()=>mel([392,440,392],.04,.7,1.2));ev('e1',C8T[4]+8,()=>[523,659,784,1047,784,659,523,659,784].forEach((f,i)=>tone('triangle',f,f,.35,.045,i*.32)));
+ ev('f0',C8T[5],()=>{tone('sine',55,55,9,.12);tone('sawtooth',110,110,9,.02)});
+ ev('g0',C8T[6]+2.4,()=>tone('sine',440,880,2.5,.04));ev('g1',C8T[6]+5,()=>{[262,330,392,523].forEach((f,i)=>tone('triangle',f,f,4,.04,i*.12))});ev('g2',C8T[6]+9.5,()=>mel([659,587,523],.05,.6,1.6));
+ for(let i=0;i<4;i++)ev('h'+i,C8T[7]+.4+i*.5,()=>tone('triangle',392*Math.pow(1.122,i*2),392*Math.pow(1.122,i*2),1.2,.04));
+ ev('i0',C8T[8]+1.5,()=>tone('sine',660,990,3,.03));ev('i1',C8T[8]+5,()=>mel([523,659,784],.04,.5,1.2));
+ ev('j0',C8T[9],()=>tone('sawtooth',70,72,9,.05));for(let i=0;i<3;i++)ev('jb'+i,C8T[9]+1+i*1.2,()=>tone('square',220,220,.12,.05));
+ ev('k0',C8T[10]+1.2,()=>mel([392,494,587,784],.05,.6,2));ev('k1',C8T[10]+8.6,()=>{tone('sine',55,40,4,.2);[262,330,392,523].forEach((f,i)=>tone('triangle',f,f,3.5,.04,i*.15))})}
 /* ---- ZELO: crônica ---- */
 const ZLT=[0,7,14,21,28,35],ZLFDUR=ZLT[5];
 function zlBig(g,W,H,t){const cx=W*.72,cy=H*.6,r=H*.2;kYarn(g,cx,cy+r*.5,r,'#ff9ab8',t*.1,1);const cl=['#ff9ab8','#b48aff','#7ad8ff','#ffd34d','#7dffa0'];for(let i=0;i<5;i++){g.strokeStyle=cl[i];g.lineWidth=H*.006;g.beginPath();g.moveTo(cx+(i-2)*r*.2,cy-r*.3);g.lineTo(cx+(i-2)*r*.6+Math.sin(t+i)*H*.01,-H*.02);g.stroke()}}
@@ -22066,7 +22183,7 @@ function zlFilmSound(t){if(!AU.ctx)return;const F=ST.fired,ev=(k,at,fn)=>{if(!F[
  ev('z0',0,()=>{tone('sine',131,131,6,.02);SFX.nvPurr(.5)});ev('z1',ZLT[1]+.5,()=>{tone('sawtooth',60,200,2.4,.08);noise(1.2,.2,2500,200,'bandpass',2)});
  ev('z2',ZLT[1]+4.5,()=>SFX.nvToss(.7));ev('z3',ZLT[3]+1.5,()=>SFX.nvToss(.6));ev('z4',ZLT[4]+2.1,()=>SFX.nvLife(1));
  ev('z5',ZLT[4]+5.5,()=>{tone('triangle',392,392,.4,.04);tone('triangle',523,523,.6,.04,.3);tone('triangle',659,659,.9,.04,.6)})}
-Object.assign(CHDUR,{zelo:ZLFDUR,cap2:C2DUR,cap3:C3DUR,cap4:C4DUR,cap5:C5DUR,cap6:C6DUR,cap7:C7DUR});
+Object.assign(CHDUR,{zelo:ZLFDUR,cap2:C2DUR,cap3:C3DUR,cap4:C4DUR,cap5:C5DUR,cap6:C6DUR,cap7:C7DUR,cap8:C8DUR});
 PERS.splice(PERS.findIndex(p=>p.t==='trico')+1,0,{t:'zelo',n:'ZELO',name:'O FIO GRANDE',desc:'O zelador que segurou a ponta do céu rachado.',play:()=>stStart('zelo')});
 
 REACT.zelo={sfx:'zlToss',L:['Ei! Esse fio não é seu.','Zelador não costuma bater. Costuma.','Cuidado onde pisa. Tem teia.','Cada mundo tem o seu zelador. Esse aqui é o meu.'],
