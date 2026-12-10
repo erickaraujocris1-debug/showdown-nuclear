@@ -1261,7 +1261,7 @@ Object.assign(BR,{
 });
 
 Object.assign(BR,{
- zen:{id:'zen',name:'ZÊNITE',title:'O Mascarado dos Quatro Elementos',hp:3800,speed:5.5,ammo:3,reload:1.3,range:7.5,radius:.34,superNeed:7200,
+ zen:{id:'zen',name:'ZÊNITE',title:'O Mascarado dos Quatro Elementos',hp:3800,speed:5.5,ammo:3,reload:1.3,range:7.5,radius:.34,superNeed:4200,
   atk:{dmg:720,spd:16},
   desc:[['Ataque · Esfera Elemental','Lança uma <em>esfera do elemento atual</em> (7,5 casas). <em>Fogo</em>: 720 de dano + queima. <em>Gelo</em>: perfura e deixa <em>lento</em>. <em>Raio</em>: veloz, salta pro <em>2º inimigo</em>. <em>Terra</em>: rocha de <em>980 de dano</em> que empurra e racha paredes.'],
         ['Mecânica · Quatro Elementos','Zênite sempre carrega um elemento: <em>🔥 Fogo → ❄ Gelo → ⚡ Raio → ⛰ Terra</em>. Cada um muda o ataque e o gadget. A Terra ainda dá <em>-15% de dano recebido</em>.'],
@@ -8103,7 +8103,7 @@ function znSuper(b,A){const st=znStar(b);b.anim.atk=.4;b.castT=.5;b.charging=0;b
  b.znEl=((b.znEl||0)+1)%4;const el=b.znEl;b.znFlash=.7;
  znFx.push({k:'switch',el,x:b.x,y:b.y,o:b,t:0,life:.9,st:st?1:0});
  const M=['Pelo fogo!','O gelo me ouve.','Relâmpago, desce!','A terra responde.'];say(b,M[el]);
- znQ.push({o:b,x:tx,y:ty,el,t:0,delay:.55,st:st?1:0,n:0});sfx('znBoom',b.x,b.y);if(b.isPlayer)vibrate([20,30,50])}
+ znQ.push({o:b,x:tx,y:ty,el,t:0,delay:.35,st:st?1:0,n:0});sfx('znBoom',b.x,b.y);if(b.isPlayer)vibrate([20,30,50])}
 function stepZnQ(dt){for(let i=znQ.length-1;i>=0;i--){const Q=znQ[i],o=Q.o;Q.t+=dt;if(!o.alive){znQ.splice(i,1);continue}
   if(Q.t<Q.delay)continue;const st=Q.st;
   if(Q.el===0){znBlast(o,Q.x,Q.y,2.6,0,1300,st);znZone(o,Q.x,Q.y,2.4,5,0,220,.5);znQ.splice(i,1)}
