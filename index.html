@@ -1265,7 +1265,7 @@ Object.assign(BR,{
   atk:{dmg:720,spd:16},
   desc:[['Ataque · Esfera Elemental','Lança uma <em>esfera do elemento atual</em> (7,5 casas). <em>Fogo</em>: 720 de dano + queima. <em>Gelo</em>: perfura e deixa <em>lento</em>. <em>Raio</em>: veloz, salta pro <em>2º inimigo</em>. <em>Terra</em>: rocha de <em>980 de dano</em> que empurra e racha paredes.'],
         ['Mecânica · Quatro Elementos','Zênite sempre carrega um elemento: <em>🔥 Fogo → ❄ Gelo → ⚡ Raio → ⛰ Terra</em>. Cada um muda o ataque e o gadget. A Terra ainda dá <em>-15% de dano recebido</em>.'],
-        ['Super · Transmutação','Troca para o <em>próximo elemento</em> e detona o <em>novo</em> no alvo: <em>🔥</em> meteoro com chão em chamas · <em>❄</em> nevasca que <em>congela</em> · <em>⚡</em> 3 raios em sequência · <em>⛰</em> tremor que empurra e deixa lento.'],
+        ['Super · Transmutação','Troca na hora para o <em>próximo elemento</em>, sem dano. Carrega <em>sozinho</em> (cerca de 6s), sem precisar bater em ninguém.'],
         ['Gadget · Fogo — Investida Ígnea','Avança <em>4,5 casas</em> deixando um <em>rastro de chamas</em> que queima por 3s. Intocável durante o avanço.'],
         ['Gadget · Gelo — Nova Congelante','Explosão de gelo em volta (R 3,2): <em>400 de dano</em>, <em>congela 1s</em> e deixa lento por 2s.'],
         ['Gadget · Raio — Passo Relâmpago','Teletransporta <em>5 casas</em> pra frente (para antes de parede) e solta um <em>choque</em> na chegada: 500 de dano e atordoa.'],
@@ -8097,13 +8097,13 @@ function znBlast(o,x,y,R,el,dmg,st){const m=mult(o)*znMul(o);let n=0;
  for(const[e]of foesNear(o,x,y,R)){if(e.invuln>0)continue;const d=hyp(e.x-x,e.y-y)||1;
   if(hurt(e,dmg*m,o,(e.x-x)/d,(e.y-y)/d,el===3?4:1.5)&&e.alive){n++;if(el===0)setBurn(e,o,st?4:3);else if(el===1){e.stun=Math.max(e.stun||0,st?1.9:1.5);e.slowT=Math.max(e.slowT||0,2.5)}else if(el===3)e.slowT=Math.max(e.slowT||0,2)}}
  znFx.push({k:'blast',el,x,y,t:0,life:.7,R,st:st?1:0});shakeNear(x,y,el===3?.5:.35);sfx(el===2?'znZap':el===1?'znIce':el===3?'znRock':'znBoom',x,y);return n}
-function znSuper(b,A){const st=znStar(b);b.anim.atk=.4;b.castT=.5;b.charging=0;b.burst=null;
+function znSuper(b,A){const st=znStar(b);b.anim.atk=.4;b.castT=.18;b.charging=0;b.burst=null;
  const dx=A&&A.dx!=null?A.dx:(b.fx||1),dy=A&&A.dy!=null?A.dy:(b.fy||0),d0=hyp(dx,dy)||1,rg=clamp((A&&A.d)||5.5,2,7),
   tx=b.x+dx/d0*rg,ty=b.y+dy/d0*rg;b.fx=dx;b.fy=dy;
- b.znEl=((b.znEl||0)+1)%4;const el=b.znEl;b.znFlash=.7;
+ b.znEl=((b.znEl||0)+1)%4;const el=b.znEl;b.znFlash=.7;b.anim.atk=.2;
  znFx.push({k:'switch',el,x:b.x,y:b.y,o:b,t:0,life:.9,st:st?1:0});
  const M=['Pelo fogo!','O gelo me ouve.','Relâmpago, desce!','A terra responde.'];say(b,M[el]);
- znQ.push({o:b,x:tx,y:ty,el,t:0,delay:.35,st:st?1:0,n:0});sfx('znBoom',b.x,b.y);if(b.isPlayer)vibrate([20,30,50])}
+ sfx('znBoom',b.x,b.y);b.invuln=Math.max(b.invuln,.25);if(b.isPlayer)vibrate([20,30,50])}
 function stepZnQ(dt){for(let i=znQ.length-1;i>=0;i--){const Q=znQ[i],o=Q.o;Q.t+=dt;if(!o.alive){znQ.splice(i,1);continue}
   if(Q.t<Q.delay)continue;const st=Q.st;
   if(Q.el===0){znBlast(o,Q.x,Q.y,2.6,0,1300,st);znZone(o,Q.x,Q.y,2.4,5,0,220,.5);znQ.splice(i,1)}
@@ -8119,7 +8119,7 @@ function znGadget(b){const st=znStar(b),el=b.znEl||0,d0=hyp(b.fx||1,b.fy||0)||1,
  else{const px0=-uy,py0=ux,cx=b.x+ux*2.6,cy=b.y+uy*2.6;let made=0;for(let k=-1;k<=1;k++){const wx=(cx+px0*k*1.0)|0,wy=(cy+py0*k*1.0)|0;if(znFreeCell(wx,wy)){const i=idx(wx,wy);grid[i]=2;wallHp[i]=2200;mmDirty=true;znW.push({i,t:0,life:st?12:8});made++;pburst(wx+.5,wy+.7,.6,10,['#c0914a','#5a3a1a','#f0d49a'],3,.5,.1);znFx.push({k:'hit',el:3,x:wx+.5,y:wy+.5,t:0,life:.4,R:.9,st:st?1:0})}}
   sfx('znRock',b.x,b.y);shakeNear(b.x,b.y,.25);say(b,made?'Pedra, levanta.':'Sem espaço...')}
  }
-function znTick(b,c,dt){b.dr=(b.znEl===3)?.15:0;if(b.znFlash>0)b.znFlash-=dt;const st=znStar(b);
+function znTick(b,c,dt){b.dr=(b.znEl===3)?.15:0;if(b.charge<1&&b.alive&&!b.minion)b.charge=Math.min(1,b.charge+dt/(znStar(b)?4.5:6));if(b.znFlash>0)b.znFlash-=dt;const st=znStar(b);
  if(b.znDash){const D=b.znDash,sp=14*dt,nx=b.x+D.ux*sp,ny=b.y+D.uy*sp;b.invuln=Math.max(b.invuln,.1);
   if(solidCell(nx|0,ny|0)||nx<1.5||ny<1.5||nx>N-1.5||ny>N-1.5)D.left=0;else{b.x=nx;b.y=ny;D.left-=sp;D.lp+=sp}
   if(D.lp>=.6){D.lp=0;znZone(b,b.x,b.y,.9,3,0,200,.45)}
