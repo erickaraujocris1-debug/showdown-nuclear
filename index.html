@@ -19531,6 +19531,15 @@ async function rkFind(){
     else if(q&&q.gone){rkCancel();toast('😕 Ninguém encontrado agora. Tente de novo.')}}catch(e){}},2000)}
  catch(e){nClose(false);nLobby('⚠ Não deu pra buscar rival: '+escH(clErr(e)),true)}}
 
+/* justiça: o host (sem atraso de rede) atrasa os PRÓPRIOS golpes pela metade do ping, assim os dois jogam com o mesmo atraso */
+{const _pc=playerCtrl,FQ=[];playerCtrl=function(){const c=_pc.apply(this,arguments);
+ if(!(NET.on&&NET.role==='host'&&NET.phase==='game'&&!NET.party&&!NET.rk0&&state==='play'))return c;
+ const d=clamp((NET.rtt||0)/2-15,0,90),now=performance.now();
+ if(d>=12){for(const k of['fire','sup']){if(c[k]){FQ.push([now+d,k,c[k]]);c[k]=null}}for(const k of['gad','gad2','gad3']){if(c[k]){FQ.push([now+d,k,true]);c[k]=false}}}
+ while(FQ.length&&FQ[0][0]<=now){const e=FQ.shift();c[e[1]]=e[2];if(e[1]==='fire'||e[1]==='sup')break}
+ if(!(NET.rtt>0)&&FQ.length){while(FQ.length){const e=FQ.shift();c[e[1]]=e[2]}}
+ return c}}
+
 /* ================= SALA DA GALERA: vários amigos · Showdown em grupo · 2v2 · mini torneio ================= */
 const PT={kind:'galera',gm:'solo',df:'medium',code:'',tsz:1,chat:[],unread:0,noFF:false,mode:'show',slots:[],phase:'',spec:false,cur:null,tour:null,hbIv:0,joinIv:0,myType:null,myGid:-1,inMatch:false,b2g:{},g2b:{},post:null,cdT:0,cdTo:0,invShow:false,ready:false,team:0,sentAt:0};
 const PTM={show:{n:'SHOWDOWN EM GRUPO',ic:'☢',d:'Todo mundo na mesma arena e bots completam os 10. Só um sai vivo!',c:'77,255,214'},
@@ -23798,7 +23807,7 @@ function frame(now){
   if(slow>0){slow-=rdt;tscale=lerp(tscale,.3,.3)}else tscale=lerp(tscale,1,.15);
   let dt=Math.min(rdt,.066)*tscale*(ADM.spd||1);if(hitstop>0){hitstop-=rdt;dt=0}
   if(NET.on&&NET.role==='host'){const hl=NET.hostLast||0,gap=now-hl;dt=(hl&&gap<600?Math.min(.3,gap/1000):rdt)*(ADM.spd||1);NET.hostLast=now;hitstop=0;if(NET.gWait){if(now<NET.gWait)dt=0;else NET.gWait=0}}
-  if(NET.role==='guest'&&NET.on)nGuestStep(Math.min(rdt,.066));else if(dt>0){NUPD=1;try{const ns=Math.ceil(dt/.034),h=dt/ns;for(let i=0;i<ns;i++)update(h)}finally{NUPD=0}}
+  if(NET.role==='guest'&&NET.on)nGuestStep(Math.min(rdt,.1));else if(dt>0){NUPD=1;try{const ns=Math.ceil(dt/.034),h=dt/ns;for(let i=0;i<ns;i++)update(h)}finally{NUPD=0}}
   if(NET.role==='host'&&NET.on)try{nHostTick(rdt)}catch(e){console.warn(e)}
   if(NET.role!=='guest'&&endT>=0){endT-=rdt;if(endT<0&&!(duel&&duelNext())){if(NET.role==='host')try{nHostEnd()}catch(e){}showResult()}}
   let tg=player;if(betting)tg=betViewer();else if(!player.alive&&!training){tg=nAlly()||(killerRef&&killerRef.alive?killerRef:living()[0]||player)}
