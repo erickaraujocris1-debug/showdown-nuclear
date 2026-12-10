@@ -15562,13 +15562,13 @@ function dailyState(){const dn=dayNum(),d=PF.daily;let streak=d.streak||0;if(dn-
 /* ---- recompensas e caixas ---- */
 const RQ=[];
 function rollBoxOld(){const r=Math.random();if(r>=.12&&r<.2){const pool=UNL.filter(u=>u.cost&&!uOwned(u)&&u.k!=='title');if(pool.length){const u=pool[rint(0,pool.length-1)];return{[u.k]:u.id}}}if(r<.12){const pool=[];for(const t in SKINS)for(const s of SKINS[t])if(s.id&&s.get&&s.get.shop&&s.r!=='LENDÁRIA'&&!ownSkin(t,s.id))pool.push(t+':'+s.id);if(pool.length)return{skin:pool[rint(0,pool.length-1)]}}return{c:r<.35?rint(140,260):rint(40,120)}}
-const unlHas=t=>!CHU[t]||(PF.unl||[]).includes(t);
+const unlHas=t=>!CHU[t]||(PF.unl||[]).includes(t)||PF.mode==='train';
 function unlSp(t){const u=CHU[t],s=PF.st||{};if(!u||!u.sp)return[0,1];const cur=u.sp==='wins'?s.wins||0:u.sp==='kills'?s.kills||0:u.sp==='stars'?s.stars||0:u.sp==='top3'?s.top3||0:u.sp==='streak'?Math.max((PF.daily&&PF.daily.streak)||0,PF.maxStreak||0):ORDER.filter(x=>(PF.trR[x]||0)>=50).length;return[Math.min(cur,u.n),u.n]}
 function unlGive(t,src){if(unlHas(t))return false;PF.unl.push(t);RQ.push({unlc:t,ic:'🔓',t:'NOVO LUTADOR: '+BR[t].name,s:src||''});rosterDirty=true;return true}
 function unlSpecial(){let n=0;for(const t in CHU){const u=CHU[t];if(u.sp&&!unlHas(t)){const[a,b]=unlSp(t);if(a>=b&&unlGive(t,'Desafio: '+u.d))n++}}return n}
 function unlShort(t){const u=CHU[t];return u.tr?'🏆 '+u.tr:u.c?'🪙 '+u.c:'⭐ DESAFIO'}
 const unlTxt=t=>unlHas(t)?'🏆 '+(PF.trB[t]||0)+trTag(t):'🔒 '+unlShort(t);
-{const st=document.createElement('style');st.textContent='.rc.lkd canvas{filter:brightness(.3) grayscale(.7)}.rc.lkd{border-color:rgba(255,255,255,.1);background:radial-gradient(circle at 50% 70%,#1c202c,#0a0c12)}.rc.lkd:after{content:"🔒";position:absolute;left:50%;top:34%;transform:translate(-50%,-50%);font-size:3.6vh;filter:drop-shadow(0 0 .6vh #000)}.rc.lkd b{color:#ffd84a}.rc.lkd .og,.rc.lkd .ly{display:none}'+
+{const st=document.createElement('style');st.textContent='.nlc.lk{filter:grayscale(1) brightness(.45);position:relative}.nlc.lk:after{content:"🔒";position:absolute;right:.6vh;top:.4vh;font-size:2.6vh}.rc.lkd canvas{filter:brightness(.3) grayscale(.7)}.rc.lkd{border-color:rgba(255,255,255,.1);background:radial-gradient(circle at 50% 70%,#1c202c,#0a0c12)}.rc.lkd:after{content:"🔒";position:absolute;left:50%;top:34%;transform:translate(-50%,-50%);font-size:3.6vh;filter:drop-shadow(0 0 .6vh #000)}.rc.lkd b{color:#ffd84a}.rc.lkd .og,.rc.lkd .ly{display:none}'+
 '#unlIn{font-family:Helvetica,Arial,sans-serif;letter-spacing:0;display:flex;flex-direction:column;gap:1.4vh;align-items:center;min-width:48vh}.chn{display:flex;gap:2vh;align-items:center;padding:1.2vh 2vh;border-radius:1.4vh;background:linear-gradient(100deg,rgba(255,255,255,.08),transparent);border:.25vh solid var(--cc)}.chn canvas{width:16vh;height:16vh}.chi{display:flex;flex-direction:column;gap:.4vh}.chi small{font-size:1.3vh;letter-spacing:.14em;color:#ffd84a}.chi b{font-size:3.4vh;color:#fff}.chi em{font-style:normal;color:#aab;font-size:1.6vh}.chw{display:flex;flex-direction:column;gap:1vh;width:100%}.chb{display:flex;flex-direction:column;gap:.6vh;align-items:center;padding:1.2vh 1.6vh;border-radius:1.2vh;background:rgba(255,255,255,.05);border:.2vh solid rgba(255,255,255,.15);text-align:center;color:#dfe6f5;font-size:1.8vh}.chb>span{font-size:1.3vh;letter-spacing:.14em;color:#4dffd6}.chb b{color:#ffd84a}.chb small{font-size:1.4vh;color:#9fb}.chp{width:100%;height:1.2vh;border-radius:1vh;background:rgba(0,0,0,.45);overflow:hidden}.chp i{display:block;height:100%;background:linear-gradient(90deg,#ff9a1a,#ffe27a)}.chb .off{opacity:.45;pointer-events:none}.rn.rk-char .ic{border-color:#ff6ac8}.rn.rk-char.ready .ic,.rn.rk-char.got .ic{box-shadow:0 0 2.4vh #ff6ac8}';document.head.appendChild(st)}
 function unlOpen(t){const u=CHU[t];if(!u)return;const ov=$('unlov'),tot=totalTr();let h='<div class="chn" style="--cc:'+DCOL[t]+'"><canvas id="chCv"></canvas><div class="chi"><small>LUTADOR TRANCADO</small><b>'+BR[t].name+'</b><em>'+(BR[t].title||'')+'</em></div></div><div class="chw">';
  if(u.tr)h+='<div class="chb"><span>🏆 CAMINHO DE TROFÉUS</span><div>Chegue a <b>'+u.tr+' 🏆</b> e pegue o prêmio <b>NOVO LUTADOR</b> no Caminho.</div><div class="chp"><i style="width:'+Math.min(100,Math.round(tot/u.tr*100))+'%"></i></div><small>'+Math.min(tot,u.tr)+' / '+u.tr+'</small></div>';
@@ -18782,7 +18782,7 @@ function frUn(u){return(FR.inbox||[]).filter(g=>g.uid===u).reduce((a,g)=>a+g.un,
 function frWait(){return(FR.inbox||[]).filter(g=>!frFr(g.uid))}
 function chT(ts){const d=new Date(ts);return String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0')}
 function chHTML(){const c=FR.chat,x=frRel(c.uid),fr=x&&x.st==='accepted';
- return'<div class="frw"><div class="ptabs frt"><button id="chBack">← VOLTAR</button><button class="on chnm">💬 '+escH(c.name)+'</button>'+(fr?'<button id="chPlay">⚔ 1v1</button>':!x?'<button id="chAdd">➕ AMIGO</button>':x.st==='pending'&&x.dir==='in'?'<button id="chAcc" data-id="'+x.id+'">✅ ACEITAR</button>':'')+'</div><div class="clw"><div class="clc chc">'+
+ return'<div class="frw"><div class="ptabs frt"><button id="chBack">← VOLTAR</button><button class="on chnm">💬 '+escH(c.name)+'</button>'+(fr?'<button id="chPlay">⚔ 1v1</button><button id="chFree">🔓 LIBERADO</button>':!x?'<button id="chAdd">➕ AMIGO</button>':x.st==='pending'&&x.dir==='in'?'<button id="chAcc" data-id="'+x.id+'">✅ ACEITAR</button>':'')+'</div><div class="clw"><div class="clc chc">'+
   (fr?'':'<p class="chn">⏳ Vocês ainda não são amigos: suas mensagens vão pra <b>caixa de espera</b> de '+escH(c.name)+' até ele(a) responder ou aceitar.</p>')+
   '<div class="chl" id="chL"></div><div class="chq">'+['Bora 1v1! ⚔','GG! 👏','Haha 😂','Aceita aí!','Boa! 🔥'].map(t=>'<button data-q="'+escH(t)+'">'+escH(t)+'</button>').join('')+'</div>'+
   '<div class="clb"><input class="clin" id="chIn" maxlength="200" placeholder="escreva uma mensagem…" autocomplete="off" value="'+escH(FR.draft)+'" style="flex:1"><button class="btn small gold" id="chSend" style="flex:0 0 auto">ENVIAR</button></div></div></div></div>'}
@@ -18833,10 +18833,10 @@ function frHTML(){
  let h='<div class="frw"><div class="ptabs frt"><button data-ft="amigos" class="'+(FR.tab==='amigos'?'on':'')+'">👥 AMIGOS '+am.length+(FR.un-wun>0?' <i>● '+(FR.un-wun)+'</i>':'')+'</button><button data-ft="online" class="'+(FR.tab==='online'?'on':'')+'">🟢 ONLINE</button><button data-ft="pedidos" class="'+(FR.tab==='pedidos'?'on':'')+'">📨 PEDIDOS'+(inc.length?' <i>● '+inc.length+'</i>':'')+'</button><button data-ft="espera" class="'+(FR.tab==='espera'?'on':'')+'">📥 ESPERA'+(wun?' <i>● '+wun+'</i>':'')+'</button><button data-ft="buscar" class="'+(FR.tab==='buscar'?'on':'')+'">🔎</button></div><div class="clw"><div class="clc" style="flex:1">';
  if(FR.err)h+='<p class="clm">'+escH(FR.err)+'</p>';
  if(FR.tab==='amigos'){
-  h+=!FR.rows?'<p>Carregando…</p>':!am.length?'<p>Você ainda não tem amigos. Veja quem está na aba <b>🟢 ONLINE</b>, toque no nome de alguém no ranking ou use 🔎 pra pedir amizade!</p>':'<p class="cls" style="margin:0">Chame um amigo pra jogar online: <b>⚔ 1v1</b> (duelo) ou <b>👥 DUPLA</b> (vocês dois contra os bots). <b>💬</b> abre o chat.</p><div class="clr">'+am.map(x=>{const u=frUn(x.uid);return frRowH(x.p,'<button class="btn sm dark" data-chat="'+escH(x.uid)+'">💬'+(u?'<i class="chb">'+u+'</i>':'')+'</button><button class="btn sm gold" data-pl="duel" data-u="'+escH(x.uid)+'">⚔ 1v1</button><button class="btn sm blue" data-pl="duo" data-u="'+escH(x.uid)+'">👥 DUPLA</button>')}).join('')+'</div>'}
+  h+=!FR.rows?'<p>Carregando…</p>':!am.length?'<p>Você ainda não tem amigos. Veja quem está na aba <b>🟢 ONLINE</b>, toque no nome de alguém no ranking ou use 🔎 pra pedir amizade!</p>':'<p class="cls" style="margin:0">Chame um amigo pra jogar online: <b>⚔ 1v1</b> (duelo), <b>🔓 LIBERADO</b> (1v1 com todos os lutadores) ou <b>👥 DUPLA</b> (vocês dois contra os bots). <b>💬</b> abre o chat.</p><div class="clr">'+am.map(x=>{const u=frUn(x.uid);return frRowH(x.p,'<button class="btn sm dark" data-chat="'+escH(x.uid)+'">💬'+(u?'<i class="chb">'+u+'</i>':'')+'</button><button class="btn sm gold" data-pl="duel" data-u="'+escH(x.uid)+'">⚔ 1v1</button><button class="btn sm green" data-pl="free" data-u="'+escH(x.uid)+'">🔓 LIBERADO</button><button class="btn sm blue" data-pl="duo" data-u="'+escH(x.uid)+'">👥 DUPLA</button>')}).join('')+'</div>'}
  else if(FR.tab==='online'){
   const L=FR.on;h+='<div class="clb" style="justify-content:space-between;align-items:center"><span class="cls" style="margin:0">'+(L?'🟢 <b>'+L.length+'</b> jogador'+(L.length===1?'':'es')+' online agora':'Procurando jogadores…')+'</span><button class="btn sm dark" id="onVis" style="flex:0 0 auto;width:auto">👁 APARECER ONLINE: '+(PF.hideOn?'NÃO':'SIM')+'</button></div>'+
-   (!L?'<p>Carregando…</p>':!L.length?'<p>Ninguém online agora além de você. Chame um amigo ou volte daqui a pouco! 🙂</p>':'<div class="clr">'+L.map(p=>{const f=frFr(p.user_id),x=frRel(p.user_id);return frRowH(p,'<button class="btn sm dark" data-chat="'+escH(p.user_id)+'">💬</button><button class="btn sm gold" data-pl="duel" data-u="'+escH(p.user_id)+'">⚔ 1v1</button>'+(f?'<span class="clm" style="color:#8fe9a8">✓ AMIGO</span>':!x?'<button class="btn sm blue" data-add="'+escH(p.user_id)+'">➕</button>':x.st==='pending'&&x.dir==='in'?'<button class="btn sm blue" data-acc="'+x.id+'">✅</button>':'<span style="font-size:1.8vh">⏳</span>'),'🟢 online'+(f?' · amigo':''))}).join('')+'</div>')}
+   (!L?'<p>Carregando…</p>':!L.length?'<p>Ninguém online agora além de você. Chame um amigo ou volte daqui a pouco! 🙂</p>':'<div class="clr">'+L.map(p=>{const f=frFr(p.user_id),x=frRel(p.user_id);return frRowH(p,'<button class="btn sm dark" data-chat="'+escH(p.user_id)+'">💬</button><button class="btn sm gold" data-pl="duel" data-u="'+escH(p.user_id)+'">⚔ 1v1</button><button class="btn sm green" data-pl="free" data-u="'+escH(p.user_id)+'">🔓 LIBERADO</button>'+(f?'<span class="clm" style="color:#8fe9a8">✓ AMIGO</span>':!x?'<button class="btn sm blue" data-add="'+escH(p.user_id)+'">➕</button>':x.st==='pending'&&x.dir==='in'?'<button class="btn sm blue" data-acc="'+x.id+'">✅</button>':'<span style="font-size:1.8vh">⏳</span>'),'🟢 online'+(f?' · amigo':''))}).join('')+'</div>')}
  else if(FR.tab==='espera'){
   h+='<p class="cls" style="margin:0">📥 <b>Caixa de espera</b>: mensagens de quem ainda não é seu amigo. Só você vê. Abra, responda, aceite a amizade ou ignore.</p>'+
    (!FR.inbox?'<p>Carregando…</p>':!wb.length?'<p>Nenhuma mensagem na espera. 🎉</p>':'<div class="clr">'+wb.map(g=>{const p=frP(g.uid),x=frRel(g.uid);return'<div class="clrow frr"><span class="frn" data-u="'+escH(g.uid)+'">'+escH(p.name)+(g.un?' <i style="color:#ff5a7a;font-style:normal">● '+g.un+'</i>':'')+'<small>“'+escH(g.last.slice(0,60))+'”</small><small>'+escH(chT(g.at))+' · #'+clTag(g.uid)+'</small></span><button class="btn sm gold" data-chat="'+escH(g.uid)+'">ABRIR</button>'+(!x?'<button class="btn sm blue" data-add="'+escH(g.uid)+'">➕</button>':x.st==='pending'&&x.dir==='in'?'<button class="btn sm blue" data-acc="'+x.id+'">✅</button>':'')+'<button class="btn sm dark" data-ign="'+escH(g.uid)+'">🗑</button></div>'}).join('')+'</div>')}
@@ -18858,7 +18858,7 @@ function frBind(B){
  if(q('#chBack'))q('#chBack').onclick=()=>{sfx('click');const i=$('chIn');FR.chat=null;FR.draft='';frUI();frInbox(true)};
  if(q('#chAdd'))q('#chAdd').onclick=()=>frDo('req',FR.chat.uid);
  if(q('#chAcc'))q('#chAcc').onclick=()=>frDo('acc',0,q('#chAcc').dataset.id);
- if(q('#chPlay'))q('#chPlay').onclick=()=>nInvite(FR.chat.uid,FR.chat.name,'duel');
+ if(q('#chPlay'))q('#chPlay').onclick=()=>nInvite(FR.chat.uid,FR.chat.name,'duel');if(q('#chFree'))q('#chFree').onclick=()=>nInvite(FR.chat.uid,FR.chat.name,'free');
  B.querySelectorAll('[data-q]').forEach(b=>b.onclick=()=>chSend(b.dataset.q));
  if(q('#chSend'))q('#chSend').onclick=()=>{const i=$('chIn');chSend(i.value)};
  const ci=q('#chIn');if(ci){ci.onkeydown=e=>{e.stopPropagation();if(e.key==='Enter')chSend(ci.value)};ci.onkeyup=e=>e.stopPropagation();ci.oninput=()=>{FR.draft=ci.value}}
@@ -18921,7 +18921,7 @@ function pvAct(){const r=PV.r,b=$('pvAct');if(!r||!b)return;let h='';
  else if(!FR.rows)h='<span style="font-size:2vh">…</span>';
  else{const x=frRel(r.user_id);
   if(!x)h='<button class="btn small gold" id="pvReq">➕ PEDIR AMIZADE</button>';
-  else if(x.st==='accepted')h='<span class="clm" style="color:#8fe9a8;font-size:2.2vh">✓ AMIGOS</span><button class="btn small gold" id="pvP1">⚔ 1v1</button><button class="btn small blue" id="pvP2">👥 DUPLA</button><button class="btn small dark" id="pvDel">'+(PV.confirm?'TEM CERTEZA?':'DESFAZER')+'</button>';
+  else if(x.st==='accepted')h='<span class="clm" style="color:#8fe9a8;font-size:2.2vh">✓ AMIGOS</span><button class="btn small gold" id="pvP1">⚔ 1v1</button><button class="btn small green" id="pvF">🔓 LIBERADO</button><button class="btn small blue" id="pvP2">👥 DUPLA</button><button class="btn small dark" id="pvDel">'+(PV.confirm?'TEM CERTEZA?':'DESFAZER')+'</button>';
   else if(x.dir==='out')h='<span style="font-size:2.2vh">⏳ PEDIDO ENVIADO</span><button class="btn small dark" id="pvDel">CANCELAR</button>';
   else h='<button class="btn small gold" id="pvAccp">✅ ACEITAR</button><button class="btn small dark" id="pvDel">✖ RECUSAR</button>'}
  if(CL&&r.user_id!==CL.uid&&FR.rows)h+='<button class="btn small dark" id="pvMsg">💬 MENSAGEM</button>';
@@ -18929,7 +18929,7 @@ function pvAct(){const r=PV.r,b=$('pvAct');if(!r||!b)return;let h='';
  if(q('#pvMsg'))q('#pvMsg').onclick=()=>{sfx('click');FR.chat={uid:r.user_id,name:r.name};FR.msgs=[];FR.draft='';FR.cache[r.user_id]=FR.cache[r.user_id]||r;openOv('friov');$('friIn').innerHTML=frHTML();frBind($('friIn'));chLoad()};
  if(q('#pvAcc'))q('#pvAcc').onclick=()=>{sfx('click');openOv('profov');profTab('conta')};
  if(q('#pvReq'))q('#pvReq').onclick=()=>frDo('req',r.user_id);
- if(q('#pvP1'))q('#pvP1').onclick=()=>nInvite(r.user_id,r.name,'duel');if(q('#pvP2'))q('#pvP2').onclick=()=>nInvite(r.user_id,r.name,'duo');
+ if(q('#pvP1'))q('#pvP1').onclick=()=>nInvite(r.user_id,r.name,'duel');if(q('#pvF'))q('#pvF').onclick=()=>nInvite(r.user_id,r.name,'free');if(q('#pvP2'))q('#pvP2').onclick=()=>nInvite(r.user_id,r.name,'duo');
  if(q('#pvAccp'))q('#pvAccp').onclick=()=>frDo('acc',0,x.id);
  if(q('#pvDel'))q('#pvDel').onclick=()=>{if(x.st==='accepted'&&!PV.confirm){PV.confirm=true;sfx('click');pvAct();return}frDo('del',0,x.id)}}
 function pvBack(){sfx('click');if(PV.from==='friov'){openOv('friov');frUI()}else if(PV.from==='conta'){openOv('profov');profTab('conta')}else closeOv()}
@@ -19009,7 +19009,7 @@ const NET={on:false,role:'',mode:'',duo:false,room:'',peer:null,inv:null,ws:null
  sm:new Map(),applied:-1,inSeq:0,ready:false,waitT:0,wasGuest:false,stat:'',hpLast:-1,lastInSent:0,ice:[],rdone:false,pollT:0,seen:new Set(),pend:null,tmo:0};
 let NUPD=0;const NSQ=[];
 const nRnd=n=>{let s='';const a='abcdefghijklmnopqrstuvwxyz0123456789',r=new Uint8Array(n);crypto.getRandomValues(r);for(const x of r)s+=a[x%36];return s};
-const nMode=m=>m==='duo'?'👥 DUPLA':m==='party'?'🎉 SALA DA GALERA':m==='team'?'👥 EQUIPE (jogar junto)':'⚔ DUELO 1v1';
+const nMode=(m,f)=>m==='duo'?'👥 DUPLA':m==='party'?'🎉 SALA DA GALERA':m==='team'?'👥 EQUIPE (jogar junto)':((f===undefined?NET.free:f)?'⚔ 1v1 LIBERADO':'⚔ DUELO 1v1');
 
 /* --- Supabase Realtime (websocket Phoenix, sem biblioteca) --- */
 function rtOpen(room){return new Promise(async(res,rej)=>{
@@ -19181,12 +19181,12 @@ function nHandle(ev,o){
  if(ev==='hi'&&NET.role==='host'&&!NET.on){
   if(!NET.inv||o.uid!==NET.inv.target)return;
   NET.peer={name:nmFix(String(o.name||'Amigo')).slice(0,14)||'Amigo',type:BR[o.type]?o.type:'kairo',skin:typeof o.skin==='string'?o.skin.slice(0,24):'',vc:typeof o.vc==='string'?o.vc.slice(0,60):'',uid:o.uid};
-  NET.on=true;NET.lastIn=NET.heard=performance.now();clearInterval(NET.pollT);NET.phase='lobby';NET.pk={type:sel,skin:mySkin(sel),ready:false};NET.peer.ready=false;NET.peer.in=true;
+  NET.on=true;NET.lastIn=NET.heard=performance.now();clearInterval(NET.pollT);NET.phase='lobby';NET.pk={type:nOk(sel),skin:mySkin(nOk(sel)),ready:false};NET.peer.ready=false;NET.peer.in=true;
   rtSend('lobby',{mode:NET.mode,gid:NET.gid,name:PF.name,type:sel,skin:mySkin(sel),vc:vcStr(vicCfg(sel))});rtcStart(true);
   sfx('reward');toast('🎮 '+NET.peer.name+' entrou na sala!');nlOpen();return}
  if(ev==='lobby'&&NET.role==='guest'&&!NET.on){NET.on=true;NET.heard=performance.now();NET.myId=o.gid;NET.mode=o.mode==='duo'?'duo':'duel';NET.phase='lobby';clearInterval(NET.pollT);
   NET.peer={name:nmFix(String(o.name||'Host')).slice(0,14)||'Host',type:BR[o.type]?o.type:'kairo',skin:typeof o.skin==='string'?o.skin.slice(0,24):'',vc:typeof o.vc==='string'?o.vc.slice(0,60):'',ready:false,in:true};
-  let t=sel;if(t===NET.peer.type)t=ORDER.find(x=>x!==t)||t;NET.pk={type:t,skin:mySkin(t),ready:false};rtcStart(false);nlOpen();nlSend();return}
+  let t=nOk(sel);if(t===NET.peer.type)t=ORDER.find(x=>x!==NET.peer.type&&(NET.free||unlHas(x)))||t;NET.pk={type:t,skin:mySkin(t),ready:false};rtcStart(false);nlOpen();nlSend();return}
  if(ev==='lb'&&NET.on){const P=NET.peer;if(!P)return;if(BR[o.type]&&ORDER.includes(o.type))P.type=o.type;P.skin=typeof o.skin==='string'?o.skin.slice(0,24):'';P.vc=typeof o.vc==='string'?o.vc.slice(0,60):'';P.ready=!!o.ready;P.in=!!o.in;
   if(NET.pk&&P.type===NET.pk.type&&NET.pk.ready){NET.pk.ready=false;if(NET.role==='guest')nlSend()}
   if(o.ready&&P.in)sfx('click');nlRender();nlCheck();return}
@@ -19213,6 +19213,7 @@ function nGuestStart(mode){
  inp.move=inp.aim=inp.sup=null;inp.mx=inp.my=0;inp.fireReq=inp.supReq=null;inp.gadReq=inp.gad2Req=inp.gad3Req=false;
  NET.lastSnap=performance.now();state='netwait';nLobby('🎮 Entrando na partida de '+escH(NET.peer.name)+'…',false)}
 function nClose(keepGame){
+ if(!keepGame)NET.free=false;
  try{if(NET.on)rtSend('bye',{g:(NET.party?PT.myGid:NET.myId)|0,h:NET.role==='host'?1:0})}catch(e){}
  clearInterval(NET.hb);clearInterval(NET.pollT);
  const ws=NET.ws;NET.ws=null;setTimeout(()=>{try{ws&&ws.close()}catch(e){}},300);
@@ -19226,9 +19227,10 @@ function nClose(keepGame){
 /* --- convites --- */
 function nLobby(msg,closable,btns){$('netMsg').innerHTML=msg;$('netBtns').innerHTML=btns||'';$('netX').style.display=closable?'':'none';openOv('netov')}
 async function nInvite(uid,name,mode){
+ let free=false;if(mode==='free'){free=true;mode='duel'}
  if(!CL){toast('Conecte sua conta primeiro.');return}
  if(NET.role){toast('Você já está numa sala.');return}
- const room=nRnd(20);NET.role='host';NET.mode=mode;NET.room=room;NET.gid=1;NET.inv={target:uid,tn:name};NET.on=false;NET.mn=0;NET.duo=false;
+ let room=free?'fx'+nRnd(18):nRnd(20);while(!free&&room.startsWith('fx'))room=nRnd(20);NET.free=free;NET.role='host';NET.mode=mode;NET.room=room;NET.gid=1;NET.inv={target:uid,tn:name};NET.on=false;NET.mn=0;NET.duo=false;
  nLobby('📨 Chamando <b>'+escH(name)+'</b> pra '+nMode(mode)+'…<br><small>Conectando na sala…</small>',true,'<button class="btn small dark" id="netCan">CANCELAR</button>');
  $('netCan').onclick=nCancel;
  try{await rtOpen(room);if(NET.role!=='host')return;
@@ -19252,17 +19254,17 @@ async function nPoll(){
   NET.seen.add(x.id);let p=FR.cache[x.sender];
   if(!p){try{const q=await clReq('/rest/v1/ranking?select=user_id,name,username,trophies,fav,pub,updated_at&user_id=eq.'+x.sender);p=q&&q[0];if(p)FR.cache[p.user_id]=p}catch(e){}}
   NET.pend=x;const nm=p?p.name:'Um amigo';x.nm=nm;sfx('reward');vibrate([80,40,80]);
-  nLobby('🎮 <b>'+escH(nm)+'</b> te chamou pra jogar!<br><span style="font-size:3.2vh;color:#ffd84a">'+nMode(x.mode)+'</span><br><small>Você vai jogar de <b>'+escH(BR[sel].name)+'</b> (troque no menu antes, se quiser)</small>',false,
+  nLobby('🎮 <b>'+escH(nm)+'</b> te chamou pra jogar!<br><span style="font-size:3.2vh;color:#ffd84a">'+nMode(x.mode,/^fx/.test(x.room))+'</span><br><small>Você vai jogar de <b>'+escH(BR[sel].name)+'</b> (troque no menu antes, se quiser)</small>',false,
    '<button class="btn small gold" id="netYes">✅ ACEITAR</button><button class="btn small dark" id="netNo">✖ RECUSAR</button>');
   $('netYes').onclick=()=>nAccept(x);$('netNo').onclick=()=>nDecline(x);
   setTimeout(()=>{if(NET.pend===x&&!NET.role){NET.pend=null;closeOv()}},Math.max(5000,55000-(Date.now()-new Date(x.created_at).getTime())))}catch(e){}}
 async function nDecline(x){sfx('click');NET.pend=null;closeOv();try{const t=await clTok();await clReq('/rest/v1/invites?id=eq.'+x.id,{m:'PATCH',h:{Prefer:'return=minimal'},b:{status:'declined'}},t)}catch(e){}}
-async function nAccept(x){sfx('claim');NET.pend=null;NET.role='guest';NET.mode=x.mode;NET.room=x.room;NET.on=false;NET.wasGuest=false;
+async function nAccept(x){sfx('claim');NET.pend=null;NET.free=/^fx/.test(x.room);NET.role='guest';NET.mode=x.mode;NET.room=x.room;NET.on=false;NET.wasGuest=false;
  nLobby('🔌 Entrando na sala de <b>'+escH(x.nm)+'</b>…',true,'<button class="btn small dark" id="netCan">CANCELAR</button>');$('netCan').onclick=()=>{nClose(false);closeOv()};
  try{const t=await clTok();await clReq('/rest/v1/invites?id=eq.'+x.id,{m:'PATCH',h:{Prefer:'return=minimal'},b:{status:'accepted'}},t);
   await rtOpen(x.room);let n=0;
   const hi=()=>{if(NET.on||NET.role!=='guest'){clearInterval(NET.pollT);return}if(++n>12){nClose(false);nLobby('⚠ O host não respondeu. Tente de novo.',true);return}
-   rtSend('hi',{uid:CL.uid,name:PF.name,type:sel,skin:mySkin(sel),vc:vcStr(vicCfg(sel))})};
+   rtSend('hi',{uid:CL.uid,name:PF.name,type:nOk(sel),skin:mySkin(nOk(sel)),vc:vcStr(vicCfg(nOk(sel)))})};
   hi();NET.pollT=setInterval(hi,1500)}
  catch(e){nClose(false);nLobby('⚠ Não deu pra entrar: '+escH(clErr(e)),true)}}
 setInterval(nPoll,4000);setTimeout(nPoll,2500);
@@ -19273,9 +19275,10 @@ const NEMO=['GG!','Bora!','Me ajuda!','Haha!','Boa!','Vem!'];
 function nlSend(){if(!NET.on||!NET.pk)return;nSend('lb',{type:NET.pk.type,skin:NET.pk.skin,vc:vcStr(vicCfg(NET.pk.type)),ready:NET.pk.ready,in:NET.phase==='lobby'},true)}
 function nlOpen(){NET.phase='lobby';NET.cdT=0;if(NET.pk)NET.pk.ready=false;closeOv();$('result').classList.remove('on');const o=$('nlov');o.classList.add('on');nlBuild();nlRender();nlSend();if(!NET.lbRaf)nlLoop()}
 function nlClose(){const o=$('nlov');if(o)o.classList.remove('on');cancelAnimationFrame(NET.lbRaf);NET.lbRaf=0;clearInterval(NET.cdIv);NET.cdIv=0}
-function nlBuild(){const G=$('nlGrid');G.innerHTML=ORDER.map(t=>'<button class="nlc" data-t="'+t+'" style="--cc:rgb('+(DCOL[t]||'255,255,255')+')"><canvas data-av="c:'+t+'" width="96" height="96"></canvas><span>'+escH(BR[t].name)+'</span></button>').join('');
+const nOk=t=>(NET.free||unlHas(t))?t:(ORDER.find(x=>unlHas(x)&&(!NET.peer||x!==NET.peer.type))||t);
+function nlBuild(){const G=$('nlGrid');G.innerHTML=ORDER.map(t=>'<button class="nlc'+(NET.free||unlHas(t)?'':' lk')+'" data-t="'+t+'" style="--cc:rgb('+(DCOL[t]||'255,255,255')+')"><canvas data-av="c:'+t+'" width="96" height="96"></canvas><span>'+escH(BR[t].name)+'</span></button>').join('');
  requestAnimationFrame(()=>G.querySelectorAll('canvas[data-av]').forEach(c=>{try{drawAvatar(c,c.dataset.av)}catch(e){}}));
- G.querySelectorAll('.nlc').forEach(b=>b.onclick=()=>{const t=b.dataset.t;if(NET.cdT>0)return;if(NET.peer&&t===NET.peer.type){toast(NET.peer.name+' já escolheu '+BR[t].name);sfx('click');return}sfx('click');NET.pk={type:t,skin:mySkin(t),ready:false};nlSend();nlRender()})}
+ G.querySelectorAll('.nlc').forEach(b=>b.onclick=()=>{const t=b.dataset.t;if(NET.cdT>0)return;if(!NET.free&&!unlHas(t)){toast('🔒 '+BR[t].name+' está trancado. Desbloqueie ou use o 1v1 LIBERADO.');sfx('click');return}if(NET.peer&&t===NET.peer.type){toast(NET.peer.name+' já escolheu '+BR[t].name);sfx('click');return}sfx('click');NET.pk={type:t,skin:mySkin(t),ready:false};nlSend();nlRender()})}
 function nlRender(){if(!NET.pk||!$('nlov').classList.contains('on'))return;const P=NET.peer||{};
  $('nlMode').textContent=nMode(NET.mode);
  $('nlMeN').textContent=(PF.name||'Você')+(NET.role==='host'?' 👑':'');$('nlMeC').textContent=BR[NET.pk.type].name;$('nlMeS').innerHTML=NET.pk.ready?'<b class="ok">✔ PRONTO</b>':'escolhendo…';
@@ -19283,7 +19286,7 @@ function nlRender(){if(!NET.pk||!$('nlov').classList.contains('on'))return;const
  $('nlGrid').querySelectorAll('.nlc').forEach(b=>{const t=b.dataset.t;b.classList.toggle('me',t===NET.pk.type);b.classList.toggle('op',t===P.type)});
  const rb=$('nlReady');rb.textContent=NET.cdT>0?'COMEÇANDO EM '+NET.cdT+'…':NET.pk.ready?'✖ CANCELAR':'✔ PRONTO';rb.className='btn '+(NET.pk.ready?'dark':'gold');
  $('nlModeB').style.display=NET.role==='host'?'':'none';$('nlModeB').textContent=NET.mode==='duo'?'⚔ TROCAR PRA 1v1':'👥 TROCAR PRA DUPLA';
- $('nlHint').textContent=NET.mode==='duo'?'Vocês dois no mesmo time contra 8 bots. Não pode repetir personagem.':'Melhor de 3 na arena de duelo. Não pode repetir personagem.';
+ $('nlHint').textContent=NET.mode==='duo'?'Vocês dois no mesmo time contra 8 bots. Não pode repetir personagem.':(NET.free?'1v1 LIBERADO: todos os lutadores liberados. Melhor de 3. Não pode repetir personagem.':'Melhor de 3 na arena de duelo. Não pode repetir personagem.');
  nlPing()}
 function nlPing(){const e=$('nlPing');if(!e)return;const r=NET.rtt?Math.round(NET.rtt):0;e.textContent=(NET.p2p?'🔗 conexão direta':'☁ pelo servidor')+(r?' · '+r+'ms':'')}
 function nlLoop(){const t=performance.now()/1000;if(!$('nlov').classList.contains('on')){NET.lbRaf=0;return}
