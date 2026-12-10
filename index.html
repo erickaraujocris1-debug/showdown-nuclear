@@ -869,7 +869,7 @@ button.coins{font:inherit;cursor:pointer;position:relative;touch-action:manipula
       <button class="mode" data-m="duelf">🔓 DUELO LIBERADO<small>todos os lutadores · menos 🏆</small></button>
       <button class="mode" data-m="duel">⚔ DUELO 1v1<small>mano a mano</small></button>
       <button class="mode" data-m="train">🎯 TREINO<small>teste à vontade · sem troféus</small></button>
-      <button class="mode bet" data-m="bet">💵 APOSTA<small>você é Ordon · assista e aposte</small></button>
+      
       <button class="mcard" id="mQ"><span>📜 MISSÕES</span><div class="mqb"><i id="mQb"></i></div><small id="mQt"></small></button>
       <button class="mcard feat" id="mF"><span>⭐ LUTADOR DO DIA</span><small id="mFt"></small></button>
       <button class="mcard trn" id="mTrn"><span>🏆 TORNEIOS</span><small id="mTrnT"></small><i class="dot" id="dTrn"></i></button>
@@ -15435,7 +15435,7 @@ function loadPF(){let p=null;
   localStorage.setItem('sn_epoch',String(RESET_EPOCH))}}catch(e){}
  try{p=JSON.parse(localStorage.getItem(PFK)||'null')}catch(e){}p=p&&typeof p==='object'?p:{};
  p.trB=p.trB||{};if(!p.trR||typeof p.trR!=='object'){let sr=p.trB;if(Object.keys(p.trB).length){try{const bk=JSON.parse(localStorage.getItem('sn_prof_bak')||'null');if(bk&&bk.p&&bk.p.trB&&typeof bk.p.trB==='object')sr=bk.p.trB}catch(e){}}p.trR={};for(const t of ORDER)p.trR[t]=Math.max(0,Math.round(+sr[t]||0))}p.coins=p.coins||0;p.sc=p.sc||{};p.road=p.road||[];p.own=p.own||[];p.eq=p.eq||{};p.daily=p.daily||{last:-9,streak:0};p.st=p.st||{games:0,wins:0,kills:0};
- p.name=p.name||'Sobrevivente';p.titles=p.titles||['Novato da Zona'];p.title=p.title||'Novato da Zona';p.mode=p.mode||'solo';
+ p.name=p.name||'Sobrevivente';p.titles=p.titles||['Novato da Zona'];p.title=p.title||'Novato da Zona';p.mode=(p.mode==='bet'?'solo':p.mode)||'solo';
  if(!p.roadV){const OLD=[10,25,40,60,80,100,130,160,200,250,300,350,420,500,600,700,800,1000];p.road=p.road.map(i=>OLD[i]).filter(x=>x!=null);p.roadV=2}
  p.vics=p.vics||['padrao','confete','gg'];p.vc=p.vc&&typeof p.vc==='object'?p.vc:{};p.poses=p.poses||['vitoria','parado'];p.pose=p.pose||'vitoria';p.cens=p.cens||['nenhum','arena','reator'];p.cen=p.cen||'arena';p.newVit=p.newVit||[];p.pics=p.pics||['radiacao'];p.pic=p.pic||'radiacao';p.newPics=p.newPics||[];p.mem=p.mem||[];p.bans=p.bans||['padrao'];p.ban=p.ban||'padrao';p.newBans=p.newBans||[];p.themes=Array.isArray(p.themes)?p.themes:['zona'];if(!p.themes.includes('zona'))p.themes.unshift('zona');if(!p.theme||!p.themes.includes(p.theme))p.theme='zona';p.thEggs=p.thEggs||[];p.feats=Array.isArray(p.feats)?p.feats:[];p.ftc=p.ftc||{night:0,chars:[],stkT:'',stk:0};p.colB=p.colB||[];p.pets=Array.isArray(p.pets)?p.pets:['rato'];p.phouses=Array.isArray(p.phouses)?p.phouses:['caixa'];if(!p.phouses.includes('caixa'))p.phouses.unshift('caixa');if(!p.phouse||!p.phouses.includes(p.phouse))p.phouse='caixa';p.foods=Array.isArray(p.foods)?p.foods:['racao'];if(!p.foods.includes('racao'))p.foods.unshift('racao');p.petFed=p.petFed||{};if(!p.pets.includes('rato'))p.pets.unshift('rato');if(p.pet===undefined)p.pet='rato';p.newPets=p.newPets||[];
  {const tt=ORDER.reduce((a,t)=>a+(p.trB[t]||0),0);if(tt>=10&&!p.bans.includes('novato'))p.bans.push('novato');if(tt>=100&&!p.bans.includes('veterano'))p.bans.push('veterano');for(const t of ORDER)if((p.trB[t]||0)>=300&&!p.bans.includes('b:'+t))p.bans.push('b:'+t)}
