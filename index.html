@@ -15416,7 +15416,8 @@ const CH_START=['kairo','bia','zac','vamp','rupt'];
 const CHU={eco:{tr:30,c:700},nulo:{tr:55,c:900},brasa:{tr:90,c:1100},agulha:{tr:140,c:1400},tarja:{tr:230,c:2000},celeste:{tr:320,c:2600},novelo:{tr:540,c:3500},trico:{tr:660,c:3800},
  hera:{c:800},ordon:{c:1000},tico:{c:1200},aureo:{c:1500},kenzo:{c:2000},mare:{c:3000},
  sete:{sp:'wins',n:20,d:'Vença 20 partidas'},tome:{sp:'kills',n:100,d:'Elimine 100 inimigos'},et:{sp:'stars',n:5,d:'Pegue 5 Estrelas Radioativas'},raya:{sp:'streak',n:5,d:'Pegue o presente diário 5 dias seguidos'},zelo:{sp:'top3',n:40,d:'Fique no Top 3 em 40 partidas'},zen:{sp:'tri',n:3,d:'Tenha 3 lutadores com 50 🏆 cada'}};
-const PFK='sn_prof_v1';
+const TESTACC=(()=>{try{return localStorage.getItem('sn_testacc')==='1'}catch(e){return false}})();
+const PFK=TESTACC?'sn_prof_test':'sn_prof_v1';
 const CTITLE={kairo:'Cesta de Ouro Nuclear',bia:'Dona da Pista',zac:'Piloto do Opala',vamp:'Conde da Lua Verde',rupt:'Fenda Ambulante',eco:'Aquele que Não Lembra',nulo:'Vazio Absoluto',brasa:'Bombeiro do Apocalipse',hera:'Raiz da Zona',ordon:'Dono do Torneio',agulha:'Linha que Não Arrebenta',tico:'Quem Segura Quem',tarja:'Página 23, Linha 59'};
 const PICS={radiacao:{n:'Radiação',how:'Inicial'},cubo:{n:'Cubo de Poder'},estrela:{n:'Estrela Radioativa'},reator:{n:'O Reator'},gas:{n:'Gás Tóxico'},vale:{n:'Vale Brilhante'},coroa:{n:'Coroa da Zona'}};
 const LOYT=[10,50,100,200];
@@ -15755,6 +15756,12 @@ const avDot=()=>{const r=avRead();$('dNews').classList.toggle('on',AVL.some(a=>!
 function avBuild(){const r=avRead();$('avList').innerHTML=AVL.map(a=>{const nw=!r.includes(a.id);return'<div class="avc'+(nw?' new':'')+'"><div class="avh"><span class="avt">'+escH(a.tag||'AVISO')+'</span>'+(nw?'<span class="avn">NOVO</span>':'')+'<small>'+escH((a.date||'').split('-').reverse().join('/'))+'</small></div><b>'+escH(a.title||'')+'</b><p>'+escH(a.text||'').replace(/\n/g,'<br>')+'</p></div>'}).join('')||'<p style="text-align:center;color:#9ab">Sem avisos por enquanto.</p>';
  try{localStorage.setItem('sn_avread',JSON.stringify(AVL.map(a=>a.id)))}catch(e){}avDot()}
 function avLoad(){try{fetch('avisos.json?'+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).then(j=>{if(Array.isArray(j)&&j.length&&j.every(a=>a&&typeof a.id==='string')){AVL=j;avDot()}}).catch(()=>{})}catch(e){}}
+if(TESTACC){
+ if(!PF.tstSeed){PF.tstSeed=1;PF.name='Conta de Teste';PF.unl=ORDER.slice();PF.coins=999999;for(const t in SKINS)for(const s of SKINS[t])if(s.id&&!PF.own.includes(t+':'+s.id))PF.own.push(t+':'+s.id);savePF();try{refreshMeta()}catch(e){}}
+ const bd=document.createElement('div');bd.id='tstBadge';bd.innerHTML='<span>🧪 CONTA DE TESTE · fora do ranking e da nuvem</span><button id="tstBack">↩ VOLTAR PRA MINHA</button><button id="tstZero">🗑 ZERAR TESTE</button>';document.body.appendChild(bd);
+ const st=document.createElement('style');st.textContent='#tstBadge{position:fixed;top:.5vh;left:50%;transform:translateX(-50%);z-index:99999;display:flex;gap:1vh;align-items:center;padding:.5vh 1.2vh;border-radius:2vh;background:rgba(40,10,70,.92);border:.25vh solid #c88aff;color:#f1dcff;font:700 1.5vh Helvetica,Arial,sans-serif;pointer-events:none;box-shadow:0 0 1.6vh rgba(200,138,255,.6)}#tstBadge button{pointer-events:auto;font:700 1.4vh Helvetica,Arial,sans-serif;padding:.4vh 1vh;border-radius:1vh;border:.2vh solid #fff5;background:#2a1450;color:#fff;cursor:pointer}';document.head.appendChild(st);
+ $('tstBack').onclick=()=>{try{localStorage.removeItem('sn_testacc')}catch(e){}location.reload()};
+ $('tstZero').onclick=()=>{if(!confirm('Zerar a conta de teste? (a sua conta normal não muda)'))return;try{localStorage.removeItem('sn_prof_test')}catch(e){}location.reload()}}
 $('bNews').onclick=()=>{sfx('click');openOv('avov');avBuild()};
 avDot();avLoad();setInterval(avLoad,300000);
 try{if(localStorage.getItem('sn_reset_note')){localStorage.removeItem('sn_reset_note');setTimeout(()=>{if(state==='menu'){openOv('avov');avBuild()}},1500)}}catch(e){}
@@ -18620,6 +18627,7 @@ function rNameH(r){try{return nameHTML(r.name,r.pub&&r.pub.nst)}catch(e){return 
 const SB='https://bttqyadmvviigfyrjqgd.supabase.co',SBK='sb_publishable_b-o0I6SdkUR3eyl3oH8S8g_ZPCLgJyr',CLK='sn_cloud_v1';
 const hk=(o,k)=>typeof k==='string'&&Object.prototype.hasOwnProperty.call(o,k);
 let CL=null;try{CL=JSON.parse(localStorage.getItem(CLK)||'null')}catch(e){}
+if(typeof TESTACC!=='undefined'&&TESTACC)CL=null;
 const CLS={msg:'',busy:false,rank:null,rankErr:'',rankTried:false,pend:null,lock:false,pushing:false,err:'',last:0,t:0,em:'',pw:''};
 /* login por usuário (sem email): vira um email interno; sem recuperação de senha */
 const CLDOM='@showdown-nuclear.vercel.app';
@@ -18630,7 +18638,7 @@ function clShow(em){em=em||'';return em.endsWith(CLDOM)&&em.startsWith('u_')?'@'
 function clPwChk(p,id){if(!id)return'';if(id.user){if(p.length<8)return'Conta sem email: use 8 ou mais caracteres na senha.';
   if(PWBAD.test(p)||/^(.)\1+$/.test(p)||/^\d+$/.test(p))return'Senha fraca demais. Misture letras e números.';if(p.toLowerCase().indexOf(id.u)>=0)return'A senha não pode conter seu usuário.'}
  else if(p.length<6)return'A senha precisa de 6 ou mais caracteres.';return''}
-function clSave(){try{if(CL)localStorage.setItem(CLK,JSON.stringify(CL));else localStorage.removeItem(CLK)}catch(e){}}
+function clSave(){if(typeof TESTACC!=='undefined'&&TESTACC)return;try{if(CL)localStorage.setItem(CLK,JSON.stringify(CL));else localStorage.removeItem(CLK)}catch(e){}}
 function clErr(e){const m=((e&&(e.error_code||e.code||e.msg||e.message||e.error_description))||'')+'';
  if(/rate_limit|over_email|too many/i.test(m))return'Muitas tentativas. Espere 1 minuto e tente de novo.';
  if(/invalid_email/i.test(m))return'Usuário ou email inválido.';
@@ -20393,7 +20401,7 @@ function buildAdm(){
   '<div class="adrow"><b>'+BR[ADMSEL].name+': '+tr+' 🏆 · lealdade '+loyLv(tr)+'</b>'+b('t-10','−10','dark')+b('t+10','+10')+b('t+50','+50')+b('t+100','+100')+b('t=49','49')+b('t=99','99')+b('t=299','299')+b('t=300','300','green')+b('t=0','0','dark')+
   '<input id="admTv" type="number" min="0" max="9999" placeholder="valor" class="adin">'+b('tset','OK','blue')+'</div>'+
   '<div class="adrow">'+b('all300','TODOS COM 300','green')+b('all100','TODOS COM 100')+b('all0','TODOS COM 0','dark')+'</div>'+
-  '<div class="adrow">'+b('trreal',ADMRST==='trreal'?'TOQUE DE NOVO PRA CONFIRMAR':'↩ RESTAURAR MEUS TROFÉUS REAIS','green')+b('unlall','🔓 LIBERAR TODOS OS LUTADORES','green')+'</div>'+
+  '<div class="adrow">'+b('trreal',ADMRST==='trreal'?'TOQUE DE NOVO PRA CONFIRMAR':'↩ RESTAURAR MEUS TROFÉUS REAIS','green')+b('unlall','🔓 LIBERAR TODOS OS LUTADORES','green')+b('tstacc','🧪 ENTRAR NA CONTA DE TESTE','green')+'</div>'+
   '<div class="adhint">🏆 <b>Reais: '+totalTrR()+'</b> (é o que vale no ranking) · 🧪 <b>Teste: '+(totalTr()-totalTrR()>=0?'+':'')+(totalTr()-totalTrR())+'</b> (não conta no ranking). Tudo que você muda aqui é só de teste. Os reais só mudam jogando de verdade, <b>sem</b> invencível, um tiro mata, super cheio, munição infinita, bots parados ou velocidade alterada.</div></div>';
  if(admCan('adm'))h+='<div class="adsec"><h4>🔓 DESBLOQUEAR</h4>'+b('u-all','⭐ TUDO','green')+b('u-skins','SKINS')+b('u-pics','FOTOS')+b('u-titles','TÍTULOS')+b('u-bans','BANNERS')+b('u-vit','POSES/CENÁRIOS')+b('u-pets','PETS')+b('u-temas','TEMAS')+b('u-road','CAMINHO')+b('u-mems','MEMÓRIAS')+b('memreset','TRANCAR MEMÓRIAS','dark')+b('u-chaps','CRÔNICAS VISTAS')+b('chreset','RESETAR CRÔNICAS','dark')+'</div>';
  if(admCan('adm'))h+='<div class="adsec"><h4>🎁 RECOMPENSAS</h4>'+b('box','ABRIR CAIXA')+b('box5','5 CAIXAS')+b('daily','LIBERAR PRESENTE DIÁRIO')+b('qdone','COMPLETAR MISSÕES')+b('qnew','MISSÕES NOVAS')+'</div>';
@@ -20413,6 +20421,7 @@ function buildAdm(){
   else if(a.startsWith('t+')||a.startsWith('t-'))admSetTr(t,tr+(+a.slice(1)));
   else if(a.startsWith('t='))admSetTr(t,+a.slice(2));
   else if(a==='tset'){const v=parseInt($('admTv').value,10);if(!isNaN(v))admSetTr(t,v)}
+  else if(a==='tstacc'){try{localStorage.setItem('sn_testacc','1')}catch(e){}location.reload();return}
   else if(a==='unlall'){PF.unl=ORDER.slice();savePF();rosterDirty=true;buildRoster();refreshMeta();toast('Todos os lutadores liberados');buildAdm();return}
   else if(a==='trreal'){if(ADMRST!==a){ADMRST=a;buildAdm();clearTimeout(buildAdm.rt);buildAdm.rt=setTimeout(()=>{ADMRST=0;if($('admov').classList.contains('on'))buildAdm()},3000);return}ADMRST=0;for(const c of ORDER)PF.trB[c]=PF.trR[c]||0;savePF();refreshMeta.bn=null;toast('Troféus reais de volta ✓')}
   else if(a==='all300'||a==='all100'||a==='all0'){const v=+a.slice(3);for(const c of ORDER)admSetTr(c,v)}
@@ -23053,7 +23062,7 @@ function memDecoSecret(trig){const m=(MEMS[MEMT]||[]).find(x=>x.trig===trig);if(
  setTimeout(()=>{d.classList.remove('go');d.classList.remove('spk');buildMem();if(m.video){toast('✦ Memória secreta encontrada ✦');memVid(m)}else memOpen(m.id,true)},1700)}
 const MEMDECO={bia:{draw:(c,t)=>drawSpkDeco(c,t),tap:()=>memSpkTap()},hera:{draw:(c,t)=>drawPot(c,t),tap:()=>memPotTap()},brasa:{draw:(c,t)=>drawHelm(c,t),tap:()=>memHelmTap()},eco:{draw:(c,t)=>drawMirror(c,t),tap:()=>memMirTap()},nulo:{draw:(c,t)=>drawCore(c,t),tap:()=>memCoreTap()},ordon:{draw:(c,t)=>drawWatch(c,t),tap:()=>memWatchTap()},zac:{draw:(c,t)=>drawOpaDeco(c,t),tap:()=>memOpaTap()},vamp:{draw:(c,t)=>drawCoffin(c,t),tap:()=>memCoffinTap()},rupt:{draw:(c,t)=>drawMug(c,t),tap:()=>memMugTap()},tico:{draw:(c,t)=>drawMalaDeco(c,t),tap:()=>memMalaTap()},tarja:{draw:(c,t)=>drawTypeDeco(c,t),tap:()=>memTypeTap()},agulha:{draw:(c,t)=>drawSpoolDeco(c,t),tap:()=>memSpoolTap()}};
 function memBackfill(){for(const t in MEMS)for(const m of MEMS[t])if(m.at&&(PF.trB[t]||0)>=m.at&&!PF.mem.includes(m.id))PF.mem.push(m.id)}
-function openAdm(){if(ADMGATE&&!admCan('open')){toast('🔒 Sem acesso ao menu de teste');return}try{if(!localStorage.getItem('sn_prof_bak'))localStorage.setItem('sn_prof_bak',JSON.stringify({t:Date.now(),p:PF}))}catch(e){}openOv('admov');buildAdm()}
+function openAdm(){if(ADMGATE&&!admCan('open')){toast('🔒 Sem acesso ao menu de teste');return}try{if(!TESTACC&&!localStorage.getItem('sn_prof_bak'))localStorage.setItem('sn_prof_bak',JSON.stringify({t:Date.now(),p:PF}))}catch(e){}openOv('admov');buildAdm()}
 $('admX').onclick=()=>{sfx('click');closeOv();if(RQ.length)showRQ()};
 /* acesso secreto: segure o nome do perfil 3s (vibra), depois toque 🎁 → 📜 → 📖 nessa ordem em até 8s */
 {let hold=0,armed=0,step=0,exp=0;const seq=['bDaily','bQuests','bStory'],nm=$('pName');
