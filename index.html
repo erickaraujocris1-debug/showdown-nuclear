@@ -9657,6 +9657,7 @@ function bzAttack(b,dx,dy){const st=bzStar(b),d=hyp(dx,dy)||1,ux=dx/d,uy=dy/d;bz
 function bzHit(b,L){const st=L.st,R=(st?2.9:2.5)+(L.fin?.35:0),dmg=b.B.atk.dmg*mult(b)*(L.fin?1.6:1);let n=0,tot=0;
  for(const e of brawlers){if(!e.alive||e===b||e.team===b.team||e.invuln>0)continue;const dx=e.x-b.x,dy=e.y-b.y,d=hyp(dx,dy);if(d>R+e.B.radius)continue;if(d>.45&&(dx*L.ux+dy*L.uy)/d<.2)continue;
   const h0=e.hp;if(hurt(e,dmg,b,dx/(d||1),dy/(d||1),L.fin?3.4:1.6)){tot+=h0-e.hp;if(e.alive&&L.fin){e.stun=Math.max(e.stun||0,.4);e.charging=0}}n++}
+ boxesNear(b.x+L.ux*1.1,b.y+L.uy*1.1,R*.75,dmg*1.3,b);
  if(b.bzR>0&&tot>0)b.hp=Math.min(b.maxhp,b.hp+tot*.12);
  bzAdd({k:'claw',x:b.x+L.ux*1.0,y:b.y+L.uy*1.0,a:Math.atan2(L.uy,L.ux),t:0,life:.38,st,fin:L.fin?1:0,n:L.n});sfx(n?'bzHit':'bzClaw',b.x,b.y);shakeNear(b.x,b.y,L.fin?.3:.1);
  if(L.fin){floatText(b.x,b.y,2.9,'RASGO FINAL','#ff8f5a',true);if(b.isPlayer)vibrate([20,20,40])}else if(b.isPlayer&&n)vibrate(14)}
@@ -9668,7 +9669,7 @@ function bzSlam(b,L){const st=L.st,R=st?3.6:3.1;sfx('bzSlam',b.x,b.y);shakeNear(
  pburst(b.x,b.y,1,30,st?['#fff6c0','#ffd34d','#ffffff']:['#c4283c','#2a2634','#ffffff'],7,.8,.09,1);let n=0;
  for(const e of brawlers){if(!e.alive||e===b||e.team===b.team||e.invuln>0)continue;const dx=e.x-b.x,dy=e.y-b.y,d=hyp(dx,dy);if(d>R+e.B.radius)continue;n++;
   if(hurt(e,(st?1900:1700)*mult(b),b,dx/(d||1),dy/(d||1),2.4)&&e.alive){e.stun=Math.max(e.stun||0,.7);e.charging=0}}
- for(let x=Math.floor(b.x-1);x<=b.x+1;x++)for(let y=Math.floor(b.y-1);y<=b.y+1;y++)damageCell(x,y,600,b);
+ boxesNear(b.x,b.y,R,2500,b);
  b.bzR=st?6:4.5;b.invuln=Math.max(b.invuln,.25);if(n>=2)floatText(b.x,b.y,3.1,'CAÇADA ×'+n,'#ff8f5a',true);if(b.isPlayer)vibrate([30,20,50])}
 /* ---- gadget: Pulo de Gato (arranca pra frente, rasga quem cruzar e fica inalcançável um instante) ---- */
 function bzGadget(b){const st=bzStar(b),A0=(b.isPlayer?(b.bzMv||b.bzAim):(b.bzAim||b.bzMv))||[b.fx||1,b.fy||0],d=hyp(A0[0],A0[1])||1;
@@ -9687,9 +9688,11 @@ function bzTick(b,c,dt){const st=bzStar(b);bzInit(b);
  if(b.bzR>0){b.spdFx=(b.spdFx===undefined?1:b.spdFx)*1.2;if(Math.random()<dt*14)parts.push({x:b.x+rnd(-.3,.3),y:b.y+rnd(-.2,.2),z:rnd(.2,1.8),vx:0,vy:0,vz:rnd(.3,.7),grav:0,t:0,life:.5,col:st?'rgba(255,224,130,.8)':'rgba(255,110,60,.8)',size:.06})}
  const LP=b.bzLeap;if(LP){LP.t+=dt;const f=clamp(LP.t/LP.dur,0,1);b.x=lerp(LP.x0,LP.x1,f);b.y=lerp(LP.y0,LP.y1,f);b.invuln=Math.max(b.invuln,.1);b.stun=Math.max(b.stun||0,.05);if(f>=1){b.bzLeap=null;bzSlam(b,LP)}}
  const L=b.bzLunge;if(L&&!LP){const sp=Math.min(L.left,(L.fin?22:16)*dt),nx=b.x+L.ux*sp,ny=b.y+L.uy*sp;let hitE=false;for(const e of brawlers)if(e.alive&&e!==b&&e.team!==b.team&&hyp(e.x-nx,e.y-ny)<.8){hitE=true;break}
+  if(solidCell(nx|0,ny|0)){boxesNear(nx,ny,.9,300,b)}
   if(solidCell(nx|0,ny|0)||hitE||nx<1.4||ny<1.4||nx>N-1.4||ny>N-1.4)L.left=0;else{b.x=nx;b.y=ny;L.left-=sp}
   if(L.left<=.01){b.bzLunge=null;bzHit(b,L)}}
- const D=b.bzDash;if(D){const sp=Math.min(D.left,24*dt),nx=b.x+D.ux*sp,ny=b.y+D.uy*sp;if(solidCell(nx|0,ny|0)||nx<1.4||ny<1.4||nx>N-1.4||ny>N-1.4)D.left=0;else{b.x=nx;b.y=ny;D.left-=sp}
+ const D=b.bzDash;if(D){const sp=Math.min(D.left,24*dt),nx=b.x+D.ux*sp,ny=b.y+D.uy*sp;if(solidCell(nx|0,ny|0)||nx<1.4||ny<1.4||nx>N-1.4||ny>N-1.4){D.left=0;boxesNear(nx,ny,.9,2600,b)}else{b.x=nx;b.y=ny;D.left-=sp}
+  boxesNear(b.x+D.ux*.8,b.y+D.uy*.8,1.0,2600*dt,b);
   b.invuln=Math.max(b.invuln,.1);for(const e of brawlers){if(!e.alive||e===b||e.team===b.team||D.hit.has(e)||e.invuln>0)continue;if(hyp(e.x-b.x,e.y-b.y)<1.2){D.hit.add(e);hurt(e,(D.st?600:450)*mult(b),b,D.ux,D.uy,1.4);bzAdd({k:'claw',x:e.x,y:e.y,t:0,life:.3,a:Math.atan2(D.uy,D.ux),st:D.st,fin:0,n:1});sfx('bzHit',e.x,e.y)}}
   if(Math.random()<dt*40)bzAdd({k:'dust',x:b.x,y:b.y,t:0,life:.35,st:D.st});if(D.left<=.01)b.bzDash=null}
  if(b.bzWas===undefined)b.bzWas=false;
