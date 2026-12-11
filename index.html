@@ -1326,9 +1326,9 @@ Object.assign(BR,{
 });
 
 Object.assign(BR,{
- ninguem:{id:'ninguem',name:'NINGUÉM',title:'O Primeiro Esquecido',hp:4400,speed:5.3,ammo:3,reload:1.25,range:6.4,radius:.36,superNeed:7600,
+ ninguem:{id:'ninguem',name:'NINGUÉM',title:'O Primeiro Esquecido · fragmento',hp:4400,speed:5.3,ammo:3,reload:1.25,range:6.4,radius:.36,superNeed:7600,
   atk:{dmg:760,spd:18},
-  desc:[['O mais forte do Avesso','O que a corrente do Elo prende. Na Noite Zero um elo arrebentou e <em>só um pedaço dele</em> escapou pela fresta. Um pedaço já é o mais forte do Avesso.'],
+  desc:[['Só um fragmento','O Ninguém que você joga é <em>só uma parte pequena do poder dele</em>: um único pedaço que escapou quando um elo arrebentou na Noite Zero. O resto, <em>muito mais forte</em>, ainda está preso pelos outros 9.999 elos da corrente do Elo. Mesmo assim, esse pedaço já é o mais forte do Avesso.'],
         ['Ataque · Mão do Esquecimento','Lança uma <em>mão de sombra</em> (6,4 casas): <em>760 de dano</em>.'],
         ['Mecânica · Ninguém Lembra','Se ficar <em>2,5s sem levar dano</em>, ele some: fica quase invisível e os inimigos <em>perdem o alvo</em> (barra em volta do botão de ataque). O primeiro ataque saindo do esquecimento dá <em>+40%</em> e faz o alvo <em>ESQUECER</em>: gadget travado 2,5s e perde 15% do super. Tomar dano ou atacar faz ele reaparecer.'],
         ['Super · O Que Saiu da Fresta','Abre o Avesso no chão (R 2,6): todos na área são <em>puxados pra dentro por 2s</em>. Lá dentro ficam presos, <em>ninguém mais consegue acertar eles</em>, e levam <em>320/s</em> só do Ninguém, que <em>se cura com 30%</em> desse dano. Depois são cuspidos pra fora (<em>400</em>).'],
@@ -9459,12 +9459,12 @@ function ngTick(b,c,dt){const st=ngStar(b);
  b.ngCalm=(b.ngCalm||0)+dt;
  if(!b.ngFg&&b.ngCalm>=(st?1.6:2.5)&&!ngG.some(g=>g.o===b)){b.ngFg=1;ngAdd({k:'puff',x:b.x,y:b.y,t:0,life:.6,st:st?1:0});sfx('ngVanish',b.x,b.y);for(const e of brawlers)if(e.ai&&e.ai.tgt===b)e.ai.tgt=null}
  if(b.ngWas===undefined)b.ngWas=false;
- if(st&&!b.ngWas){b.ngWas=true;sfx('ngRift',b.x,b.y);shakeNear(b.x,b.y,.4);ngAdd({k:'spit',x:b.x,y:b.y,t:0,life:.8,R:3.5,st:1});say(b,['Mais um pedaço meu acordou.','A luz não me apaga. Me desenha.','Agora vocês me veem. Pena.'][rint(0,2)])}
+ if(st&&!b.ngWas){b.ngWas=true;sfx('ngRift',b.x,b.y);shakeNear(b.x,b.y,.4);ngAdd({k:'spit',x:b.x,y:b.y,t:0,life:.8,R:3.5,st:1});say(b,['Mais um pedaço meu acordou. Ainda é pouco.','A luz não me apaga. Me desenha.','Isso nem é a metade de mim.'][rint(0,2)])}
  else if(!st&&b.ngWas)b.ngWas=false;
  if(Math.random()<dt*(b.ngFg?2:5))parts.push({x:b.x+rnd(-.4,.4),y:b.y+rnd(-.2,.2),z:rnd(.1,1.6),vx:0,vy:0,vz:rnd(.2,.5),grav:0,t:0,life:.7,col:st?'rgba(230,220,255,.7)':'rgba(30,10,50,.8)',size:.06});
  if(!b.ngEq&&T>3.5){b.ngEq=1;const F=t=>brawlers.find(e=>e.alive&&e.type===t&&!e.minion&&!e.eco);
   const el=F('elo'),se=F('sete'),ot=F('oito'),zl=F('zelo'),sl=F('selo'),od=F('ordon');
-  if(el){say(b,'Zelador. Contou os elos hoje?');b.ngEqs=[[2.8,el,'Faltou um. Faltou você.'],[5.6,b,'Só um pedaço. O resto ainda está contando junto com você.']]}
+  if(el){say(b,'Zelador. Contou os elos hoje?');b.ngEqs=[[2.8,el,'Faltou um. Faltou você.'],[5.6,b,'Só um pedaço pequeno. Reza pra não faltar mais nenhum elo.']]}
   else if(se){say(b,'Menina do sete. Ninguém lembra de você. Eu sei como é.');b.ngEqs=[[3,se,'...Você é o que caiu no lugar errado.'],[5.8,b,'Não. Eu sou o que subiu.']]}
   else if(ot){say(b,'Mascareiro. Seus seis rostos caíram no meu escuro.');b.ngEqs=[[3,ot,'Onde eles estão?'],[5.4,b,'Esperando alguém lembrar.']]}
   else if(zl){say(b,'O gatinho do novelo. Seus fios não alcançam o meu lado.');b.ngEqs=[[3,zl,'Mas a corrente alcança.']]}
@@ -24756,7 +24756,7 @@ function ngShape(g,x,y,s,t,eyes,chained){g.save();g.translate(x,y);const sw=Math
  if(eyes){g.globalCompositeOperation='lighter';zGlow(g,0,-s*.92,s*.15,'200,180,255',.6*eyes);g.fillStyle='rgba(235,225,255,'+eyes+')';g.beginPath();g.arc(-s*.03,-s*.93,s*.012,0,TAU);g.arc(s*.035,-s*.93,s*.012,0,TAU);g.fill()}
  g.restore();if(chained){for(let k=0;k<chained;k++){const a=-.9+k*.6;elChain(g,x+Math.cos(a)*s*1.5,y-s*1.4+Math.sin(a)*s*.4,x+(k-1.5)*s*.08,y-s*.5,s*.03,s*.1,'#5a5e6a','#a8acb8')}}}
 /* ---- crônica do personagem: O QUE SAIU DA FRESTA ---- */
-const NGT=[0,9,18,27,36,45,55],NGFDUR=NGT[6];
+const NGT=[0,9,18,27,36,45,56],NGFDUR=NGT[6];
 function ngF1(g,W,H,lt,t){elVoid(g,W,H,t,.4);const k=sse(.5,6,lt);
  for(let i=0;i<18;i++){const q=((t*.18+i*.13)%1),x=W*(.1+((i*.41)%.8)),y=H*q*.75;g.save();g.globalAlpha=(1-q)*.7;g.fillStyle='rgba(200,180,255,.5)';g.font=Math.round(H*.025)+'px Georgia,serif';g.textAlign='center';g.fillText(['um nome','um rosto','uma promessa','um cheiro','uma canção','uma rua'][i%6],x+(W*.5-x)*q,y+(H*.6-y)*q);g.restore()}
  ngShape(g,W*.5,H*.86,H*(.15+k*.45),t,sse(5,6.5,lt),0);
@@ -24782,8 +24782,8 @@ function ngF5(g,W,H,lt,t){elVoid(g,W,H,t,.6);
 function ngF6(g,W,H,lt,t){bGrad(g,W,H,['#0a0c16','#1e1a2a'],1);g.fillStyle='#08080c';g.fillRect(0,H*.8,W,H*.2);
  g.save();g.globalAlpha=sse(.3,1.2,lt);g.fillStyle='rgba(255,255,255,.92)';g.fillRect(W*.6,H*.14,W*.3,H*.16);g.fillStyle='#1a1a1a';g.font='900 '+Math.round(H*.035)+'px system-ui';g.textAlign='center';g.fillText('TORNEIO',W*.75,H*.21);g.font='700 '+Math.round(H*.02)+'px system-ui';g.fillText('INSCRITO: ████████',W*.75,H*.26);g.restore();
  stChar(g,'ninguem',W*.36,H*.98,H*.37,t,{rim:'200,180,255',ls:1,fx:1,star:lt>5.6?1:0,cast:lt>6.6?1:0});
- zLine(g,W,H,'— A Central não consegue ler meu nome. Ninguém consegue.',sse(1.4,1.8,lt)*(1-sse(4.4,4.7,lt)),'NINGUÉM');zLine(g,W,H,'— Um pedaço meu já é o mais forte do Avesso. Imagina o resto.',sse(4.9,5.3,lt)*(1-sse(7.4,7.7,lt)),'NINGUÉM');
- if(lt>7.6)fTitle(g,W,H,sse(7.6,8.6,lt),'NINGUÉM','O PRIMEIRO ESQUECIDO','160,110,240')}
+ zLine(g,W,H,'— A Central não consegue ler meu nome. Ninguém consegue.',sse(1.4,1.8,lt)*(1-sse(4.4,4.7,lt)),'NINGUÉM');zLine(g,W,H,'— Isso que vocês veem é só um pedaço pequeno de mim.',sse(4.9,5.3,lt)*(1-sse(6.6,6.9,lt)),'NINGUÉM');zLine(g,W,H,'— O resto ainda está preso. E é muito maior.',sse(7,7.3,lt)*(1-sse(8.6,8.9,lt)),'NINGUÉM');
+ if(lt>8.8)fTitle(g,W,H,sse(8.8,9.6,lt),'NINGUÉM','O PRIMEIRO ESQUECIDO · FRAGMENTO','160,110,240')}
 function ngFilmDraw(g,W,H,t){g.setTransform(1,0,0,1,0,0);g.globalAlpha=1;g.globalCompositeOperation='source-over';g.shadowBlur=0;g.lineCap='butt';g.fillStyle='#000';g.fillRect(0,0,W,H);
  let sc=0;for(let i=1;i<6;i++)if(t>=NGT[i])sc=i;[ngF1,ngF2,ngF3,ngF4,ngF5,ngF6][sc](g,W,H,t-NGT[sc],t);fCine(g,W,H,t,NGT,NGFDUR,[])}
 function ngFilmSound(t){if(!AU.ctx)return;const F=ST.fired,ev=(k,at,fn)=>{if(!F[k]&&t>=at){F[k]=1;try{fn()}catch(e){}}};
@@ -24801,15 +24801,15 @@ function memNg4(g,W,H,t){ngF5(g,W,H,7,t);mFX(g,W,H,t,{vig:.55,date:'AS SEIS'})}
 MEMS.ninguem=[
  {id:'ninguem:1',cap:'Antes de existir corrente, existia eu. Tudo que os mundos esqueciam caía em mim: nomes, rostos, promessas. Eu fui crescendo com o que ninguém queria lembrar.',at:20,draw:memNg1},
  {id:'ninguem:2',cap:'O primeiro zelador forjou dez mil elos, um pra cada pedaço meu, e chamou aquilo de Avesso. O Elo herdou a corrente. Toda noite ele conta. Eu conto junto.',at:150,draw:memNg2},
- {id:'ninguem:3',cap:'Na Noite Zero o céu rachou e um elo arrebentou. Só um pedaço meu passou pela fresta. Um pedaço já é o mais forte do Avesso.',at:400,draw:memNg3},
+ {id:'ninguem:3',cap:'Na Noite Zero o céu rachou e um elo arrebentou. Só um pedaço meu passou pela fresta, uma parte pequena do que eu sou. O resto ainda está preso nos outros 9.999 elos. E esse pedaço já é o mais forte do Avesso.',at:400,draw:memNg3},
  {id:'ninguem:4',cap:'Na mesma noite caíram seis coisas pequenas no Avesso, com número. Ninguém lembra delas. Igual a mim. A Central não consegue ler meu nome no torneio.',at:600,draw:memNg4}];
 Object.assign(PRC,{ninguem:'140,80,230'});Object.assign(CHCOL,{ninguem:'140,80,230'});Object.assign(DCOL,{ninguem:'140,80,230'});
-Object.assign(CTITLE,{ninguem:'O Primeiro Esquecido'});Object.assign(AVO,{ninguem:[.6,2.1]});
-REACT.ninguem={sfx:'ngVanish',L:['Você vai me esquecer. Todos esquecem.','Eu estava aqui o tempo todo.','Quem? Exatamente.','Lá embaixo é mais frio.'],
+Object.assign(CTITLE,{ninguem:'O Primeiro Esquecido · fragmento'});Object.assign(AVO,{ninguem:[.6,2.1]});
+REACT.ninguem={sfx:'ngVanish',L:['Isso é só um pedaço meu.','Você vai me esquecer. Todos esquecem.','Eu estava aqui o tempo todo.','Quem? Exatamente.','Lá embaixo é mais frio.'],
  set(b,t,lv){b.sayT=1;b.emo=lv>=3?'angry':'';b.castT=lv>=2&&t>.5?.5:0},back(g,cx,cy,u,t,lv){}};
-RES.ninguem={win:{q:'Ninguém venceu. Literalmente.'},lose:{q:'Tudo bem. Ninguém vai lembrar disso.'}};
+RES.ninguem={win:{q:'Ninguém venceu. E foi só com um pedaço.'},lose:{q:'Tudo bem. Ninguém vai lembrar disso.'}};
 Object.assign(CHDUR,{ninguem:NGFDUR});
-PERS.push({t:'ninguem',n:'NINGUÉM',name:'O QUE SAIU DA FRESTA',desc:'O mais forte do Avesso: o que a corrente do Elo prende. Na Noite Zero, um pedaço dele escapou.',play:()=>stStart('ninguem')});
+PERS.push({t:'ninguem',n:'NINGUÉM',name:'O QUE SAIU DA FRESTA',desc:'O mais forte do Avesso: o que a corrente do Elo prende. Na Noite Zero escapou só um pedaço pequeno dele. O resto, bem mais forte, continua preso.',play:()=>stStart('ninguem')});
 
 function memMusic(on){clearInterval(memMusic.iv);clearTimeout(memDemo.tm);if(!on){AU.boost=1;return}auInit();AU.boost=0;if(MEMT==='bia'){memMusicBia();return}if(MEMT==='hera'){memMusicHera();return}if(MEMT==='brasa'){memMusicBrasa();return}if(MEMT==='eco'){memMusicEco();return}if(MEMT==='nulo'){memMusicNulo();return}if(MEMT==='ordon'){memMusicOrdon();return}if(MEMT==='zac'){memMusicZac();return}if(MEMT==='vamp'){memMusicVamp();return}if(MEMT==='rupt'){memMusicRupt();return}if(MEMT==='tarja'){memMusicTarja();return}if(MEMT==='tico'){memMusicTico();return}if(MEMT==='agulha'){memMusicAgulha();return}
  const P=[[220,262,330,392],[175,220,262,349],[131,196,262,330],[196,247,294,392]];let k=0;
