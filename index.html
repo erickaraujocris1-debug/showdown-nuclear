@@ -1689,7 +1689,7 @@ function mkBrawler(id,type,x,y,isPlayer,name){
   charge:0,dmgDealt:0,alive:true,fx:1,fy:0,anim:{t:rnd(0,10),run:0,atk:0,hurt:0},invuln:0,dash:null,stun:0,reflect:0,show:0,
   gadgets:1,gadCd:0,sqCd:0,radCd:0,spkCd:0,beamCd:0,bm:null,zbCd:0,zsCd:0,spray:0,sprayA:0,sprayT:0,sq:null,rdodge:0,chg:null,frag:[],idm:0,idLast:null,fuse:null,nuc:false,aimMag:0,echo:false,burn:0,vuln:0,ghost:0,fragPulse:0,fa:0,gadMax:12,revealT:0,charging:0,burst:null,inBush:false,dodgeAnim:0,dodgeSign:1,idle:0,regT:0,castT:0,sayT:0,sayCd:0,team:id,dmgMul:1,minion:false,owner:null,life:0,place:0,kills:0,bot:null,smokeT:0,trail:[],star:false,speedMul:1,hidden:false,inSmoke:false,respT:undefined,dm:null,home:null,bat:0,lunge:null,latch:null,slowT:0,grabbed:null,inv:0,aura:0,auraTick:0,auraR:3.2,unst:0,unstHit:null,combo:0,comboT:0,eco:type==='eco',gad2Cd:0,gad2Max:18,order:null,ordCd:0,micro:false,arm:null,armT:0,form:null,formT:0,mem:[],cSpd:1,dr:0,ls:0,slowHit:false,trait:null};
 }
-const mult=b=>(1+.1*b.cubes)*b.dmgMul*(b.show>0?1.2:1)*(b.bAuT>0?1.25:1)*tmMul(b)*etMul(b)*kzMul(b)*ryMul(b)*nvMul(b)*triMul(b)*zlMul(b)*mrMul(b)*znMul(b)*astMul(b)*otMul(b)*elMul(b)*slMul(b)*ngMul(b)*bzMul(b)*trMul(b);
+const mult=b=>(1+.1*b.cubes)*b.dmgMul*(b.show>0?1.2:1)*(b.bAuT>0?1.25:1)*tmMul(b)*etMul(b)*kzMul(b)*ryMul(b)*nvMul(b)*triMul(b)*zlMul(b)*mrMul(b)*znMul(b)*astMul(b)*otMul(b)*elMul(b)*slMul(b)*ngMul(b)*bzMul(b)*trMul(b)*heMul(b);
 function pburst(x,y,z,n,cols,spd,life,size,grav){
  if(parts.length>GQ.parts)return;
  if(GQ.fxm<1)n=Math.max(1,Math.round(n*GQ.fxm));
