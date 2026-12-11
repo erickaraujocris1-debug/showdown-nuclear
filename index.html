@@ -15691,7 +15691,8 @@ function unlOpen(t){const u=CHU[t];if(!u)return;const ov=$('unlov'),tot=totalTr(
  requestAnimationFrame(()=>{try{drawPreview($('chCv'),t,'',1.1,'')}catch(e){}const cv=$('chCv');if(cv)cv.style.filter='brightness(.35) grayscale(.6)'});
  $('chX').onclick=()=>ov.classList.remove('on');const bb=$('unlBuy');if(bb)bb.onclick=()=>{if(PF.coins<u.c)return;PF.coins-=u.c;sfx('claim');unlGive(t,'Comprado com moedas');sel=t;savePF();ov.classList.remove('on');buildRoster();refreshMeta();showRQ()}}
 function grant(r,src){
- if(r.unl){if(!unlGive(r.unl,src)){const k=Math.round(((CHU[r.unl]||{}).c||500)*.4);PF.coins+=k;RQ.push({ic:'🪙',t:'+'+k+' MOEDAS',s:'Você já tinha '+BR[r.unl].name})}}
+ if(r.empty){RQ.push({ic:'📦',t:'CAIXA VAZIA',s:'Você já tem tudo que ela podia dar!'})}
+ if(r.unl){if(!unlGive(r.unl,src)){if(/Caixa/.test(src||'')){RQ.push({ic:'📦',t:'REPETIDO',s:'Você já tinha '+BR[r.unl].name})}else{const k=Math.round(((CHU[r.unl]||{}).c||500)*.4);PF.coins+=k;RQ.push({ic:'🪙',t:'+'+k+' MOEDAS',s:'Você já tinha '+BR[r.unl].name})}}}
  if(r.c){PF.coins+=r.c;RQ.push({ic:'🪙',t:'+'+r.c+' MOEDAS',s:src})}
  if(r.skin&&!PF.own.includes(r.skin)){PF.own.push(r.skin);const[t,id]=r.skin.split(':');PF.eq[t]=id;RQ.push({ic:'👕',t:skinOf(t,id).n,s:'SKIN NOVA · '+BR[t].name,skin:r.skin})}
  if(r.skinr){const pool=[];for(const t in SKINS)for(const s of SKINS[t])if(s.id&&s.get&&s.get.shop&&s.r!=='LENDÁRIA'&&!ownSkin(t,s.id))pool.push(t+':'+s.id);if(pool.length)grant({skin:pool[rint(0,pool.length-1)]},src);else grant({c:300},src)}
@@ -17520,6 +17521,7 @@ rollBox=function(){
 {const _rb=rollBox;rollBox=function(){const c=RWCUR||RQ.find(x=>x.box&&!x.opened);if(!(c&&c.s==='Comprada na Lojinha'))return _rb();
  const base=PF.bxN||0;let r;for(let i=0;i<40;i++){PF.bxN=base;r=_rb();if(!r.c){PF.bxN=base+1;return r}}
  PF.bxN=base+1;const pool=UNL.filter(u=>u.k!=='title'&&!uOwned(u));if(pool.length){const u=pool[rint(0,pool.length-1)];return{[u.k]:u.id}}return r}}
+{const _rb2=rollBox;rollBox=function(){const base=PF.bxN||0;let r;for(let i=0;i<60;i++){PF.bxN=base;r=_rb2();if(!r.c&&!(r.unl&&(PF.unl||[]).includes(r.unl))){PF.bxN=base+1;return r}}PF.bxN=base+1;return{empty:1}}}
 
 function bxRank(r){try{if(r.unl)return 4;if(r.skin){const[t,id]=r.skin.split(':');return Math.min(4,rRank(skinOf(t,id).r||'CLÁSSICA'))}
  if(r.c)return r.c>=1000?4:r.c>=300?2:r.c>=120?1:0;for(const k in r){if(k==='c')continue;return Math.min(4,rRank(itemRar(k,r[k])))}}catch(e){}return 1}
