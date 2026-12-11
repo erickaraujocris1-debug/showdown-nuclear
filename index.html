@@ -1297,7 +1297,7 @@ Object.assign(BR,{
         ['Super · Baile de Máscaras','<em>Sete máscaras</em> aparecem em roda numa área (R 3) e giram até o centro: cada uma dá <em>200</em> em quem tocar. No fim se chocam: <em>950 de dano</em> e <em>Rosto Roubado na hora</em> em quem estiver no meio.'],
         ['Gadget · A Oitava','Ele veste a oitava máscara e <em>todos esquecem dele</em> por <em>3s</em>: fica translúcido e os inimigos perdem o alvo. O próximo ataque dá <em>+40%</em> e acaba o efeito.'],
         ['Gadget · Kintsugi','Repara a si mesmo com ouro: <em>cura 900</em> em 1,5s e <em>limpa</em> atordoar, prender e lentidão. Recarga <em>15s</em>.'],
-        ['Estrela ☢ · Rosto Inteiro','As rachaduras acendem <em>verdes</em> e seis máscaras numeradas giram atrás dele (a sétima falta). <em>+15% de dano</em>, joga <em>2 máscaras</em>, cada uma solta <em>4 cacos</em>, rouba <em>40%</em> e ganha <em>30%</em>, o Baile fica maior (R 3,5), puxa os inimigos pro centro e o choque dá <em>1150</em>. A Oitava dura <em>4s</em> e o Kintsugi cura <em>1300</em> (recarga 12s).']],
+        ['Estrela ✦ · Rosto Inteiro','As rachaduras acendem <em>verdes</em> e seis máscaras numeradas giram atrás dele (a sétima falta). <em>+15% de dano</em>, joga <em>2 máscaras</em>, cada uma solta <em>4 cacos</em>, rouba <em>40%</em> e ganha <em>30%</em>, o Baile fica maior (R 3,5), puxa os inimigos pro centro e o choque dá <em>1150</em>. A Oitava dura <em>4s</em> e o Kintsugi cura <em>1300</em> (recarga 12s).']],
   stats:[['Vida',3600/5000],['Velocidade',5.2/5.6],['Munição',3/3]],ammoTxt:'3 máscaras · se partem em cacos'}
 });
 
@@ -8541,11 +8541,11 @@ function astHUD(p){if(p.type!=='aster'||p.eco||p.minion)return;const A=L.A,G2=L.
 /* ================= OITO, O MASCAREIRO: arte ================= */
 /* máscara de porcelana pequena (amuletos, projétil, super). n = número gravado, cr = rachaduras douradas/verdes */
 function otMini(c,x,y,r,rot,o){o=o||{};c.save();c.translate(x,y);c.rotate(rot||0);c.lineJoin='round';
- const crc=o.green?'#7dff8a':'#e2b85a';
+ const crc=o.green?'#f2d27a':'#e2b85a';
  c.beginPath();c.moveTo(0,-r*1.15);c.bezierCurveTo(r*.95,-r*1.1,r*1.0,-r*.1,r*.75,r*.45);c.quadraticCurveTo(r*.4,r*1.05,0,r*1.12);c.quadraticCurveTo(-r*.4,r*1.05,-r*.75,r*.45);c.bezierCurveTo(-r*1.0,-r*.1,-r*.95,-r*1.1,0,-r*1.15);c.closePath();
  const g=c.createLinearGradient(-r,-r,r,r);g.addColorStop(0,o.dark?'#3a3440':'#ffffff');g.addColorStop(.6,o.dark?'#1c1820':'#efe8dc');g.addColorStop(1,o.dark?'#0a080c':'#b8ad9c');c.fillStyle=g;c.fill();c.strokeStyle='#0a0810';c.lineWidth=Math.max(.008,r*.12);c.stroke();
  c.fillStyle='#120c14';for(const s of[-1,1]){c.beginPath();c.moveTo(s*r*.55,-r*.12);c.quadraticCurveTo(s*r*.3,-r*.32,s*r*.1,-r*.12);c.quadraticCurveTo(s*r*.3,-r*.02,s*r*.55,-r*.12);c.fill()}
- if(o.glow){c.fillStyle=o.green?'#9dff8a':'#7af0d8';for(const s of[-1,1]){c.beginPath();c.arc(s*r*.32,-r*.15,r*.07,0,TAU);c.fill()}}
+ if(o.glow){c.fillStyle=o.green?'#ffe9a8':'#7af0d8';for(const s of[-1,1]){c.beginPath();c.arc(s*r*.32,-r*.15,r*.07,0,TAU);c.fill()}}
  c.strokeStyle=crc;c.lineWidth=Math.max(.006,r*.07);c.beginPath();c.moveTo(r*.1,-r*1.1);c.lineTo(r*.25,-r*.6);c.lineTo(r*.12,-r*.35);c.moveTo(r*.25,-r*.6);c.lineTo(r*.6,-r*.5);c.moveTo(r*.15,r*.2);c.lineTo(r*.45,r*.55);c.stroke();
  if(o.n){c.fillStyle=crc;c.font='900 '+(r*.55)+'px Georgia,serif';c.textAlign='center';c.textBaseline='middle';c.fillText(String(o.n),0,-r*.68)}
  c.strokeStyle='rgba(60,30,30,.6)';c.lineWidth=Math.max(.005,r*.06);c.beginPath();c.moveTo(-r*.22,r*.55);c.quadraticCurveTo(0,r*.62,r*.22,r*.55);c.stroke();
@@ -8554,7 +8554,7 @@ function drawOito(c,o){
  const t=o.t,run=o.run||0,sit=o.mode==='lose',win=o.mode==='win',mv=run>.15,ph=t*9.5,O=.026,st=!!o.star,EM=o.emo||'',fg=!!o.otFg,plain=!!o.otPlain,mk=clamp(o.otMk||0,0,3);
  const P={coat:'#2a0f1a',coatH:'#4e1c2e',coatD:'#12060c',gd:'#c9a24e',gdH:'#f4dc90',gdD:'#6e5018',rib:'#b0243a',ribD:'#5e0e1c',vest:'#16121c',vestH:'#2c2636'};
  const Q={mask:'#f4efe6',maskH:'#ffffff',maskD:'#b8b0a2',hair:'#d8d4dc',hairH:'#ffffff',hairD:'#8a8494',glove:'#141018',gloveH:'#2e2834'};
- const CR=st?'#7dff8a':P.gd,CRG=st?'125,255,138':'226,184,90',EYE=st?'#9dff8a':'#7af0d8';
+ const CR=st?'#f2d27a':P.gd,CRG=st?'255,226,150':'226,184,90',EYE=st?'#ffe9a8':'#7af0d8';
  const shoot=o.atk>0,pr=shoot?clamp(1-o.atk/.3,0,1):0,cast=o.cast>0&&!shoot;
  const bob=mv?Math.abs(Math.sin(ph))*.035:Math.sin(t*1.8)*.012,lean=run*.08,jump=win?Math.abs(Math.sin(t*3))*.06:0;
  c.lineJoin='round';c.lineCap='round';c.save();const SX=1.0,SY=.88;c.scale(SX,SY);
@@ -8662,7 +8662,7 @@ function drawOito(c,o){
  // olhos: fenda escura; o da frente brilha
  const ang=EM==='angry'||shoot||cast;
  for(const[ex,w,lit]of[[.12,.055,1],[.015,.045,0]]){const ey=-.06;c.fillStyle='#08060a';c.beginPath();c.moveTo(ex-w,ey+.008);c.quadraticCurveTo(ex,ey-(ang?.02:.028),ex+w,ey-(ang?.012:.002));c.quadraticCurveTo(ex,ey+.018,ex-w,ey+.008);c.closePath();c.fill();
-  if(lit&&!plain){glow(c,ex+w*.1,ey,.1,st?'rgba(157,255,138,.7)':'rgba(122,240,216,.6)');c.fillStyle=EYE;c.beginPath();c.ellipse(ex+w*.1,ey,w*.35,.009,0,0,TAU);c.fill()}
+  if(lit&&!plain){glow(c,ex+w*.1,ey,.1,st?'rgba(255,236,170,.7)':'rgba(122,240,216,.6)');c.fillStyle=EYE;c.beginPath();c.ellipse(ex+w*.1,ey,w*.35,.009,0,0,TAU);c.fill()}
   else if(!lit){c.fillStyle='rgba(122,240,216,.35)';c.beginPath();c.arc(ex,ey,.006,0,TAU);c.fill()}}
  // mechas caindo por cima da máscara
  c.fillStyle=kzLG(c,.1,-.5,0,-.1,[Q.hairH,Q.hair,Q.hairD]);c.strokeStyle=INK;c.lineWidth=O*.9;c.beginPath();c.moveTo(-.15,-.18);c.quadraticCurveTo(-.2,-.38,-.05,-.44);c.quadraticCurveTo(.12,-.5,.22,-.36);c.quadraticCurveTo(.27,-.26,.25,-.08);c.quadraticCurveTo(.23,-.2,.19,-.25);c.quadraticCurveTo(.12,-.31,.04,-.3);c.quadraticCurveTo(-.05,-.29,-.1,-.2);c.closePath();c.fill();c.stroke();
@@ -8685,10 +8685,10 @@ function drawOito(c,o){
   c.fillStyle=P.gd;for(let k=-1;k<=1;k++){const aa=a+k*.5;c.beginPath();c.arc(fh[0]+Math.cos(aa)*.045,fh[1]+Math.sin(aa)*.045,.011,0,TAU);c.fill()}
   hx=fh[0]+Math.cos(a)*.08;hy2=fh[1]+Math.sin(a)*.08}
  // máscara na mão: segura pronta pra lançar
- if(!(shoot&&pr>.3)){const R=cast?.085:.07;if(cast||shoot)glow(c,hx,hy2,R*3,st?'rgba(157,255,138,.5)':'rgba(226,184,90,.45)');otMini(c,hx,hy2,R,(cast?0:ha+Math.PI/2)+Math.sin(t*2)*.08,{green:st,glow:cast||shoot,n:cast?8:0})}
+ if(!(shoot&&pr>.3)){const R=cast?.085:.07;if(cast||shoot)glow(c,hx,hy2,R*3,st?'rgba(255,236,170,.5)':'rgba(226,184,90,.45)');otMini(c,hx,hy2,R,(cast?0:ha+Math.PI/2)+Math.sin(t*2)*.08,{green:st,glow:cast||shoot,n:cast?8:0})}
  halo(true);
  // poeira de porcelana / brilho
- for(let k=0;k<(st?7:3);k++){const q=(t*.45+k/7)%1,aa=k*2.3+t*.5;c.globalAlpha=(1-q)*.7;c.fillStyle=st?'#9dff8a':'#f4dc90';c.beginPath();c.moveTo(Math.cos(aa)*.5,-1.0-q*1.1);c.lineTo(Math.cos(aa)*.5+.02,-1.0-q*1.1+.03);c.lineTo(Math.cos(aa)*.5-.01,-1.0-q*1.1+.04);c.closePath();c.fill();c.globalAlpha=1}
+ for(let k=0;k<(st?7:3);k++){const q=(t*.45+k/7)%1,aa=k*2.3+t*.5;c.globalAlpha=(1-q)*.7;c.fillStyle=st?'#ffe9a8':'#f4dc90';c.beginPath();c.moveTo(Math.cos(aa)*.5,-1.0-q*1.1);c.lineTo(Math.cos(aa)*.5+.02,-1.0-q*1.1+.03);c.lineTo(Math.cos(aa)*.5-.01,-1.0-q*1.1+.04);c.closePath();c.fill();c.globalAlpha=1}
  // rachaduras de Rosto Roubado acumuladas (não usadas no próprio Oito)
  c.restore();c.restore();
 }
@@ -8744,7 +8744,7 @@ function stepOtB(dt){for(let i=otB.length-1;i>=0;i--){const Z=otB[i],o=Z.o;Z.t+=
     for(const e of brawlers){if(!e.alive||e===o||e.team===o.team||e.invuln>0||e.minion)continue;if(hyp(e.x-mx,e.y-my)>.65+e.B.radius*.5)continue;const c0=Z.hit.get(e)||0;if(c0>=3||(Z['h'+k]&&Z['h'+k].has(e)))continue;(Z['h'+k]=Z['h'+k]||new Set()).add(e);Z.hit.set(e,c0+1);
      if(hurt(e,200*mult(o),o,0,0,0)&&e.alive){if(Z.st){const dd=hyp(Z.x-e.x,Z.y-e.y)||1;e.x+=(Z.x-e.x)/dd*.35;e.y+=(Z.y-e.y)/dd*.35}}otAdd({k:'chip',x:e.x,y:e.y,t:0,life:.3,st:Z.st})}}}
   else if(!Z.boom){Z.boom=1;const RB=Z.st?1.9:1.6;sfx('otCrash',Z.x,Z.y);shakeNear(Z.x,Z.y,.45);otAdd({k:'crash',x:Z.x,y:Z.y,t:0,life:.8,R:RB,st:Z.st});
-   pburst(Z.x,Z.y,1.2,30,Z.st?['#9dff8a','#ffffff','#e8ffe8']:['#ffffff','#f4dc90','#efe8dc'],7,.8,.08,1);
+   pburst(Z.x,Z.y,1.2,30,Z.st?['#ffe9a8','#ffffff','#e8ffe8']:['#ffffff','#f4dc90','#efe8dc'],7,.8,.08,1);
    let n=0;for(const e of brawlers){if(!e.alive||e===o||e.team===o.team||e.invuln>0)continue;if(hyp(e.x-Z.x,e.y-Z.y)>RB+e.B.radius)continue;n++;
     if(hurt(e,(Z.st?1150:950)*mult(o),o,0,0,1.2)&&e.alive&&!e.minion){e.otImm=0;e.otR=null;otMark(e,o,3)}}
    if(n>=2)floatText(Z.x,Z.y,3.1,'FIM DO BAILE','#ffffff',true)}
@@ -8764,7 +8764,7 @@ function otTick(b,c,dt){const st=otStar(b);
  if(b.otWas===undefined)b.otWas=false;
  if(st&&!b.otWas){b.otWas=true;sfx('otBall',b.x,b.y);shakeNear(b.x,b.y,.4);otAdd({k:'crash',x:b.x,y:b.y,t:0,life:.8,R:4,st:1});say(b,['As rachaduras ficaram verdes.','Seis rostos. Falta um.','Agora eu lembro como se faz.'][rint(0,2)])}
  else if(!st&&b.otWas)b.otWas=false;
- if(Math.random()<dt*(st?6:2))parts.push({x:b.x+rnd(-.4,.4),y:b.y+rnd(-.2,.2),z:rnd(.3,1.9),vx:0,vy:0,vz:rnd(.2,.5),grav:0,t:0,life:.6,col:st?'#9dff8a':'#f4dc90',size:.04});
+ if(Math.random()<dt*(st?6:2))parts.push({x:b.x+rnd(-.4,.4),y:b.y+rnd(-.2,.2),z:rnd(.3,1.9),vx:0,vy:0,vz:rnd(.2,.5),grav:0,t:0,life:.6,col:st?'#ffe9a8':'#f4dc90',size:.04});
  if(!b.otEq&&T>3.5){b.otEq=1;const F=t=>brawlers.find(e=>e.alive&&e.type===t&&!e.minion&&!e.eco);
   const se=F('sete'),od=F('ordon'),tj=F('tarja'),ce=F('celeste'),au=F('aureo'),zn=F('zen'),ec=F('eco');
   if(se){say(b,'Esse sete na sua testa... fui eu que esculpi.');b.otEqs=[[2.9,se,'...Então você sabe tirar.'],[5.6,b,'Sei. Ainda não posso.']]}
@@ -8788,37 +8788,37 @@ function otDrList(dr){for(const S of otM)dr.push({y:S.y,t:106,o:S});for(const Z 
  for(const b of brawlers)if(b.alive&&b.otR&&!b.hidden)dr.push({y:b.y+.02,t:108,o:{k:'marks',x:b.x,y:b.y,b,t:0,life:1}})}
 function drawOtItem(it){const o=it.o;ctx.save();ctx.lineCap='round';ctx.lineJoin='round';
  if(it.t===106){const S=o,X=px(S.x),Y=py(S.y,.9);
-  if(S.shard){ctx.fillStyle=S.st?'#d8ffd8':'#f4efe6';ctx.strokeStyle='#14101a';ctx.lineWidth=Math.max(1,K*.025);ctx.translate(X,Y);ctx.rotate(S.sp);ctx.beginPath();ctx.moveTo(0,-K*.12);ctx.lineTo(K*.09,K*.06);ctx.lineTo(-K*.07,K*.08);ctx.closePath();ctx.fill();ctx.stroke();ctx.strokeStyle=S.st?'#7dff8a':'#e2b85a';ctx.lineWidth=Math.max(1,K*.02);ctx.beginPath();ctx.moveTo(0,-K*.1);ctx.lineTo(0,K*.05);ctx.stroke()}
-  else{ctx.strokeStyle=S.st?'rgba(157,255,138,.5)':'rgba(244,220,144,.45)';ctx.lineWidth=Math.max(2,K*.07);ctx.beginPath();ctx.moveTo(px(S.x-S.ux*1.1),py(S.y-S.uy*1.1,.9));ctx.lineTo(X,Y);ctx.stroke();
-   if(S.st){ctx.globalCompositeOperation='lighter';const gg=ctx.createRadialGradient(X,Y,0,X,Y,K*.5);gg.addColorStop(0,'rgba(157,255,138,.45)');gg.addColorStop(1,'rgba(157,255,138,0)');ctx.fillStyle=gg;ctx.beginPath();ctx.arc(X,Y,K*.5,0,TAU);ctx.fill();ctx.globalCompositeOperation='source-over'}
+  if(S.shard){ctx.fillStyle=S.st?'#d8ffd8':'#f4efe6';ctx.strokeStyle='#14101a';ctx.lineWidth=Math.max(1,K*.025);ctx.translate(X,Y);ctx.rotate(S.sp);ctx.beginPath();ctx.moveTo(0,-K*.12);ctx.lineTo(K*.09,K*.06);ctx.lineTo(-K*.07,K*.08);ctx.closePath();ctx.fill();ctx.stroke();ctx.strokeStyle=S.st?'#f2d27a':'#e2b85a';ctx.lineWidth=Math.max(1,K*.02);ctx.beginPath();ctx.moveTo(0,-K*.1);ctx.lineTo(0,K*.05);ctx.stroke()}
+  else{ctx.strokeStyle=S.st?'rgba(255,236,170,.5)':'rgba(244,220,144,.45)';ctx.lineWidth=Math.max(2,K*.07);ctx.beginPath();ctx.moveTo(px(S.x-S.ux*1.1),py(S.y-S.uy*1.1,.9));ctx.lineTo(X,Y);ctx.stroke();
+   if(S.st){ctx.globalCompositeOperation='lighter';const gg=ctx.createRadialGradient(X,Y,0,X,Y,K*.5);gg.addColorStop(0,'rgba(255,236,170,.45)');gg.addColorStop(1,'rgba(255,236,170,0)');ctx.fillStyle=gg;ctx.beginPath();ctx.arc(X,Y,K*.5,0,TAU);ctx.fill();ctx.globalCompositeOperation='source-over'}
    otMini(ctx,X,Y,K*.22,Math.sin(S.sp)*.6,{green:S.st,glow:1})}}
- else if(it.t===107){const Z=o,q=clamp(Z.t/Z.dur,0,1),r=Z.R*(1-q*q),col=Z.st?'125,255,138':'244,220,144';
+ else if(it.t===107){const Z=o,q=clamp(Z.t/Z.dur,0,1),r=Z.R*(1-q*q),col=Z.st?'255,226,150':'244,220,144';
   if(q<1){ctx.globalAlpha=.75;ctx.setLineDash([K*.22,K*.16]);ctx.strokeStyle='rgba('+col+',.9)';ctx.lineWidth=Math.max(2,K*.05);ctx.beginPath();ctx.ellipse(px(Z.x),py(Z.y,0),K*Z.R,K*Z.R*TILT,0,0,TAU);ctx.stroke();ctx.setLineDash([]);ctx.fillStyle='rgba('+col+',.08)';ctx.fill();
    ctx.globalAlpha=.5;ctx.strokeStyle='rgba('+col+',.6)';ctx.lineWidth=Math.max(1,K*.03);ctx.beginPath();for(let k=0;k<=40;k++){const a=Z.a0+k/40*TAU*1.2+q*4.2,rr=r*(1-k/48);const X=px(Z.x+Math.cos(a)*rr),Y=py(Z.y+Math.sin(a)*rr,.8);k?ctx.lineTo(X,Y):ctx.moveTo(X,Y)}ctx.stroke();ctx.globalAlpha=1;
    const ms=[];for(let k=0;k<7;k++){const a=Z.a0+k*TAU/7+q*4.2;ms.push([Z.x+Math.cos(a)*r,Z.y+Math.sin(a)*r,k])}ms.sort((u,v)=>u[1]-v[1]);
    for(const[mx,my,k]of ms){const X=px(mx),Y=py(my,1.0+.3*Math.sin(Z.t*6+k));ctx.globalAlpha=.4;ctx.fillStyle='#000';ctx.beginPath();ctx.ellipse(px(mx),py(my,0),K*.25,K*.08,0,0,TAU);ctx.fill();ctx.globalAlpha=1;otMini(ctx,X,Y,K*.3,Math.sin(Z.t*5+k)*.4,{n:k+1,green:Z.st,glow:1})}}}
  else if(it.t===108){const F=o;
   if(F.k==='marks'){const b=F.b,s=b.otR;if(!s)return ctx.restore();const X=px(b.x),Y=py(b.y,2.75);for(let k=0;k<3;k++){const xx=X+(k-1)*K*.26,on=k<s.n;ctx.globalAlpha=on?1:.35;otMini(ctx,xx,Y-(on&&s.pop>0?K*.05:0),K*.1,0,{dark:!on,green:otStar(s.src)})}ctx.restore();return}
-  const q=F.t/F.life,X=px(F.x),Y=py(F.y,0);ctx.globalAlpha=Math.max(0,1-q*q);const C=F.st?['#d8ffd8','#7dff8a']:['#ffffff','#e2b85a'];
+  const q=F.t/F.life,X=px(F.x),Y=py(F.y,0);ctx.globalAlpha=Math.max(0,1-q*q);const C=F.st?['#d8ffd8','#f2d27a']:['#ffffff','#e2b85a'];
   if(F.k==='chip'){for(let k=0;k<6;k++){const a=k/6*TAU+q*2,X2=X+Math.cos(a)*K*.6*q,Y2=py(F.y,.8)+Math.sin(a)*K*.45*q;ctx.fillStyle=k%2?C[0]:'#efe8dc';ctx.beginPath();ctx.moveTo(X2,Y2-K*.08*(1-q));ctx.lineTo(X2+K*.06*(1-q),Y2+K*.05);ctx.lineTo(X2-K*.05,Y2+K*.04);ctx.closePath();ctx.fill()}ctx.strokeStyle=C[1];ctx.lineWidth=Math.max(1,K*.03);ctx.beginPath();ctx.arc(X,py(F.y,.8),K*.4*q,0,TAU);ctx.stroke()}
   else if(F.k==='steal'){const e=F.o,s=F.src,X1=px(e.x),Y1=py(e.y,1.6),X2=px(s.x),Y2=py(s.y,1.6),p=clamp(q*1.4,0,1);
    otMini(ctx,X1+(X2-X1)*p,Y1+(Y2-Y1)*p-Math.sin(p*Math.PI)*K*1.2,K*.28*(1-q*.4),p*6,{green:F.st,glow:1});
    ctx.strokeStyle=C[1];ctx.lineWidth=Math.max(2,K*.06*(1-q));ctx.beginPath();ctx.ellipse(X1,py(e.y,0),K*1.1*q,K*1.1*q*TILT,0,0,TAU);ctx.stroke()}
-  else if(F.k==='crash'){ctx.globalCompositeOperation='lighter';const gg=ctx.createRadialGradient(X,py(F.y,.8),0,X,py(F.y,.8),K*F.R*1.4);gg.addColorStop(0,F.st?'rgba(157,255,138,.6)':'rgba(255,240,200,.6)');gg.addColorStop(1,'rgba(0,0,0,0)');ctx.fillStyle=gg;ctx.beginPath();ctx.arc(X,py(F.y,.8),K*F.R*1.4,0,TAU);ctx.fill();ctx.globalCompositeOperation='source-over';
+  else if(F.k==='crash'){ctx.globalCompositeOperation='lighter';const gg=ctx.createRadialGradient(X,py(F.y,.8),0,X,py(F.y,.8),K*F.R*1.4);gg.addColorStop(0,F.st?'rgba(255,236,170,.6)':'rgba(255,240,200,.6)');gg.addColorStop(1,'rgba(0,0,0,0)');ctx.fillStyle=gg;ctx.beginPath();ctx.arc(X,py(F.y,.8),K*F.R*1.4,0,TAU);ctx.fill();ctx.globalCompositeOperation='source-over';
    ctx.strokeStyle=C[1];ctx.lineWidth=Math.max(2,K*.1*(1-q));ctx.beginPath();ctx.ellipse(X,Y,K*F.R*(.3+q*.9),K*F.R*(.3+q*.9)*TILT,0,0,TAU);ctx.stroke();
    for(let k=0;k<10;k++){const a=k/10*TAU;ctx.strokeStyle=k%2?C[0]:C[1];ctx.lineWidth=Math.max(1,K*.04*(1-q));ctx.beginPath();ctx.moveTo(X+Math.cos(a)*K*F.R*.3*q,Y+Math.sin(a)*K*F.R*.3*q*TILT);ctx.lineTo(X+Math.cos(a)*K*F.R*1.1*q,Y+Math.sin(a)*K*F.R*1.1*q*TILT);ctx.stroke()}}
-  else if(F.k==='forget'||F.k==='reveal'){const out=F.k==='reveal';ctx.strokeStyle=F.st?'#9dff8a':'#cfe8ff';ctx.lineWidth=Math.max(2,K*.06*(1-q));for(let k=0;k<3;k++){const rr=K*(out?.3+q*1.4:1.6-q*1.3)*(1+k*.25);ctx.beginPath();ctx.ellipse(X,Y,rr,rr*TILT,0,0,TAU);ctx.stroke()}
+  else if(F.k==='forget'||F.k==='reveal'){const out=F.k==='reveal';ctx.strokeStyle=F.st?'#ffe9a8':'#cfe8ff';ctx.lineWidth=Math.max(2,K*.06*(1-q));for(let k=0;k<3;k++){const rr=K*(out?.3+q*1.4:1.6-q*1.3)*(1+k*.25);ctx.beginPath();ctx.ellipse(X,Y,rr,rr*TILT,0,0,TAU);ctx.stroke()}
    if(!out){otMini(ctx,X,py(F.y,1.7+q*.8),K*.35*(1-q*.3),0,{n:8,green:F.st,glow:1})}}
-  else if(F.k==='gold'){const b=F.o,X2=px(b.x),Y2=py(b.y,1.2);ctx.strokeStyle=F.st?'#9dff8a':'#f4dc90';ctx.lineWidth=Math.max(1.5,K*.04);ctx.shadowColor=ctx.strokeStyle;ctx.shadowBlur=K*.2;
+  else if(F.k==='gold'){const b=F.o,X2=px(b.x),Y2=py(b.y,1.2);ctx.strokeStyle=F.st?'#ffe9a8':'#f4dc90';ctx.lineWidth=Math.max(1.5,K*.04);ctx.shadowColor=ctx.strokeStyle;ctx.shadowBlur=K*.2;
    for(let k=0;k<6;k++){const a=k/6*TAU+F.t*2,r1=K*.25,r2=K*(.6+.2*Math.sin(F.t*6+k));ctx.beginPath();ctx.moveTo(X2+Math.cos(a)*r1,Y2+Math.sin(a)*r1*1.6);ctx.lineTo(X2+Math.cos(a+.3)*r2*.6,Y2+Math.sin(a+.3)*r2);ctx.lineTo(X2+Math.cos(a)*r2,Y2+Math.sin(a)*r2*1.5);ctx.stroke()}ctx.shadowBlur=0}}
  ctx.restore()}
 function otAim(p,a,s){const st=otStar(p);ctx.save();
- if(a){const a0=Math.atan2(a.dy,a.dx),R=p.B.range,w=.32;ctx.fillStyle=st?'rgba(157,255,138,.14)':'rgba(244,220,144,.14)';ctx.strokeStyle=st?'rgba(190,255,180,.85)':'rgba(255,235,180,.85)';ctx.lineWidth=2;const nx=-Math.sin(a0)*w,ny=Math.cos(a0)*w;ctx.beginPath();ctx.moveTo(px(p.x+nx),py(p.y+ny,.4));ctx.lineTo(px(p.x+nx+Math.cos(a0)*R),py(p.y+ny+Math.sin(a0)*R,.4));ctx.lineTo(px(p.x-nx+Math.cos(a0)*R),py(p.y-ny+Math.sin(a0)*R,.4));ctx.lineTo(px(p.x-nx),py(p.y-ny,.4));ctx.closePath();ctx.fill();ctx.stroke()}
- if(s){const a0=Math.atan2(s.dy,s.dx),rg=clamp(s.d||5.5,2,7.4),X=p.x+Math.cos(a0)*rg,Y=p.y+Math.sin(a0)*rg,R=st?3.5:3;ctx.setLineDash([K*.25,K*.15]);ctx.strokeStyle=st?'rgba(190,255,180,.95)':'rgba(255,235,180,.95)';ctx.lineWidth=2.5;ctx.beginPath();ctx.ellipse(px(X),py(Y,0),K*R,K*R*TILT,0,0,TAU);ctx.stroke();ctx.setLineDash([]);ctx.fillStyle=st?'rgba(157,255,138,.1)':'rgba(244,220,144,.1)';ctx.fill();
+ if(a){const a0=Math.atan2(a.dy,a.dx),R=p.B.range,w=.32;ctx.fillStyle=st?'rgba(255,236,170,.14)':'rgba(244,220,144,.14)';ctx.strokeStyle=st?'rgba(190,255,180,.85)':'rgba(255,235,180,.85)';ctx.lineWidth=2;const nx=-Math.sin(a0)*w,ny=Math.cos(a0)*w;ctx.beginPath();ctx.moveTo(px(p.x+nx),py(p.y+ny,.4));ctx.lineTo(px(p.x+nx+Math.cos(a0)*R),py(p.y+ny+Math.sin(a0)*R,.4));ctx.lineTo(px(p.x-nx+Math.cos(a0)*R),py(p.y-ny+Math.sin(a0)*R,.4));ctx.lineTo(px(p.x-nx),py(p.y-ny,.4));ctx.closePath();ctx.fill();ctx.stroke()}
+ if(s){const a0=Math.atan2(s.dy,s.dx),rg=clamp(s.d||5.5,2,7.4),X=p.x+Math.cos(a0)*rg,Y=p.y+Math.sin(a0)*rg,R=st?3.5:3;ctx.setLineDash([K*.25,K*.15]);ctx.strokeStyle=st?'rgba(190,255,180,.95)':'rgba(255,235,180,.95)';ctx.lineWidth=2.5;ctx.beginPath();ctx.ellipse(px(X),py(Y,0),K*R,K*R*TILT,0,0,TAU);ctx.stroke();ctx.setLineDash([]);ctx.fillStyle=st?'rgba(255,236,170,.1)':'rgba(244,220,144,.1)';ctx.fill();
   for(let k=0;k<7;k++){const a=k/7*TAU+T;otMini(ctx,px(X+Math.cos(a)*R),py(Y+Math.sin(a)*R,.5),K*.14,0,{green:st})}}
  ctx.restore();return true}
 function otHUD(p){if(p.type!=='oito'||p.eco||p.minion)return;const G2=L.G2,st=otStar(p),on=!(p.otG2Cd>0);
- ringBtn(G2.x,G2.y,G2.r,on?(st?'#9dff8a':'#e2b85a'):'#444a50',st?['#0c2a12','#041006']:['#2a1c08','#120a02']);
+ ringBtn(G2.x,G2.y,G2.r,on?(st?'#ffe9a8':'#e2b85a'):'#444a50',st?['#0c2a12','#041006']:['#2a1c08','#120a02']);
  ctx.save();otMini(ctx,G2.x,G2.y,G2.r*.42,0,{green:st,glow:on});ctx.restore();cdBtn(G2,on,p.otG2Cd);
  if(p.otFg>0){const A=L.A;txt('ESQUECIDO · '+p.otFg.toFixed(1)+'s',A.x,A.y-A.r*1.5,A.r*.26,'#cfe8ff')}}
 
@@ -24504,7 +24504,7 @@ function otShelf(g,W,H,t,shown,gone,crack,green){const y=H*.42,x0=W*.09,dx=W*.05
 function otWinFlash(g,W,H,k){g.fillStyle='#0a0c14';g.fillRect(W*.08,H*.18,W*.16,H*.26);g.save();g.globalCompositeOperation='lighter';g.fillStyle='rgba(120,255,140,'+k+')';g.fillRect(W*.08,H*.18,W*.16,H*.26);zGlow(g,W*.16,H*.31,W*.4,'120,255,140',k*.5);g.restore();g.strokeStyle='#1a0e0a';g.lineWidth=H*.012;g.strokeRect(W*.08,H*.18,W*.16,H*.26);g.beginPath();g.moveTo(W*.16,H*.18);g.lineTo(W*.16,H*.44);g.moveTo(W*.08,H*.31);g.lineTo(W*.24,H*.31);g.stroke()}
 function otLetter(g,W,H,t,a){g.save();g.globalAlpha=a;g.translate(W*.66,H*.5);g.rotate(-.05);g.fillStyle='#efe4cc';g.fillRect(-W*.17,-H*.25,W*.34,H*.46);g.strokeStyle='#8a7a5a';g.lineWidth=1;g.strokeRect(-W*.17,-H*.25,W*.34,H*.46);
  g.fillStyle='#2a1a14';g.textAlign='center';g.font='900 '+Math.round(H*.03)+'px Georgia,serif';g.fillText('ENCOMENDA',0,-H*.17);
- g.font=Math.round(H*.022)+'px Georgia,serif';['Sete rostos de criança.','Numerados de 1 a 7.','Esmalte: o do reator.','Entrega: véspera da Festa.','Discrição absoluta.'].forEach((s,i)=>g.fillText(s,0,-H*.1+i*H*.045));
+ g.font=Math.round(H*.022)+'px Georgia,serif';['Sete rostos de criança.','Numerados de 1 a 7.','Esmalte: branco, de louça.','Entrega: véspera da Festa.','Discrição absoluta.'].forEach((s,i)=>g.fillText(s,0,-H*.1+i*H*.045));
  g.fillStyle='#8a1a24';g.beginPath();g.arc(0,H*.16,H*.035,0,TAU);g.fill();g.strokeStyle='#f0c8a0';g.lineWidth=1.2;for(let k=0;k<7;k++){const an=k/7*TAU-Math.PI/2;g.strokeRect(Math.cos(an)*H*.02-2,H*.16+Math.sin(an)*H*.02-2,4,4)}g.restore()}
 /* memórias */
 function memOt1(g,W,H,t){const lt=4.5;otRoom(g,W,H,t);stChar(g,'oito',W*.32,H*.98,H*.32,t,{rim:'255,200,150',ls:1,fx:1,set:{otPlain:1}});
@@ -24513,14 +24513,14 @@ function memOt2(g,W,H,t){const lt=5;otRoom(g,W,H,t);otLetter(g,W,H,t,sse(.3,1,lt
  zLine(g,W,H,'— Sete rostos de criança, numerados. Pagaram adiantado. Eu não perguntei.',sse(2,2.5,lt),'OITO');mFX(g,W,H,t,{vig:.45,date:'A ENCOMENDA'})}
 function memOt3(g,W,H,t){const lt=5;otRoom(g,W,H,t,1);otKiln(g,W,H,t,1);otShelf(g,W,H,t,lt*1.6,0,0,1);stChar(g,'oito',W*.56,H*.98,H*.3,t,{rim:'120,255,140',ls:1,fx:1,set:{otPlain:1},cast:1});
  zLine(g,W,H,'— O esmalte verde respirava. Na sétima, minha mão tremeu.',sse(3,3.5,lt),'OITO');mFX(g,W,H,t,{vig:.5,date:'O FORNO'})}
-function memOt4(g,W,H,t){const lt=5;bGrad(g,W,H,['#06040a','#020204'],1);const gl=sse(1.4,3,lt);g.save();g.globalCompositeOperation='lighter';zGlow(g,W*.5,H*.45,W*.55,'125,255,138',.08+gl*.35);g.restore();
- stChar(g,'oito',W*.5,H*1.0,H*.36,t,{rim:'125,255,138',ls:1,fx:1,star:lt>2.6?1:0,cast:lt>1.4?1:0});
+function memOt4(g,W,H,t){const lt=5;bGrad(g,W,H,['#06040a','#020204'],1);const gl=sse(1.4,3,lt);g.save();g.globalCompositeOperation='lighter';zGlow(g,W*.5,H*.45,W*.55,'255,226,150',.08+gl*.35);g.restore();
+ stChar(g,'oito',W*.5,H*1.0,H*.36,t,{rim:'255,226,150',ls:1,fx:1,star:lt>2.6?1:0,cast:lt>1.4?1:0});
  vText(g,W,H,'Se eles esqueceram os filhos por minha causa...',sse(.3,.7,lt)*(1-sse(2.2,2.6,lt)),H*.14,.05);vText(g,W,H,'...era justo que esquecessem de mim também.',sse(2.9,3.3,lt),H*.14,.05);mFX(g,W,H,t,{vig:.6,date:'A OITAVA'})}
 MEMS.oito=[
  {id:'oito:1',cap:'Fiz máscaras pro teatro de Vale Brilhante a vida inteira. Um rosto pra cada personagem. Eu gostava de saber que ninguém via quem estava por baixo.',at:20,draw:memOt1},
- {id:'oito:2',cap:'Chegou uma encomenda com um selo de sete cadeiras: sete rostos de criança, numerados, com o esmalte do reator. Disseram que era pra uma festa. Pagaram adiantado. Eu não perguntei.',at:150,draw:memOt2},
+ {id:'oito:2',cap:'Chegou uma encomenda com um selo de sete cadeiras: sete rostos de criança, numerados, com esmalte branco de louça. Disseram que era pra uma festa. Pagaram adiantado. Eu não perguntei.',at:150,draw:memOt2},
  {id:'oito:3',cap:'O esmalte verde respirava dentro do forno. Uma por uma, as sete saíram perfeitas. Na sétima, minha mão tremeu. Eu devia ter quebrado o forno ali mesmo.',at:400,draw:memOt3},
- {id:'oito:4',rad:true,cap:'Na Noite Zero, seis crianças atravessaram e os pais esqueceram os filhos. Eu fiz uma oitava máscara pra mim e vesti. Agora ninguém lembra do mascareiro. Era o justo.',at:600,draw:memOt4}];
+ {id:'oito:4',cap:'Na Noite Zero, seis crianças atravessaram e os pais esqueceram os filhos. Eu fiz uma oitava máscara pra mim e vesti. Agora ninguém lembra do mascareiro. Era o justo.',at:600,draw:memOt4}];
 Object.assign(BANS,{'b:oito':{n:'A Oficina'}});
 BAND['b:oito']=function(g,W,H,t){otRoom(g,W,H,t*.6,0,1);g.save();g.globalCompositeOperation='lighter';zGlow(g,W*.7,H*.5,W*.4,'226,184,90',.15);g.restore();otMini(g,W*.72,H*.52,H*.16,Math.sin(t*.5)*.06,{n:8,glow:1})};
 Object.assign(PRC,{oito:'226,184,90'});Object.assign(CHCOL,{oito:'226,184,90'});Object.assign(DCOL,{oito:'226,184,90'});
@@ -24547,8 +24547,8 @@ function otF4(g,W,H,lt,t){const fl=sse(.8,1.4,lt)*(1-sse(2.4,5,lt));otRoom(g,W,H
  zCap(g,W,H,'NOITE ZERO','23:59',sse(.2,.8,lt)*(1-sse(2.2,2.6,lt)));
  zLine(g,W,H,'— Seis crianças atravessaram. Os pais esqueceram os filhos.',sse(3,3.4,lt)*(1-sse(5.6,5.9,lt)),'OITO');zLine(g,W,H,'— Eu lembrava de cada rosto. Fui eu que fiz.',sse(6.1,6.5,lt)*(1-sse(8.6,9,lt)),'OITO')}
 function otF5(g,W,H,lt,t){bGrad(g,W,H,['#06040a','#020204'],1);const on=lt>4.2,gl=sse(4.2,6,lt);
- g.save();g.globalCompositeOperation='lighter';zGlow(g,W*.5,H*.5,W*.55,'125,255,138',.05+gl*.35);g.restore();
- stChar(g,'oito',W*.5,H*1.0,H*.37,t,{rim:on?'125,255,138':'180,160,170',ls:1,fx:1,set:{otPlain:on?0:1},cast:lt>2&&lt<5?1:0,star:lt>6.4?1:0});
+ g.save();g.globalCompositeOperation='lighter';zGlow(g,W*.5,H*.5,W*.55,'255,226,150',.05+gl*.35);g.restore();
+ stChar(g,'oito',W*.5,H*1.0,H*.37,t,{rim:on?'255,226,150':'180,160,170',ls:1,fx:1,set:{otPlain:on?0:1},cast:lt>2&&lt<5?1:0,star:lt>6.4?1:0});
  if(lt>1.6&&lt<4.4){g.save();g.globalAlpha=sse(1.6,2.2,lt)*(1-sse(4,4.4,lt));otMini(g,W*.5,H*(.3+.12*sse(2.6,4.2,lt)),H*.08,0,{n:8,glow:1});g.restore()}
  if(on&&lt<5.2){g.save();g.globalAlpha=1-sse(4.2,5.2,lt);g.fillStyle='#fff';g.fillRect(0,0,W,H);g.restore()}
  vText(g,W,H,'Se eles esqueceram os filhos por minha causa...',sse(.4,.9,lt)*(1-sse(3.4,3.8,lt)),H*.13,.05);
@@ -24590,13 +24590,13 @@ function elVoid(g,W,H,t,k){bGrad(g,W,H,['#05030a','#160a26'],1);
 function elBigChain(g,W,H,t,x,broken,gold){const s=H*.045,y0=-H*.05,y1=H*.86;const col=gold?'#e8d49a':'#6a6e7a',hl=gold?'#fff6d0':'#b8bcc8';
  if(!broken){elChain(g,x,y0,x,y1,s,0,col,hl);return}
  const gp=H*.36;elChain(g,x,y0,x,gp-H*.04-broken*H*.04,s,0,col,hl);elChain(g,x,gp+H*.04+broken*H*.04,x,y1,s,0,col,hl)}
-function elCrack(g,W,H,k){if(k<=0)return;g.save();g.globalAlpha=k;g.strokeStyle='#9dff8a';g.shadowColor='#7dff8a';g.shadowBlur=H*.04;g.lineWidth=H*.008;g.beginPath();g.moveTo(W*.2,0);g.lineTo(W*.34,H*.06);g.lineTo(W*.42,H*.03);g.lineTo(W*.55,H*.1);g.lineTo(W*.66,H*.05);g.lineTo(W*.8,H*.09);g.stroke();g.restore()}
+function elCrack(g,W,H,k){if(k<=0)return;g.save();g.globalAlpha=k;g.strokeStyle='#ffe9a8';g.shadowColor='#f2d27a';g.shadowBlur=H*.04;g.lineWidth=H*.008;g.beginPath();g.moveTo(W*.2,0);g.lineTo(W*.34,H*.06);g.lineTo(W*.42,H*.03);g.lineTo(W*.55,H*.1);g.lineTo(W*.66,H*.05);g.lineTo(W*.8,H*.09);g.stroke();g.restore()}
 /* memórias */
 function memEl1(g,W,H,t){const lt=4.5;elVoid(g,W,H,t);elBigChain(g,W,H,t,W*.7);stChar(g,'elo',W*.36,H*.98,H*.32,t,{rim:'160,110,240',ls:1,fx:1});
  zCap(g,W,H,'O AVESSO','O LADO DE DENTRO',sse(.5,1.2,lt)*(1-sse(3,3.6,lt)));zLine(g,W,H,'— Todo mundo tem um avesso. O lado onde cai o que os mundos esquecem.',sse(3.4,3.9,lt),'ELO');mFX(g,W,H,t,{vig:.45,dust:1,date:'O AVESSO'})}
 function memEl2(g,W,H,t){const lt=5;elVoid(g,W,H,t);elBigChain(g,W,H,t,W*.5);stChar(g,'elo',W*.3,H*.98,H*.3,t,{rim:'160,110,240',ls:1,fx:1,cast:1});
  zLine(g,W,H,'— Novelo une. Corrente prende. Toda noite eu conto os elos.',sse(1.6,2.1,lt),'ELO');mFX(g,W,H,t,{vig:.5,date:'A CONTAGEM'})}
-function memEl3(g,W,H,t){const lt=5.5;elVoid(g,W,H,t);elCrack(g,W,H,sse(.4,1.2,lt));elBigChain(g,W,H,t,W*.62,sse(1.4,2.2,lt));stChar(g,'elo',W*.3,H*.98,H*.3,t,{rim:'125,255,138',ls:1,fx:1});
+function memEl3(g,W,H,t){const lt=5.5;elVoid(g,W,H,t);elCrack(g,W,H,sse(.4,1.2,lt));elBigChain(g,W,H,t,W*.62,sse(1.4,2.2,lt));stChar(g,'elo',W*.3,H*.98,H*.3,t,{rim:'255,226,150',ls:1,fx:1});
  zLine(g,W,H,'— Na noite em que o céu rachou, um elo arrebentou. Alguma coisa saiu.',sse(2.8,3.3,lt),'ELO');mFX(g,W,H,t,{vig:.55,date:'O ELO PARTIDO'})}
 function memEl4(g,W,H,t){const lt=5;elVoid(g,W,H,t,.5);const gl=sse(1.4,3,lt);g.save();g.globalCompositeOperation='lighter';zGlow(g,W*.5,H*.3,W*.5,'255,240,190',.05+gl*.3);g.restore();elBigChain(g,W,H,t,W*.78,0,lt>2.4);
  stChar(g,'elo',W*.45,H*1.0,H*.36,t,{rim:'255,240,190',ls:1,fx:1,star:lt>2.4?1:0,cast:lt>1.6?1:0});
@@ -24628,9 +24628,9 @@ function elF3(g,W,H,lt,t){elVoid(g,W,H,t);elBigChain(g,W,H,t,W*.62);const n=9990
  stChar(g,'elo',W*.36,H*.98,H*.33,t,{rim:'160,110,240',ls:1,fx:1,cast:1});
  zLine(g,W,H,'— Cada elo segura uma coisa que não pode sair. Toda noite eu conto.',sse(1,1.4,lt)*(1-sse(4.6,5,lt)),'ELO');zLine(g,W,H,'— Nunca faltou nenhum.',sse(5.2,5.6,lt)*(1-sse(7.6,8,lt)),'ELO')}
 function elF4(g,W,H,lt,t){elVoid(g,W,H,t);elCrack(g,W,H,sse(.5,1.3,lt));const br=sse(2,2.6,lt);elBigChain(g,W,H,t,W*.62,br);
- if(br>.05&&lt<6){const q=clamp((lt-2.2)/3,0,1);g.save();g.globalAlpha=1-q;g.fillStyle='#000';g.shadowColor='#9dff8a';g.shadowBlur=H*.03;g.beginPath();g.ellipse(W*.62,H*(.36-q*.36),W*.03,H*.07,0,0,TAU);g.fill();g.restore()}
+ if(br>.05&&lt<6){const q=clamp((lt-2.2)/3,0,1);g.save();g.globalAlpha=1-q;g.fillStyle='#000';g.shadowColor='#ffe9a8';g.shadowBlur=H*.03;g.beginPath();g.ellipse(W*.62,H*(.36-q*.36),W*.03,H*.07,0,0,TAU);g.fill();g.restore()}
  if(lt>2&&lt<2.4){g.save();g.globalAlpha=1-(lt-2)/.4;g.fillStyle='#e8ffe8';g.fillRect(0,0,W,H);g.restore()}
- stChar(g,'elo',W*.3,H*.98,H*.33,t,{rim:'125,255,138',ls:1,fx:1});
+ stChar(g,'elo',W*.3,H*.98,H*.33,t,{rim:'255,226,150',ls:1,fx:1});
  zCap(g,W,H,'NOITE ZERO','A RACHADURA',sse(.3,.9,lt)*(1-sse(1.8,2.1,lt)));
  zLine(g,W,H,'— Naquela noite o céu rachou. Um elo arrebentou.',sse(3,3.4,lt)*(1-sse(5.6,5.9,lt)),'ELO');zLine(g,W,H,'— Alguma coisa saiu pela fresta. Eu não vi o quê.',sse(6.1,6.5,lt)*(1-sse(8.6,9,lt)),'ELO')}
 function elF5(g,W,H,lt,t){elVoid(g,W,H,t,.6);elBigChain(g,W,H,t,W*.85,1);
