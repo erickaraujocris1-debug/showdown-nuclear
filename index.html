@@ -6,7 +6,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="theme-color" content="#07080c">
-<script>window.__BUILD="20261212200658"</script>
+<script>window.__BUILD="20261212201312"</script>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" href="icons/icon-192.png">
 <link rel="apple-touch-icon" href="icons/icon-180.png">
@@ -23800,19 +23800,21 @@ function drawAmg(c,o){
  c.strokeStyle='rgba(90,35,35,.85)';c.lineWidth=.008;c.beginPath();c.moveTo(-.045,.165);c.quadraticCurveTo(.0,.172,.05,.163);c.stroke();c.fillStyle='rgba(170,100,90,.55)';c.beginPath();c.moveTo(-.035,.168);c.quadraticCurveTo(.005,.19,.042,.166);c.quadraticCurveTo(.005,.176,-.035,.168);c.fill();
  // degradê nas laterais (pele escura de máquina)
  for(const sx of[-1,1]){const gg=c.createLinearGradient(sx*.12,-.1,sx*.19,.0);gg.addColorStop(0,'rgba(15,10,14,0)');gg.addColorStop(1,'rgba(15,10,14,.7)');c.fillStyle=gg;c.beginPath();c.moveTo(sx*.14,-.16);c.lineTo(sx*.2,-.12);c.lineTo(sx*.19,.04);c.lineTo(sx*.16,-.03);c.closePath();c.fill()}
- // volume cacheado do topo (silhueta de cachos)
- {const bumps=[];for(let i=0;i<=15;i++){const a=Math.PI*(1.02+i/15*.96),rx=.26,ry=.17;bumps.push([Math.cos(a)*rx,-.13+Math.sin(a)*ry+(i%2?-.008:.008),.05+seeded(i*3.7)*.018])}
-  bumps.push([-.19,-.1,.05],[.19,-.1,.05],[-.22,-.04,.036],[.22,-.04,.036]);
+ // cabelo bagunçado ondulado (topo mais baixo) + franja caindo na testa
+ {const bumps=[];for(let i=0;i<=13;i++){const a=Math.PI*(1.0+i/13*1.0),rx=.27,ry=.15;bumps.push([Math.cos(a)*rx,-.1+Math.sin(a)*ry+Math.sin(i*2.3)*.012,.058+seeded(i*3.7)*.024])}
+  bumps.push([-.2,-.08,.055],[.2,-.08,.055],[-.225,-.03,.04],[.225,-.03,.04],[-.1,-.2,.07],[.08,-.21,.07],[.17,-.17,.06]);
   for(const[x,y,r]of bumps){c.fillStyle=HR;c.strokeStyle=INK;c.lineWidth=O*.85;c.beginPath();c.arc(x,y,r,0,TAU);c.fill();c.stroke()}
-  c.fillStyle=HR;c.beginPath();c.ellipse(0,-.21,.22,.09,0,0,TAU);c.fill();
+  c.fillStyle=HR;c.beginPath();c.ellipse(0,-.19,.23,.09,0,0,TAU);c.fill();
   for(const[x,y,r]of bumps){c.fillStyle=HR;c.beginPath();c.arc(x,y,r-.004,0,TAU);c.fill()}
-  CURL(0,-.25,.17,34,5,HR);
-  for(const[x,y,r]of bumps.slice(0,16)){c.strokeStyle='rgba(120,125,170,.4)';c.lineWidth=.006;c.beginPath();c.arc(x,y,r*.6,3.7,5.1);c.stroke()}}
- // franja de cachos na testa
- for(let i=0;i<9;i++){const x=-.15+i*.037,y=-.135+Math.sin(i*1.7)*.012,r=.03+seeded(i*4.1)*.012;c.fillStyle=HR;c.strokeStyle=INK;c.lineWidth=O*.7;c.beginPath();c.arc(x,y,r,0,TAU);c.fill();c.stroke()}
- for(let i=0;i<9;i++){const x=-.15+i*.037,y=-.135+Math.sin(i*1.7)*.012,r=.03+seeded(i*4.1)*.012;c.fillStyle=HR;c.beginPath();c.arc(x,y,r-.003,0,TAU);c.fill();c.strokeStyle='rgba(120,125,170,.4)';c.lineWidth=.006;c.beginPath();c.arc(x,y,r*.6,3.4,5.0);c.stroke()}
- // brilho
- c.strokeStyle='rgba(150,158,210,.45)';c.lineWidth=.014;c.lineCap='round';c.beginPath();c.arc(.02,-.2,.18,-2.35,-1.4);c.stroke();
+  c.strokeStyle='rgba(120,125,170,.4)';c.lineWidth=.007;c.lineCap='round';
+  for(let i=0;i<9;i++){const x=-.2+i*.05,y=-.27+seeded(i*5.3)*.08;c.beginPath();c.moveTo(x,y);c.quadraticCurveTo(x+.04,y-.03,x+.07,y+.025);c.stroke()}}
+ // franja: mechas onduladas varrendo a testa até as sobrancelhas
+ {const L=[[-.2,-.12],[-.17,-.07],[-.14,-.095],[-.1,-.055],[-.07,-.1],[-.03,-.065],[.01,-.11],[.05,-.07],[.09,-.105],[.13,-.07],[.17,-.1],[.205,-.075],[.22,-.14],[.2,-.2],[-.2,-.2]];
+  c.beginPath();c.moveTo(L[0][0],L[0][1]);for(let i=1;i<L.length;i++){const p=L[i-1],q=L[i];c.quadraticCurveTo((p[0]+q[0])/2+.008,(p[1]+q[1])/2-.012,q[0],q[1])}c.closePath();
+  c.fillStyle=HR;c.fill();c.strokeStyle=INK;c.lineWidth=O*.8;c.stroke();
+  c.fillStyle=HR;c.beginPath();c.moveTo(L[0][0],L[0][1]);for(let i=1;i<L.length;i++){const p=L[i-1],q=L[i];c.quadraticCurveTo((p[0]+q[0])/2+.008,(p[1]+q[1])/2-.012,q[0],q[1])}c.closePath();c.fill();
+  c.strokeStyle='rgba(120,125,170,.45)';c.lineWidth=.006;for(let i=0;i<6;i++){const x=-.14+i*.06;c.beginPath();c.moveTo(x,-.18);c.quadraticCurveTo(x+.02,-.13,x+.035,-.085);c.stroke()}}
+
  c.restore();
  // ===== braço da frente =====
  let fh;{let x=.3,y=-1.16+(mv?Math.sin(ph)*.06:0);if(win){x=.18;y=-2.3}else if(shoot){x=.62;y=-1.55}fh=[BX+x,y]}
