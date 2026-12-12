@@ -28419,6 +28419,6 @@ try{const d=localStorage.getItem('sn_diff');if(d&&DIFF[d])diffKey=d}catch(e){}
 buildSkins();questsEnsure();layout();refreshUI();requestAnimationFrame(frame);
 })();
 </script>
-<script>if('serviceWorker' in navigator&&/^https?:/.test(location.protocol)&&location.hostname!=='localhost')addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));</script>
+<script>try{if(/^https?:/.test(location.protocol)&&location.hostname!=='localhost'&&'serviceWorker' in navigator){addEventListener('load',()=>{try{const sw=navigator.serviceWorker;if(sw)sw.register('sw.js').catch(()=>{})}catch(_){}})}}catch(_){}</script>
 </body>
 </html>
