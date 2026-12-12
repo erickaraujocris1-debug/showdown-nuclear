@@ -6,7 +6,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="theme-color" content="#07080c">
-<script>window.__BUILD="20261212205317"</script>
+<script>window.__BUILD="20261212205522"</script>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" href="icons/icon-192.png">
 <link rel="apple-touch-icon" href="icons/icon-180.png">
@@ -23135,7 +23135,7 @@ const GDEF={ban:'padrao',pic:'radiacao',title:'Novato da Zona',theme:'zona',pose
 function gList(k){try{
  if(k==='skin'){const L=[];for(const t in SKINS)for(const s of SKINS[t])if(s.id)L.push(t+':'+s.id);return L}
  if(k==='ban')return allBans();if(k==='pic')return allPics();if(k==='title')return allTitles().map(x=>x.n);if(k==='theme')return TH_IDS.slice();if(k==='pet')return PET_IDS.slice();
- if(k==='vic')return VIC_IDS.slice();if(k==='pose')return POSE_IDS.slice();if(k==='cen')return CEN_IDS.slice();if(k==='mem')return allMems().map(m=>m.id);if(k==='nst')return NST_IDS.filter(x=>NSTC[x].r!=='CLÁSSICA');
+ if(k==='vic')return VIC_IDS.slice();if(k==='pose')return POSE_IDS.slice();if(k==='cen')return CEN_IDS.slice();if(k==='mem')return allMems().map(m=>m.id).sort((x,y)=>(y==='amg_k')-(x==='amg_k'));if(k==='nst')return NST_IDS.filter(x=>NSTC[x].r!=='CLÁSSICA');
  if(k==='trt'){const L=['all:0'];for(const n of [50,100,300,1000])L.push('all:'+n);for(const t of ORDER)for(const n of [100,300])L.push(t+':'+n);return L}
  if(k==='coins')return['100','250','500','1000','2500','5000','10000'];if(k==='box')return['1','2','3','5','10']}catch(e){}return[]}
 function gName(k,i){try{
@@ -28039,7 +28039,7 @@ SKINS.amg=[{id:'',n:'Clássica',r:'CLÁSSICA'}];
 MEMQ.amg='Quem não volta?';
 function amgSky(g,W,H,t){bGrad(g,W,H,['#0b0b14','#2a1020'],1)}
 function memAmgK(g,W,H,t){amgSky(g,W,H,t);stChar(g,'amg',W*.5,H*.97,H*.34,t,{rim:'255,110,110',ls:1,fx:1});zCap(g,W,H,'HEITOR','A CHAVE',sse(.4,1,5));zLine(g,W,H,'— Eu só queria que ela voltasse.',sse(1.4,2,5),'HEITOR');mFX(g,W,H,t,{vig:.5,date:'.EXE'})}
-MEMS.amg=[{id:'amg_k',n:'Heitor · Chave',cap:'Uma música no fone. Do outro lado da rua, alguém que ele queria de volta.',at:99999,draw:memAmgK}];
+MEMS.amg=[{id:'amg_k',n:'🎧 HEITOR · personagem + crônica',cap:'Uma música no fone. Do outro lado da rua, alguém que ele queria de volta.',at:99999,draw:memAmgK}];
 Object.assign(BANS,{'b:amg':{n:'Volta Pra Mim'}});
 BAND['b:amg']=function(g,W,H,t){amgSky(g,W,H,t);g.save();g.translate(W*.7,H*.95);g.scale(H*.36,H*.36);drawAmg(g,{t,run:0});g.restore()};
 Object.assign(PRC,{amg:'255,90,90'});Object.assign(CHCOL,{amg:'235,90,90'});Object.assign(DCOL,{amg:'255,90,90'});
