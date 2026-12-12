@@ -6,6 +6,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="theme-color" content="#07080c">
+<script>window.__BUILD="20261212003107"</script>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" href="icons/icon-192.png">
 <link rel="apple-touch-icon" href="icons/icon-180.png">
@@ -13,7 +14,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="description" content="Showdown Nuclear: battle royale com brawlers radioativos.">
 <title>Showdown Nuclear</title>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 html,body{margin:0;height:100%;overflow:hidden;background:#07080c;font-family:Impact,'Arial Narrow','Helvetica Neue',sans-serif;letter-spacing:.04em;color:#e8ecf4;touch-action:none;overscroll-behavior:none}
@@ -848,7 +849,7 @@ button.coins{font:inherit;cursor:pointer;position:relative;touch-action:manipula
 #memVid.lum #memVidC{outline:1vh solid #ffe27a;outline-offset:-1vh}
 </style>
 </head>
-<body>
+<body><div id="snsplash" style="position:fixed;inset:0;z-index:99999;background:#07080c;display:flex;align-items:center;justify-content:center;flex-direction:column;color:#ffd070;font:700 20px system-ui,sans-serif;letter-spacing:2px"><div>SHOWDOWN NUCLEAR</div><div style="margin-top:10px;font-size:13px;color:#9aa;letter-spacing:1px">carregando...</div></div>
 <canvas id="cv"></canvas>
 
 <div id="menu" class="screen on">
@@ -28419,6 +28420,10 @@ try{const d=localStorage.getItem('sn_diff');if(d&&DIFF[d])diffKey=d}catch(e){}
 buildSkins();questsEnsure();layout();refreshUI();requestAnimationFrame(frame);
 })();
 </script>
-<script>try{if(/^https?:/.test(location.protocol)&&location.hostname!=='localhost'&&'serviceWorker' in navigator){addEventListener('load',()=>{try{const sw=navigator.serviceWorker;if(sw)sw.register('sw.js').catch(()=>{})}catch(_){}})}}catch(_){}</script>
+<script>(function(){var B=window.__BUILD||'dev';try{var sp=document.getElementById('snsplash');if(sp)sp.remove()}catch(_){}
+function hard(){try{navigator.serviceWorker.getRegistrations().then(function(r){return Promise.all(r.map(function(x){return x.unregister()}))}).catch(function(){})}catch(_){}try{caches.keys().then(function(k){return Promise.all(k.map(function(n){return caches.delete(n)}))}).catch(function(){})}catch(_){}}
+function chk(){try{fetch('version.json?'+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(j){if(j&&j.v&&j.v!==B&&B!=='dev'){var k='sn_rl',n=+(sessionStorage.getItem(k)||0);if(n<2){sessionStorage.setItem(k,String(n+1));hard();setTimeout(function(){location.reload()},400)}}else{try{sessionStorage.removeItem('sn_rl')}catch(_){}}}).catch(function(){})}catch(_){}}
+try{if(/^https?:/.test(location.protocol)&&location.hostname!=='localhost'){chk();document.addEventListener('visibilitychange',function(){if(!document.hidden)chk()});
+ var sw=null;try{sw=navigator.serviceWorker}catch(_){}if(sw){var reg=function(){try{sw.register('sw.js',{updateViaCache:'none'}).then(function(r){try{r.update()}catch(_){}}).catch(function(){})}catch(_){}};if(window.requestIdleCallback)requestIdleCallback(reg,{timeout:2500});else setTimeout(reg,800)}}}catch(_){}})();</script>
 </body>
 </html>
