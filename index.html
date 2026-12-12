@@ -6,7 +6,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="theme-color" content="#07080c">
-<script>window.__BUILD="20261212203821"</script>
+<script>window.__BUILD="20261212204339"</script>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" href="icons/icon-192.png">
 <link rel="apple-touch-icon" href="icons/icon-180.png">
@@ -972,7 +972,7 @@ button.coins{font:inherit;cursor:pointer;position:relative;touch-action:manipula
 <div id="nlov" class="ov"><div class="panel nlp"><h2>🌐 SALA <span id="nlMode"></span></h2><div class="nlrow"><div class="nlcard me"><canvas id="nlMeCv"></canvas><b id="nlMeN"></b><small id="nlMeC"></small><em id="nlMeS"></em></div><div class="nlgrid" id="nlGrid"></div><div class="nlcard op"><canvas id="nlOpCv"></canvas><b id="nlOpN"></b><small id="nlOpC"></small><em id="nlOpS"></em></div></div><p class="nlh" id="nlHint"></p><div class="nlb"><button class="btn dark small" id="nlLeave">🚪 SAIR</button><button class="btn small" id="nlModeB"></button><span id="nlPing"></span><button class="btn small pink" id="nlSk">🎨 SKIN</button><button class="btn gold" id="nlReady">✔ PRONTO</button></div></div></div>
 <div id="gfxov" class="ov"><div class="panel gfxp"><button class="btn small dark x" id="gfxX">✕</button><h2>⚙ <span>CONFIGURAÇÕES</span></h2><div id="gfxIn" style="display:flex;flex-direction:column;gap:1vh"></div></div></div>
 <div id="fpsbox"></div>
-<div id="isaov" class="ov"><div class="panel" style="max-width:96vw;text-align:center"><button class="btn small dark x" id="isaX">✕</button><h2>ISALKYS <span>· TESTE</span></h2><canvas id="isaCv" width="560" height="640" style="height:52vh;width:auto;border-radius:2vh;display:block;margin:1vh auto"></canvas><div style="display:flex;gap:1vh;justify-content:center;flex-wrap:wrap"><button class="btn small" data-p="idle">PARADA</button><button class="btn small" data-p="run">CORRENDO</button><button class="btn small" data-p="atk">ATAQUE</button><button class="btn small" data-p="win">VITÓRIA</button><button class="btn small gold" data-p="star">ESTRELA</button></div></div></div><div id="admov" class="ov"><div class="panel adm"><button class="btn small dark x" id="admX">✕</button><h2>MENU DE <span>TESTE</span></h2><div id="admIn" style="display:flex;flex-direction:column;gap:1vh"></div></div></div>
+<div id="isaov" class="ov"><div class="panel" style="max-width:96vw;text-align:center"><button class="btn small dark x" id="isaX">✕</button><h2>ISALKYS <span>· TESTE</span></h2><canvas id="isaCv" width="560" height="640" style="height:52vh;width:auto;border-radius:2vh;display:block;margin:1vh auto"></canvas><div style="display:flex;gap:1vh;justify-content:center;flex-wrap:wrap"><button class="btn small" data-p="idle">PARADA</button><button class="btn small" data-p="run">CORRENDO</button><button class="btn small" data-p="atk">ATAQUE</button><button class="btn small" data-p="win">VITÓRIA</button><button class="btn small gold" data-p="star">ESTRELA</button><button class="btn small" data-p="rew">⏪ VOLTAR</button><button class="btn small" data-p="pull">🧲 PUXAR</button></div><div id="isaInfo" style="text-align:left;font-size:1.5vh;line-height:1.35;margin-top:1vh;max-height:20vh;overflow:auto"></div></div></div><div id="admov" class="ov"><div class="panel adm"><button class="btn small dark x" id="admX">✕</button><h2>MENU DE <span>TESTE</span></h2><div id="admIn" style="display:flex;flex-direction:column;gap:1vh"></div></div></div>
 <div id="rkov" class="ov"><div class="panel wide"><button class="btn small dark x">✕</button>
   <h2>RANKING DE <span>LEALDADE</span></h2><div class="sub">Quem você mais joga. Toque num lutador pra jogar com ele.</div><div id="rkList" class="rklist"></div></div></div>
 <div id="mgov" class="ov"><canvas id="mgCv"></canvas><button class="btn small dark x" id="mgX">✕</button></div>
@@ -23714,8 +23714,8 @@ function drawIsa(c,o){
 
 let ISAP='idle',ISAR=0,ISAC='isa';
 function isaLoop(){if(!$('isaov').classList.contains('on')){ISAR=0;return}const cv=$('isaCv'),g=cv.getContext('2d'),W=cv.width,H=cv.height;g.setTransform(1,0,0,1,0,0);const bg=g.createRadialGradient(W/2,H*.55,10,W/2,H*.55,W*.8);bg.addColorStop(0,'#3a3150');bg.addColorStop(1,'#120f1c');g.fillStyle=bg;g.fillRect(0,0,W,H);
- const t=performance.now()/1000,U=H*.36;g.translate(W/2,H*.9);g.scale(U,U);const o={t};if(ISAP==='run')o.run=1;if(ISAP==='win')o.mode='win';if(ISAP==='atk')o.atk=(t*1.6%1)*.3;if(ISAP==='star')o.star=1;(ISAC==='amg'?drawAmg:drawIsa)(g,o);ISAR=requestAnimationFrame(isaLoop)}
-function openIsa(){openOv('isaov');{const h=document.querySelector('#isaov h2');if(h)h.innerHTML=(ISAC==='amg'?'AMIGO':'ISALKYS')+' <span>· TESTE</span>'}$('isaX').onclick=()=>{ISAR&&cancelAnimationFrame(ISAR);ISAR=0;openAdm()};document.querySelectorAll('#isaov [data-p]').forEach(b=>{b.classList.toggle('on',b.dataset.p===ISAP);b.onclick=()=>{ISAP=b.dataset.p;sfx('click');openIsa()}});if(!ISAR)ISAR=requestAnimationFrame(isaLoop)}
+ const t=performance.now()/1000,U=H*.36;g.translate(W/2,H*.9);g.scale(U,U);const o={t};if(ISAP==='run')o.run=1;if(ISAP==='win')o.mode='win';if(ISAP==='atk')o.atk=(t*1.6%1)*.3;if(ISAP==='star')o.star=1;(ISAC==='amg'?drawAmg:drawIsa)(g,o);if(ISAC==='amg'&&(ISAP==='rew'||ISAP==='pull'))amgFx(g,t,ISAP);ISAR=requestAnimationFrame(isaLoop)}
+function openIsa(){openOv('isaov');{const h=document.querySelector('#isaov h2');if(h)h.innerHTML=(ISAC==='amg'?'HEITOR':'ISALKYS')+' <span>· TESTE</span>';const inf=$('isaInfo');if(inf)inf.innerHTML=ISAC==='amg'?AMGINFO:''}$('isaX').onclick=()=>{ISAR&&cancelAnimationFrame(ISAR);ISAR=0;openAdm()};document.querySelectorAll('#isaov [data-p]').forEach(b=>{b.classList.toggle('on',b.dataset.p===ISAP);b.onclick=()=>{ISAP=b.dataset.p;sfx('click');openIsa()}});if(!ISAR)ISAR=requestAnimationFrame(isaLoop)}
 /* ===== AMIGO (design em teste, só no menu secreto) ===== */
 function drawAmg(c,o){
  const t=o.t,run=o.run||0,win=o.mode==='win',mv=run>.15,ph=t*10,O=.024,st=!!o.star,shoot=o.atk>0,pr=shoot?clamp(1-o.atk/.3,0,1):0;
@@ -23828,6 +23828,12 @@ function drawAmg(c,o){
   const a=Math.atan2(fh[1]-e[1],fh[0]-e[0]);kzFist(c,fh[0]+Math.cos(a)*.04,fh[1]+Math.sin(a)*.04,.036,a,P.sk,P.skD,O*.8)}
  c.restore();c.restore();
 }
+function amgFx(g,t,k){g.save();g.lineCap='round';
+ if(k==='rew'){const p=1-((t*.7)%1);for(let i=0;i<3;i++){const q=(p+i/3)%1,r=1.5*q;g.strokeStyle='rgba(156,200,255,'+(.8*(1-q))+')';g.lineWidth=.03;g.beginPath();g.arc(0,-1.1,r,0,TAU);g.stroke()}
+  const an=-t*3;g.strokeStyle='rgba(200,225,255,.9)';g.lineWidth=.04;g.beginPath();g.moveTo(0,-2.5);g.lineTo(Math.sin(an)*.35,-2.5-Math.cos(an)*.35);g.stroke();g.lineWidth=.025;g.beginPath();g.arc(0,-2.5,.42,0,TAU);g.stroke()}
+ else{for(let i=0;i<14;i++){const an=i/14*TAU+.3,q=1-((t*.8+i*.137)%1),r=.4+1.6*q;g.strokeStyle='rgba(255,120,120,'+(.8*(1-q))+')';g.lineWidth=.03;g.beginPath();g.moveTo(Math.cos(an)*r,-1.1+Math.sin(an)*r*.7);g.lineTo(Math.cos(an)*(r-.25),-1.1+Math.sin(an)*(r-.25)*.7);g.stroke()}}
+ g.restore()}
+const AMGINFO='<b>PODERES (design, ainda não jogável)</b><br>• <b>Ataque · Faixa de Volta:</b> onda de som que vai e volta, acertando duas vezes.<br>• <b>Super · Volta Pra Mim:</b> puxa todo mundo por perto até ele e atordoa por 1s.<br>• <b>Gadget · Rebobinar:</b> volta 4s no tempo (posição e vida), recarga longa. Volta tudo, menos pessoas.<br>• <b>Gadget 2 · Última Mensagem:</b> deixa um eco dele no chão que explode quando alguém encosta.<br>• <b>Estrela · HEITOR.EXE:</b> raiva travada: +40% de dano em quem estiver acompanhado.<br>• <b>Fraqueza:</b> com pouca vida o .exe liga sozinho e ele perde a mira.';
 
 function buildAdm(){
  const tr=PF.trB[ADMSEL]||0,b=(a,l,c)=>'<button class="btn small '+(c||'')+'" data-a="'+a+'">'+l+'</button>';
@@ -26648,12 +26654,13 @@ function c22Sound(t){ckSnd(t,C22T,"k22",[[0,0,"amb"],[0,3,"low"],[1,3,"low"],[2,
 
 
 /* =================== CAPÍTULO 23 · O FONE (Heitor) =================== */
-const C23T=[0,11,22,33,44,55,66,77,88],C23DUR=C23T[8];
+const C23T=[0,11,22,33,44,55,66,77,88,99,110,121],C23DUR=C23T[11];
 function c23H(g,x,by,s,t,o){o=o||{};g.save();g.translate(x,by);g.scale(s*(o.fl?-1:1),s);if(o.alpha!==undefined)g.globalAlpha=o.alpha;try{drawAmg(g,{t:t,run:o.run||0,mode:o.mode,atk:o.atk,star:o.star})}catch(e){}g.restore()}
 function c23Sil(g,x,by,s,kind,rot,a,col){g.save();g.globalAlpha=a===undefined?1:a;g.fillStyle=col||"#04060a";g.translate(x,by);g.rotate(rot||0);g.scale(s,s);
  g.beginPath();g.moveTo(-.3,0);g.quadraticCurveTo(-.36,-.9,-.2,-1.35);g.lineTo(.2,-1.35);g.quadraticCurveTo(.36,-.9,.3,0);g.closePath();g.fill();
  g.beginPath();g.arc(0,-1.6,.22,0,TAU);g.fill();
  if(kind==="s"){g.beginPath();g.moveTo(-.25,-1.7);g.quadraticCurveTo(-.36,-1.05,-.22,-.72);g.lineTo(.0,-.95);g.lineTo(.22,-.72);g.quadraticCurveTo(.36,-1.05,.25,-1.7);g.quadraticCurveTo(0,-1.98,-.25,-1.7);g.fill()}
+ else if(kind==="h"){for(let i=0;i<7;i++){g.beginPath();g.arc(-.22+i*.073,-1.8+Math.abs(i-3)*.03,.075,0,TAU);g.fill()}}
  else{g.beginPath();g.moveTo(-.24,-1.62);g.quadraticCurveTo(-.2,-1.9,0,-1.86);g.quadraticCurveTo(.22,-1.9,.24,-1.62);g.quadraticCurveTo(0,-1.74,-.24,-1.62);g.fill()}
  g.restore()}
 function c23Street(g,W,H,t,tint){c17Ground(g,W,H,t,tint||"#0a1020","#020306",.76);
@@ -26678,6 +26685,16 @@ function c23c(g,W,H,lt,t){H_l2=H;c23Street(g,W,H,t,"#080c18");const a=sse(.3,1.2
  c23H(g,W*.5,H*.98,H*.32,t,{alpha:a});c23Notes(g,W*.5+H*.14,H*.4,lt,a*(1-sse(4,10,lt)),.4);
  zLine(g,W,H,"— A Sara era minha.",c7A(lt,2,5.2,.2),"HEITOR");zLine(g,W,H,"— Eu ainda queria voltar.",c7A(lt,5.6,9.4,.2),"HEITOR");
  c7Say(g,W,H,"Sara era a ex dele. A música foi ficando mais lenta.",lt,.4,1.8,0,.04)}
+
+function c23m(g,W,H,lt,t){H_l2=H;c23Street(g,W,H,t,"#080c18");const a=sse(.3,1.2,lt),jx=Math.sin(t*47)*H*.004;
+ c23H(g,W*.24+jx,H*.97,H*.3,t,{alpha:a});
+ const px=W*.52,py=H*.3,pw=W*.26,ph=H*.52;g.save();g.globalAlpha=a;g.fillStyle="#0b0f16";g.strokeStyle="#5a6a88";g.lineWidth=3;g.beginPath();g.roundRect?g.roundRect(px,py,pw,ph,14):g.rect(px,py,pw,ph);g.fill();g.stroke();
+ g.fillStyle="#141a26";g.fillRect(px+8,py+30,pw-16,ph-70);ckTxt(g,"Sara ♡",px+pw/2,py+22,H*.024,"#cfe0ff",1);
+ g.fillStyle="#1a3a6a";const bw=pw*.8,bx=px+pw-bw-14;g.fillRect(bx,py+60,bw,H*.07);g.restore();
+ const msg="Sara, a gente pode voltar?",p=(lt%5)/5,n=p<.55?Math.floor(p/.55*msg.length):p<.78?msg.length:Math.max(0,msg.length-Math.floor((p-.78)/.22*msg.length));
+ g.save();g.globalAlpha=a;ckTxt(g,msg.slice(0,n)+(Math.floor(t*3)%2?"|":""),bx+8,py+60+H*.045,H*.016,"#ffffff",1,"left");g.restore();
+ zLine(g,W,H,"— Eu escrevo e apago. Todo dia.",c7A(lt,2.4,6.4,.2),"HEITOR");zLine(g,W,H,"— Nunca mandei. Eu travo.",c7A(lt,6.8,10.4,.2),"HEITOR");
+ c7Say(g,W,H,"Desde que terminaram, ele tentava escrever pra ela.",lt,.4,2.2,0,.04)}
 function c23d(g,W,H,lt,t){H_l2=H;const crk=sse(1,3,lt),w=sse(3,6.5,lt),hit=lt>5.6;c23Street(g,W,H,t,crk>.5?"#14261a":"#0a1020");
  g.strokeStyle="rgba(235,255,225,.95)";g.lineWidth=6;g.beginPath();g.moveTo(W*.7,0);g.lineTo(W*.66,H*.15*crk+1);g.lineTo(W*.72,H*.3*crk+1);g.lineTo(W*.68,H*.46*crk+1);g.stroke();
  c23Sil(g,W*.83,H*.78,H*.16,"r",.07,1);c23Sil(g,W*.83+H*.09,H*.78,H*.15,"s",-.07,1);
@@ -26692,14 +26709,6 @@ function c23e(g,W,H,lt,t){H_l2=H;c23Street(g,W,H,t,"#1a0a0a");const k=sse(1.5,5,
  ckTxt(g,"HEITOR.EXE",W*.5,H*.2,H*.07,"#ff4a4a",sse(4,5,lt));
  if(lt>4)for(let i=0;i<4;i++){g.fillStyle="rgba(255,60,60,.45)";g.fillRect(0,H*(.16+sr(i+Math.floor(t*12),9)*.6),W,3)}
  c7Say(g,W,H,"O que veio da explosão não o matou. Fez ele travar.",lt,.6,5.4,0,.04);c7Say(g,W,H,"Uma raiva que ele não conhecia. Os olhos ficaram vermelhos.",lt,5.8,10.6,0,.04)}
-function c23f(g,W,H,lt,t){H_l2=H;const cut=lt>6;c23Street(g,W,H,t,"#1a0a0a");
- if(!cut){const go=sse(1,5.6,lt);c23Glitch(g,W,H,lerp(W*.2,W*.78,go),H*.96,H*.24,t,1,{run:1});c23Sil(g,W*.88,H*.78,H*.16,"r",0,1-sse(5,5.8,lt));
-  c7Say(g,W,H,"Ele atravessou a rua. Rafael não teve tempo de entender.",lt,.5,5.8,0,.04)}
- else{const f=sse(6,6.3,lt)*(1-sse(6.3,7,lt));g.fillStyle="rgba(255,20,20,"+f*.9+")";g.fillRect(0,0,W,H);
-  g.fillStyle="rgba(0,0,0,"+sse(6.2,7.2,lt)+")";g.fillRect(0,0,W,H);
-  for(let i=0;i<14;i++){g.fillStyle="rgba(255,255,255,"+(.18*(1-sse(6.4,8.6,lt)))+")";g.fillRect(sr(i+Math.floor(t*18),3)*W,sr(i,4)*H,W*.2*sr(i,8),2)}
-  g.save();g.globalAlpha=sse(7.4,8.6,lt);g.fillStyle="#07090e";g.fillRect(0,H*.4,W,H*.2);g.fillStyle="#0e1219";const sx=W*.5;g.beginPath();g.ellipse(sx,H*.5,W*.12,H*.05,0,0,TAU);g.fill();g.restore();
-  c7Say(g,W,H,"Só o silêncio. E a música, longe.",lt,7.6,10.8,0,.046)}}
 function c23g(g,W,H,lt,t){H_l2=H;c23Street(g,W,H,t,"#0a1020");const a=sse(.3,1.2,lt),va=sse(7,9,lt),gone=sse(6.5,9,lt);
  const ex=1-sse(2.5,5,lt);if(ex>.02)c23Glitch(g,W,H,W*.25,H*.96,H*.24,t,ex,{});if(ex<.98)c23H(g,W*.25,H*.96,H*.24,t,{alpha:1-ex});
  c23Sil(g,W*.72,H*.78,H*.2,"s",0,a*(1-gone));
@@ -26707,16 +26716,45 @@ function c23g(g,W,H,lt,t){H_l2=H;c23Street(g,W,H,t,"#0a1020");const a=sse(.3,1.2
  if(lt>5.2&&lt<7){g.save();g.globalCompositeOperation="lighter";zGlow(g,W*.72,H*.5,H*.4,"120,255,140",.35*sse(5.2,6.4,lt));g.restore()}
  zLine(g,W,H,"— Heitor...?",c7A(lt,1.5,4.6,.2),"SARA");
  c7Say(g,W,H,"Sara olhou nos olhos dele. A radiação chegou nela também.",lt,.8,6.4,0,.04);c7Say(g,W,H,"E ela desapareceu.",lt,7,10.8,0,.05)}
-function c23h(g,W,H,lt,t){H_l2=H;c23Street(g,W,H,t,"#070a12");const a=sse(.5,2,lt);
- c23H(g,W*.5,H*.97,H*.26,t,{alpha:a});
- g.save();g.globalAlpha=.9;g.fillStyle="#e8ecf4";g.fillRect(W*.34,H*.945,W*.04,3);g.fillRect(W*.34,H*.945,3,-H*.01);g.restore();c23Notes(g,W*.36,H*.93,lt,a*(1-sse(8,10.5,lt)),.5);
- zLine(g,W,H,"— Eu só queria que ela ficasse.",c7A(lt,3,7,.2),"HEITOR");
+function c23f1(g,W,H,lt,t){H_l2=H;c23Street(g,W,H,t,"#1a0a0a");const go=sse(1.2,6,lt);
+ g.save();g.fillStyle="rgba(255,30,30,.1)";g.fillRect(0,0,W,H);g.restore();
+ const x=lerp(W*.18,W*.74,go);for(let i=3;i>=1;i--)c23Glitch(g,W,H,x-i*W*.04,H*.96,H*.24,t,.18,{run:1});c23Glitch(g,W,H,x,H*.96,H*.24,t,1,{run:1});
+ c23Sil(g,W*.86,H*.78,H*.16,"r",0,1);c23Sil(g,W*.86+H*.09,H*.78,H*.15,"s",0,1-sse(1,2,lt));
+ zLine(g,W,H,"— Heitor? Calma, mano!",c7A(lt,5.8,9,.2),"RAFAEL");
+ ckTxt(g,"♪ ...slowly... slow...ly...",W*.5,H*.22,H*.03,"rgba(255,120,120,.9)",sse(1.4,2.4,lt)*(1-sse(8,10,lt)));
+ c7Say(g,W,H,"A música distorceu no fone. Ele atravessou a rua.",lt,.6,5.6,0,.042)}
+function c23f2(g,W,H,lt,t){H_l2=H;const blows=[3.5,4.8,5.6,6.4];let fl=0;for(const b of blows)if(lt>b)fl=Math.max(fl,Math.exp(-(lt-b)*9));
+ g.save();if(fl>.05)g.translate((Math.random()-.5)*H*.02*fl,(Math.random()-.5)*H*.02*fl);
+ bGrad(g,W,H,["#2c1d12","#7a5636","#2a190e"],1);g.fillStyle="#120c08";g.fillRect(0,H*.88,W,H*.12);
+ g.fillStyle="rgba(255,225,170,.18)";g.beginPath();g.ellipse(W*.55,H*.45,W*.5,H*.45,0,0,TAU);g.fill();
+ g.fillStyle="#0d0a07";g.fillRect(W*.64,H*.12,W*.03,H*.76);g.fillRect(W*.6,H*.12,W*.1,H*.02);
+ const s=H*.33,by=H*.86,lift=sse(2.2,3.2,lt)*(1-sse(6.8,7.2,lt)),slump=sse(7,8.6,lt),side=sse(3.2,3.5,lt);
+ const rx=lerp(W*.55,W*.6,side),ry=by-lift*H*.1+slump*H*.0,rot=.22*side+slump*1.3;
+ const hx=lerp(-W*.08,W*.4,sse(.4,2.2,lt))+Math.sin(lt*30)*(lt>3.4&&lt<7?H*.006:0);
+ c23Sil(g,hx,by,s*1.1,"h",.1*sse(2,3,lt)*(1-sse(7,8,lt)),.95);
+ c23Sil(g,rx+slump*s*.5,ry,s,"r",rot,.95);
+ g.restore();
+ if(fl>.02){g.fillStyle="rgba(255,255,255,"+fl*.8+")";g.fillRect(0,0,W,H)}
+ g.fillStyle="rgba(255,20,20,.07)";g.fillRect(0,0,W,H);
+ c7Say(g,W,H,"Ele o agarrou pela gola.",lt,1.8,3.8,0,.046);c7Say(g,W,H,"Bateu nele contra o poste.",lt,4,6.6,0,.046);c7Say(g,W,H,"De novo. E de novo. Até a música parar de tocar.",lt,6.8,10.8,0,.042)}
+function c23p(g,W,H,lt,t){H_l2=H;c23Street(g,W,H,t,"#0a1020");const k=sse(1,5,lt),rv=lt>1;
+ const cx=W*.72,cy=H*.4,R=H*.22;g.save();g.globalAlpha=k*.9;g.strokeStyle="#9cc8ff";g.lineWidth=4;g.beginPath();g.arc(cx,cy,R,0,TAU);g.stroke();for(let i=0;i<12;i++){const an=i/12*TAU;g.beginPath();g.moveTo(cx+Math.cos(an)*R*.9,cy+Math.sin(an)*R*.9);g.lineTo(cx+Math.cos(an)*R,cy+Math.sin(an)*R);g.stroke()}
+ const an=-t*2.4;g.lineWidth=5;g.beginPath();g.moveTo(cx,cy);g.lineTo(cx+Math.sin(an)*R*.8,cy-Math.cos(an)*R*.8);g.stroke();g.lineWidth=3;g.beginPath();g.moveTo(cx,cy);g.lineTo(cx+Math.sin(an*12)*R*.55,cy-Math.cos(an*12)*R*.55);g.stroke();g.restore();
+ c23H(g,W*.28,H*.96,H*.26,t,{alpha:1});
+ const ex=W*.5,ey=H*.78;if(lt>3&&lt<8.4){const a=sse(3,5,lt)*(1-sse(7,8.4,lt));c23Sil(g,ex,ey,H*.2,"s",0,a*.55,"#9cc8ff");for(let i=0;i<24;i++){const p=(1-((lt*.5+sr(i,1))%1)),x=ex+(sr(i,2)-.5)*H*.6*p,y=ey-sr(i,3)*H*.4-p*H*.3;g.fillStyle="rgba(160,255,200,"+(.7*a*(1-p))+")";g.fillRect(x,y,4,4)}}
+ ckTxt(g,"VOLTAR",W*.5,H*.17,H*.06,"#9cc8ff",sse(1,2,lt));ckTxt(g,"ele volta o tempo, só não volta pessoas",W*.5,H*.23,H*.026,"#cfe0ff",sse(2,3,lt));
+ zLine(g,W,H,"— Volta. Volta pra mim.",c7A(lt,2.2,5.6,.2),"HEITOR");
+ c7Say(g,W,H,"Ele estendeu a mão e o tempo voltou. A rua, a música, tudo.",lt,.8,6,0,.04);c7Say(g,W,H,"Tudo, menos ela.",lt,6.6,10.8,0,.05)}
+function c23hf(g,W,H,lt,t){H_l2=H;c23Street(g,W,H,t,"#070a12");const a=sse(.5,2,lt),jx=Math.sin(t*50)*H*.003*(1-sse(6,9,lt));
+ c23H(g,W*.5+jx,H*.97,H*.28,t,{alpha:a});
+ g.save();g.globalAlpha=.9;g.fillStyle="#e8ecf4";g.fillRect(W*.32,H*.945,W*.04,3);g.fillRect(W*.32,H*.945,3,-H*.01);g.restore();c23Notes(g,W*.34,H*.93,lt,a*(1-sse(8,10.5,lt)),.5);
+ zLine(g,W,H,"— Eu só queria voltar com ela.",c7A(lt,3,7,.2),"HEITOR");
  c7Say(g,W,H,"A rua ficou vazia. Só o fone, no chão, ainda tocando.",lt,.6,2.8,0,.04);
  ckTxt(g,"SARA NÃO ESTAVA MAIS EM LUGAR NENHUM",W*.5,H*.2,H*.03,"#cfe0ff",sse(7.6,8.8,lt))}
-const C23C=["UMA NOITE QUALQUER","O OUTRO LADO","A EX","NOITE ZERO","HEITOR.EXE","RAFAEL","SARA","O FONE"];
-const C23S=[c23a,c23b,c23c,c23d,c23e,c23f,c23g,c23h];
+const C23C=["UMA NOITE QUALQUER","O OUTRO LADO","A EX","A MENSAGEM","NOITE ZERO","HEITOR.EXE","A INVESTIDA","RAFAEL","SARA","VOLTAR","O FONE"];
+const C23S=[c23a,c23b,c23c,c23m,c23d,c23e,c23f1,c23f2,c23g,c23p,c23hf];
 function c23FilmDraw(g,W,H,t){ckFilm(g,W,H,t,C23T,C23S,C23C,C23DUR)}
-function c23Sound(t){ckSnd(t,C23T,"k23",[[0,0,"amb"],[0,2,"low"],[1,3,"low"],[2,2,"sad"],[3,1.2,"zap"],[3,5.6,"hit"],[4,2.5,"zap"],[4,5,"low"],[5,1,"zap"],[5,6,"hit"],[5,6.4,"hit"],[6,5.2,"chime"],[6,6.6,"zap"],[7,1,"sad"],[7,8,"title"]])}
+function c23Sound(t){ckSnd(t,C23T,"k23",[[0,0,"amb"],[0,2,"low"],[1,3,"low"],[2,2,"sad"],[3,2,"sad"],[3,7,"low"],[4,1.2,"zap"],[4,5.6,"hit"],[5,2.5,"zap"],[5,5,"low"],[6,1,"zap"],[6,6,"low"],[7,3.5,"hit"],[7,4.8,"hit"],[7,5.6,"hit"],[7,6.4,"hit"],[7,8,"low"],[8,5.2,"chime"],[8,6.6,"zap"],[9,1,"chime"],[9,3,"sad"],[10,1,"sad"],[10,8,"title"]])}
 
 const C17C=["A FAMA","A CAÇA","CHUMBO-ZERO","GANGUE DO CAIS","ÚLTIMO CASO","OS TRÊS AMIGOS","ORDON","O MAPA"];
 const C17S=[c17a,c17b,c17c,c17d,c17e,c17f,c17g,c17h];
