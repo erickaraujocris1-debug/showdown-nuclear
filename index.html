@@ -6,7 +6,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="theme-color" content="#07080c">
-<script>window.__BUILD="20261212142701"</script>
+<script>window.__BUILD="20261212143239"</script>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" href="icons/icon-192.png">
 <link rel="apple-touch-icon" href="icons/icon-180.png">
@@ -14864,7 +14864,8 @@ function stFrame(now){
  if(ST.scene==='cap13'){c13FilmDraw(c.getContext('2d'),w,h,t);c13Sound(t);if(t>=C13DUR+.3)stStop();return}
  if(ST.scene==='cap14'){c14FilmDraw(c.getContext('2d'),w,h,t);c14Sound(t);if(t>=C14DUR+.3)stStop();return}
  if(ST.scene==='cap15'){c15FilmDraw(c.getContext('2d'),w,h,t);c15Sound(t);if(t>=C15DUR+.3)stStop();return}
-   if(ST.scene==='cap21'){c21FilmDraw(c.getContext('2d'),w,h,t);c21Sound(t);if(t>=C21DUR+.3)stStop();return}
+   if(ST.scene==='cap22'){c22FilmDraw(c.getContext('2d'),w,h,t);c22Sound(t);if(t>=C22DUR+.3)stStop();return}
+ if(ST.scene==='cap21'){c21FilmDraw(c.getContext('2d'),w,h,t);c21Sound(t);if(t>=C21DUR+.3)stStop();return}
  if(ST.scene==='cap20'){c20FilmDraw(c.getContext('2d'),w,h,t);c20Sound(t);if(t>=C20DUR+.3)stStop();return}
  if(ST.scene==='cap19'){c19FilmDraw(c.getContext('2d'),w,h,t);c19Sound(t);if(t>=C19DUR+.3)stStop();return}
  if(ST.scene==='cap18'){c18FilmDraw(c.getContext('2d'),w,h,t);c18Sound(t);if(t>=C18DUR+.3)stStop();return}
@@ -16040,7 +16041,7 @@ $('bPrev').onclick=()=>swap(-1);$('bNext').onclick=()=>swap(1);
 document.querySelectorAll('#diff .btn').forEach(b=>b.onclick=()=>{diffKey=b.dataset.d;sfx('click');try{localStorage.setItem('sn_diff',diffKey)}catch(e){}refreshUI()});
 
 /* Para adicionar um capítulo novo: inclua um item em CHAPS com play:()=>função que roda a cena. */
-const CHAPS=[{n:1,k:'noite',name:'NOITE ZERO',desc:'A explosão que apagou Vale Brilhante.',play:()=>stStart()},{n:2,k:'cap2',name:'A RACHADURA',desc:'O céu partiu. Pela fenda vieram fios de outros mundos e duas estrelas.',play:()=>stStart('cap2')},{n:3,k:'cap3',name:'O TORNEIO',desc:'Por que existe o Showdown, e por que logo o Ordon.',play:()=>stStart('cap3')},{n:4,k:'cap4',name:'OS ESCOLHIDOS',desc:'Irradiados, apagados, os de fora e a Mesa: quem é quem na Zona.',play:()=>stStart('cap4')},{n:5,k:'cap5',name:'A SÉTIMA CADEIRA',desc:'A Mesa tinha sete cadeiras. Seis assinaram. A sétima manda em todos.',play:()=>stStart('cap5')},{n:6,k:'cap6',name:'O PROTOCOLO 23:59',desc:'A verdade da Noite Zero: a porta, a chave, as âncoras e quem mandou.',play:()=>stStart('cap6')},{n:7,k:'cap7',name:'SETE',desc:'A menina que ficou do lado de cá. Por que o número 7 importa.',play:()=>stStart('cap7')},{n:8,k:'cap8',name:'OS QUE LEMBRAM',desc:'Tarja, Eco, Nulo e Agulha: os quatro que a máscara não consegue apagar.',play:()=>stStart('cap8')},{n:9,k:'cap9',name:'UM PEDAÇO POR VEZ',desc:'Por que os que lembram conseguem devolver a memória do Ordon, e o que isso custa.',play:()=>stStart('cap9')},{n:10,k:'cap10',name:'O QUE CADA UM VIU',desc:'Kairo, Bia, Zac e Ruptura: quatro desconhecidos, uma mesma noite.',play:()=>stStart('cap10')},{n:11,k:'cap11',name:'A CONTA',desc:'Dez lutam, o vencedor fica vivo e cinco dos caídos voltam. Na partida 23, voltou um sexto, e a conta não fechou.',play:()=>stStart('cap11')},{n:12,k:'cap12',name:'OS MAIS FORTES',desc:'Dez mundos mandaram o seu mais forte. Dez rodadas, ninguém fica morto, e só um atravessa a porta.',play:()=>stStart('cap12')},{n:13,k:'cap13',name:'A CHAVE',desc:'A terceira estrela: o que ela é, o que desfaz, por que o torneio fica em cima dela e por que cada mundo manda o seu mais forte.',play:()=>stStart('cap13')},{n:14,k:'cap14',name:'A SOMBRA',desc:'Acima da Central, acima de todos: alguém que criou tudo e não pode se mostrar. E por quê.',play:()=>stStart('cap14')},{n:15,k:'cap15',name:'O PEDIDO',desc:'O que acontece com quem vence o Showdown: tocar na chave, os pedidos possíveis e o preço de cada um.',play:()=>stStart('cap15')},{n:16,k:'cap16',name:'A SOMA',desc:'Alguém na sala das telas tenta somar a chance de cada um vencer. A conta não fecha.',play:()=>stStart('cap16')},{n:17,k:'cap17',name:'O CAÇADOR',desc:'Zac e a gangue caçam irradiados, ganham fama e medo, e ele não para de procurar a filha do Ordon.',play:()=>stStart('cap17')},{n:18,k:'cap18',name:'A CHAMADA',desc:'Como Zac, Kairo e Bia viraram amigos, como funciona o chamado e o dia em que enfrentaram o Britador.',play:()=>stStart('cap18')},{n:19,k:'cap19',name:'O TERMÔMETRO',desc:'O vampiro de 1897 que nunca mudava, a lista da Mesa e a noite em que o espelho finalmente mostrou ele.',play:()=>stStart('cap19')},{n:20,k:'cap20',name:'A CARTA 53',desc:'O prodígio de Cintilante, a estrela branca que caiu na mesa e a carta que sobrou no baralho do Showdown.',play:()=>stStart('cap20')},{n:21,k:'cap21',name:'O FIO',desc:'O Mundo dos Gatinhos por dentro: o Grande Novelo, as nove vidas, a ponta perdida e o convite que chegou por um fio verde.',play:()=>stStart('cap21')}];
+const CHAPS=[{n:1,k:'noite',name:'NOITE ZERO',desc:'A explosão que apagou Vale Brilhante.',play:()=>stStart()},{n:2,k:'cap2',name:'A RACHADURA',desc:'O céu partiu. Pela fenda vieram fios de outros mundos e duas estrelas.',play:()=>stStart('cap2')},{n:3,k:'cap3',name:'O TORNEIO',desc:'Por que existe o Showdown, e por que logo o Ordon.',play:()=>stStart('cap3')},{n:4,k:'cap4',name:'OS ESCOLHIDOS',desc:'Irradiados, apagados, os de fora e a Mesa: quem é quem na Zona.',play:()=>stStart('cap4')},{n:5,k:'cap5',name:'A SÉTIMA CADEIRA',desc:'A Mesa tinha sete cadeiras. Seis assinaram. A sétima manda em todos.',play:()=>stStart('cap5')},{n:6,k:'cap6',name:'O PROTOCOLO 23:59',desc:'A verdade da Noite Zero: a porta, a chave, as âncoras e quem mandou.',play:()=>stStart('cap6')},{n:7,k:'cap7',name:'SETE',desc:'A menina que ficou do lado de cá. Por que o número 7 importa.',play:()=>stStart('cap7')},{n:8,k:'cap8',name:'OS QUE LEMBRAM',desc:'Tarja, Eco, Nulo e Agulha: os quatro que a máscara não consegue apagar.',play:()=>stStart('cap8')},{n:9,k:'cap9',name:'UM PEDAÇO POR VEZ',desc:'Por que os que lembram conseguem devolver a memória do Ordon, e o que isso custa.',play:()=>stStart('cap9')},{n:10,k:'cap10',name:'O QUE CADA UM VIU',desc:'Kairo, Bia, Zac e Ruptura: quatro desconhecidos, uma mesma noite.',play:()=>stStart('cap10')},{n:11,k:'cap11',name:'A CONTA',desc:'Dez lutam, o vencedor fica vivo e cinco dos caídos voltam. Na partida 23, voltou um sexto, e a conta não fechou.',play:()=>stStart('cap11')},{n:12,k:'cap12',name:'OS MAIS FORTES',desc:'Dez mundos mandaram o seu mais forte. Dez rodadas, ninguém fica morto, e só um atravessa a porta.',play:()=>stStart('cap12')},{n:13,k:'cap13',name:'A CHAVE',desc:'A terceira estrela: o que ela é, o que desfaz, por que o torneio fica em cima dela e por que cada mundo manda o seu mais forte.',play:()=>stStart('cap13')},{n:14,k:'cap14',name:'A SOMBRA',desc:'Acima da Central, acima de todos: alguém que criou tudo e não pode se mostrar. E por quê.',play:()=>stStart('cap14')},{n:15,k:'cap15',name:'O PEDIDO',desc:'O que acontece com quem vence o Showdown: tocar na chave, os pedidos possíveis e o preço de cada um.',play:()=>stStart('cap15')},{n:16,k:'cap16',name:'A SOMA',desc:'Alguém na sala das telas tenta somar a chance de cada um vencer. A conta não fecha.',play:()=>stStart('cap16')},{n:17,k:'cap17',name:'O CAÇADOR',desc:'Zac e a gangue caçam irradiados, ganham fama e medo, e ele não para de procurar a filha do Ordon.',play:()=>stStart('cap17')},{n:18,k:'cap18',name:'A CHAMADA',desc:'Como Zac, Kairo e Bia viraram amigos, como funciona o chamado e o dia em que enfrentaram o Britador.',play:()=>stStart('cap18')},{n:19,k:'cap19',name:'O TERMÔMETRO',desc:'O vampiro de 1897 que nunca mudava, a lista da Mesa e a noite em que o espelho finalmente mostrou ele.',play:()=>stStart('cap19')},{n:20,k:'cap20',name:'A CARTA 53',desc:'O prodígio de Cintilante, a estrela branca que caiu na mesa e a carta que sobrou no baralho do Showdown.',play:()=>stStart('cap20')},{n:21,k:'cap21',name:'O FIO',desc:'O Mundo dos Gatinhos por dentro: o Grande Novelo, as nove vidas, a ponta perdida e o convite que chegou por um fio verde.',play:()=>stStart('cap21')},{n:22,k:'cap22',name:'DEZ MIL ELOS',desc:'O Avesso por dentro: onde cai o que os mundos esquecem, a corrente do Elo, o elo que arrebentou e o fio roxo.',play:()=>stStart('cap22')}];
 /* ================= CRÔNICAS: BIA, VAMPINUCLE, RUPTURA, ECO, NULO ================= */
 function cBoom(g,W,H,lt,at,col){if(lt>=at){const a=Math.min(1,Math.exp(-(lt-at)*.9)*1.6);g.fillStyle='rgba('+(col||'240,255,245')+','+a+')';g.fillRect(0,0,W,H)}}
 function cDust(g,W,H,t,n,col,seed){seed=seed||1;for(let i=0;i<n;i++){const q=(t*.05+sr(i,seed))%1,x=W*sr(i,seed+1)+Math.sin(t*.7+i)*W*.02,y=H*q;g.fillStyle='rgba('+(col||'220,220,230')+','+(.3*Math.sin(q*Math.PI))+')';g.fillRect(x,y,2,2)}}
@@ -17890,7 +17891,11 @@ const QZB=[
 ['cap21','O que são as nove vidas dos gatos?','Nove voltas do fio preso ao Novelo','Nove corações','Nove mundos','Nove luas','Cada vida gasta desenrola uma volta.'],
 ['cap21','Quem cuida do Grande Novelo?','Zelo','Novelo','Tricô','Breu','O zelador do Mundo dos Gatinhos.'],
 ['cap21','Por que o Zelo mandou o Breu?','Não pode sair do posto e achou ele o mais forte','Por amizade','Sorteio','O Breu pediu','Escolha por lógica.'],
-['cap21','O que o Zelo notou sobre o convite?','Veio do mesmo lado de quem puxou o fio','Estava em branco','Era falso','Era do Ordon','Ele guardou isso pra si.']
+['cap21','O que o Zelo notou sobre o convite?','Veio do mesmo lado de quem puxou o fio','Estava em branco','Era falso','Era do Ordon','Ele guardou isso pra si.'],
+['cap22','O que é o Avesso?','Onde cai o que os mundos esquecem','Um deserto','Uma cidade','Um mar','O lado esquecido dos mundos.'],
+['cap22','Quantos elos tem a corrente?','10.000','1.000','7','100','Um para cada pedaço do Ninguém.'],
+['cap22','O que o Elo viu na Noite Zero?','Um elo arrebentar e a conta dar 9.999','Nada','O Zac','A Bia','Pela primeira vez faltou um.'],
+['cap22','O que o Elo notou sobre o elo partido?','Foi puxado de fora, e o fio roxo lembrou o dos gatos','Estava enferrujado','Era falso','Era dourado','Outro mundo foi puxado igual.']
 ];
 QZB.forEach((q,i)=>{q.id=q[0]+'#'+i});
 let QS=null;
@@ -26463,12 +26468,75 @@ const C21S=[c21a,c21b,c21c,c21d,c21e,c21f,c21g,c21h,c21i];
 function c21FilmDraw(g,W,H,t){ckFilm(g,W,H,t,C21T,C21S,C21C,C21DUR)}
 function c21Sound(t){ckSnd(t,C21T,"k21",[[0,0,"amb"],[0,3,"chime"],[1,2,"ping"],[1,6,"low"],[2,3,"chime"],[3,2,"zap"],[3,4,"low"],[3,6,"hit"],[4,2,"ping"],[4,8.8,"chime"],[5,2,"beep"],[5,4,"chime"],[6,2,"low"],[7,2,"zap"],[7,6.8,"low"],[8,7,"chime"],[8,8.4,"title"]])}
 
+
+/* =================== CAPÍTULO 22 · DEZ MIL ELOS (Avesso) =================== */
+const C22T=[0,11,22,33,44,55,66,77,88,99],C22DUR=C22T[9];
+function c22Ch(g,id,x,by,u,t,o){try{stChar(g,id,x,by,u,t,Object.assign({rim:"190,160,255",ls:1,fx:1},o||{}))}catch(e){}}
+function c22Bg(g,W,H,t,lit){bGrad(g,W,H,lit?["#241c34","#07050c"]:["#0c0814","#020104"],1);g.fillStyle="#08050e";g.fillRect(0,H*.84,W,H*.16);
+ const W2=["nome","rosto","promessa","chave","voz","data"];for(let i=0;i<22;i++){const p=((t*.06+sr(i,1))%1),x=sr(i,2)*W,y=p*H*.9;g.save();g.globalAlpha=.4*(1-Math.abs(p-.5)*1.2);g.fillStyle="#cfc4ff";g.font=Math.round(H*.022)+"px 'Courier New',monospace";g.textAlign="center";g.fillText(W2[i%6],x,y);g.restore()}}
+function c22Chain(g,x1,y1,x2,y2,n,col,a,sag){g.save();g.globalAlpha=a===undefined?1:a;g.strokeStyle=col||"#9a8ab8";g.lineWidth=3;const L=Math.hypot(x2-x1,y2-y1);for(let i=0;i<n;i++){const p=(i+.5)/n,x=x1+(x2-x1)*p,y=y1+(y2-y1)*p+Math.sin(p*Math.PI)*(sag||0);g.save();g.translate(x,y);g.rotate(Math.atan2(y2-y1,x2-x1)+(i%2?Math.PI/2:0));g.beginPath();g.ellipse(0,0,L/n*.55,L/n*.28,0,0,TAU);g.stroke();g.restore()}g.restore()}
+function c22Mass(g,x,y,r,t,a,eyes){g.save();g.globalAlpha=a;g.fillStyle="#050308";g.beginPath();for(let i=0;i<=40;i++){const an=i/40*TAU,rr=r*(1+.12*Math.sin(an*5+t*1.5)+.08*Math.sin(an*9-t*2));i?g.lineTo(x+Math.cos(an)*rr,y+Math.sin(an)*rr*.9):g.moveTo(x+Math.cos(an)*rr,y+Math.sin(an)*rr*.9)}g.closePath();g.fill();
+ g.globalCompositeOperation="lighter";zGlow(g,x,y,r*1.6,"150,110,255",.15);g.globalCompositeOperation="source-over";if(eyes){g.fillStyle="#ffffff";for(const d of[-1,1]){g.beginPath();g.ellipse(x+d*r*.28,y-r*.1,r*.08,r*.12,0,0,TAU);g.fill()}}g.restore()}
+function c22a(g,W,H,lt,t){H_l2=H;c22Bg(g,W,H,t,0);const a=sse(.3,1.2,lt);
+ ckTxt(g,"O AVESSO",W*.5,H*.16,H*.06,"#d8ccff",sse(.6,1.6,lt));ckTxt(g,"onde cai o que os mundos esquecem",W*.5,H*.23,H*.028,"#9a8ab8",sse(1.4,2.4,lt));
+ c22Ch(g,"elo",W*.5,H*.97,H*.28,t,{alpha:a});
+ c7Say(g,W,H,"Todo mundo tem um avesso. É o lado onde cai o que os mundos esquecem.",lt,.8,5.6,0,.04);c7Say(g,W,H,"Nomes, rostos, promessas. Lá embaixo não chega luz, e não tem novelo.",lt,6,10.8,0,.04)}
+function c22b(g,W,H,lt,t){H_l2=H;c22Bg(g,W,H,t,0);const g2=sse(.5,8,lt);
+ c22Mass(g,W*.5,H*.55,H*(.14+g2*.2),t,1,lt>3);
+ for(let i=0;i<16;i++){const p=((lt*.25+i*.06)%1),an=i/16*TAU;g.fillStyle="rgba(200,190,255,.7)";g.fillRect(W*.5+Math.cos(an)*H*.7*(1-p),H*.55+Math.sin(an)*H*.55*(1-p),5,5)}
+ ckTxt(g,"antes da corrente existia ele",W*.5,H*.16,H*.032,"#cfc4ff",sse(5,6,lt));
+ c7Say(g,W,H,"Antes de existir a corrente, existia o Ninguém.",lt,.6,4.6,0,.044);c7Say(g,W,H,"Tudo que o mundo esquecia caía nele. Ele crescia com o que ninguém queria lembrar.",lt,5,10.8,0,.038)}
+function c22c(g,W,H,lt,t){H_l2=H;c22Bg(g,W,H,t,0);const k=sse(1,8,lt);
+ c22Mass(g,W*.5,H*.6,H*.2,t,1,1);
+ for(let i=0;i<10;i++){const an=i/10*TAU,x2=W*.5+Math.cos(an)*H*.3*1.6,y2=H*.6+Math.sin(an)*H*.3*1.0;c22Chain(g,W*.5,H*.6,Math.round(2+k*8),"#bfb0e8",k)}
+ g.save();g.globalAlpha=k;ckTxt(g,Math.round(k*10000).toLocaleString("pt-BR")+" ELOS",W*.5,H*.16,H*.06,"#ffffff");g.restore();ckTxt(g,"um para cada pedaço dele",W*.5,H*.22,H*.028,"#cfc4ff",sse(5,6,lt));
+ c7Say(g,W,H,"O primeiro zelador forjou dez mil elos, um para cada pedaço dele.",lt,.6,5.4,0,.042);c7Say(g,W,H,"E chamou aquilo de Avesso.",lt,5.8,8.4,0,.046)}
+function c22d(g,W,H,lt,t){H_l2=H;c22Bg(g,W,H,t,0);const n=Math.min(10000,Math.floor(sse(1.5,9,lt)*10000));
+ c22Mass(g,W*.78,H*.6,H*.18,t,.8,1);c22Chain(g,W*.2,H*.6,W*.78,H*.6,14,"#bfb0e8",1,H*.05);c22Ch(g,"elo",W*.2,H*.97,H*.28,t,{});
+ ckBox(g,W*.38,H*.12,W*.24,H*.1,"190,160,255",sse(.6,1.2,lt),"rgba(10,6,20,.95)");ckTxt(g,String(n).padStart(5,"0"),W*.5,H*.195,H*.06,"#ffffff",sse(.8,1.4,lt));
+ zLine(g,W,H,"— Mil. Dois mil. Três mil... Toda noite eu conto.",c7A(lt,2,6,.2),"ELO");zLine(g,W,H,"— Nunca faltou nenhum.",c7A(lt,9.6,12,.2),"ELO");
+ c7Say(g,W,H,"O Elo herdou a corrente. Toda noite ele conta cada elo.",lt,.4,1.8,0,.042)}
+function c22e(g,W,H,lt,t){H_l2=H;const crk=sse(2,4,lt),fl=lt>3.8&&lt<4.3?1:0;c22Bg(g,W,H,t,crk>.5);
+ g.strokeStyle="rgba(235,220,255,.95)";g.lineWidth=6;g.beginPath();g.moveTo(W*.55,0);g.lineTo(W*.5,H*.15*crk+1);g.lineTo(W*.57,H*.3*crk+1);g.lineTo(W*.52,H*.46*crk+1);g.stroke();g.save();g.globalCompositeOperation="lighter";zGlow(g,W*.54,H*.2,H*.5*crk,"220,190,255",.35*crk);g.restore();
+ c22Mass(g,W*.78,H*.62,H*.18,t,.9,1);c22Chain(g,W*.2,H*.6,W*.78,H*.6,14,"#bfb0e8",1,H*.05);
+ if(lt>5.5){const p=sse(5.5,9,lt);g.save();g.fillStyle="#ffffff";g.globalAlpha=1-sse(9,10.4,lt);g.beginPath();g.arc(W*.78-p*W*.22,H*.5-p*H*.28,H*.02,0,TAU);g.fill();g.globalCompositeOperation="lighter";zGlow(g,W*.78-p*W*.22,H*.5-p*H*.28,H*.1,"255,255,255",.6);g.restore()}
+ c22Ch(g,"elo",W*.2,H*.97,H*.28,t,{});ckTxt(g,"00:00",W*.88,H*.07,H*.05,"#ffffff",sse(1.2,2,lt));
+ zLine(g,W,H,"— Luz? Aqui embaixo?",c7A(lt,3.4,5.6,.2),"ELO");zLine(g,W,H,"— Um elo arrebentou! Uma coisa saiu pela fresta!",c7A(lt,6.2,9.8,.2),"ELO");
+ c7Say(g,W,H,"Na Noite Zero, o céu rachou até o Avesso. A luz entrou pela primeira vez.",lt,.3,3.4,0,.04)}
+function c22f(g,W,H,lt,t){H_l2=H;c22Bg(g,W,H,t,1);const n=lt<4?10000:9999,bad=lt>4;
+ ckBox(g,W*.38,H*.12,W*.24,H*.1,bad?"255,90,90":"190,160,255",1,"rgba(10,6,20,.95)");ckTxt(g,String(n).padStart(5,"0"),W*.5,H*.195,H*.06,bad?"#ff6a6a":"#ffffff",1);
+ c22Mass(g,W*.78,H*.62,H*.18,t,.9,1);c22Chain(g,W*.2,H*.6,W*.78,H*.6,14,"#bfb0e8",1,H*.05);c22Ch(g,"elo",W*.2,H*.97,H*.28,t,{});
+ zLine(g,W,H,"— Nove mil, novecentos e noventa e nove.",c7A(lt,4.4,8,.2),"ELO");zLine(g,W,H,"— Pela primeira vez, faltou um. E eu não sei o que saiu.",c7A(lt,8.3,12,.2),"ELO");
+ c7Say(g,W,H,"Ele contou de novo. E de novo. A conta não fechava.",lt,.4,4,0,.044)}
+function c22g(g,W,H,lt,t){H_l2=H;c22Bg(g,W,H,t,1);const a=sse(.3,1.2,lt),d=sse(1,4,lt);
+ c22Ch(g,"elo",W*.22,H*.97,H*.28,t,{alpha:a});c22Ch(g,"ninguem",W*.7,H*.97,H*.27,t,{alpha:a,ls:-1,fx:-1,rim:"255,255,255"});
+ const ly=H*.1+d*H*.36;g.save();g.strokeStyle="#bfb0e8";g.lineWidth=4;g.beginPath();g.moveTo(W*.46,0);g.lineTo(W*.46,ly);g.stroke();g.fillStyle="#cfc4ff";g.fillRect(W*.46-14,ly,28,22);g.beginPath();g.arc(W*.46,ly,12,Math.PI,TAU);g.stroke();g.restore();
+ ckBox(g,W*.38,ly+30,W*.16,H*.07,"125,255,138",sse(4,5,lt),"rgba(6,12,10,.95)");ckTxt(g,"CONVITE · SHOWDOWN",W*.46,ly+30+H*.045,H*.02,"#cfffd4",sse(4.2,5.2,lt));
+ zLine(g,W,H,"— Um convite. A Central quer o mais forte.",c7A(lt,4.4,8,.2),"ELO");zLine(g,W,H,"— Não largo a corrente. Vai o pedaço que saiu.",c7A(lt,8.3,12.4,.2),"ELO");zLine(g,W,H,"— Você tem medo de mim.",c7A(lt,12.6,14.8,.2),"NINGUÉM");
+ c7Say(g,W,H,"Do alto desceu um cadeado com o convite da Central.",lt,.4,4,0,.042)}
+function c22h(g,W,H,lt,t){H_l2=H;c22Bg(g,W,H,t,1);const a=sse(.3,1.2,lt);
+ c22Mass(g,W*.8,H*.64,H*.17,t,.9,1);c22Chain(g,W*.2,H*.6,W*.8,H*.64,14,"#bfb0e8",1,H*.05);c22Ch(g,"elo",W*.2,H*.97,H*.28,t,{alpha:a});
+ const p=sse(1,4,lt);g.save();g.strokeStyle="#b48aff";g.lineWidth=7;g.lineCap="round";g.beginPath();g.moveTo(W*.54,0);g.lineTo(W*.54,H*.3*p);g.lineTo(W*.57,H*.45*p);g.stroke();g.restore();
+ const m=sse(4,6,lt);g.save();g.globalAlpha=m;g.strokeStyle="#ff4a4a";g.lineWidth=3;g.setLineDash([8,6]);g.beginPath();g.arc(W*.52,H*.62,H*.1,0,TAU);g.stroke();g.restore();ckTxt(g,"elo arrebentado pra fora",W*.52,H*.5,H*.026,"#ffffff",m);
+ zLine(g,W,H,"— Esse elo foi puxado de cima, não de dentro.",c7A(lt,2,6,.2),"ELO");zLine(g,W,H,"— Esse fio roxo... eu vi essa cor nos Gatinhos.",c7A(lt,6.4,10.6,.2),"ELO");
+ c7Say(g,W,H,"O Elo examinou o elo partido e reparou numa coisa estranha.",lt,.3,1.8,0,.04)}
+function c22i(g,W,H,lt,t){H_l2=H;c22Bg(g,W,H,t,1);const a=sse(.3,1.2,lt),go=sse(3,8,lt);
+ c22Ch(g,"elo",W*.22,H*.97,H*.28,t,{alpha:a});c22Ch(g,"ninguem",lerp(W*.55,W*.8,go),H*.97,H*.27*(1-go*.2),t,{alpha:a*(1-sse(7.4,9,lt)),rim:"255,255,255",run:go>0&&go<1?1:0});
+ c22Chain(g,W*.22+H*.08,H*.7,lerp(W*.55,W*.8,go),H*.7,10,"#bfb0e8",a*(1-sse(7,9,lt)),H*.04);
+ ckTxt(g,"9.999",W*.5,H*.2,H*.08,"#ffffff",sse(7.5,8.5,lt));ckTxt(g,"DEZ MIL ELOS",W*.5,H*.28,H*.03,"#cfc4ff",sse(8.2,9.2,lt));
+ zLine(g,W,H,"— Vá e volte inteiro. Eu continuo contando.",c7A(lt,1.8,5.6,.2),"ELO");
+ c7Say(g,W,H,"O pedaço atravessou a fresta. O Elo ficou com a corrente e com a conta.",lt,6,10.8,0,.04)}
+const C22C=["O AVESSO","ELE","OS ELOS","A CONTA","NOITE ZERO","A FALTA","O CONVITE","PUXADO","DEZ MIL ELOS"];
+const C22S=[c22a,c22b,c22c,c22d,c22e,c22f,c22g,c22h,c22i];
+function c22FilmDraw(g,W,H,t){ckFilm(g,W,H,t,C22T,C22S,C22C,C22DUR)}
+function c22Sound(t){ckSnd(t,C22T,"k22",[[0,0,"amb"],[0,3,"low"],[1,3,"low"],[2,2,"hit"],[2,6,"hit"],[3,2,"click"],[3,6,"click"],[4,3,"zap"],[4,6,"hit"],[5,4,"beep"],[6,3,"chime"],[7,2,"zap"],[7,6,"low"],[8,7,"chime"],[8,8.4,"title"]])}
+
 const C17C=["A FAMA","A CAÇA","CHUMBO-ZERO","GANGUE DO CAIS","ÚLTIMO CASO","OS TRÊS AMIGOS","ORDON","O MAPA"];
 const C17S=[c17a,c17b,c17c,c17d,c17e,c17f,c17g,c17h];
 function c17FilmDraw(g,W,H,t){ckFilm(g,W,H,t,C17T,C17S,C17C,C17DUR)}
 function c17Sound(t){ckSnd(t,C17T,"k17",[[0,0,"amb"],[0,2.4,"beep"],[1,5,"hit"],[1,8,"hit"],[2,6.2,"zap"],[3,5,"low"],[4,2.2,"click"],[4,5,"chime"],[5,3,"ping"],[6,6.5,"ring"],[7,5,"ping"],[7,12,"title"]])}
 
-Object.assign(CHDUR,{cap21:C21DUR,cap20:C20DUR,cap19:C19DUR,cap18:C18DUR,cap17:C17DUR,cap13:C13DUR,cap14:C14DUR,cap15:C15DUR,cap16:C16DUR,cap12:C12DUR,zelo:ZLFDUR,cap2:C2DUR,cap3:C3DUR,cap4:C4DUR,cap5:C5DUR,cap6:C6DUR,cap7:C7DUR,cap8:C8DUR,cap9:C9DUR,cap10:C10DUR,cap11:C11DUR});
+Object.assign(CHDUR,{cap22:C22DUR,cap21:C21DUR,cap20:C20DUR,cap19:C19DUR,cap18:C18DUR,cap17:C17DUR,cap13:C13DUR,cap14:C14DUR,cap15:C15DUR,cap16:C16DUR,cap12:C12DUR,zelo:ZLFDUR,cap2:C2DUR,cap3:C3DUR,cap4:C4DUR,cap5:C5DUR,cap6:C6DUR,cap7:C7DUR,cap8:C8DUR,cap9:C9DUR,cap10:C10DUR,cap11:C11DUR});
 PERS.splice(PERS.findIndex(p=>p.t==='trico')+1,0,{t:'zelo',n:'ZELO',name:'O FIO GRANDE',desc:'O zelador que segurou a ponta do céu rachado.',play:()=>stStart('zelo')});
 
 REACT.zelo={sfx:'zlToss',L:['Ei! Esse fio não é seu.','Zelador não costuma bater. Costuma.','Cuidado onde pisa. Tem teia.','Cada mundo tem o seu zelador. Esse aqui é o meu.'],
