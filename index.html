@@ -6,7 +6,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="theme-color" content="#07080c">
-<script>window.__BUILD="20261212201312"</script>
+<script>window.__BUILD="20261212201827"</script>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" href="icons/icon-192.png">
 <link rel="apple-touch-icon" href="icons/icon-180.png">
@@ -23732,7 +23732,7 @@ function drawAmg(c,o){
  const HR=st?'#1a1028':P.hr;
  // ===== cabelo de trás (mullet cacheado curto) =====
  c.save();c.translate(HX,HYY-.13);c.scale(HS*1.18/SX,HS*1.18/SY);
- {const sw=(mv?-.03:0)+Math.sin(t*1.6)*.008,pts=[];for(let i=0;i<22;i++){pts.push([-.17+seeded(i*3.1)*.34+sw*(.3+i/30),-.1+seeded(i*7.7)*.34,.036+seeded(i*2.3)*.02])}
+ {const sw=(mv?-.03:0)+Math.sin(t*1.6)*.008,pts=[];for(let i=0;i<16;i++){pts.push([-.16+seeded(i*3.1)*.32+sw*.3,-.12+seeded(i*7.7)*.2,.034+seeded(i*2.3)*.016])}
   for(const[x,y,r]of pts){c.fillStyle=HR;c.strokeStyle=INK;c.lineWidth=O*.8;c.beginPath();c.arc(x,y,r,0,TAU);c.fill();c.stroke()}
   for(const[x,y,r]of pts){c.fillStyle=HR;c.beginPath();c.arc(x,y,r-.004,0,TAU);c.fill()}
   for(const[x,y,r]of pts.slice(0,10)){c.strokeStyle='rgba(120,125,170,.35)';c.lineWidth=.006;c.beginPath();c.arc(x,y,r*.6,3.6,5.2);c.stroke()}}
@@ -23799,21 +23799,22 @@ function drawAmg(c,o){
  // boca séria
  c.strokeStyle='rgba(90,35,35,.85)';c.lineWidth=.008;c.beginPath();c.moveTo(-.045,.165);c.quadraticCurveTo(.0,.172,.05,.163);c.stroke();c.fillStyle='rgba(170,100,90,.55)';c.beginPath();c.moveTo(-.035,.168);c.quadraticCurveTo(.005,.19,.042,.166);c.quadraticCurveTo(.005,.176,-.035,.168);c.fill();
  // degradê nas laterais (pele escura de máquina)
- for(const sx of[-1,1]){const gg=c.createLinearGradient(sx*.12,-.1,sx*.19,.0);gg.addColorStop(0,'rgba(15,10,14,0)');gg.addColorStop(1,'rgba(15,10,14,.7)');c.fillStyle=gg;c.beginPath();c.moveTo(sx*.14,-.16);c.lineTo(sx*.2,-.12);c.lineTo(sx*.19,.04);c.lineTo(sx*.16,-.03);c.closePath();c.fill()}
+ for(const sx of[-1,1]){const gg=c.createLinearGradient(sx*.12,-.1,sx*.19,.0);gg.addColorStop(0,'rgba(15,10,14,0)');gg.addColorStop(1,'rgba(15,10,14,.55)');c.fillStyle=gg;c.beginPath();c.moveTo(sx*.13,-.15);c.lineTo(sx*.205,-.1);c.lineTo(sx*.2,.05);c.lineTo(sx*.17,-.01);c.lineTo(sx*.16,-.08);c.closePath();c.fill()}
  // cabelo bagunçado ondulado (topo mais baixo) + franja caindo na testa
- {const bumps=[];for(let i=0;i<=13;i++){const a=Math.PI*(1.0+i/13*1.0),rx=.27,ry=.15;bumps.push([Math.cos(a)*rx,-.1+Math.sin(a)*ry+Math.sin(i*2.3)*.012,.058+seeded(i*3.7)*.024])}
-  bumps.push([-.2,-.08,.055],[.2,-.08,.055],[-.225,-.03,.04],[.225,-.03,.04],[-.1,-.2,.07],[.08,-.21,.07],[.17,-.17,.06]);
+ {const bumps=[];for(let i=0;i<=13;i++){const a=Math.PI*(1.0+i/13*1.0),rx=.225,ry=.105;bumps.push([Math.cos(a)*rx,-.105+Math.sin(a)*ry+Math.sin(i*2.3)*.008,.046+seeded(i*3.7)*.018])}
+  bumps.push([-.19,-.09,.045],[.19,-.09,.045],[-.07,-.19,.05],[.08,-.19,.05]);
   for(const[x,y,r]of bumps){c.fillStyle=HR;c.strokeStyle=INK;c.lineWidth=O*.85;c.beginPath();c.arc(x,y,r,0,TAU);c.fill();c.stroke()}
-  c.fillStyle=HR;c.beginPath();c.ellipse(0,-.19,.23,.09,0,0,TAU);c.fill();
+  c.fillStyle=HR;c.beginPath();c.ellipse(0,-.17,.2,.07,0,0,TAU);c.fill();
   for(const[x,y,r]of bumps){c.fillStyle=HR;c.beginPath();c.arc(x,y,r-.004,0,TAU);c.fill()}
   c.strokeStyle='rgba(120,125,170,.4)';c.lineWidth=.007;c.lineCap='round';
-  for(let i=0;i<9;i++){const x=-.2+i*.05,y=-.27+seeded(i*5.3)*.08;c.beginPath();c.moveTo(x,y);c.quadraticCurveTo(x+.04,y-.03,x+.07,y+.025);c.stroke()}}
+  }
  // franja: mechas onduladas varrendo a testa até as sobrancelhas
  {const L=[[-.2,-.12],[-.17,-.07],[-.14,-.095],[-.1,-.055],[-.07,-.1],[-.03,-.065],[.01,-.11],[.05,-.07],[.09,-.105],[.13,-.07],[.17,-.1],[.205,-.075],[.22,-.14],[.2,-.2],[-.2,-.2]];
   c.beginPath();c.moveTo(L[0][0],L[0][1]);for(let i=1;i<L.length;i++){const p=L[i-1],q=L[i];c.quadraticCurveTo((p[0]+q[0])/2+.008,(p[1]+q[1])/2-.012,q[0],q[1])}c.closePath();
   c.fillStyle=HR;c.fill();c.strokeStyle=INK;c.lineWidth=O*.8;c.stroke();
   c.fillStyle=HR;c.beginPath();c.moveTo(L[0][0],L[0][1]);for(let i=1;i<L.length;i++){const p=L[i-1],q=L[i];c.quadraticCurveTo((p[0]+q[0])/2+.008,(p[1]+q[1])/2-.012,q[0],q[1])}c.closePath();c.fill();
   c.strokeStyle='rgba(120,125,170,.45)';c.lineWidth=.006;for(let i=0;i<6;i++){const x=-.14+i*.06;c.beginPath();c.moveTo(x,-.18);c.quadraticCurveTo(x+.02,-.13,x+.035,-.085);c.stroke()}}
+ c.strokeStyle='rgba(120,125,170,.32)';c.lineWidth=.006;for(let i=0;i<11;i++){const x=-.15+seeded(i*4.7)*.3,y=-.215+seeded(i*6.1)*.07,r=.02+seeded(i*2.9)*.01,a=seeded(i*8.3)*TAU;c.beginPath();c.arc(x,y,r,a,a+4.6);c.stroke();c.beginPath();c.arc(x+r*.4,y,r*.5,a+1,a+5);c.stroke()}
 
  c.restore();
  // ===== braço da frente =====
