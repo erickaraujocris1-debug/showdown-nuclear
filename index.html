@@ -6,7 +6,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="theme-color" content="#07080c">
-<script>window.__BUILD="20261213101301"</script>
+<script>window.__BUILD="20261213101816"</script>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" href="icons/icon-192.png">
 <link rel="apple-touch-icon" href="icons/icon-180.png">
@@ -27455,7 +27455,7 @@ function c26a(g,W,H,lt,t){H_l2=H;bGrad(g,W,H,["#120e0a","#030201"],1);
 
 function c26b(g,W,H,lt,t){H_l2=H;c26Sky(g,W,H,t,"#0a1226","#03060c");c26Ground(g,W,H,"#0a0d14");
  g.strokeStyle="#2a3446";g.lineWidth=5;g.beginPath();g.moveTo(W*.78,H*.88);g.lineTo(W*.78,H*.34);g.lineTo(W*.68,H*.34);g.stroke();g.strokeStyle="#c9702a";g.lineWidth=4;g.beginPath();g.ellipse(W*.64,H*.37,W*.04,H*.014,0,0,TAU);g.stroke();
- const by=H*.93,bq=Math.abs(Math.sin(t*3.2));g.fillStyle="#d9792a";g.beginPath();g.arc(W*.28,by-H*.03-bq*H*.1,H*.03,0,TAU);g.fill();
+ const by=H*.93;
  c26Ch(g,"kairo",W*.45,by,H*.3,t,{rim:"150,190,255",human:0});
  c26Paper(g,W,H,W*.18,H*.5,W*.2,H*.2,"VOLTAR A JOGAR SEM",sse(2,6,lt),sse(.5,1.5,lt),0);
  ckTxt(g,"KAIRO",W*.45,H*.2,H*.04,"#bcd2ff",sse(.4,1.2,lt)*(1-sse(5,6,lt)));
@@ -27603,11 +27603,15 @@ function c27g(g,W,H,lt,t){H_l2=H;c27Day(g,W,H,t,"#e89a5a","#2c2034");g.fillStyle
  c7Say(g,W,H,"Ninguém encara. Todo mundo vê.",lt,6.2,10.8,0,.04);c26Vig(g,W,H,.35)}
 
 function c27h(g,W,H,lt,t){H_l2=H;c27Day(g,W,H,t,"#f0b070","#3a2a40");g.fillStyle="#3a3a2a";g.fillRect(0,H*.8,W,H*.3);g.strokeStyle="#e8e0d0";g.lineWidth=3;g.strokeRect(W*.05,H*.84,W*.9,H*.01);
- const bq=Math.abs(Math.sin(t*3));const bx=W*(.3+.4*((t*.4)%1)),by=H*.74-bq*H*.2;g.fillStyle="#d9792a";g.beginPath();g.arc(bx,by,H*.03,0,TAU);g.fill();
- c27Ch(g,"kairo",W*.18,H*.96,H*.28,t,{rim:"150,190,255"});c27Ch(g,"herda",W*.82,H*.96,H*.3,t,{rim:"255,170,110",fx:-1,set:{}});
- g.save();g.globalCompositeOperation="lighter";g.globalAlpha=sse(4,5,lt)*(1-sse(8,9,lt));g.strokeStyle="rgba(200,235,255,.9)";g.lineWidth=3;for(let k=0;k<3;k++){g.beginPath();g.arc(W*.75,H*.74,H*.06+k*H*.03,-1,1);g.stroke()}g.restore();
- zLine(g,W,H,"— Pega essa, moça!",c7A(lt,.8,3.2,.2),"KAIRO");zLine(g,W,H,"— Eu nunca joguei isso.",c7A(lt,3.4,5.6,.2),"HERDA");
- c7Say(g,W,H,"Ela desvia a bola com um sopro de vento, sem querer. E ri.",lt,5.8,10.8,0,.038);c26Vig(g,W,H,.35)}
+ c27Ch(g,"kairo",W*.18,H*.96,H*.28,t,{rim:"150,190,255",set:{ammo:0}});c27Ch(g,"herda",W*.82,H*.96,H*.3,t,{rim:"255,170,110",fx:-1});
+ const hx=W*.18+H*.1,hy=H*.74,tx=W*.74,ty=H*.68;let bx=hx,by=hy,rot=t*2;
+ if(lt>=.8&&lt<3.4){const q=(lt-.8)/2.6;bx=lerp(hx,tx,q);by=lerp(hy,ty,q)-Math.sin(q*Math.PI)*H*.16;rot=t*7}
+ else if(lt>=3.4&&lt<6.2){const q=(lt-3.4)/2.8;bx=lerp(tx,hx+W*.02,q);by=lerp(ty,hy,q)-Math.sin(q*Math.PI)*H*.3;rot=-t*6}
+ else if(lt>=3.4){bx=hx;by=hy}
+ try{vBB(g,bx,by,H*.03,rot)}catch(e){}
+ g.save();g.globalCompositeOperation="lighter";g.globalAlpha=sse(3.2,3.7,lt)*(1-sse(5,5.8,lt));g.strokeStyle="rgba(200,235,255,.9)";g.lineWidth=3;for(let k=0;k<3;k++){g.beginPath();g.arc(W*.76,H*.7,H*.05+k*H*.03,-1,1);g.stroke()}g.restore();
+ zLine(g,W,H,"— Pega essa, moça!",c7A(lt,.2,2.8,.2),"KAIRO");zLine(g,W,H,"— Eu nunca joguei isso.",c7A(lt,3,5.8,.2),"HERDA");
+ c7Say(g,W,H,"Ela desvia a bola com um sopro de vento, sem querer. E ri.",lt,6,10.8,0,.038);c26Vig(g,W,H,.35)}
 
 function c27i(g,W,H,lt,t){H_l2=H;bGrad(g,W,H,["#0a0f1e","#04050c"],1);g.save();for(let i=0;i<40;i++){g.globalAlpha=.3+.3*Math.sin(t+i);g.fillStyle="#dfe8ff";g.fillRect(sr(i,1)*W,sr(i,2)*H*.5,2,2)}g.restore();
  g.fillStyle="#1a1018";g.fillRect(W*.05,H*.18,W*.9,H*.7);g.fillStyle="#0a0610";g.fillRect(W*.1,H*.24,W*.8,H*.58);
