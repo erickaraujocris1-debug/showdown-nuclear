@@ -6,7 +6,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="theme-color" content="#07080c">
-<script>window.__BUILD="20261213095637"</script>
+<script>window.__BUILD="20261213100001"</script>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" href="icons/icon-192.png">
 <link rel="apple-touch-icon" href="icons/icon-180.png">
@@ -22828,11 +22828,12 @@ async function nInvite(uid,name,mode){
  catch(e){const m=/rate_limit/.test(JSON.stringify(e))?'Muitos convites seguidos. Espere um minuto.':/are_friends|row-level|42501/.test(JSON.stringify(e))?'Esse jogador não está mais online.':'Não deu pra criar a sala: '+clErr(e);nClose(false);nLobby('⚠ '+escH(m),true)}}
 async function nCancel(){sfx('click');const id=NET.inv&&NET.inv.id;nClose(false);closeOv();
  if(id)try{const t=await clTok();await clReq('/rest/v1/invites?id=eq.'+id,{m:'PATCH',h:{Prefer:'return=minimal'},b:{status:'cancelled'}},t)}catch(e){}}
+function nPrep(){try{closeOv()}catch(e){}try{const d=$('dset');if(d)d.classList.remove('on')}catch(e){}try{if(state!=='menu'&&state!=='play'&&state!=='story')toMenu()}catch(e){}}
 async function nPoll(){
- if(!CL||NET.role||NET.pend||state!=='menu'||document.hidden)return;
+ if(!CL||NET.role||NET.pend||!(state==='menu'||state==='dset'||state==='result')||document.hidden)return;
  try{const t=await clTok(),since=new Date(Date.now()-55000).toISOString();
   const r=await clReq('/rest/v1/invites?select=id,sender,mode,room,created_at&target=eq.'+CL.uid+'&status=eq.pending&created_at=gt.'+encodeURIComponent(since)+'&order=created_at.desc&limit=3',{},t);
-  const x=(r||[]).find(i=>!NET.seen.has(i.id)&&/^[a-z0-9]{12,40}$/.test(i.room)&&(i.mode==='duel'||i.mode==='duo'||i.mode==='party'||i.mode==='team'));if(!x||NET.role||NET.pend||state!=='menu')return;
+  const x=(r||[]).find(i=>!NET.seen.has(i.id)&&/^[a-z0-9]{12,40}$/.test(i.room)&&(i.mode==='duel'||i.mode==='duo'||i.mode==='party'||i.mode==='team'));if(!x||NET.role||NET.pend||!(state==='menu'||state==='dset'||state==='result'))return;
   NET.seen.add(x.id);let p=FR.cache[x.sender];
   if(!p){try{const q=await clReq('/rest/v1/ranking?select=user_id,name,username,trophies,fav,pub,updated_at&user_id=eq.'+x.sender);p=q&&q[0];if(p)FR.cache[p.user_id]=p}catch(e){}}
   NET.pend=x;const nm=p?p.name:'Um amigo';x.nm=nm;sfx('reward');vibrate([80,40,80]);
@@ -22841,7 +22842,7 @@ async function nPoll(){
   $('netYes').onclick=()=>nAccept(x);$('netNo').onclick=()=>nDecline(x);
   setTimeout(()=>{if(NET.pend===x&&!NET.role){NET.pend=null;closeOv()}},Math.max(5000,55000-(Date.now()-new Date(x.created_at).getTime())))}catch(e){}}
 async function nDecline(x){sfx('click');NET.pend=null;closeOv();try{const t=await clTok();await clReq('/rest/v1/invites?id=eq.'+x.id,{m:'PATCH',h:{Prefer:'return=minimal'},b:{status:'declined'}},t)}catch(e){}}
-async function nAccept(x){sfx('claim');NET.pend=null;NET.free=/^fx/.test(x.room);NET.role='guest';NET.mode=x.mode;NET.room=x.room;NET.on=false;NET.wasGuest=false;
+async function nAccept(x){nPrep();sfx('claim');NET.pend=null;NET.free=/^fx/.test(x.room);NET.role='guest';NET.mode=x.mode;NET.room=x.room;NET.on=false;NET.wasGuest=false;
  nLobby('🔌 Entrando na sala de <b>'+escH(x.nm)+'</b>…',true,'<button class="btn small dark" id="netCan">CANCELAR</button>');$('netCan').onclick=()=>{nClose(false);closeOv()};
  try{const t=await clTok();await clReq('/rest/v1/invites?id=eq.'+x.id,{m:'PATCH',h:{Prefer:'return=minimal'},b:{status:'accepted'}},t);
   await rtOpen(x.room);let n=0;
@@ -23065,7 +23066,7 @@ function pCreate(){NET.role='host';NET.party=true;NET.mode='party';NET.peers=new
 async function pInvite(uid,name){if(!NET.on){toast('A sala ainda está abrindo…');return}if(pHumans().length>=pMax()){toast('Sala cheia (máximo '+PMAX+').');return}
  try{const t=await clTok();await clReq('/rest/v1/invites',{m:'POST',h:{Prefer:'return=minimal'},b:{target:uid,mode:PT.kind==='team'?'team':'party',room:NET.room}},t);PT.invd[uid]=1;sfx('claim');toast('📨 '+name+' foi chamado pra sala!')}
  catch(e){const m=JSON.stringify(e||'');toast(/rate_limit/.test(m)?'Muitos convites seguidos. Espere um minuto.':/row-level|42501/.test(m)?name+' não está online agora.':clErr(e))}pInvRender()}
-async function pJoin(x){sfx('claim');NET.pend=null;NET.role='guest';NET.party=true;NET.mode='party';NET.room=x.room;NET.on=false;PT.slots=[];PT.myGid=-1;PT.myType=sel;PT.ready=false;PT.team=0;PT.phase='lobby';NET.phase='plobby';
+async function pJoin(x){nPrep();sfx('claim');NET.pend=null;NET.role='guest';NET.party=true;NET.mode='party';NET.room=x.room;NET.on=false;PT.slots=[];PT.myGid=-1;PT.myType=sel;PT.ready=false;PT.team=0;PT.phase='lobby';NET.phase='plobby';
  nLobby('🔌 Entrando na sala da galera de <b>'+escH(x.nm||'um amigo')+'</b>…',true,'<button class="btn small dark" id="netCan">CANCELAR</button>');$('netCan').onclick=()=>pLeave(false);
  try{const t=await clTok();await clReq('/rest/v1/invites?id=eq.'+x.id,{m:'PATCH',h:{Prefer:'return=minimal'},b:{status:'accepted'}},t);await rtOpen(x.room);let n=0;
   const hi=()=>{if(PT.myGid>=0||!NET.party){clearInterval(PT.joinIv);return}if(++n>12){pLeave(false);nLobby('⚠ A sala não respondeu. Tente de novo.',true);return}const t2=pMyType();rtSend('phi',{uid:pUid(),name:PF.name,type:t2,skin:mySkin(t2),vc:vcStr(vicCfg(t2))})};
@@ -23237,7 +23238,7 @@ function tCreate(){if(NET.role){toast('Você já está numa sala.');return}NET.r
  PT.phase='lobby';NET.phase='plobby';PT.myType=sel;PT.inMatch=false;PT.cur=null;PT.chat=[];PT.unread=0;PT.invd={};PT.tsz=1;pHb();tPop();tRender();
  rtOpen(NET.room).then(()=>{if(!tIn()||NET.role!=='host')return;NET.on=true;NET.heard=performance.now();tPop();tRender();toast('👥 Equipe criada! Código: '+PT.code)}).catch(()=>{toast('📴 Sem conexão pra criar a equipe.');pReset();tPop();tRender()})}
 function tJoinCode(c){c=String(c||'').toUpperCase().trim();if(!/^[A-Z0-9]{8}$/.test(c)){toast('O código tem 8 letras/números.');return}tJoin(tRoom(c),'',null,c)}
-async function tJoin(room,nm,invId,code){if(NET.role){toast('Você já está numa sala.');return}
+async function tJoin(room,nm,invId,code){if(NET.role){toast('Você já está numa sala.');return}nPrep();
  NET.role='guest';NET.party=true;PT.kind='team';NET.mode='party';NET.room=room;NET.on=false;PT.slots=[];PT.myGid=-1;PT.myType=sel;PT.ready=false;PT.phase='lobby';NET.phase='plobby';PT.chat=[];PT.unread=0;PT.code=code||'';NET.pend=null;
  nLobby('🔌 Entrando na equipe'+(nm?' de <b>'+escH(nm)+'</b>':'')+'…',true,'<button class="btn small dark" id="netCan">CANCELAR</button>');$('netCan').onclick=()=>{pLeave(false);tRender()};
  try{if(invId&&CL){const t=await clTok();await clReq('/rest/v1/invites?id=eq.'+invId,{m:'PATCH',h:{Prefer:'return=minimal'},b:{status:'accepted'}},t)}
