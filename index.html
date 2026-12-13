@@ -6,7 +6,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="theme-color" content="#07080c">
-<script>window.__BUILD="20261212212158"</script>
+<script>window.__BUILD="20261212212620"</script>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" href="icons/icon-192.png">
 <link rel="apple-touch-icon" href="icons/icon-180.png">
@@ -26843,7 +26843,7 @@ function c22Sound(t){ckSnd(t,C22T,"k22",[[0,0,"amb"],[0,3,"low"],[1,3,"low"],[2,
 
 
 /* =================== CAPÍTULO 23 · O FONE (Heitor) =================== */
-const C23T=[0,11,22,33,44,55,66,77,88,99,110,121],C23DUR=C23T[11];
+const C23T=[0,11,22,33,44,55,66,77,88,99,110,121,132,143],C23DUR=C23T[13];
 function c23H(g,x,by,s,t,o){o=o||{};g.save();g.translate(x,by);g.scale(s*(o.fl?-1:1),s);if(o.alpha!==undefined)g.globalAlpha=o.alpha;try{drawAmg(g,{t:t,run:o.run||0,mode:o.mode,atk:o.atk,star:o.star})}catch(e){}g.restore()}
 function c23Sil(g,x,by,s,kind,rot,a,col){g.save();g.globalAlpha=a===undefined?1:a;g.fillStyle=col||"#04060a";g.translate(x,by);g.rotate(rot||0);g.scale(s,s);
  g.beginPath();g.moveTo(-.3,0);g.quadraticCurveTo(-.36,-.9,-.2,-1.35);g.lineTo(.2,-1.35);g.quadraticCurveTo(.36,-.9,.3,0);g.closePath();g.fill();
@@ -26876,12 +26876,19 @@ function c23c(g,W,H,lt,t){H_l2=H;c23Street(g,W,H,t,"#080c18");const a=sse(.3,1.2
  c7Say(g,W,H,"Sara era a ex dele. A música foi ficando mais lenta.",lt,.4,1.8,0,.04)}
 
 function c23m(g,W,H,lt,t){H_l2=H;c23Street(g,W,H,t,"#080c18");const a=sse(.3,1.2,lt),jx=Math.sin(t*47)*H*.004;
- c23H(g,W*.24+jx,H*.97,H*.3,t,{alpha:a});
- const px=W*.52,py=H*.3,pw=W*.26,ph=H*.52;g.save();g.globalAlpha=a;g.fillStyle="#0b0f16";g.strokeStyle="#5a6a88";g.lineWidth=3;g.beginPath();g.roundRect?g.roundRect(px,py,pw,ph,14):g.rect(px,py,pw,ph);g.fill();g.stroke();
- g.fillStyle="#141a26";g.fillRect(px+8,py+30,pw-16,ph-70);ckTxt(g,"Sara ♡",px+pw/2,py+22,H*.024,"#cfe0ff",1);
- g.fillStyle="#1a3a6a";const bw=pw*.8,bx=px+pw-bw-14;g.fillRect(bx,py+60,bw,H*.07);g.restore();
- const msg="Sara, a gente pode voltar?",p=(lt%5)/5,n=p<.55?Math.floor(p/.55*msg.length):p<.78?msg.length:Math.max(0,msg.length-Math.floor((p-.78)/.22*msg.length));
- g.save();g.globalAlpha=a;ckTxt(g,msg.slice(0,n)+(Math.floor(t*3)%2?"|":""),bx+8,py+60+H*.045,H*.016,"#ffffff",1,"left");g.restore();
+ c23H(g,W*.22+jx,H*.97,H*.3,t,{alpha:a});
+ const px=W*.5,py=H*.13,pw=W*.3,ph=H*.57,rr=(x,y,w,h,r)=>{g.beginPath();g.roundRect?g.roundRect(x,y,w,h,r):g.rect(x,y,w,h)};
+ g.save();g.globalAlpha=a;g.fillStyle="#05080c";g.strokeStyle="#5a6a88";g.lineWidth=3;rr(px,py,pw,ph,18);g.fill();g.stroke();
+ g.fillStyle="#0b141a";g.fillRect(px+7,py+H*.075,pw-14,ph-H*.075-H*.085);
+ g.fillStyle="#202c33";g.fillRect(px+7,py+10,pw-14,H*.065);g.fillStyle="#1b2a30";g.beginPath();g.arc(px+pw*.14,py+10+H*.0325,H*.022,0,TAU);g.fill();
+ ckTxt(g,"Sara ♡",px+pw*.27,py+10+H*.026,H*.018,"#e9edef",1,"left");ckTxt(g,t%6<3?"online":"digitando...",px+pw*.27,py+10+H*.05,H*.012,"#8696a0",1,"left");
+ const fs=H*.0165,bw=pw*.7;
+ g.fillStyle="#202c33";rr(px+14,py+H*.1,bw,H*.07,8);g.fill();ckTxt(g,"Heitor, a gente",px+22,py+H*.122,fs,"#e9edef",1,"left");ckTxt(g,"precisa conversar.",px+22,py+H*.143,fs,"#e9edef",1,"left");
+ g.fillStyle="#005c4b";rr(px+pw-14-pw*.28,py+H*.19,pw*.28,H*.045,8);g.fill();ckTxt(g,"...",px+pw-14-pw*.28+12,py+H*.212,fs,"#e9edef",1,"left");
+ g.fillStyle="#202c33";rr(px+14,py+H*.25,bw,H*.045,8);g.fill();ckTxt(g,"Acabou, Heitor.",px+22,py+H*.274,fs,"#e9edef",1,"left");
+ g.fillStyle="#202c33";rr(px+10,py+ph-H*.075,pw-20-H*.05,H*.05,H*.025);g.fill();g.fillStyle="#00a884";g.beginPath();g.arc(px+pw-10-H*.025,py+ph-H*.05,H*.025,0,TAU);g.fill();
+ const msg="Sara, volta pra mim?",p=(lt%5)/5,n=p<.55?Math.floor(p/.55*msg.length):p<.78?msg.length:Math.max(0,msg.length-Math.floor((p-.78)/.22*msg.length));
+ ckTxt(g,msg.slice(0,n)+(Math.floor(t*3)%2?"|":""),px+22,py+ph-H*.049,fs,"#e9edef",1,"left");g.restore();
  zLine(g,W,H,"— Eu escrevo e apago. Todo dia.",c7A(lt,2.4,6.4,.2),"HEITOR");zLine(g,W,H,"— Nunca mandei. Eu travo.",c7A(lt,6.8,10.4,.2),"HEITOR");
  c7Say(g,W,H,"Desde que terminaram, ele tentava escrever pra ela.",lt,.4,2.2,0,.04)}
 function c23d(g,W,H,lt,t){H_l2=H;const crk=sse(1,3,lt),w=sse(3,6.5,lt),hit=lt>5.6;c23Street(g,W,H,t,crk>.5?"#14261a":"#0a1020");
@@ -26940,10 +26947,33 @@ function c23hf(g,W,H,lt,t){H_l2=H;c23Street(g,W,H,t,"#070a12");const a=sse(.5,2,
  zLine(g,W,H,"— Eu só queria voltar com ela.",c7A(lt,3,7,.2),"HEITOR");
  c7Say(g,W,H,"A rua ficou vazia. Só o fone, no chão, ainda tocando.",lt,.6,2.8,0,.04);
  ckTxt(g,"SARA NÃO ESTAVA MAIS EM LUGAR NENHUM",W*.5,H*.2,H*.03,"#cfe0ff",sse(7.6,8.8,lt))}
-const C23C=["UMA NOITE QUALQUER","O OUTRO LADO","A EX","A MENSAGEM","NOITE ZERO","HEITOR.EXE","A INVESTIDA","RAFAEL","SARA","VOLTAR","O FONE"];
-const C23S=[c23a,c23b,c23c,c23m,c23d,c23e,c23f1,c23f2,c23g,c23p,c23hf];
+function c23Ball(g,x,y,r,rot){g.save();g.translate(x,y);g.rotate(rot);g.fillStyle="#fff";g.strokeStyle="#111";g.lineWidth=Math.max(1.5,r*.1);g.beginPath();g.arc(0,0,r,0,TAU);g.fill();g.stroke();g.fillStyle="#111";g.beginPath();for(let k=0;k<5;k++){const an=k/5*TAU-1.57;g.lineTo(Math.cos(an)*r*.42,Math.sin(an)*r*.42)}g.closePath();g.fill();for(let k=0;k<5;k++){const an=k/5*TAU-1.57;g.beginPath();g.moveTo(Math.cos(an)*r*.42,Math.sin(an)*r*.42);g.lineTo(Math.cos(an)*r*.95,Math.sin(an)*r*.95);g.stroke()}g.restore()}
+function c23fu(g,W,H,lt,t){H_l2=H;bGrad(g,W,H,["#1c2a5a","#f0905a"],1);
+ g.fillStyle="#173a1f";g.fillRect(0,H*.74,W,H*.26);g.fillStyle="rgba(255,255,255,.18)";for(let i=0;i<6;i++)g.fillRect(W*(.05+i*.17),H*.76+i%2*H*.06,W*.09,3);
+ g.strokeStyle="#e8ecf4";g.lineWidth=5;const gx=W*.86;g.beginPath();g.moveTo(gx,H*.8);g.lineTo(gx,H*.5);g.lineTo(W*.98,H*.5);g.lineTo(W*.98,H*.8);g.stroke();g.lineWidth=1.5;g.globalAlpha=.4;for(let k=0;k<6;k++){g.beginPath();g.moveTo(gx+k*(W*.12/6),H*.5);g.lineTo(gx+k*(W*.12/6),H*.8);g.stroke()}g.globalAlpha=1;
+ const a=sse(.3,1.2,lt);c23Sil(g,W*.1,H*.86,H*.17,"s",0,a*.95,"#0a0e1a");
+ const ts=[2.2,5.4,8.2],bx0=W*.46,by0=H*.93,hx=W*.4;let bx=bx0,by=by0,rot=0,kick=-1;
+ for(let k=0;k<3;k++){const q=(lt-ts[k])/1.8;if(q>=0&&q<1){kick=k;const d=(k%2?-1:-.55);bx=bx0+q*W*.3*d;by=by0-Math.sin(q*3.14)*H*.3;rot=q*12}}
+ const slump=lt>ts[2]+1.2?sse(ts[2]+1.2,ts[2]+2.4,lt):0;
+ g.save();g.translate(hx,H*.97);g.rotate(slump*.08);c23H(g,0,0,H*.3,t,{alpha:a,run:0});g.restore();
+ c23Ball(g,bx,by,H*.028,rot);
+ c7Say(g,W,H,"Antes de tudo, Heitor tinha um sonho: ser jogador de futebol.",lt,.4,3.2,0,.04);
+ zLine(g,W,H,"— Quero ser jogador.",c7A(lt,3.4,5.8,.2),"HEITOR");zLine(g,W,H,"— ...Eu não consigo.",c7A(lt,6,8.4,.2),"HEITOR");
+ c7Say(g,W,H,"A bola nunca ia pra onde ele queria.",lt,8.5,9.8,0,.038);c7Say(g,W,H,"Sara dizia que ele chegava lá.",lt,9.9,10.95,0,.038)}
+function c23dr(g,W,H,lt,t){H_l2=H;c23Street(g,W,H,t,"#0a1226");const a=sse(.3,1.2,lt),k=sse(1.5,4,lt),fl=lt>6.2?Math.exp(-(lt-6.2)*6):0;
+ g.save();g.fillStyle="rgba(60,140,255,"+(.1*k)+")";g.fillRect(0,0,W,H);g.restore();
+ c23H(g,W*.26+Math.sin(t*40)*H*.003,H*.97,H*.3,t,{alpha:1,star:lt>3});
+ g.save();g.lineCap="round";g.lineJoin="round";g.shadowColor="#4aa8ff";g.shadowBlur=H*.03;const N=34,P=[];for(let i=0;i<=N;i++){const f=i/N;P.push([W*(1.0-f*.45*k-.05)+Math.sin(t*2+f*7)*H*.02,H*(.12+.2*f*k)+Math.sin(f*6+t*2.5)*H*.07*k])}
+ const hd=P[N];
+ for(let i=1;i<=N;i++){g.globalAlpha=k;g.strokeStyle=i%4===0?"#1450c8":"#2f86ff";g.lineWidth=H*(.05-.03*(1-i/N)*0+(-.025*(1-i/N)));g.lineWidth=H*(.012+.04*(i/N));g.beginPath();g.moveTo(P[i-1][0],P[i-1][1]);g.lineTo(P[i][0],P[i][1]);g.stroke()}
+ g.globalAlpha=k;g.fillStyle="#2f86ff";g.beginPath();g.moveTo(hd[0]-H*.09,hd[1]+H*.01);g.lineTo(hd[0]+H*.04,hd[1]-H*.05);g.lineTo(hd[0]+H*.06,hd[1]+H*.04);g.lineTo(hd[0]-H*.02,hd[1]+H*.07);g.closePath();g.fill();
+ g.fillStyle="#fff";g.beginPath();g.arc(hd[0]-H*.01,hd[1]-H*.01,H*.01,0,TAU);g.fill();g.strokeStyle="#bfeaff";g.lineWidth=3;for(let i=0;i<7;i++){const q=P[Math.floor(sr(i,3)*N)];g.beginPath();g.moveTo(q[0],q[1]);g.lineTo(q[0]+(sr(i+Math.floor(t*10),5)-.5)*H*.2,q[1]+sr(i+Math.floor(t*10),7)*H*.2);g.stroke()}g.restore();
+ if(fl>0){g.save();g.globalAlpha=fl*.8;g.fillStyle="#cfe8ff";g.fillRect(0,0,W,H);g.restore();g.save();g.strokeStyle="#fff";g.lineWidth=H*.012;g.shadowColor="#4aa8ff";g.shadowBlur=H*.04;g.beginPath();g.moveTo(W*.7,0);for(let i=1;i<9;i++)g.lineTo(W*.7+Math.sin(i*5.3)*H*.05,H*.76*i/9);g.lineTo(W*.7,H*.76);g.stroke();g.restore()}
+ c7Say(g,W,H,"A radiação não tinha forma.",lt,.4,3,0,.042);c7Say(g,W,H,"Na cabeça dele, ganhou uma: um dragão de raio azul.",lt,3.2,7,0,.04);c7Say(g,W,H,"Ele só queria que ela voltasse. O dragão entendeu errado.",lt,7.4,10.8,0,.04)}
+const C23C=["UMA NOITE QUALQUER","O SONHO","O OUTRO LADO","A EX","A MENSAGEM","NOITE ZERO","HEITOR.EXE","O DRAGÃO","A INVESTIDA","RAFAEL","SARA","VOLTAR","O FONE"];
+const C23S=[c23a,c23fu,c23b,c23c,c23m,c23d,c23e,c23dr,c23f1,c23f2,c23g,c23p,c23hf];
 function c23FilmDraw(g,W,H,t){ckFilm(g,W,H,t,C23T,C23S,C23C,C23DUR)}
-function c23Sound(t){ckSnd(t,C23T,"k23",[[0,0,"amb"],[0,2,"low"],[1,3,"low"],[2,2,"sad"],[3,2,"sad"],[3,7,"low"],[4,1.2,"zap"],[4,5.6,"hit"],[5,2.5,"zap"],[5,5,"low"],[6,1,"zap"],[6,6,"low"],[7,3.5,"hit"],[7,4.8,"hit"],[7,5.6,"hit"],[7,6.4,"hit"],[7,8,"low"],[8,5.2,"chime"],[8,6.6,"zap"],[9,1,"chime"],[9,3,"sad"],[10,1,"sad"],[10,8,"title"]])}
+function c23Sound(t){ckSnd(t,C23T,"k23",[[0,0,"amb"],[0,2,"low"],[2,3,"low"],[3,2,"sad"],[4,2,"sad"],[4,7,"low"],[5,1.2,"zap"],[5,5.6,"hit"],[6,2.5,"zap"],[6,5,"low"],[8,1,"zap"],[8,6,"low"],[9,3.5,"hit"],[9,4.8,"hit"],[9,5.6,"hit"],[9,6.4,"hit"],[9,8,"low"],[10,5.2,"chime"],[10,6.6,"zap"],[11,1,"chime"],[11,3,"sad"],[12,1,"sad"],[12,8,"title"],[1,2.2,"click"],[1,5.4,"click"],[1,8.2,"click"],[1,3.4,"ping"],[7,1,"low"],[7,3.5,"zap"],[7,6.2,"hit"],[7,6.3,"zap"]])}
 
 const C17C=["A FAMA","A CAÇA","CHUMBO-ZERO","GANGUE DO CAIS","ÚLTIMO CASO","OS TRÊS AMIGOS","ORDON","O MAPA"];
 const C17S=[c17a,c17b,c17c,c17d,c17e,c17f,c17g,c17h];
