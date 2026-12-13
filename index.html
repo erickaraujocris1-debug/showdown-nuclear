@@ -6,7 +6,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="theme-color" content="#07080c">
-<script>window.__BUILD="20261212210048"</script>
+<script>window.__BUILD="20261212211333"</script>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" href="icons/icon-192.png">
 <link rel="apple-touch-icon" href="icons/icon-180.png">
@@ -14452,8 +14452,8 @@ cv.addEventListener('pointerdown',e=>{if(state!=='play'||!player||!player.alive|
 
 /* ================= HEITOR (amg): jogo ================= */
 const hvStar=b=>!!b&&b.star&&b.type==='amg'&&!b.eco&&!b.minion;
-let hvSh=[],hvW=[],hvE=[],hvP=[],hvFx=[];
-function hvReset(){hvSh=[];hvW=[];hvE=[];hvP=[];hvFx=[]}
+let hvD=[],hvSh=[],hvW=[],hvE=[],hvP=[],hvFx=[];
+function hvReset(){hvD=[];hvSh=[];hvW=[];hvE=[];hvP=[];hvFx=[]}
 Object.assign(SFX,{
  hvWave(v){tone('sawtooth',320,520,.16,.05*v);noise(.1,.06*v,1800,700,'bandpass',2)},
  hvHit(v){tone('triangle',500,220,.12,.06*v);noise(.06,.07*v,2500,900,'bandpass',3)},
@@ -14470,6 +14470,9 @@ const hvHurt=(e,dm,o,dx,dy,kp)=>hurt(e,dm*hvAcc(o,e),o,dx,dy,kp);
 function hvAttack(b,dx,dy){const st=hvStar(b);if((b.hvExe||0)>0){const a=Math.atan2(dy,dx)+rnd(-.55,.55);dx=Math.cos(a);dy=Math.sin(a)}
  const d=hyp(dx,dy)||1,ux=dx/d,uy=dy/d;b.fx=dx;b.fy=dy;b.anim.atk=.3;b.shotCd=.34;
  b.hvN=(b.hvN||0)+1;const dr=b.hvN%3===0;
+ if(!dr&&b.hvN%5===0){const a=Math.atan2(dy,dx)+(Math.random()<.5?-1:1)*rnd(1.1,2.2),cx=Math.cos(a),cy=Math.sin(a);
+  hvW.push({o:b,x:b.x+cx*.7,y:b.y+cy*.7,ux:cx,uy:cy,spd:10,dist:0,range:5.5,dmg:b.B.atk.dmg*.45*mult(b),ph:0,t:0,hit:[],st:st?1:0,ball:1,tr:[],sd:Math.random()*9});
+  say(b,'Quero ser jogador!');b.stun=Math.max(b.stun||0,.55);b.hvSay2=1.2;sfx('hvHit',b.x,b.y);return}
  hvW.push({o:b,x:b.x+ux*.7,y:b.y+uy*.7,ux,uy,spd:dr?b.B.atk.spd*.85:b.B.atk.spd,dist:0,range:dr?(st?9.5:8.5):(st?8.2:7),dmg:b.B.atk.dmg*(dr?1.5:1)*mult(b),ph:0,t:0,hit:[],st:st?1:0,dragon:dr?1:0,tr:[],sd:Math.random()*9});sfx(dr?'hvBoom':'hvWave',b.x,b.y);if(dr){say(b,['Volta!','Vem, dragão.','Traz ela de volta.'][rint(0,2)]);if(b.isPlayer)vibrate([15,15,30])}}
 function stepHvW(dt){for(let i=hvW.length-1;i>=0;i--){const S=hvW[i],o=S.o;S.t+=dt;if(S.dragon){S.tr.push([S.x,S.y]);if(S.tr.length>18)S.tr.shift()}if(!o.alive){hvW.splice(i,1);continue}
   if(S.ph===0){const st=S.spd*dt;S.x+=S.ux*st;S.y+=S.uy*st;S.dist+=st;
@@ -14482,10 +14485,16 @@ function stepHvW(dt){for(let i=hvW.length-1;i>=0;i--){const S=hvW[i],o=S.o;S.t+=
    if(hvHurt(e,S.dmg*(S.ph?.85:1),o,S.ux,S.uy,.5)&&e.alive){hvFxA({k:'pop',x:e.x,y:e.y,t:0,life:.35});sfx('hvHit',e.x,e.y);if(S.st)e.slowT=Math.max(e.slowT||0,.6)}
    if(S.ph===0&&!S.st&&!S.dragon){S.ph=1;S.hit=[]}break}}}
 /* ---- super: Volta Pra Mim (puxa todo mundo e atordoa) ---- */
-function hvSuper(b,A){const st=hvStar(b),R=st?6.4:5.4;b.anim.atk=.4;b.castT=.6;b.charging=0;b.burst=null;
- hvFxA({k:'ring',x:b.x,y:b.y,t:0,life:.7,R,o:b});sfx('hvPull',b.x,b.y);shakeNear(b.x,b.y,.25);
- for(const[e]of foesNear(b,b.x,b.y,R)){if(e.minion)continue;hvP.push({o:b,e,t:0,st:st?1:0})}
- say(b,['Volta pra mim.','Volta. Por favor.','Não vai embora.','Só escuta.'][rint(0,3)]);if(b.isPlayer){cam.shake=Math.max(cam.shake,.15);vibrate([20,20,40])}}
+/* super: Dragão do Voltar (dragão azul desce e eletrifica uma área) */
+function hvSuper(b,A){const st=hvStar(b),dx=A&&A.dx!=null?A.dx:(b.fx||1),dy=A&&A.dy!=null?A.dy:(b.fy||0),d0=hyp(dx,dy)||1,rg=clamp((A&&A.d)||5.5,2,7.4);b.fx=dx;b.fy=dy;b.anim.atk=.4;b.castT=.6;b.charging=0;b.burst=null;
+ hvD.push({o:b,x:b.x+dx/d0*rg,y:b.y+dy/d0*rg,R:st?5.6:3.6,t:0,life:st?3.6:2.2,tk:.55,st:st?1:0,bolts:[],sd:Math.random()*9});
+ sfx('hvBoom',b.x,b.y);shakeNear(b.x,b.y,.3);say(b,(st?['O dragão velho lembra de tudo.','Ele cansou de esperar.','Desce, vovô!']:['Desce, dragão!','Traz ela de volta!','Vem!'])[rint(0,2)]);if(b.isPlayer){cam.shake=Math.max(cam.shake,.15);vibrate([20,20,40])}}
+function stepHvD(dt){for(let i=hvD.length-1;i>=0;i--){const Z=hvD[i],o=Z.o;Z.t+=dt;
+  for(let k=Z.bolts.length-1;k>=0;k--){Z.bolts[k].t+=dt;if(Z.bolts[k].t>.25)Z.bolts.splice(k,1)}
+  if(Z.t>=Z.tk&&Z.t<Z.life-.4){Z.tk+=.3;const dm=(Z.st?240:170)*mult(o);
+   for(const e of brawlers){if(!e.alive||e===o||e.team===o.team||e.invuln>0)continue;if(hyp(e.x-Z.x,e.y-Z.y)<Z.R+e.B.radius*.5){hvHurt(e,dm,o,0,0,.3);e.slowT=Math.max(e.slowT||0,.5);if(Z.st||Math.random()<.35)e.stun=Math.max(e.stun||0,.25);Z.bolts.push({x:e.x,y:e.y,t:0})}}
+   const a=Math.random()*TAU,r=Math.sqrt(Math.random())*Z.R,bx=Z.x+Math.cos(a)*r,by=Z.y+Math.sin(a)*r;Z.bolts.push({x:bx,y:by,t:0});sfx('hvBoom',Z.x,Z.y);damageCell(bx|0,by|0,120*mult(o),o);shakeNear(Z.x,Z.y,.12)}
+  if(Z.t>=Z.life)hvD.splice(i,1)}}
 function stepHvP(dt){for(let i=hvP.length-1;i>=0;i--){const P=hvP[i],o=P.o,e=P.e;P.t+=dt;if(!o.alive||!e.alive){hvP.splice(i,1);continue}
   const dx=o.x-e.x,dy=o.y-e.y,d=hyp(dx,dy);
   if(d>1.2&&P.t<.9){const sp=Math.min(d-1.1,10*dt),nx=e.x+dx/d*sp,ny=e.y+dy/d*sp;if(!solidCell(nx|0,ny|0)){e.x=nx;e.y=ny}e.charging=0}
@@ -14510,35 +14519,56 @@ function hvTick(b,c,dt){const st=hvStar(b);
  if(b.hvG3Cd>0)b.hvG3Cd-=dt;
  b.hvHT-=dt;if(b.hvHT<=0){b.hvHT=.1;b.hvH.push({x:b.x,y:b.y,hp:b.hp});if(b.hvH.length>(st?50:40))b.hvH.shift()}
  if(b.hvExe>0)b.hvExe-=dt;
+ if(b.hvCry>0){b.hvCry-=dt;if(Math.random()<dt*45)parts.push({x:b.x+rnd(-.12,.12),y:b.y+rnd(-.05,.05),z:1.55,vx:rnd(-.5,.5),vy:rnd(-.5,.5),vz:rnd(.3,1.1),grav:5,t:0,life:.9,col:'#8ad0ff',size:.06})}
+ if(b.hvSay2>0){b.hvSay2-=dt;if(b.hvSay2<=0){say(b,['...não consegui.','De novo não...','Foi quase.'][rint(0,2)]);floatText(b.x,b.y,2.6,'NÃO CONSEGUIU','#ffe08a',false)}}
  if(b.hp<b.maxhp*.25){b.hvExeT-=dt;if(b.hvExeT<=0){b.hvExeT=5;b.hvExe=1.4;floatText(b.x,b.y,2.7,'.EXE','#ff5a5a',true);if(Math.random()<.6)say(b,['...','Para.','Não olha.'][rint(0,2)])}}
  if(Math.random()<dt*(st?7:2))parts.push({x:b.x+rnd(-.4,.4),y:b.y+rnd(-.2,.2),z:rnd(.2,1.9),vx:0,vy:0,vz:rnd(.2,.6),grav:0,t:0,life:.6,col:Math.random()<.5?'#ff6a6a':'#7aff9a',size:.05})}
 function stepHvFx(dt){for(let i=hvFx.length-1;i>=0;i--){const F=hvFx[i];F.t+=dt;if(F.t>=F.life)hvFx.splice(i,1)}}
+/* gadget 3: mensagem "volta pra mim" -> a Sara aparece; com a estrela ela volta de verdade e trai */
 hvSh=[];
 function hvSombra(b){const st=hvStar(b);let tx=b.x+(b.fx||1)*4,ty=b.y+(b.fy||0)*4,bd=9;for(const e of brawlers){if(!e.alive||e===b||e.team===b.team)continue;const d=hyp(e.x-b.x,e.y-b.y);if(d<bd){bd=d;tx=e.x-(e.x-b.x)/(d||1)*1.2;ty=e.y-(e.y-b.y)/(d||1)*1.2}}
  if(solidCell(tx|0,ty|0)){tx=b.x+(b.fx||1)*2;ty=b.y+(b.fy||0)*2}if(solidCell(tx|0,ty|0)){b.hvG3Cd=1.5;return}
- b.hvG3Cd=st?10:14;hvSh.push({o:b,x:tx,y:ty,t:0,life:st?5.2:4.2,R:st?4.4:3.6,hit:[],st:st?1:0,say:0});sfx('hvPull',tx,ty);floatText(tx,ty,2.8,'A SOMBRA DELA','#9fb8ff',true);if(b.isPlayer)vibrate([20,30])}
-function stepHvSh(dt){const ASK=['Heitor... volta?','Me escuta?','Eu volto se você voltar.','Por que você me olha assim?'];for(let i=hvSh.length-1;i>=0;i--){const Z=hvSh[i],o=Z.o;Z.t+=dt;if(!o.alive||Z.t>=Z.life){hvSh.splice(i,1);continue}
-  if(Z.t>=Z.say*1.3+.5){floatText(Z.x,Z.y,2.5,ASK[Z.say%4],'#cfe0ff',false);Z.say++}
-  for(const e of brawlers){if(!e.alive||e===o||e.team===o.team||e.minion)continue;const dx=Z.x-e.x,dy=Z.y-e.y,d=hyp(dx,dy);if(d>Z.R)continue;
-   e.slowT=Math.max(e.slowT||0,.3);e.charging=0;if(d>.9){const sp=2.6*dt,nx=e.x+dx/d*sp,ny=e.y+dy/d*sp;if(!solidCell(nx|0,ny|0)){e.x=nx;e.y=ny}}
-   else if(!Z.hit.includes(e)){Z.hit.push(e);hvHurt(e,260*mult(o),o,0,0,0);e.stun=Math.max(e.stun||0,.8);hvFxA({k:'pop',x:e.x,y:e.y,t:0,life:.4});sfx('hvHit',e.x,e.y);floatText(e.x,e.y,2.6,'ABALADO','#9fb8ff',false)}}}}
-function stepHv(dt){stepHvSh(dt);stepHvW(dt);stepHvP(dt);stepHvE(dt);stepHvFx(dt)}
+ b.hvG3Cd=st?12:14;if(st){tx=b.x+(b.fx||1)*3.5;ty=b.y+(b.fy||0)*3.5;if(solidCell(tx|0,ty|0)){tx=b.x+(b.fx||1)*1.8;ty=b.y+(b.fy||0)*1.8}if(solidCell(tx|0,ty|0)){tx=b.x;ty=b.y}}
+ hvSh.push({o:b,sx:b.x,sy:b.y,x:tx,y:ty,t:0,life:st?9:4.8,R:3.6,hit:[],st:st?1:0,say:0,ph:0});sfx('hvPut',b.x,b.y);say(b,'Sara, volta pra mim?');if(b.isPlayer)vibrate([20,30])}
+function stepHvSh(dt){const ASK=['Heitor... eu quero voltar.','Me perdoa?','Eu volto se você voltar.','Eu errei, tá?'];
+ for(let i=hvSh.length-1;i>=0;i--){const Z=hvSh[i],o=Z.o;Z.t+=dt;if(!o.alive){hvSh.splice(i,1);continue}
+  if(Z.t<.6)continue;
+  if(!Z.st){if(Z.t>=Z.life){hvSh.splice(i,1);continue}
+   if(Z.t>=Z.say*1.3+.7){floatText(Z.x,Z.y,2.5,ASK[Z.say%4],'#cfe0ff',false);Z.say++}
+   for(const e of brawlers){if(!e.alive||e===o||e.team===o.team||e.minion)continue;const dx=Z.x-e.x,dy=Z.y-e.y,d=hyp(dx,dy);if(d>Z.R)continue;
+    e.slowT=Math.max(e.slowT||0,.3);e.charging=0;if(d>.9){const sp=2.6*dt,nx=e.x+dx/d*sp,ny=e.y+dy/d*sp;if(!solidCell(nx|0,ny|0)){e.x=nx;e.y=ny}}
+    else if(!Z.hit.includes(e)){Z.hit.push(e);hvHurt(e,260*mult(o),o,0,0,0);e.stun=Math.max(e.stun||0,.8);hvFxA({k:'pop',x:e.x,y:e.y,t:0,life:.4});sfx('hvHit',e.x,e.y);floatText(e.x,e.y,2.6,'ABALADO','#9fb8ff',false)}}continue}
+  if(Z.ph===0){const dx=o.x-Z.x,dy=o.y-Z.y,d=hyp(dx,dy);
+   if(d>1.1){const sp=Math.max(2.4,d/1.8)*dt;Z.x+=dx/d*sp;Z.y+=dy/d*sp}
+   if(Z.t>=Z.say*1.1+.8&&Z.say<3){floatText(Z.x,Z.y,2.5,['Eu voltei, Heitor.','Senti sua falta.','Me abraça?'][Z.say],'#cfe0ff',false);Z.say++}
+   if(d<=1.2||Z.t>4.5){Z.ph=1;Z.t2=0;o.hp=Math.min(o.maxhp,o.hp+o.maxhp*.12);floatText(o.x,o.y,2.7,'ELA VOLTOU ❤','#ffb0d0',true);sfx('hvBack',o.x,o.y);pburst(o.x,o.y,1.4,10,['#ff8ab0','#ffd0e0'],3,.8,.06,-.3)}}
+  else{Z.t2+=dt;
+   if(Z.t2>.9&&!Z.raf){Z.raf=1;Z.rx=Z.x+1.2;Z.ry=Z.y;sfx('hvPut',Z.x,Z.y);floatText(Z.rx,Z.ry,2.7,'RAFAEL','#ff9a9a',true)}
+   if(Z.t2>1.5&&!Z.said){Z.said=1;floatText(Z.x,Z.y,2.5,'Desculpa, Heitor...','#cfe0ff',false)}
+   if(Z.t2>2.1&&!Z.boom){Z.boom=1;const R=4;hvFxA({k:'boom',x:o.x,y:o.y,t:0,life:.6,R});sfx('hvBoom',o.x,o.y);shakeNear(o.x,o.y,.45);
+    for(const[e]of foesNear(o,o.x,o.y,R)){hvHurt(e,650*mult(o),o,e.x-o.x,e.y-o.y,1);e.stun=Math.max(e.stun||0,.7)}
+    o.hvCry=2.8;floatText(o.x,o.y,2.9,'TRAÍDO','#8ad0ff',true);say(o,['POR QUÊ?!','COM O RAFAEL?!'][rint(0,1)]);if(o.isPlayer){cam.shake=Math.max(cam.shake,.3);vibrate([30,20,60])}}
+   if(Z.t2>2.8)hvSh.splice(i,1)}}}
+function stepHv(dt){stepHvD(dt);stepHvSh(dt);stepHvW(dt);stepHvP(dt);stepHvE(dt);stepHvFx(dt)}
 function hvBot(b,c,ai,D,tgt,td,los,nx,ny,dt,smart){
- if(b.charge>=1&&ai.reactT<=0&&td<5.2&&los)c.sup={dx:nx,dy:ny,d:Math.min(td,6)};
+ if(b.charge>=1&&ai.reactT<=0&&td<7&&los)c.sup={dx:nx,dy:ny,d:Math.min(td,7)};
  if(b.gadgets>0&&b.gadCd<=0&&b.hp<b.maxhp*.45&&b.hvH&&b.hvH.length>20&&Math.random()<dt*2)c.gad=true;
  if(!(b.hvG2Cd>0)&&td<6&&td>2&&Math.random()<dt*(smart?.8:.3))c.gad2=true;
 
  if(!(b.hvG3Cd>0)&&td<7&&td>2&&los&&Math.random()<dt*(smart?.7:.25))c.gad3=true;
  return null}
 /* ---- desenho ---- */
-function hvDrList(dr){for(const Z of hvSh)dr.push({y:Z.y,t:130,o:Z});for(const S of hvW)dr.push({y:S.y,t:127,o:S});for(const E of hvE)dr.push({y:E.y,t:128,o:E});for(const F of hvFx)dr.push({y:F.y+.1,t:129,o:F})}
+function hvDrList(dr){for(const Z of hvD)dr.push({y:Z.y+.3,t:131,o:Z});for(const Z of hvSh)dr.push({y:Z.y,t:130,o:Z});for(const S of hvW)dr.push({y:S.y,t:127,o:S});for(const E of hvE)dr.push({y:E.y,t:128,o:E});for(const F of hvFx)dr.push({y:F.y+.1,t:129,o:F})}
 function drawHvItem(it){const o=it.o;ctx.save();ctx.lineCap='round';ctx.lineJoin='round';
- if(it.t===130){const Z=o,X=px(Z.x),Y=py(Z.y,0),q=Z.t/Z.life,fl=.55+.25*Math.sin(Z.t*9)+(Math.random()<.06?-.3:0);
-  ctx.globalAlpha=Math.min(1,Z.t*2.5)*Math.min(1,(Z.life-Z.t)*2)*.9;ctx.strokeStyle='#9fb8ff';ctx.lineWidth=Math.max(2,K*.05);ctx.setLineDash([K*.2,K*.14]);ctx.beginPath();ctx.ellipse(X,Y,K*Z.R,K*Z.R*TILT,Z.t,0,TAU);ctx.stroke();ctx.setLineDash([]);ctx.fillStyle='rgba(120,160,255,.08)';ctx.fill();
-  const u=K*1.15,by=py(Z.y,0);ctx.globalAlpha*=fl+.3;ctx.fillStyle='#05060e';ctx.shadowColor='#7aa0ff';ctx.shadowBlur=K*.4;
-  ctx.beginPath();ctx.ellipse(X,by-u*1.62,u*.2,u*.24,0,0,TAU);ctx.fill();
-  ctx.beginPath();ctx.moveTo(X-u*.22,by-u*1.45);ctx.quadraticCurveTo(X-u*.5,by-u*1.0,X-u*.38,by-u*.35);ctx.lineTo(X-u*.3,by);ctx.lineTo(X+u*.3,by);ctx.lineTo(X+u*.38,by-u*.35);ctx.quadraticCurveTo(X+u*.5,by-u*1.0,X+u*.22,by-u*1.45);ctx.closePath();ctx.fill();
-  ctx.beginPath();ctx.moveTo(X-u*.2,by-u*1.7);ctx.quadraticCurveTo(X-u*.55,by-u*1.2,X-u*.42+Math.sin(Z.t*3)*u*.06,by-u*.7);ctx.lineTo(X-u*.2,by-u*1.0);ctx.closePath();ctx.fill()}
+ if(it.t===131)hvDragonDraw(o,K);
+ else if(it.t===130){const Z=o,u=K*1.15,fl=Z.st?1:(.55+.25*Math.sin(Z.t*9)+(Math.random()<.06?-.3:0)),ap=clamp((Z.t-.6)/.4,0,1);
+  if(Z.t<.8){const q=clamp(Z.t/.6,0,1),mx=px(Z.sx+(Z.x-Z.sx)*q),my=py(Z.sy+(Z.y-Z.sy)*q,1.3+Math.sin(q*3.14)*.8);hvWA(mx,my,K*2.2,'Sara, volta\npra mim? 🥺',q>=1,1-clamp((Z.t-.6)/.2,0,1))}
+  if(ap>0){const X=px(Z.x),Y=py(Z.y,0);
+   if(!Z.st){ctx.globalAlpha=Math.min(1,ap)*Math.min(1,(Z.life-Z.t)*2)*.9;ctx.strokeStyle='#9fb8ff';ctx.lineWidth=Math.max(2,K*.05);ctx.setLineDash([K*.2,K*.14]);ctx.beginPath();ctx.ellipse(X,Y,K*Z.R,K*Z.R*TILT,Z.t,0,TAU);ctx.stroke();ctx.setLineDash([]);ctx.fillStyle='rgba(120,160,255,.08)';ctx.fill()}
+   hvSil(X,Y,u,'s',ap*(Z.st?.95:Math.min(1,(Z.life-Z.t)*2)*(fl+.3)),Z.t);
+   if(Z.raf){const q2=clamp((Z.t2-.9)/.4,0,1);hvSil(px(Z.rx),py(Z.ry,0),u,'r',q2*.95,Z.t)}
+   if(Z.ph===1){ctx.globalAlpha=1;ctx.font=Math.round(K*.5)+'px Arial';ctx.textAlign='center';ctx.fillText(Z.raf?'💔':'❤',(X+px(Z.o.x))/2,py(Z.y,2.4-Math.min(1,Z.t2)*.6))}}}
+ else if(it.t===127&&o.ball){const S=o,X=px(S.x),Y=py(S.y,.5),r=K*.2;ctx.translate(X,Y);ctx.rotate(S.t*14);ctx.fillStyle='#fff';ctx.strokeStyle='#1a1a1a';ctx.lineWidth=Math.max(1.5,K*.03);ctx.beginPath();ctx.arc(0,0,r,0,TAU);ctx.fill();ctx.stroke();ctx.fillStyle='#1a1a1a';ctx.beginPath();for(let k=0;k<5;k++){const an=k/5*TAU-1.57;ctx.lineTo(Math.cos(an)*r*.42,Math.sin(an)*r*.42)}ctx.closePath();ctx.fill();for(let k=0;k<5;k++){const an=k/5*TAU-1.57;ctx.beginPath();ctx.moveTo(Math.cos(an)*r*.42,Math.sin(an)*r*.42);ctx.lineTo(Math.cos(an)*r*.95,Math.sin(an)*r*.95);ctx.stroke()}}
  else if(it.t===127){const S=o,X=px(S.x),Y=py(S.y,.9),ex=S.st,c1=ex?'#ff4a4a':'#4ab8ff',c2=ex?'#ffd8d8':'#e6f6ff',fa=Math.atan2(S.uy*TILT,S.ux);
   ctx.shadowColor=c1;ctx.shadowBlur=K*.35;
   const bolt=(x0,y0,x1,y1,amp,w,col)=>{const n=7;ctx.strokeStyle=col;ctx.lineWidth=w;ctx.beginPath();ctx.moveTo(x0,y0);for(let k=1;k<n;k++){const f=k/n,nx=-(y1-y0),ny=x1-x0,l=Math.hypot(nx,ny)||1,j=(Math.sin(S.t*60+k*5.3+S.sd)*amp);ctx.lineTo(x0+(x1-x0)*f+nx/l*j,y0+(y1-y0)*f+ny/l*j)}ctx.lineTo(x1,y1);ctx.stroke()};
@@ -14546,18 +14576,49 @@ function drawHvItem(it){const o=it.o;ctx.save();ctx.lineCap='round';ctx.lineJoin
   else{const T=S.tr.concat([[S.x,S.y]]);const P=T.map(p=>[px(p[0]),py(p[1],.9)]);
    for(let pass=0;pass<2;pass++){ctx.strokeStyle=pass?c2:c1;ctx.lineWidth=Math.max(2,K*(pass?.06:.2))*1;ctx.beginPath();for(let k=0;k<P.length;k++){const w=Math.sin(S.t*14+k*.9+S.sd)*K*.22*(k/P.length),yy=P[k][1]+w;if(k)ctx.lineTo(P[k][0],yy);else ctx.moveTo(P[k][0],yy)}ctx.stroke()}
    for(let k=2;k<P.length;k+=3)bolt(P[k][0],P[k][1],P[k][0]+Math.sin(k+S.t*20)*K*.5,P[k][1]+Math.cos(k*2+S.t*20)*K*.5,K*.06,Math.max(1.5,K*.03),c2);
-   ctx.save();ctx.translate(X,Y);ctx.rotate(fa+(S.ph?Math.PI:0)*0);ctx.fillStyle=c1;ctx.beginPath();ctx.moveTo(K*.5,0);ctx.lineTo(K*.1,-K*.3);ctx.lineTo(-K*.25,-K*.22);ctx.lineTo(-K*.1,0);ctx.lineTo(-K*.25,K*.22);ctx.lineTo(K*.1,K*.3);ctx.closePath();ctx.fill();ctx.fillStyle=c2;ctx.beginPath();ctx.moveTo(K*.12,-K*.28);ctx.lineTo(-K*.1,-K*.5);ctx.lineTo(-K*.05,-K*.2);ctx.fill();ctx.beginPath();ctx.moveTo(K*.12,K*.28);ctx.lineTo(-K*.1,K*.5);ctx.lineTo(-K*.05,K*.2);ctx.fill();ctx.beginPath();ctx.arc(K*.2,-K*.08,K*.055,0,TAU);ctx.fill();ctx.restore()}} else if(it.t===128){const E=o,X=px(E.x),Y=py(E.y,0),arm=E.t>=.8,q=arm?.5+.5*Math.sin(E.t*6):.4;ctx.globalAlpha=(arm?.9:.5);
-  ctx.strokeStyle='#ff5a5a';ctx.lineWidth=Math.max(2,K*.05);ctx.beginPath();ctx.ellipse(X,Y,K*(1.1+q*.15),K*(1.1+q*.15)*TILT,0,0,TAU);ctx.stroke();
-  ctx.fillStyle='rgba(255,90,90,'+(.12+q*.1)+')';ctx.fill();ctx.globalAlpha=1;ctx.fillStyle='#ffe0e0';ctx.strokeStyle='#4a0a0a';ctx.lineWidth=2;const w=K*.3,y=py(E.y,.5);ctx.beginPath();ctx.rect(X-w,y-w*.65,w*2,w*1.3);ctx.fill();ctx.stroke();ctx.beginPath();ctx.moveTo(X-w,y-w*.65);ctx.lineTo(X,y+w*.1);ctx.lineTo(X+w,y-w*.65);ctx.stroke()}
+   ctx.save();ctx.translate(X,Y);ctx.rotate(fa+(S.ph?Math.PI:0)*0);ctx.fillStyle=c1;ctx.beginPath();ctx.moveTo(K*.5,0);ctx.lineTo(K*.1,-K*.3);ctx.lineTo(-K*.25,-K*.22);ctx.lineTo(-K*.1,0);ctx.lineTo(-K*.25,K*.22);ctx.lineTo(K*.1,K*.3);ctx.closePath();ctx.fill();ctx.fillStyle=c2;ctx.beginPath();ctx.moveTo(K*.12,-K*.28);ctx.lineTo(-K*.1,-K*.5);ctx.lineTo(-K*.05,-K*.2);ctx.fill();ctx.beginPath();ctx.moveTo(K*.12,K*.28);ctx.lineTo(-K*.1,K*.5);ctx.lineTo(-K*.05,K*.2);ctx.fill();ctx.beginPath();ctx.arc(K*.2,-K*.08,K*.055,0,TAU);ctx.fill();ctx.restore()}} else if(it.t===128){const E=o,X=px(E.x),Y=py(E.y,0),arm=E.t>=.8,q=arm?.5+.5*Math.sin(E.t*6):.4;ctx.globalAlpha=arm?.9:.5;
+  ctx.strokeStyle='#ff5a5a';ctx.lineWidth=Math.max(2,K*.05);ctx.beginPath();ctx.ellipse(X,Y,K*(1.1+q*.15),K*(1.1+q*.15)*TILT,0,0,TAU);ctx.stroke();ctx.fillStyle='rgba(255,90,90,'+(.12+q*.1)+')';ctx.fill();ctx.globalAlpha=1;
+  hvWA(X,py(E.y,.9+Math.sin(E.t*3)*.08),K*1.9,'Sara, volta\npra mim? 🥺',arm,1)}
  else{const F=o,q=F.t/F.life,X=px(F.x),Y=py(F.y,0);ctx.globalAlpha=Math.max(0,1-q*q);
   if(F.k==='pop'){ctx.strokeStyle='#ff7a7a';ctx.lineWidth=Math.max(1.5,K*.05);ctx.beginPath();ctx.ellipse(X,py(F.y,.6),K*.6*q+K*.1,K*.6*q*TILT+K*.05,0,0,TAU);ctx.stroke()}
   else if(F.k==='ring'){const oo=F.o;ctx.strokeStyle='#ff5a5a';ctx.lineWidth=Math.max(2,K*.08*(1-q));for(let k=0;k<3;k++){const rq=1-((q*1.4+k*.33)%1);ctx.globalAlpha=(1-q)*(.3+rq*.5);ctx.beginPath();ctx.ellipse(px(oo.x),py(oo.y,0),K*F.R*rq,K*F.R*rq*TILT,0,0,TAU);ctx.stroke()}}
   else if(F.k==='rew'){ctx.strokeStyle='#7aff9a';ctx.lineWidth=Math.max(2,K*.07*(1-q));ctx.beginPath();ctx.ellipse(X,Y,K*1.4*(1-q),K*1.4*(1-q)*TILT,0,0,TAU);ctx.stroke();ctx.beginPath();ctx.ellipse(X,Y,K*.7*q,K*.7*q*TILT,0,0,TAU);ctx.stroke()}
   else if(F.k==='boom'){ctx.strokeStyle='#ff5a5a';ctx.lineWidth=Math.max(2,K*.12*(1-q));ctx.beginPath();ctx.ellipse(X,Y,K*F.R*q,K*F.R*q*TILT,0,0,TAU);ctx.stroke();ctx.fillStyle='rgba(255,90,90,.18)';ctx.fill()}}
  ctx.restore()}
+function hvWA(x,y,w,txt,read,al){ctx.save();ctx.globalAlpha=al==null?1:al;const h=w*.52,r=w*.08;ctx.translate(x,y);ctx.shadowColor='rgba(0,0,0,.45)';ctx.shadowBlur=w*.06;ctx.fillStyle='#005c4b';ctx.beginPath();if(ctx.roundRect)ctx.roundRect(-w/2,-h/2,w,h,r);else ctx.rect(-w/2,-h/2,w,h);ctx.fill();
+ ctx.beginPath();ctx.moveTo(w/2-r*1.5,h/2-r*1.2);ctx.lineTo(w/2+r*.9,h/2+r*.7);ctx.lineTo(w/2-r*2.4,h/2-r*.2);ctx.fill();ctx.shadowBlur=0;
+ ctx.fillStyle='#e9edef';ctx.font='600 '+Math.round(w*.12)+"px 'Segoe UI',Arial,sans-serif";ctx.textAlign='left';ctx.textBaseline='top';txt.split('\n').forEach((l,i)=>ctx.fillText(l,-w/2+w*.07,-h/2+h*.1+i*w*.14));
+ ctx.fillStyle='rgba(233,237,239,.6)';ctx.font=Math.round(w*.075)+'px Arial';ctx.textAlign='right';ctx.textBaseline='bottom';ctx.fillText('21:09',w/2-w*.2,h/2-h*.05);
+ ctx.fillStyle=read?'#53bdeb':'rgba(233,237,239,.6)';ctx.font='bold '+Math.round(w*.095)+'px Arial';ctx.fillText('✓✓',w/2-w*.05,h/2-h*.05);ctx.restore()}
+function hvSil(X,by,u,kind,al,t){ctx.save();ctx.globalAlpha=al;ctx.fillStyle='#05060e';ctx.shadowColor=kind==='r'?'#ff6a6a':'#7aa0ff';ctx.shadowBlur=K*.4;
+ if(kind==='s'){ctx.beginPath();ctx.ellipse(X,by-u*1.62,u*.2,u*.24,0,0,TAU);ctx.fill();
+  ctx.beginPath();ctx.moveTo(X-u*.22,by-u*1.45);ctx.quadraticCurveTo(X-u*.5,by-u*1.0,X-u*.38,by-u*.35);ctx.lineTo(X-u*.3,by);ctx.lineTo(X+u*.3,by);ctx.lineTo(X+u*.38,by-u*.35);ctx.quadraticCurveTo(X+u*.5,by-u*1.0,X+u*.22,by-u*1.45);ctx.closePath();ctx.fill();
+  ctx.beginPath();ctx.moveTo(X-u*.2,by-u*1.7);ctx.quadraticCurveTo(X-u*.55,by-u*1.2,X-u*.42+Math.sin(t*3)*u*.06,by-u*.7);ctx.lineTo(X-u*.2,by-u*1.0);ctx.closePath();ctx.fill()}
+ else{ctx.beginPath();ctx.ellipse(X,by-u*1.78,u*.19,u*.22,0,0,TAU);ctx.fill();ctx.beginPath();ctx.moveTo(X-u*.55,by-u*1.5);ctx.lineTo(X+u*.55,by-u*1.5);ctx.lineTo(X+u*.42,by-u*.7);ctx.lineTo(X+u*.34,by);ctx.lineTo(X-u*.34,by);ctx.lineTo(X-u*.42,by-u*.7);ctx.closePath();ctx.fill()}
+ ctx.restore()}
+function hvDragonDraw(Z,Kg){const X=px(Z.x),Yg=py(Z.y,0),old=Z.st,t=Z.t;const K=Kg*(old?1.3:1);
+ const dn=clamp(t/.5,0,1),up=clamp((Z.life-t)/.5,0,1),h=dn*dn*(3-2*dn)*up,hy=Yg-K*(.9+(1-h)*7),hx=X;
+ const c1=old?'#aab4c4':'#2f86ff',c2=old?'#e8edf4':'#bfeaff',c3=old?'#6b7688':'#1450c8';
+ ctx.save();ctx.globalAlpha=.9*Math.min(1,t*3)*up;ctx.strokeStyle=old?'rgba(220,230,255,.9)':'rgba(120,190,255,.9)';ctx.lineWidth=Math.max(2,Kg*.06);ctx.setLineDash([Kg*.3,Kg*.18]);ctx.beginPath();ctx.ellipse(X,Yg,Kg*Z.R,Kg*Z.R*TILT,t*.8,0,TAU);ctx.stroke();ctx.setLineDash([]);ctx.fillStyle=old?'rgba(200,215,255,.1)':'rgba(90,160,255,.12)';ctx.fill();ctx.restore();
+ const N=26,pts=[];for(let i=0;i<=N;i++){const f=i/N;pts.push([hx+Math.sin(t*5+f*7)*K*(.35+f*.5),hy-f*K*9,f])}
+ ctx.save();ctx.lineCap='round';ctx.lineJoin='round';ctx.shadowColor=old?'#dfe8ff':'#4aa8ff';ctx.shadowBlur=K*.5;
+ for(let i=N;i>0;i--){const a=pts[i-1],b=pts[i];ctx.strokeStyle=i%4===0?c3:c1;ctx.lineWidth=K*(.5-.3*b[2]);ctx.beginPath();ctx.moveTo(a[0],a[1]);ctx.lineTo(b[0],b[1]);ctx.stroke()}
+ ctx.shadowBlur=0;ctx.strokeStyle=c2;ctx.lineWidth=K*.06;ctx.globalAlpha=.8;ctx.beginPath();for(let i=0;i<=N;i++){const p=pts[i];i?ctx.lineTo(p[0]+K*.08,p[1]):ctx.moveTo(p[0]+K*.08,p[1])}ctx.stroke();ctx.globalAlpha=1;
+ ctx.fillStyle=c2;for(let i=2;i<=N;i+=3){const p=pts[i];ctx.beginPath();ctx.moveTo(p[0]-K*.2,p[1]);ctx.lineTo(p[0]-K*.45,p[1]-K*.12);ctx.lineTo(p[0]-K*.2,p[1]-K*.3);ctx.fill()}
+ ctx.translate(hx,hy);ctx.fillStyle=c1;ctx.beginPath();ctx.moveTo(-K*.42,-K*.2);ctx.quadraticCurveTo(-K*.5,K*.35,0,K*.7);ctx.quadraticCurveTo(K*.5,K*.35,K*.42,-K*.2);ctx.closePath();ctx.fill();
+ ctx.fillStyle=c3;ctx.beginPath();ctx.moveTo(-K*.2,K*.45);ctx.lineTo(0,K*.95);ctx.lineTo(K*.2,K*.45);ctx.fill();
+ ctx.fillStyle='#fff';for(const s of[-1,1]){ctx.beginPath();ctx.moveTo(s*K*.12,K*.52);ctx.lineTo(s*K*.16,K*.74);ctx.lineTo(s*K*.2,K*.5);ctx.fill()}
+ ctx.fillStyle=old?'#cfc7b0':c2;for(const s of[-1,1]){ctx.beginPath();ctx.moveTo(s*K*.3,-K*.18);ctx.quadraticCurveTo(s*K*.7,-K*.35,s*K*.62,-K*.75);ctx.lineTo(s*K*.42,-K*.3);ctx.fill()}
+ ctx.fillStyle=old?'#f2e08a':'#fff';ctx.shadowColor=ctx.fillStyle;ctx.shadowBlur=K*.3;for(const s of[-1,1]){ctx.beginPath();ctx.ellipse(s*K*.2,K*.05,K*.09,K*.05,s*.4,0,TAU);ctx.fill()}ctx.shadowBlur=0;
+ ctx.strokeStyle=old?'#f4f6fa':c2;ctx.lineWidth=Math.max(1.5,K*.035);for(const s of[-1,1]){ctx.beginPath();ctx.moveTo(s*K*.3,K*.3);ctx.quadraticCurveTo(s*K*(old?1.4:.9),K*.5+Math.sin(t*4)*K*.1,s*K*(old?1.2:.8),K*(old?1.8:1.0));ctx.stroke()}
+ if(old){ctx.strokeStyle='rgba(30,36,50,.7)';ctx.lineWidth=Math.max(1,K*.02);for(let k=0;k<4;k++){ctx.beginPath();ctx.moveTo(-K*.3+k*K*.18,-K*.1);ctx.lineTo(-K*.25+k*K*.18,K*.2);ctx.stroke()}}
+ ctx.restore();
+ for(const B of Z.bolts){const q=B.t/.25,bx=px(B.x),by=py(B.y,0),top=by-K*7;ctx.save();ctx.globalAlpha=1-q;ctx.lineCap='round';ctx.shadowColor=old?'#e8f0ff':'#4aa8ff';ctx.shadowBlur=K*.4;
+  for(let pass=0;pass<2;pass++){ctx.strokeStyle=pass?'#fff':(old?'#c8d4ff':'#4ab8ff');ctx.lineWidth=Math.max(1.5,K*(pass?.04:.14));ctx.beginPath();ctx.moveTo(bx,top);for(let k=1;k<9;k++){const f=k/9;ctx.lineTo(bx+Math.sin(k*7.3+B.x*5+Math.floor(t*30))*K*.35*(1-f*.5),top+(by-top)*f)}ctx.lineTo(bx,by);ctx.stroke()}
+  ctx.strokeStyle=old?'#e8f0ff':'#7ad0ff';ctx.lineWidth=Math.max(2,K*.06*(1-q));ctx.beginPath();ctx.ellipse(bx,by,K*.9*q+K*.2,(K*.9*q+K*.2)*TILT,0,0,TAU);ctx.stroke();ctx.restore()}}
 function hvAim(p,a,s){const st=hvStar(p);ctx.save();
  if(a){const a0=Math.atan2(a.dy,a.dx),R=st?8.2:7,w=.3;ctx.fillStyle='rgba(255,90,90,.14)';ctx.strokeStyle='rgba(255,140,140,.85)';ctx.lineWidth=2;const nx=-Math.sin(a0)*w,ny=Math.cos(a0)*w;ctx.beginPath();ctx.moveTo(px(p.x+nx),py(p.y+ny,.4));ctx.lineTo(px(p.x+nx+Math.cos(a0)*R),py(p.y+ny+Math.sin(a0)*R,.4));ctx.lineTo(px(p.x-nx+Math.cos(a0)*R),py(p.y-ny+Math.sin(a0)*R,.4));ctx.lineTo(px(p.x-nx),py(p.y-ny,.4));ctx.closePath();ctx.fill();ctx.stroke()}
- if(s){const R=st?6.4:5.4;ctx.setLineDash([K*.25,K*.15]);ctx.strokeStyle='rgba(255,140,140,.95)';ctx.lineWidth=2.5;ctx.beginPath();ctx.ellipse(px(p.x),py(p.y,0),K*R,K*R*TILT,0,0,TAU);ctx.stroke();ctx.setLineDash([]);ctx.fillStyle='rgba(255,90,90,.1)';ctx.fill()}
+ if(s){const a0=Math.atan2(s.dy,s.dx),rg=clamp(s.d||5.5,2,7.4),X=p.x+Math.cos(a0)*rg,Y=p.y+Math.sin(a0)*rg,R=st?5.6:3.6;ctx.setLineDash([K*.25,K*.15]);ctx.strokeStyle=st?'rgba(230,240,255,.95)':'rgba(120,190,255,.95)';ctx.lineWidth=2.5;ctx.beginPath();ctx.ellipse(px(X),py(Y,0),K*R,K*R*TILT,0,0,TAU);ctx.stroke();ctx.setLineDash([]);ctx.fillStyle=st?'rgba(200,215,255,.12)':'rgba(90,160,255,.12)';ctx.fill()}
  ctx.restore();return true}
 function hvHUD(p){if(p.type!=='amg'||p.eco||p.minion)return;const G2=L.G2,G3=L.G3,on=!(p.hvG2Cd>0),on3=!(p.hvG3Cd>0);
  if(G3){ringBtn(G3.x,G3.y,G3.r,on3?'#9fb8ff':'#444a50',['#0c1a3a','#040818']);txt('👤',G3.x,G3.y+G3.r*.1,G3.r*.8,'#cfe0ff');cdBtn(G3,on3,p.hvG3Cd)}
@@ -23959,7 +24020,7 @@ function amgFx(g,t,k){g.save();g.lineCap='round';
   const an=-t*3;g.strokeStyle='rgba(200,225,255,.9)';g.lineWidth=.04;g.beginPath();g.moveTo(0,-2.5);g.lineTo(Math.sin(an)*.35,-2.5-Math.cos(an)*.35);g.stroke();g.lineWidth=.025;g.beginPath();g.arc(0,-2.5,.42,0,TAU);g.stroke()}
  else{for(let i=0;i<14;i++){const an=i/14*TAU+.3,q=1-((t*.8+i*.137)%1),r=.4+1.6*q;g.strokeStyle='rgba(255,120,120,'+(.8*(1-q))+')';g.lineWidth=.03;g.beginPath();g.moveTo(Math.cos(an)*r,-1.1+Math.sin(an)*r*.7);g.lineTo(Math.cos(an)*(r-.25),-1.1+Math.sin(an)*(r-.25)*.7);g.stroke()}}
  g.restore()}
-const AMGINFO='<b>PODERES</b><br>• <b>Ataque · Raio do Voltar:</b> raio azul. A cada 3º tiro sai o <b>Dragão de Raio Azul</b>: atravessa todo mundo, vai e volta.<br>• <b>Super · Volta Pra Mim:</b> puxa todo mundo por perto até ele e atordoa 1s.<br>• <b>Gadget · Rebobinar:</b> volta 4s no tempo (posição e vida), menos pessoas.<br>• <b>Gadget 2 · Última Mensagem:</b> eco no chão que explode.<br>• <b>Gadget 3 · A Sombra Dela:</b> a sombra da ex pede pra voltar: puxa e abala quem chegar perto.<br>• <b>Estrela · HEITOR.EXE:</b> olhos vermelhos, glitch, raios vermelhos e +40% de dano em quem estiver acompanhado.<br>• <b>Fraqueza:</b> com pouca vida o .exe liga sozinho e ele perde a mira.';
+const AMGINFO='<b>PODERES</b><br>• <b>Ataque · Raio do Voltar:</b> raio azul; o 3º tiro é um dragãozinho de raio que vai e volta. O 5º tiro é o <b>Sonho de Craque</b>: "Quero ser jogador!", chuta errado e não consegue.<br>• <b>Super · Dragão do Voltar:</b> um dragão azul desce do céu e eletrifica uma área.<br>• <b>Gadget · Rebobinar:</b> volta 4s no tempo.<br>• <b>Gadget 2 · Última Mensagem:</b> mensagem de WhatsApp no chão que explode.<br>• <b>Gadget 3 · Volta Pra Mim:</b> manda a mensagem e a Sara aparece querendo voltar.<br>• <b>Estrela · HEITOR.EXE:</b> dragão velho em área maior; a Sara volta de verdade, mas trai ele com o Rafael e ele explode chorando.<br>• <b>Fraqueza:</b> com pouca vida o .exe liga sozinho e ele perde a mira.';
 
 function buildAdm(){
  const tr=PF.trB[ADMSEL]||0,b=(a,l,c)=>'<button class="btn small '+(c||'')+'" data-a="'+a+'">'+l+'</button>';
@@ -28059,11 +28120,12 @@ Object.assign(BR,{
  amg:{id:'amg',name:'HEITOR',title:'O Que Não Voltou',hp:3400,speed:5.3,ammo:3,reload:1.15,range:7,radius:.34,superNeed:7000,
   atk:{dmg:480,spd:16},
   desc:[['Ataque · Raio do Voltar','Um <em>raio azul</em> (7 casas, <em>480</em>) que vai e volta, acertando de novo (85%). A cada <em>3º tiro</em> sai o <em>Dragão de Raio Azul</em>: <em>720 de dano</em>, atravessa todo mundo, vai e <em>volta pra ele</em>. Pegar de volta devolve <em>0,35 de munição</em>.'],
-        ['Super · Volta Pra Mim','Puxa <em>todo mundo por perto</em> (R 5,4) até ele e <em>atordoa 1s</em> (300 de dano). Ele não pergunta se a pessoa quer voltar.'],
+        ['Super · Dragão do Voltar','Mira numa área (R 3,6): um <em>dragão azul de raio desce do céu</em> e eletrifica tudo por 2,2s. Raios a cada 0,3s: <em>170 de dano</em> em quem estiver lá, deixam lento e às vezes atordoam.'],
         ['Gadget · Rebobinar','Volta <em>4s no tempo</em>: posição e vida. Recarga longa. Volta tudo, <em>menos pessoas</em>.'],
-        ['Gadget 2 · Última Mensagem','Deixa um <em>eco</em> no chão (até 2). Quando alguém encosta, ele <em>explode</em>: 560 de dano e lentidão. Dura 14s. Recarga <em>11s</em>.'],
-        ['Gadget 3 · A Sombra Dela','Chama a <em>sombra da ex</em> perto do inimigo mais próximo por 4s: ela <em>pede pra voltar</em>, puxa e deixa <em>lento</em> quem estiver a 3,6 casas e quem chega nela fica <em>abalado</em> (260 de dano e 0,8s atordoado). Recarga <em>14s</em>.'],
-        ['Estrela ☢ · HEITOR.EXE','Ao pegar a Estrela ele <em>vira o .exe</em>: olhos vermelhos, glitch, raios e dragão <em>vermelhos</em>, <em>+40% de dano</em> em quem estiver <em>acompanhado</em> (aliado a 3 casas), raios que atravessam e rebobinar de 5s.'],
+        ['Gadget 2 · Última Mensagem','Deixa no chão uma <em>mensagem de WhatsApp</em> pedindo pra Sara voltar (até 2). Quando alguém encosta, os tiques ficam azuis (visualizado) e ela <em>explode</em>: 560 de dano e lentidão. Dura 14s. Recarga <em>11s</em>.'],
+        ['Gadget 3 · Volta Pra Mim','Ele <em>manda a mensagem "Sara, volta pra mim?"</em> e <em>a Sara aparece querendo voltar</em>: puxa, deixa lento e <em>abala</em> quem chega nela (260 de dano e 0,8s atordoado). Recarga <em>14s</em>.'],
+        ['Passiva · Sonho de Craque','A cada <em>5º tiro</em> ele tenta ser jogador de futebol: grita <em>"Quero ser jogador!"</em>, chuta a bola pro lado errado (fraca, 216 de dano), tropeça (0,55s parado) e diz <em>"...não consegui"</em>.'],
+        ['Estrela ☢ · HEITOR.EXE','Ele vira o .exe: olhos vermelhos, glitch, raios vermelhos. O <em>dragão vira velho</em>: pálido, de bigode branco, <em>área maior (R 5,6)</em>, dura 3,6s e dá <em>240 por raio</em>. Na mensagem, <em>a Sara realmente volta</em> (cura 12%), mas o <em>Rafael aparece</em> e ela trai ele: Heitor <em>chora de raiva</em> e explode em área (<em>650 de dano</em>, atordoa 0,7s). +40% de dano em quem estiver acompanhado.'],
         ['Fraqueza','Com <em>menos de 25% de vida</em> o .exe liga sozinho: ele <em>perde a mira</em> por 1,4s a cada 5s.']],
   stats:[['Vida',3400/5000],['Velocidade',5.3/5.6],['Munição',3/3]],ammoTxt:'3 ondas · voltam pra ele'}
 });
