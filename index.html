@@ -6,7 +6,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="theme-color" content="#07080c">
-<script>window.__BUILD="20261212211333"</script>
+<script>window.__BUILD="20261212212158"</script>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" href="icons/icon-192.png">
 <link rel="apple-touch-icon" href="icons/icon-180.png">
@@ -1628,7 +1628,7 @@ const inArena=(cx,cy)=>{const A=DU.arena;return cx>=A.x0-1&&cx<=A.x1&&cy>=A.y0-1
 function foe(){return brawlers.find(b=>!b.isPlayer&&!b.minion)}
 function duelSeries(){
  DU.wins=[0,0];DU.round=1;DU.seed=(Math.random()*4294967295)>>>0;DU.side=Math.random()<.5?1:-1;DU.acc={dmg:0,cubes:0,kills:0,star:0};
- DU.ot=DU.opp==='rand'?ORDER[rint(0,ORDER.length-1)]:DU.opp;DU.on=BOT_NAMES[rint(0,BOT_NAMES.length-1)];
+ DU.ot=DU.opp==='rand'?(ORDER.filter(t=>t!=='amg'))[rint(0,ORDER.filter(t=>t!=='amg').length-1)]:DU.opp;DU.on=BOT_NAMES[rint(0,BOT_NAMES.length-1)];
  let ss=[];try{ss=SKINS[DU.ot].filter(x=>x.id)}catch(e){}DU.os=ss.length&&Math.random()<.4?ss[rint(0,ss.length-1)].id:'';
 }
 function duelNext(){
@@ -11577,7 +11577,7 @@ function newMatch(){
  smoke=duel?{r:23,t:0,delay:20+DUFZ,speed:.62,min:2.5,warned:0}:{r:63,t:0,delay:45,speed:.47,min:4,warned:0};starReset(duel?10+DUFZ:22);rads=[];lobs=[];nz=[];nbolts=[];spks=[];beams=[];bdiscs=[];zbombs=[];bhReset();
  const sp=spawns.slice().sort(()=>Math.random()-.5),names=BOT_NAMES.slice().sort(()=>Math.random()-.5);
  if(duel){sp[0]=DU.side>0?spawns[0]:spawns[1];sp[1]=DU.side>0?spawns[1]:spawns[0]}
- const POOL=betting?ORDER.filter(t=>t!==BWHO()).sort(()=>Math.random()-.5):[sel].concat(ORDER.filter(t=>t!==sel).sort(()=>Math.random()-.5));
+ const POOL=betting?ORDER.filter(t=>t!=='amg'&&t!==BWHO()).sort(()=>Math.random()-.5):[sel].concat(ORDER.filter(t=>t!=='amg'&&t!==sel).sort(()=>Math.random()-.5));
  brawlers=[];player=mkBrawler(0,sel,sp[0].x,sp[0].y,true,'VOCÊ');player.star=false;player.skin=(training&&TRYSK&&TRYSK.t===sel)?TRYSK.id:(ownSkin(sel,PF.eq[sel])?PF.eq[sel]||'':'');brawlers.push(player);
  if(betting){player=mkBrawler(0,POOL[0],sp[0].x,sp[0].y,false,names[9]||'Zé');botInit(player);brawlers[0]=player}
  for(let i=1;i<(duel?2:Math.min(10,POOL.length));i++){const b=mkBrawler(i,duel?DU.ot:POOL[i],sp[i].x,sp[i].y,false,duel?DU.on:names[i-1]);if(duel)b.skin=DU.os;else if(Math.random()<.35){const ss=SKINS[b.type].filter(x=>x.id);if(ss.length)b.skin=ss[rint(0,ss.length-1)].id}botInit(b);brawlers.push(b)}
@@ -22536,7 +22536,7 @@ function nDuelSetup(){const P=NET.peer;DU.ot=P.type;DU.on=P.name;DU.os=P.skin||'
 function nFree(x,y){if(!hitsWall(x,y,.8))return{x,y};for(let r=1;r<6;r++)for(let a=0;a<8;a++){const X=x+Math.cos(a*TAU/8)*r*.9,Y=y+Math.sin(a*TAU/8)*r*.9;if(X>2&&Y>2&&X<N-2&&Y<N-2&&!hitsWall(X,Y,.8))return{x:X,y:Y}}return{x,y}}
 function nDuoSetup(){const P=NET.peer;let g=brawlers[1];
  const p0=nFree(player.x+1.6,player.y);const nb=mkBrawler(1,BR[P.type]?P.type:'kairo',p0.x,p0.y,false,P.name);nb.skin=P.skin||'';botInit(nb);brawlers[1]=nb;
- {const used=new Set([player.type,nb.type]);for(let i=2;i<brawlers.length;i++){const b=brawlers[i];if(used.has(b.type)){const nt=ORDER.find(t=>!used.has(t)&&!brawlers.some(x=>x.type===t));if(nt){const r=mkBrawler(b.id,nt,b.x,b.y,false,b.name);botInit(r);brawlers[i]=r}}used.add(brawlers[i].type)}}
+ {const used=new Set([player.type,nb.type]);for(let i=2;i<brawlers.length;i++){const b=brawlers[i];if(used.has(b.type)){const nt=ORDER.find(t=>t!=='amg'&&!used.has(t)&&!brawlers.some(x=>x.type===t));if(nt){const r=mkBrawler(b.id,nt,b.x,b.y,false,b.name);botInit(r);brawlers[i]=r}}used.add(brawlers[i].type)}}
  for(let i=0;i<brawlers.length;i++){const b=brawlers[i];b.team=Math.floor(i/2);if(i>=3&&i%2===1){const m=brawlers[i-1],q=nFree(m.x+1.6,m.y);b.x=q.x;b.y=q.y}}}
 function nAlly(){if(!NET.duo||!player)return null;return brawlers.find(b=>b!==player&&b.alive&&!b.minion&&b.team===player.team)||null}
 function nTeamsAlive(){return new Set(brawlers.filter(b=>b.alive&&!b.minion).map(b=>b.team))}
@@ -22637,7 +22637,7 @@ function nHandle(ev,o){
  if(ev==='lobby'&&NET.role==='guest'&&!NET.on){NET.on=true;NET.evs=0;NET.evSent=0;NET.evq=[];NET.heard=performance.now();NET.myId=o.gid;NET.mode=o.mode==='duo'?'duo':'duel';NET.phase='lobby';clearInterval(NET.pollT);
   NET.peer={name:nmFix(String(o.name||'Host')).slice(0,14)||'Host',type:BR[o.type]?o.type:'kairo',skin:typeof o.skin==='string'?o.skin.slice(0,24):'',vc:typeof o.vc==='string'?o.vc.slice(0,60):'',ready:false,in:true};
   let t=nOk(sel);if(t===NET.peer.type)t=ORDER.find(x=>x!==NET.peer.type&&(NET.free||unlHas(x)))||t;NET.pk={type:t,skin:mySkin(t),ready:false};rtcStart(false);nlOpen();nlSend();return}
- if(ev==='lb'&&NET.on){const P=NET.peer;if(!P)return;if(BR[o.type]&&ORDER.includes(o.type))P.type=o.type;P.skin=typeof o.skin==='string'?o.skin.slice(0,24):'';P.vc=typeof o.vc==='string'?o.vc.slice(0,60):'';P.ready=!!o.ready;P.in=!!o.in;
+ if(ev==='lb'&&NET.on){const P=NET.peer;if(!P)return;if(BR[o.type]&&(ORDER.includes(o.type)||o.type==='amg'))P.type=o.type;P.skin=typeof o.skin==='string'?o.skin.slice(0,24):'';P.vc=typeof o.vc==='string'?o.vc.slice(0,60):'';P.ready=!!o.ready;P.in=!!o.in;
   if(NET.pk&&P.type===NET.pk.type&&NET.pk.ready){NET.pk.ready=false;if(NET.role==='guest')nlSend()}
   if(o.ready&&P.in)sfx('click');nlRender();nlCheck();return}
  if(ev==='mode'&&NET.role==='guest'&&NET.on){NET.mode=o.mode==='duo'?'duo':'duel';NET.pk.ready=false;nlSend();nlRender();toast('Modo: '+nMode(NET.mode));return}
@@ -22951,7 +22951,7 @@ function pHb(){clearInterval(PT.hbIv);PT.hbIv=setInterval(()=>{if(!NET.party)ret
 function pPick(t){sfx('click');PT.myType=t;if(NET.role==='host'){sel=t;pPush()}else{PT.ready=false;pSendPk();pRender()}}
 function pSendPk(){if(NET.role!=='guest'||!NET.on||PT.myGid<0)return;const t=pMyType();nSend('ppk',{g:PT.myGid,u:pUid(),t,s:mySkin(t),v:vcStr(vicCfg(t)),r:PT.ready,tm:PT.team|0},true)}
 /* ---------- começar ---------- */
-const pBots=(used,n)=>{const T=ORDER.filter(t=>!used.has(t)).sort(()=>Math.random()-.5),N=BOT_NAMES.slice().sort(()=>Math.random()-.5),o=[];for(let i=0;i<n;i++){const t=T[i%T.length];used.add(t);const ss=(SKINS[t]||[]).filter(x=>x.id);o.push({gid:null,type:t,skin:Math.random()<.35&&ss.length?ss[rint(0,ss.length-1)].id:'',name:N[i]||'Bot',bot:1})}return o};
+const pBots=(used,n)=>{const T=ORDER.filter(t=>t!=='amg'&&!used.has(t)).sort(()=>Math.random()-.5),N=BOT_NAMES.slice().sort(()=>Math.random()-.5),o=[];for(let i=0;i<n;i++){const t=T[i%T.length];used.add(t);const ss=(SKINS[t]||[]).filter(x=>x.id);o.push({gid:null,type:t,skin:Math.random()<.35&&ss.length?ss[rint(0,ss.length-1)].id:'',name:N[i]||'Bot',bot:1})}return o};
 function pGo(){if(PT.phase==='game')return;const H=pHumans();if(!H.every(h=>h.ready)){toast('Espere todo mundo ficar PRONTO.');return}
  const used=new Set(H.map(h=>h.type)),ent=h=>({gid:h.gid,type:h.type,skin:h.skin,name:h.name,vc:h.vc});
  if(PT.mode==='show'){const E=H.map(ent).concat(pBots(used,10-H.length));E.forEach((e,i)=>e.team=i);pStartMatch(E)}
@@ -23215,13 +23215,13 @@ function admInit(){
 setTimeout(admInit,0);
 
 /* ---- catálogo de itens do jogo (para dar/tirar e para prêmios) ---- */
-const GK=[['skin','👕 Skins','own'],['ban','🎌 Banners','bans'],['pic','🖼 Fotos','pics'],['title','🏅 Títulos','titles'],['theme','🎨 Temas','themes'],['pet','🐾 Pets','pets'],['vic','🎉 Comemorações','vics'],['pose','🧍 Poses','poses'],['cen','🌆 Cenários','cens'],['mem','📜 Memórias','mem'],['nst','✏ Estilo de Nome','nsts'],['trt','🧪 Troféus de teste',''],['coins','🪙 Moedas',''],['box','📦 Caixas','']];
-const GPF={skin:'own',ban:'bans',pic:'pics',title:'titles',theme:'themes',pet:'pets',vic:'vics',pose:'poses',cen:'cens',mem:'mem',nst:'nsts'};
+const GK=[['skin','👕 Skins','own'],['ban','🎌 Banners','bans'],['pic','🖼 Fotos','pics'],['title','🏅 Títulos','titles'],['theme','🎨 Temas','themes'],['pet','🐾 Pets','pets'],['vic','🎉 Comemorações','vics'],['pose','🧍 Poses','poses'],['cen','🌆 Cenários','cens'],['mem','📜 Memórias','mem'],['hei','🎧 Heitor (liberar personagem)','mem'],['nst','✏ Estilo de Nome','nsts'],['trt','🧪 Troféus de teste',''],['coins','🪙 Moedas',''],['box','📦 Caixas','']];
+const GPF={skin:'own',ban:'bans',pic:'pics',title:'titles',theme:'themes',pet:'pets',vic:'vics',pose:'poses',cen:'cens',mem:'mem',hei:'mem',nst:'nsts'};
 const GDEF={ban:'padrao',pic:'radiacao',title:'Novato da Zona',theme:'zona',pose:'vitoria',cen:'arena'},GEQ={ban:'ban',pic:'pic',title:'title',theme:'theme',pose:'pose',cen:'cen'};
 function gList(k){try{
  if(k==='skin'){const L=[];for(const t in SKINS)for(const s of SKINS[t])if(s.id)L.push(t+':'+s.id);return L}
  if(k==='ban')return allBans();if(k==='pic')return allPics();if(k==='title')return allTitles().map(x=>x.n);if(k==='theme')return TH_IDS.slice();if(k==='pet')return PET_IDS.slice();
- if(k==='vic')return VIC_IDS.slice();if(k==='pose')return POSE_IDS.slice();if(k==='cen')return CEN_IDS.slice();if(k==='mem')return allMems().map(m=>m.id).sort((x,y)=>(y==='amg_k')-(x==='amg_k'));if(k==='nst')return NST_IDS.filter(x=>NSTC[x].r!=='CLÁSSICA');
+ if(k==='vic')return VIC_IDS.slice();if(k==='pose')return POSE_IDS.slice();if(k==='cen')return CEN_IDS.slice();if(k==='hei')return['amg_k'];if(k==='mem')return allMems().map(m=>m.id).sort((x,y)=>(y==='amg_k')-(x==='amg_k'));if(k==='nst')return NST_IDS.filter(x=>NSTC[x].r!=='CLÁSSICA');
  if(k==='trt'){const L=['all:0'];for(const n of [50,100,300,1000])L.push('all:'+n);for(const t of ORDER)for(const n of [100,300])L.push(t+':'+n);return L}
  if(k==='coins')return['100','250','500','1000','2500','5000','10000'];if(k==='box')return['1','2','3','5','10']}catch(e){}return[]}
 function gName(k,i){try{
@@ -23229,9 +23229,10 @@ function gName(k,i){try{
  if(k==='ban')return(BANS[i]&&BANS[i].n)||i;if(k==='pic')return(typeof picName==='function'&&picName(i)!=='?'?picName(i):(typeof PICX!=='undefined'&&PICX[i]&&PICX[i].n))||i;if(k==='title')return i;
  if(k==='theme')return THEMES[i].n;if(k==='pet')return PETS[i].n;if(k==='vic')return VICS[i].n;if(k==='pose')return POSES[i].n;if(k==='cen')return CENS[i].n;
  if(k==='nst')return(NSTC[i]?NSTC[i].n+' ('+({c:'cor',f:'fonte',d:'enfeite',e:'efeito'})[i[0]]+')':i);
- if(k==='mem'){const m=allMems().find(x=>x.id===i);return m&&(m.n||m.t)||i}
+ if(k==='hei')return'🎧 HEITOR · personagem + crônica + multijogador';if(k==='mem'){const m=allMems().find(x=>x.id===i);return m&&(m.n||m.t)||i}
  if(k==='trt'){const[t,n]=String(i).split(':');return n==='0'?'🧪 Limpar troféus de teste (volta aos reais)':'🧪 +'+n+' troféus de teste '+(t==='all'?'em cada personagem':'em '+(BR[t]?BR[t].name.split(' ')[0]:t))}
  if(k==='coins')return'🪙 '+i+' moedas';if(k==='box')return'📦 '+i+(+i>1?' caixas':' caixa')}catch(e){}return String(i)}
+const gSK=k=>k==='hei'?'mem':k;
 const gKName=k=>(GK.find(x=>x[0]===k)||[0,k])[1];
 function gHas(k,i){const f=GPF[k];return!!(f&&PF[f]&&PF[f].includes(i))}
 function gAdd(k,i){const f=GPF[k];if(!f)return false;if(!Array.isArray(PF[f]))PF[f]=[];if(!PF[f].includes(i))PF[f].push(i);return true}
@@ -23363,7 +23364,7 @@ function admGiveBind(root){
   if(a==='min'){ADMG.min=+x.dataset.v;buildAdm();return}
   if(ADMG.busy||!ADMG.sel)return;ADMG.busy=1;
   try{const t=await clTok(),it=($('admGi')||{}).value||ADMG.item;
-   if(a==='do'&&it){await clReq('/rest/v1/rpc/'+(ADMG.mode==='give'?'adm_give':'adm_take'),{m:'POST',b:ADMG.mode==='give'?{p_user:ADMG.sel,p_kind:ADMG.kind,p_item:it,p_minutes:ADMG.min}:{p_user:ADMG.sel,p_kind:ADMG.kind,p_item:it}},t);ADMG.msg=(ADMG.mode==='give'?'Dado ✓ ':'Tirado ✓ ')+gName(ADMG.kind,it)}
+   if(a==='do'&&it){await clReq('/rest/v1/rpc/'+(ADMG.mode==='give'?'adm_give':'adm_take'),{m:'POST',b:ADMG.mode==='give'?{p_user:ADMG.sel,p_kind:gSK(ADMG.kind),p_item:it,p_minutes:ADMG.min}:{p_user:ADMG.sel,p_kind:gSK(ADMG.kind),p_item:it}},t);ADMG.msg=(ADMG.mode==='give'?'Dado ✓ ':'Tirado ✓ ')+gName(ADMG.kind,it)}
    else if(a==='un'){await clReq('/rest/v1/rpc/adm_ungive',{m:'POST',b:{p_id:x.dataset.id}},t);ADMG.msg='Presente removido ✓'}}
   catch(e){ADMG.msg='Erro: '+clErr(e)}
   ADMG.busy=0;ADMG.t0=Date.now();await admGView(ADMG.sel)});
@@ -23420,12 +23421,12 @@ function gpBind(root){
   if((a==='list'||a==='all')&&ADMG.cf!==a){ADMG.cf=a;gpRender(root);clearTimeout(gpBind.t);gpBind.t=setTimeout(()=>{if(ADMG.cf){ADMG.cf='';if(root.isConnected)gpRender(root)}},3000);return}
   if(ADMG.busy||!ADMG.sel)return;ADMG.busy=1;ADMG.cf='';
   try{const t=await clTok();
-   if(a==='do'&&ADMG.item){const k=ADMG.kind,it=ADMG.item;await clReq('/rest/v1/rpc/'+(ADMG.mode==='give'?'adm_give2':'adm_take'),{m:'POST',b:ADMG.mode==='give'?{p_user:ADMG.sel,p_kind:k,p_item:it,p_minutes:ADMG.min,p_msg:ADMG.gmsg||'',p_gid:gftUUID()}:{p_user:ADMG.sel,p_kind:k,p_item:it}},t);ADMG.msg=(ADMG.mode==='give'?'Presente enviado ✓ ':'Tirado ✓ ')+gName(k,it);if(ADMG.mode==='give')ADMG.gmsg=''}
+   if(a==='do'&&ADMG.item){const k=ADMG.kind,it=ADMG.item;await clReq('/rest/v1/rpc/'+(ADMG.mode==='give'?'adm_give2':'adm_take'),{m:'POST',b:ADMG.mode==='give'?{p_user:ADMG.sel,p_kind:gSK(k),p_item:it,p_minutes:ADMG.min,p_msg:ADMG.gmsg||'',p_gid:gftUUID()}:{p_user:ADMG.sel,p_kind:gSK(k),p_item:it}},t);ADMG.msg=(ADMG.mode==='give'?'Presente enviado ✓ ':'Tirado ✓ ')+gName(k,it);if(ADMG.mode==='give')ADMG.gmsg=''}
    else if(a==='list'||a==='all'){const items=[];const kinds=a==='list'?[[ADMG.kind]]:gAllKinds();
     for(const x of kinds){const k=x[0];if(!GPF[k])continue;let L=a==='list'?gPickList():gList(k);if(a==='all'&&ADMG.rar)L=L.filter(i=>gRar(k,i)===ADMG.rar);for(const i of L)items.push({k,i})}
     const gid=gftUUID();let done=0,fail=0,q=items.slice();const tell=()=>{const e=root.querySelector('.gpprog');if(e)e.textContent='Dando... '+done+'/'+items.length};
     if(!root.querySelector('.gpprog')){const d=document.createElement('div');d.className='adhint gpprog';root.appendChild(d)}tell();
-    const work=async()=>{while(q.length){const x=q.shift();try{await clReq('/rest/v1/rpc/adm_give2',{m:'POST',b:{p_user:ADMG.sel,p_kind:x.k,p_item:x.i,p_minutes:ADMG.min,p_msg:ADMG.gmsg||'',p_gid:gid}},t)}catch(e){fail++}done++;if(done%10===0)tell()}};
+    const work=async()=>{while(q.length){const x=q.shift();try{await clReq('/rest/v1/rpc/adm_give2',{m:'POST',b:{p_user:ADMG.sel,p_kind:gSK(x.k),p_item:x.i,p_minutes:ADMG.min,p_msg:ADMG.gmsg||'',p_gid:gid}},t)}catch(e){fail++}done++;if(done%10===0)tell()}};
     await Promise.all([1,2,3,4,5,6,7,8].map(work));
     ADMG.msg='Presente enviado ✓ '+(items.length-fail)+' itens'+(fail?' ('+fail+' falharam, toque de novo)':'');ADMG.gmsg=''}}
   catch(e){ADMG.msg='Erro: '+clErr(e)}
@@ -23701,7 +23702,7 @@ function trnHostWait(){const T=PT.tm;if(!T||!T.host||PT.inMatch||!NET.on)return;
 function trnHostGo(){const T=PT.tm;if(!T)return;
  const t0=pMyType(),H=[{gid:0,uid:CL.uid,type:t0,skin:mySkin(t0),name:PF.name||'Host',vc:vcStr(vicCfg(t0))}];
  for(const P of[...NET.peers.values()].sort((a,b)=>a.gid-b.gid))H.push({gid:P.gid,uid:P.uid,type:P.type,skin:P.skin,name:P.name,vc:P.vc});
- const used=new Set();for(const h of H){if(used.has(h.type)){const alt=ORDER.filter(x=>!used.has(x)&&!H.some(z=>z.type===x));if(alt.length){h.type=alt[rint(0,alt.length-1)];h.skin=''}}used.add(h.type)}
+ const used=new Set();for(const h of H){if(used.has(h.type)){const alt=ORDER.filter(x=>x!=='amg'&&!used.has(x)&&!H.some(z=>z.type===x));if(alt.length){h.type=alt[rint(0,alt.length-1)];h.skin=''}}used.add(h.type)}
  let E,gk='';
  if(T.fmt==='bracket'&&H.length===2){E=H;E.forEach((e,i)=>e.team=i);gk='duel'}
  else{E=H.concat(pBots(used,Math.max(0,10-H.length)));E.forEach((e,i)=>e.team=i)}
@@ -28141,6 +28142,7 @@ Object.assign(CTITLE,{amg:'O Que Não Voltou'});Object.assign(AVO,{amg:[.6,2.0]}
 REACT.amg={sfx:'hvWave',L:['Volta.','Eu não ia fazer isso.','Para de olhar.','Eu só queria conversar.'],
  set(b,t,lv){b.sayT=1;b.emo=lv>=3?'angry':''},back(){}};
 RES.amg={win:{q:'Ganhei. E ela não voltou do mesmo jeito.'},lose:{q:'Pelo menos acabou.'}};
+if(typeof fb!=='undefined'&&!fb.amg)fb.amg={frag:[],type:'amg',fx:1,fy:.1,anim:{t:0,run:0,atk:0,hurt:0},ammo:3,show:0,charging:0,star:false,dash:null,reflect:0,aura:0,unst:0,combo:0,mem:[]};
 /* ---- trava: o Heitor só existe se o admin liberar ---- */
 function amgOn(){try{return !!(PF&&(PF.mem.includes('amg_k')||PF.amgSelf))}catch(e){return false}}
 function amgSync(){const on=amgOn(),i=ORDER.indexOf('amg');
