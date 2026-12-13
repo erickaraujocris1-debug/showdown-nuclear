@@ -6,7 +6,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="theme-color" content="#07080c">
-<script>window.__BUILD="20261213061458"</script>
+<script>window.__BUILD="20261213064349"</script>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" href="icons/icon-192.png">
 <link rel="apple-touch-icon" href="icons/icon-180.png">
@@ -1372,6 +1372,8 @@ Object.assign(BR,{
         ['Mecânica · Linhagem','Cada Eco dá <em>6% de redução de dano</em> a ela (as contas da trança acendem). Com os <em>3 Ecos</em> ela entra em <em>LINHAGEM COMPLETA</em>: as ondas saem com <em>+25% de dano</em> e <em>atordoam 0,35s</em>. Os Ecos somem um a um com o tempo.'],
         ['Super · Chamada dos Ancestrais','Chama os <em>3 Ecos</em> de uma vez, que <em>avançam em linha</em> (7,2 casas de comprimento, 1,5 de largura): <em>1450 de dano</em>, empurram longe e <em>atordoam 0,5s</em>. Os Ecos ficam por <em>10s</em>. Quebra caixas no caminho.'],
         ['Gadget · Passo de Sangue','Arranca <em>4 casas</em> na direção em que anda, fica <em>inalcançável 0,35s</em>, rasga (<em>450</em>) quem cruzar e <em>chama 1 Eco</em>.'],
+        ['Gadget 2 · Troca de Geração','Cada clique troca a <em>geração</em> que alimenta o segundo botão, em ciclo: <em>9 cliques = as 9 gerações</em> (Fogo, Vento, Gelo, Mato, Som, Sonho, Ferro, Luz, Sangue). Quase sem recarga.'],
+        ['Segundo ataque · Herança','Botão novo (PC: <em>G</em>) dispara o poder da <em>geração escolhida</em>, na direção do inimigo mais perto: Fogo (bola que explode), Vento (empurrão), Gelo (congela), Mato (raízes), Som (onda ao redor), Sonho (adormece), Ferro (lanças), Luz (raio que cura) e Sangue (9 mãos). Não muda o ataque nem os outros poderes.'],
         ['Despertar ✦ · Voz dos Mortos','O poder de Herda é do próprio mundo: a estrela só deu <em>mais voz</em> aos antepassados. <em>+15% de dano</em>, ondas com alcance 5,2, Ecos que duram <em>10s</em>, Chamada maior (largura 1,9, <em>1700</em>) e Passo de Sangue de 4,8 casas.']],
   stats:[['Vida',5000/5000],['Velocidade',1],['Munição',3/3]],ammoTxt:'3 ondas'}
 });
@@ -10187,7 +10189,7 @@ function heSuper(b,A){const st=heStar(b),dx=A&&A.dx!=null?A.dx:(b.fx||1),dy=A&&A
 /* ---- gadget: Passo de Sangue (arranca e deixa um eco pra trás) ---- */
 function heGadget(b){const st=heStar(b),A0=(b.isPlayer?(b.heMv||b.heAim):(b.heAim||b.heMv))||[b.fx||1,b.fy||0],d=hyp(A0[0],A0[1])||1;
  b.heDash={ux:A0[0]/d,uy:A0[1]/d,left:st?4.8:4,hit:new Set(),st:st?1:0};b.invuln=Math.max(b.invuln,.35);b.fx=A0[0];b.fy=A0[1];sfx('heStep',b.x,b.y);heGain(b,1);heAdd({k:'ring',x:b.x,y:b.y,t:0,life:.4,R:1.3,st:st?1:0});if(b.isPlayer)vibrate(15)}
-function heTick(b,c,dt){const st=heStar(b);if(b.heN===undefined)b.heN=0;
+function heTick(b,c,dt){const st=heStar(b);if(b.heN===undefined)b.heN=0;if(b.heGi===undefined){b.heGi=0;b.heG2Cd=0;b.heA2Cd=0}if(b.heG2Cd>0)b.heG2Cd-=dt;if(b.heA2Cd>0)b.heA2Cd-=dt;if(c&&c.gad2)heG2(b);if(c&&c.gad3)heA2(b);
  if(c&&c.fire&&c.fire.dx!==undefined)b.heAim=[c.fire.dx,c.fire.dy];if(c&&(c.mx||c.my))b.heMv=[c.mx,c.my];
  if(b.heN>0){b.heT-=dt;if(b.heT<=0){b.heN--;b.heT=3}}
  const want=.06*(b.heN||0);b.dr=Math.max(0,(b.dr||0)+want-(b.heDrA||0));b.heDrA=want;
@@ -10210,15 +10212,17 @@ function heTick(b,c,dt){const st=heStar(b);if(b.heN===undefined)b.heN=0;
   else if(od){say(b,'Você organiza o torneio. Quem banca?');b.heEqs=[[3,od,'Isso... eu não posso dizer.']]}
   b.heEq0=T}
  if(b.heEqs&&b.heEqs.length&&T-b.heEq0>=b.heEqs[0][0]){const[,who,txt]=b.heEqs.shift();if(who.alive)say(who,txt)}}
-function stepHeFx(dt){for(let i=heFx.length-1;i>=0;i--){const F=heFx[i];F.t+=dt;if(F.t>=F.life)heFx.splice(i,1)}}
+function stepHeFx(dt){for(let i=heFx.length-1;i>=0;i--){const F=heFx[i];if(F.k==='gp'&&!F.dead)heGStep(F,dt);else if(F.k==='gz')heGZone(F,dt);if(F.dead)F.t=F.life;F.t+=dt;if(F.t>=F.life)heFx.splice(i,1)}}
 function stepHe(dt){stepHeFx(dt)}
 function heBot(b,c,ai,D,tgt,td,los,nx,ny,dt,smart){
  if(b.charge>=1&&ai.reactT<=0&&td<6.4&&los)c.sup={dx:nx,dy:ny,d:Math.min(td,7)};
  if(b.gadgets>0&&b.gadCd<=0&&td>3.4&&td<6&&los&&Math.random()<D.gad*dt*1.2){b.heAim=[nx,ny];b.heMv=[nx,ny];c.gad=true}
+ if(!(b.heG2Cd>0)&&td<9&&Math.random()<dt*(smart?.12:.05))c.gad2=true;
+ if(!(b.heA2Cd>0)&&td<6.5&&los&&Math.random()<dt*(smart?1.1:.5))c.gad3=true;
  return null}
 /* ---- desenho ---- */
-function heDrList(dr){for(const F of heFx)dr.push({y:(F.y!==undefined?F.y:(F.y0||0))+.1,t:124,o:F})}
-function drawHeItem(it){const F=it.o,q=F.t/F.life;ctx.save();ctx.lineCap='round';ctx.lineJoin='round';
+function heDrList(dr){for(const F of heFx)if(F.k)dr.push({y:(F.y!==undefined?F.y:(F.y0||0))+.1,t:124,o:F})}
+function drawHeItem(it){const F=it.o,q=F.t/F.life;ctx.save();ctx.lineCap='round';ctx.lineJoin='round';if(F.k==='gp'||F.k==='gz'||F.k==='gfx'){drawHeGen(F,q);ctx.restore();return}
  const C1=F.st?'255,236,150':'170,215,255',C2=F.st?'255,255,255':'230,245,255';
  if(F.k==='wave'){ctx.translate(px(F.x),py(F.y,.8));ctx.rotate(Math.atan2(Math.sin(F.a)*TILT,Math.cos(F.a)));const R=K*F.R*(.35+q*.65);ctx.globalAlpha=Math.max(0,1-q*q)*(F.ghost?.55:1);ctx.strokeStyle='rgba('+(F.full?'255,240,160':C1)+',.95)';ctx.lineWidth=Math.max(2,K*(F.ghost?.07:.13)*(1-q));ctx.beginPath();ctx.arc(-R*.25,0,R*.9,-.7,.7);ctx.stroke();ctx.strokeStyle='rgba('+C2+',.9)';ctx.lineWidth=Math.max(1,K*.04);ctx.beginPath();ctx.arc(-R*.25,0,R*.8,-.55,.55);ctx.stroke()}
  else if(F.k==='rush'){const f0=clamp((F.t-F.dly)/(F.life-F.dly),0,1);if(f0<=0){ctx.restore();return}const x0=F.x0,y0=F.y0,dx=F.x1-x0,dy=F.y1-y0,L=hyp(dx,dy)||1,nx=-dy/L,ny=dx/L,sx=x0+nx*F.off,sy=y0+ny*F.off,f=Math.min(1,f0*1.6);ctx.globalAlpha=Math.max(0,1-f0*f0);
@@ -10233,7 +10237,57 @@ function heAim(p,a,s){const st=heStar(p);ctx.save();
  ctx.restore();return true}
 function heHUD(p){if(p.type!=='herda'||p.eco||p.minion)return;const A=L.A,st=heStar(p),N=p.heN||0;
  ctx.save();for(let i=0;i<3;i++){const x=A.x+(i-1)*A.r*.55,y=A.y-A.r*1.5;ctx.fillStyle='rgba(0,0,0,.55)';ctx.beginPath();ctx.arc(x,y,A.r*.19,0,TAU);ctx.fill();ctx.fillStyle=i<N?(st?'#ffe9a8':'#9fd4ff'):'#2c3038';ctx.beginPath();ctx.arc(x,y,A.r*.14,0,TAU);ctx.fill()}
+ {const g=p.heGi||0,G=HEGEN[g],G2=L.G2,G4=L.G3,o2=!(p.heG2Cd>0),o4=!(p.heA2Cd>0);
+  ringBtn(G2.x,G2.y,G2.r,'rgb('+G.c+')',['#10141c','#06080c']);txt((g+1)+'/9',G2.x,G2.y+G2.r*.12,G2.r*.62,'rgb('+G.c+')');cdBtn(G2,o2,p.heG2Cd);
+  ringBtn(G4.x,G4.y,G4.r*1.2,o4?'rgb('+G.c+')':'#444a50',['#10141c','#06080c']);txt(G.ic,G4.x,G4.y+G4.r*.14,G4.r*.95,'#fff');cdBtn({x:G4.x,y:G4.y,r:G4.r*1.2},o4,p.heA2Cd);txt(G.n,G4.x,G4.y-G4.r*1.55,G4.r*.42,'rgb('+G.c+')')}
  ctx.restore();if(N>=3)txt('LINHAGEM',A.x,A.y-A.r*1.95,A.r*.24,st?'#ffe9a8':'#bfe4ff')}
+
+/* ================= HERDA: 9 GERAÇÕES (gadget 2 + segundo botão de ataque) ================= */
+const HEGEN=[
+ {n:'FOGO',c:'255,130,50',ic:'🔥',cd:1.6},{n:'VENTO',c:'190,235,255',ic:'🌪',cd:1.5},{n:'GELO',c:'150,220,255',ic:'❄',cd:1.7},
+ {n:'MATO',c:'120,220,110',ic:'🌿',cd:2.2},{n:'SOM',c:'255,190,230',ic:'🔊',cd:2.0},{n:'SONHO',c:'190,160,255',ic:'💤',cd:2.2},
+ {n:'FERRO',c:'200,205,215',ic:'⚔',cd:1.8},{n:'LUZ',c:'255,240,170',ic:'✨',cd:2.0},{n:'SANGUE',c:'230,70,90',ic:'🩸',cd:2.4}];
+Object.assign(SFX,{heGen(v){tone('sine',700,1100,.12,.07*v);tone('sine',1100,1650,.1,.05*v,.06)},heBoom(v){noise(.3,.2*v,900,200,'lowpass',.8);tone('sine',120,40,.3,.2*v)}});
+function heG2(b){if(b.heG2Cd>0)return;b.heGi=((b.heGi||0)+1)%9;b.heG2Cd=.3;const G=HEGEN[b.heGi];sfx('heGen',b.x,b.y);floatText(b.x,b.y,2.8,(b.heGi+1)+'/9 · '+G.n,'rgb('+G.c+')',true);heAdd({k:'gfx',s:'ring',x:b.x,y:b.y,t:0,life:.45,R:1.6,g:b.heGi});if(b.isPlayer)vibrate(10)}
+function heGDir(b){let best=null,bd=9;for(const e of brawlers){if(!e.alive||e===b||e.team===b.team||e.hidden)continue;const d=hyp(e.x-b.x,e.y-b.y);if(d<bd){bd=d;best=e}}
+ let dx,dy;if(best){dx=best.x-b.x;dy=best.y-b.y}else{dx=b.fx||1;dy=b.fy||0}const d=hyp(dx,dy)||1;return{ux:dx/d,uy:dy/d,tgt:best,td:best?bd:null}}
+function heGBoom(x,y,R,dmg,b,g){let n=0;for(const e of brawlers){if(!e.alive||e===b||e.team===b.team||e.invuln>0)continue;const d=hyp(e.x-x,e.y-y);if(d>R+e.B.radius)continue;if(hurt(e,dmg,b,(e.x-x)/(d||1),(e.y-y)/(d||1),2))n++}
+ boxesNear(x,y,R,dmg*1.5,b);heAdd({k:'gfx',s:'ring',x,y,t:0,life:.4,R,g});sfx('heBoom',x,y);shakeNear(x,y,.2);return n}
+function heGCone(b,ux,uy,R,half,dmg,kp){let n=0;const cs=Math.cos(half);for(const e of brawlers){if(!e.alive||e===b||e.team===b.team||e.invuln>0)continue;const dx=e.x-b.x,dy=e.y-b.y,d=hyp(dx,dy);if(d>R+e.B.radius)continue;if(d>.5&&(dx*ux+dy*uy)/d<cs)continue;if(hurt(e,dmg,b,dx/(d||1),dy/(d||1),kp))n++}boxesNear(b.x+ux*R*.5,b.y+uy*R*.5,R*.55,dmg*1.5,b);return n}
+function heGLine(b,ux,uy,L,W,dmg,kp,each){let end=L;for(let s=.4;s<=L;s+=.2){if(solidCell((b.x+ux*s)|0,(b.y+uy*s)|0)){end=s;boxesNear(b.x+ux*(s+.2),b.y+uy*(s+.2),1.1,dmg*2,b);break}}
+ let n=0;for(const e of brawlers){if(!e.alive||e===b||e.team===b.team||e.invuln>0)continue;const rx=e.x-b.x,ry=e.y-b.y,pr=rx*ux+ry*uy;if(pr<0||pr>end+e.B.radius)continue;if(Math.abs(rx*uy-ry*ux)>W*.5+e.B.radius)continue;if(hurt(e,dmg,b,ux,uy,kp)){n++;if(each&&e.alive)each(e)}}return{n,end}}
+function heGProj(b,g,ux,uy,sp,life,R,dmg,ex){const F=Object.assign({k:'gp',g,x:b.x+ux*.6,y:b.y+uy*.6,vx:ux*sp,vy:uy*sp,t:0,life,R,dmg,b,hit:new Set(),dead:false},ex||{});heAdd(F)}
+function heA2(b){if(b.heA2Cd>0||!b.alive)return;const g=b.heGi||0,G=HEGEN[g],st=heStar(b),D=480*mult(b)*heMul(b),{ux,uy,tgt,td}=heGDir(b);b.fx=ux;b.fy=uy;b.anim.atk=.3;b.heA2Cd=G.cd*(st?.85:1);b.castT=.3;
+ if(g===0)heGProj(b,0,ux,uy,14,.55,.5,D*1.15);
+ else if(g===1){const n=heGCone(b,ux,uy,5.4,.75,D*.6,4.5);heAdd({k:'gfx',s:'cone',x:b.x,y:b.y,a:Math.atan2(uy,ux),t:0,life:.4,R:5.4,g});sfx('heWave',b.x,b.y)}
+ else if(g===2)heGProj(b,2,ux,uy,16,.55,.45,D*.9);
+ else if(g===3){let zx=b.x+ux*3.4,zy=b.y+uy*3.4;if(tgt&&td<7.5){zx=tgt.x;zy=tgt.y}if(solidCell(zx|0,zy|0)){zx=b.x+ux*1.6;zy=b.y+uy*1.6}heAdd({k:'gz',x:zx,y:zy,t:0,life:2.6,R:1.7,g:3,tk:.1,dmg:D*.2,b});sfx('heEcho',zx,zy)}
+ else if(g===4){heGBoom(b.x,b.y,3.2,D*1,b,4);for(const e of brawlers){if(e.alive&&e!==b&&e.team!==b.team&&hyp(e.x-b.x,e.y-b.y)<3.4){e.stun=Math.max(e.stun||0,.3);e.charging=0}}heAdd({k:'gfx',s:'ring',x:b.x,y:b.y,t:.12,life:.5,R:2.4,g:4})}
+ else if(g===5)heGProj(b,5,ux,uy,11,.7,.6,D*.4);
+ else if(g===6){const r=heGLine(b,ux,uy,7.5,1,D*1.35,2.2);heAdd({k:'gfx',s:'line',x:b.x,y:b.y,x1:b.x+ux*r.end,y1:b.y+uy*r.end,t:0,life:.35,W:1,g:6,tri:1});sfx('heRush',b.x,b.y)}
+ else if(g===7){const r=heGLine(b,ux,uy,8.5,.9,D*1.2,1.2,e=>{e.revealT=Math.max(e.revealT||0,1.5)});if(r.n)b.hp=Math.min(b.maxhp,b.hp+b.maxhp*.04);heAdd({k:'gfx',s:'line',x:b.x,y:b.y,x1:b.x+ux*r.end,y1:b.y+uy*r.end,t:0,life:.3,W:.9,g:7});sfx('heWave',b.x,b.y)}
+ else{const a0=Math.atan2(uy,ux);for(let k=0;k<9;k++){const a=a0+(k-4)*.09;heGProj(b,8,Math.cos(a),Math.sin(a),13,.45,.3,D*.22)}sfx('heEcho',b.x,b.y)}
+ if(g===0||g===2||g===5)sfx('heWave',b.x,b.y);if(b.isPlayer)vibrate(14)}
+function heGStep(F,dt){const sp=hyp(F.vx,F.vy),n=Math.max(1,Math.ceil(sp*dt/.3)),b=F.b;
+ for(let s=0;s<n&&!F.dead;s++){F.x+=F.vx*dt/n;F.y+=F.vy*dt/n;
+  if(solidCell(F.x|0,F.y|0)||F.x<.5||F.y<.5||F.x>N-.5||F.y>N-.5){if(F.g===0)heGBoom(F.x,F.y,1.7,F.dmg,b,0);F.dead=true;return}
+  for(const e of brawlers){if(!e.alive||e===b||e.team===b.team||e.invuln>0||F.hit.has(e))continue;if(hyp(e.x-F.x,e.y-F.y)>=F.R+e.B.radius)continue;F.hit.add(e);const ux=F.vx/sp,uy=F.vy/sp;
+   if(F.g===0){heGBoom(F.x,F.y,1.7,F.dmg,b,0)}
+   else{hurt(e,F.dmg,b,ux,uy,F.g===8?.6:1);if(e.alive){if(F.g===2){e.slowT=Math.max(e.slowT||0,2.2);e.stun=Math.max(e.stun||0,.45)}if(F.g===5){e.stun=Math.max(e.stun||0,1.1);e.charging=0}}
+    if(F.g===8)b.hp=Math.min(b.maxhp,b.hp+F.dmg*.15);heAdd({k:'gfx',s:'ring',x:F.x,y:F.y,t:0,life:.25,R:.9,g:F.g});sfx('heHit',F.x,F.y)}
+   F.dead=true;return}}}
+function heGZone(F,dt){F.tk-=dt;if(F.tk>0)return;F.tk=.5;for(const e of brawlers){if(!e.alive||e===F.b||e.team===F.b.team||e.invuln>0)continue;if(hyp(e.x-F.x,e.y-F.y)<F.R+e.B.radius){hurt(e,F.dmg,F.b,0,0,0);if(e.alive){e.slowT=Math.max(e.slowT||0,.8);e.stun=Math.max(e.stun||0,.22)}}}}
+function drawHeGen(F,q){const G=HEGEN[F.g||0],C=G.c;
+ if(F.k==='gp'){const sp=hyp(F.vx,F.vy)||1,ux=F.vx/sp,uy=F.vy/sp;for(let i=3;i>=0;i--){ctx.globalAlpha=(1-i*.22);ctx.fillStyle='rgba('+C+','+(i?.35:.95)+')';ctx.beginPath();ctx.arc(px(F.x-ux*i*.22),py(F.y-uy*i*.22,.6),K*F.R*(i?.7:1)*(F.g===8?.9:1.1),0,TAU);ctx.fill()}
+  ctx.globalAlpha=1;ctx.fillStyle='rgba(255,255,255,.9)';ctx.beginPath();ctx.arc(px(F.x),py(F.y,.6),K*F.R*.45,0,TAU);ctx.fill()}
+ else if(F.k==='gz'){const f=Math.min(1,F.t*4)*(1-Math.max(0,(F.t-(F.life-.4))/.4));ctx.globalAlpha=f;ctx.fillStyle='rgba('+C+',.16)';ctx.strokeStyle='rgba('+C+',.9)';ctx.lineWidth=2.5;ctx.beginPath();ctx.ellipse(px(F.x),py(F.y,0),K*F.R,K*F.R*TILT,0,0,TAU);ctx.fill();ctx.stroke();
+  for(let i=0;i<9;i++){const a=i/9*TAU+.4,r=F.R*(.3+.6*((i*37)%10)/10),bx=px(F.x+Math.cos(a)*r),by=py(F.y+Math.sin(a)*r,0),h=K*(.5+.35*Math.sin(F.t*5+i))*Math.min(1,F.t*3);ctx.strokeStyle='rgba(60,180,70,.95)';ctx.lineWidth=Math.max(2,K*.07);ctx.beginPath();ctx.moveTo(bx,by);ctx.quadraticCurveTo(bx+Math.sin(F.t*4+i)*K*.15,by-h*.5,bx+Math.sin(F.t*3+i)*K*.2,by-h);ctx.stroke()}}
+ else if(F.s==='ring'){ctx.globalAlpha=Math.max(0,1-q);ctx.strokeStyle='rgba('+C+',.95)';ctx.lineWidth=Math.max(2,K*.12*(1-q));ctx.beginPath();ctx.ellipse(px(F.x),py(F.y,0),K*F.R*(.3+q*.9),K*F.R*(.3+q*.9)*TILT,0,0,TAU);ctx.stroke();ctx.fillStyle='rgba('+C+','+(.25*(1-q))+')';ctx.fill()}
+ else if(F.s==='cone'){ctx.translate(px(F.x),py(F.y,.8));ctx.rotate(Math.atan2(Math.sin(F.a)*TILT,Math.cos(F.a)));for(let k=0;k<3;k++){const R=K*F.R*(.3+Math.min(1,q*1.2)*.7)*(1-k*.18);ctx.globalAlpha=Math.max(0,1-q)*(1-k*.25);ctx.strokeStyle='rgba('+C+',.9)';ctx.lineWidth=Math.max(2,K*.1*(1-q));ctx.beginPath();ctx.arc(-R*.3,0,R*.9,-.75,.75);ctx.stroke()}}
+ else if(F.s==='line'){const n=F.tri?3:1;for(let k=0;k<n;k++){const off=(k-(n-1)/2)*.3,dx=F.x1-F.x,dy=F.y1-F.y,L=hyp(dx,dy)||1,nx=-dy/L*off,ny=dx/L*off;ctx.globalAlpha=Math.max(0,1-q*q);ctx.strokeStyle='rgba('+C+',.9)';ctx.lineWidth=Math.max(2,K*F.W*.3*(1-q)*(n>1?.5:1));ctx.beginPath();ctx.moveTo(px(F.x+nx),py(F.y+ny,.8));ctx.lineTo(px(F.x1+nx),py(F.y1+ny,.8));ctx.stroke();ctx.strokeStyle='rgba(255,255,255,.9)';ctx.lineWidth=Math.max(1,K*.05);ctx.stroke()}}}
+
+setTimeout(()=>cv.addEventListener('pointerdown',e=>{if(state!=='play'||!player||!player.alive||player.type!=='herda'||player.eco||player.minion)return;const x=e.clientX,y=e.clientY;
+ if(hyp(x-L.G2.x,y-L.G2.y)<L.G2.r*1.3){inp.gad2Req=true;e.stopImmediatePropagation();e.preventDefault()}else if(L.G3&&hyp(x-L.G3.x,y-L.G3.y)<L.G3.r*1.6){inp.gad3Req=true;e.stopImmediatePropagation();e.preventDefault()}},{capture:true,passive:false}),0);
 
 /* ================= SOMA, O QUE CONTA: arte (atuário alto e magro, colete verde-petróleo, óculos redondos, giz e livro-razão) ================= */
 function soDigit(c,ch,x,y,s,a,col){c.save();c.globalAlpha=a;c.fillStyle=col;c.strokeStyle='rgba(0,0,0,.55)';c.lineWidth=.012*s;c.font='bold '+(.2*s)+"px 'Courier New',monospace";c.textAlign='center';c.textBaseline='middle';c.strokeText(ch,x,y);c.fillText(ch,x,y);c.restore()}
