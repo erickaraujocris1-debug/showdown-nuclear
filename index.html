@@ -6,7 +6,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="theme-color" content="#07080c">
-<script>window.__BUILD="20261213144519"</script>
+<script>window.__BUILD="20261213144720"</script>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" href="icons/icon-192.png">
 <link rel="apple-touch-icon" href="icons/icon-180.png">
@@ -10633,7 +10633,12 @@ function drawPavio(c,o){
  c.fillStyle=P.or;c.beginPath();c.arc(-.185,.13,.011,0,TAU);c.fill(); // brinco-faísca
  c.fillStyle=kzLG(c,-.2,-.2,.2,.35,[P.skH,P.sk,P.skD]);c.strokeStyle=INK;c.lineWidth=O*.8;c.beginPath();c.moveTo(-.168,-.1);c.quadraticCurveTo(-.182,.13,-.13,.28);c.quadraticCurveTo(-.06,.41,.02,.42);c.quadraticCurveTo(.1,.41,.15,.28);c.quadraticCurveTo(.192,.13,.176,-.1);c.quadraticCurveTo(0,-.27,-.168,-.1);c.closePath();c.fill();c.stroke();
  c.fillStyle='rgba(90,30,20,.22)';c.beginPath();c.moveTo(-.168,-.02);c.quadraticCurveTo(-.18,.13,-.13,.27);c.quadraticCurveTo(-.1,.12,-.11,-.02);c.closePath();c.fill();
- // marca de queimado sob o olho direito
+ // rosto definido: osso da bochecha, ponte do nariz, sombra do maxilar
+c.fillStyle='rgba(80,28,18,.2)';for(const[cx,sg]of[[-.07,-1],[.11,1]]){c.beginPath();c.moveTo(cx-.06,.1);c.quadraticCurveTo(cx,.075,cx+.06,.1);c.quadraticCurveTo(cx,.125,cx-.06,.1);c.fill()}
+c.strokeStyle='rgba(70,24,16,.5)';c.lineWidth=.006;c.beginPath();c.moveTo(.012,.005);c.quadraticCurveTo(.004,.05,.0,.09);c.stroke();
+c.strokeStyle='rgba(255,225,190,.35)';c.lineWidth=.005;c.beginPath();c.moveTo(.026,.0);c.quadraticCurveTo(.02,.045,.02,.085);c.stroke();
+c.strokeStyle='rgba(60,20,14,.4)';c.lineWidth=.007;c.beginPath();c.moveTo(.15,.14);c.quadraticCurveTo(.15,.25,.1,.33);c.stroke();
+// marca de queimado sob o olho direito
  c.fillStyle='rgba(255,150,60,'+(.4+.4*Math.sin(t*4))+')';c.beginPath();c.arc(.14,.112,.005,0,TAU);c.fill();
  // olhos amendoados com delineado: brincalhão = meio fechado e convencido; sério = estreito, íris vermelha, pupila em fenda
  const ser=S>.5,blink=!!o.pvOF||(!ser&&(t*1.1%4.5)>4.35),EY=.058;
@@ -10657,9 +10662,12 @@ function drawPavio(c,o){
  if(ser){brow(-.125,-.052,-.065,-.03,-.004,.012);brow(.032,.012,.094,-.03,.156,-.052)}
  else{brow(-.122,-.046,-.065,-.042,-.006,-.01);brow(.034,-.01,.094,-.042,.154,-.046)}
  // máscara preta (nariz ao queixo) com sorriso costurado, como a mãe fez
- c.save();c.translate(0,.1);c.scale(.8,.8);c.translate(0,-.1);
+ c.save();c.translate(0,.1);c.scale(.95,.97);c.translate(0,-.1);
  c.fillStyle=kzLG(c,-.18,.1,.18,.4,[P.msH,P.ms,'#0b0c10']);c.strokeStyle=INK;c.lineWidth=O*.8;c.beginPath();c.moveTo(-.178,.13);c.quadraticCurveTo(-.06,.1,.02,.085);c.quadraticCurveTo(.1,.1,.188,.13);c.quadraticCurveTo(.19,.27,.15,.29);c.quadraticCurveTo(.1,.41,.02,.425);c.quadraticCurveTo(-.06,.41,-.13,.29);c.quadraticCurveTo(-.185,.25,-.178,.13);c.closePath();c.fill();c.stroke();
- c.strokeStyle='rgba(255,255,255,.07)';c.lineWidth=.008;c.beginPath();c.moveTo(.02,.09);c.quadraticCurveTo(.035,.25,.02,.42);c.stroke();
+ c.fillStyle=kzLG(c,-.06,.05,.1,.12,[P.msH,P.ms,'#0b0c10']);c.strokeStyle=INK;c.lineWidth=O*.7;c.beginPath();c.moveTo(-.07,.11);c.quadraticCurveTo(-.02,.09,.012,.045);c.quadraticCurveTo(.04,.09,.1,.11);c.lineTo(.02,.1);c.closePath();c.fill();c.stroke();
+c.strokeStyle='#8a8d98';c.lineWidth=.007;c.beginPath();c.moveTo(-.035,.098);c.lineTo(.012,.06);c.lineTo(.065,.098);c.stroke();
+c.strokeStyle='rgba(255,255,255,.1)';c.lineWidth=.005;c.setLineDash([.012,.008]);c.beginPath();c.moveTo(-.15,.16);c.quadraticCurveTo(-.15,.3,-.09,.38);c.moveTo(.16,.16);c.quadraticCurveTo(.16,.3,.11,.38);c.stroke();c.setLineDash([]);
+c.strokeStyle='rgba(255,255,255,.07)';c.lineWidth=.008;c.beginPath();c.moveTo(.02,.09);c.quadraticCurveTo(.035,.25,.02,.42);c.stroke();
  c.strokeStyle='rgba(255,255,255,.12)';c.lineWidth=.01;c.beginPath();c.moveTo(-.14,.15);c.quadraticCurveTo(-.06,.125,.0,.115);c.stroke();
  {const pts=[];const yM=.29;for(let i=0;i<=8;i++){const u=i/8,x=-.085+u*.2,y=ser?yM:yM+Math.sin(u*Math.PI)*.04-(u<.06||u>.94?0:0)+(EM==='angry'?0:0);pts.push([x,win&&!ser?y+.01*Math.sin(u*Math.PI):y])}
   c.strokeStyle='#e9e2d4';c.lineWidth=.008;c.beginPath();pts.forEach((p,i)=>i?c.lineTo(p[0],p[1]):c.moveTo(p[0],p[1]));c.stroke();
