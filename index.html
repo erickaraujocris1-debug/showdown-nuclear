@@ -6,7 +6,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="theme-color" content="#07080c">
-<script>window.__BUILD="20261212212620"</script>
+<script>window.__BUILD="20261212214704"</script>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" href="icons/icon-192.png">
 <link rel="apple-touch-icon" href="icons/icon-180.png">
@@ -14998,7 +14998,7 @@ function stSound(t){
  if(d){const bd=sse(STC,STX,t),k=t>=STX?0:.25+.55*bd;d.g.gain.setTargetAtTime(k,AU.ctx.currentTime,.1);d.o1.frequency.value=46+34*bd;d.f.frequency.value=170+500*bd;if(t>=STX&&!F.dd){F.dd=1;stDroneStop()}}
 }
 function stStop(){
- stDroneStop();AU.boost=1;AU.mode='menu';for(const k in fb){fb[k].fx=1;fb[k].emo='';fb[k].human=false;fb[k].castT=0;fb[k].hotReady=false;fb[k].prs=0;fb[k].star=false}$('story').classList.remove('on');ST.t0=0;state='menu';$('chap').classList.add('on');buildChaps();
+ stDroneStop();AU.boost=1;AU.mode='menu';for(const k in fb){fb[k].fx=1;fb[k].emo='';fb[k].human=false;fb[k].castT=0;fb[k].hotReady=false;fb[k].prs=0;fb[k].star=false}$('story').classList.remove('on');ST.t0=0;state='menu';if(window.AMGADM){window.AMGADM=0;try{openAdm()}catch(e){}}else{$('chap').classList.add('on');buildChaps()}
 }
 function stStart(sc){
  auInit();ST.scene=sc||'noite';ST.t0=0;ST.fired={};ST.beats=null;ST.zc=null;ST.zg=null;ST.kg=null;AU.boost=0;AU.mode='story';
@@ -23229,7 +23229,7 @@ function gName(k,i){try{
  if(k==='ban')return(BANS[i]&&BANS[i].n)||i;if(k==='pic')return(typeof picName==='function'&&picName(i)!=='?'?picName(i):(typeof PICX!=='undefined'&&PICX[i]&&PICX[i].n))||i;if(k==='title')return i;
  if(k==='theme')return THEMES[i].n;if(k==='pet')return PETS[i].n;if(k==='vic')return VICS[i].n;if(k==='pose')return POSES[i].n;if(k==='cen')return CENS[i].n;
  if(k==='nst')return(NSTC[i]?NSTC[i].n+' ('+({c:'cor',f:'fonte',d:'enfeite',e:'efeito'})[i[0]]+')':i);
- if(k==='hei')return'🎧 HEITOR · personagem + crônica + multijogador';if(k==='mem'){const m=allMems().find(x=>x.id===i);return m&&(m.n||m.t)||i}
+ if(k==='hei')return'🎧 HEITOR · personagem jogável (só amigos)';if(k==='mem'){const m=allMems().find(x=>x.id===i);return m&&(m.n||m.t)||i}
  if(k==='trt'){const[t,n]=String(i).split(':');return n==='0'?'🧪 Limpar troféus de teste (volta aos reais)':'🧪 +'+n+' troféus de teste '+(t==='all'?'em cada personagem':'em '+(BR[t]?BR[t].name.split(' ')[0]:t))}
  if(k==='coins')return'🪙 '+i+' moedas';if(k==='box')return'📦 '+i+(+i>1?' caixas':' caixa')}catch(e){}return String(i)}
 const gSK=k=>k==='hei'?'mem':k;
@@ -24041,7 +24041,7 @@ function buildAdm(){
  if(admCan('adm'))h+='<div class="adsec"><h4>🎁 RECOMPENSAS</h4>'+b('box','ABRIR CAIXA')+b('box5','5 CAIXAS')+b('daily','LIBERAR PRESENTE DIÁRIO')+b('qdone','COMPLETAR MISSÕES')+b('qnew','MISSÕES NOVAS')+'</div>';
  if(admCan('test'))h+='<div class="adsec"><h4>🎮 NA PARTIDA</h4>'+[['god','🛡 INVENCÍVEL'],['sup','⚡ SUPER SEMPRE CHEIO'],['amo','♾ MUNIÇÃO INFINITA'],['hit','💥 UM TIRO MATA'],['frz','🧊 BOTS PARADOS'],['btn','🔘 BOTÕES ADM NA PARTIDA']].map(([k,l])=>'<button class="btn small adt'+(ADM[k]?' on':'')+'" data-tg="'+k+'">'+l+': '+(ADM[k]?'LIGADO':'DESLIGADO')+'</button>').join('')+b('spd','⏩ VELOCIDADE DO JOGO: '+(ADM.spd||1)+'×','blue')+
   '<div class="adhint">Botões ADM na partida aparecem do lado esquerdo: <b>VENCER</b> (elimina todo mundo), <b>ESTRELA</b> (vira forma estrela na hora) e <b>SUPER</b> (enche o super).</div></div>';
- if(admCan('test'))h+='<div class="adsec adboth"><h4>🧪 PERSONAGEM EM TESTE</h4>'+b('isa','👁 VER ISALKYS','blue')+b('amg','👁 VER AMIGO (design)','blue')+b('amgk',(typeof PF!=='undefined'&&PF.amgSelf?'🔒 BLOQUEAR HEITOR':'🔑 LIBERAR HEITOR (personagem + crônica)'),PF&&PF.amgSelf?'red':'green')+'<div class="adhint">Só o design, pra testar. Não aparece pra ninguém fora deste menu.</div></div>';
+ if(admCan('test'))h+='<div class="adsec adboth"><h4>🧪 PERSONAGEM EM TESTE</h4>'+b('isa','👁 VER ISALKYS','blue')+b('amg','👁 VER AMIGO (design)','blue')+b('amgc','🎬 ASSISTIR CRÔNICA DO HEITOR','blue')+b('amgk',(typeof PF!=='undefined'&&PF.amgSelf?'🔒 BLOQUEAR HEITOR':'🔑 LIBERAR HEITOR (jogável)'),PF&&PF.amgSelf?'red':'green')+'<div class="adhint">Heitor é só pra amigos: a crônica só se assiste aqui e o personagem só joga quem for liberado (DAR > Heitor).</div></div>';
  if(admCan('adm'))h+='<div class="adsec"><h4>✏ MEU PERFIL (LIVRE)</h4><div class="adrow"><input id="admNm" class="adin" maxlength="14" placeholder="nome" value="'+escH(PF.name||'')+'" style="width:34vw">'+b('nameset','SALVAR NOME','blue')+'</div><div class="adrow"><input id="admCv" type="number" min="0" class="adin" placeholder="moedas" value="'+PF.coins+'">'+b('coinset','DEFINIR MOEDAS','gold')+'</div><div class="adhint">Nome sem custo e moedas exatas, só no seu perfil.</div></div>';
  if(typeof admOwnerHTML==='function'&&admCan('owner'))h+=admOwnerHTML();
  if(typeof admGiveHTML==='function'&&admCan('give'))h+=admGiveHTML();
@@ -24060,7 +24060,8 @@ function buildAdm(){
   else if(a==='trreal'){if(ADMRST!==a){ADMRST=a;buildAdm();clearTimeout(buildAdm.rt);buildAdm.rt=setTimeout(()=>{ADMRST=0;if($('admov').classList.contains('on'))buildAdm()},3000);return}ADMRST=0;for(const c of ORDER)PF.trB[c]=PF.trR[c]||0;savePF();refreshMeta.bn=null;toast('Troféus reais de volta ✓')}
   else if(a==='all300'||a==='all100'||a==='all0'){const v=+a.slice(3);for(const c of ORDER)admSetTr(c,v)}
   else if(a.startsWith('u-'))admAll(a.slice(2));
-  else if(a==='amgk'){PF.amgSelf=!PF.amgSelf;savePF();amgSync();try{buildRoster();refreshMeta()}catch(e){}toast(PF.amgSelf?'Heitor liberado: personagem e crônica':'Heitor bloqueado');buildAdm();return}
+  else if(a==='amgc'){$('admov').classList.remove('on');window.AMGADM=1;stStart('cap23');return}
+  else if(a==='amgk'){PF.amgSelf=!PF.amgSelf;savePF();amgSync();try{buildRoster();refreshMeta()}catch(e){}toast(PF.amgSelf?'Heitor liberado: jogável':'Heitor bloqueado');buildAdm();return}
   else if(a==='amg'){ISAC='amg';openIsa();return}
   else if(a==='isa'){ISAC='isa';openIsa();return}
   else if(a==='spd'){const L=[1,2,.5],i=L.indexOf(ADM.spd||1);ADM.spd=L[(i+1)%L.length];if(ADM.spd===1)delete ADM.spd;admSave()}
@@ -28164,7 +28165,7 @@ SKINS.amg=[{id:'',n:'Clássica',r:'CLÁSSICA'}];
 MEMQ.amg='Quem não volta?';
 function amgSky(g,W,H,t){bGrad(g,W,H,['#0b0b14','#2a1020'],1)}
 function memAmgK(g,W,H,t){amgSky(g,W,H,t);stChar(g,'amg',W*.5,H*.97,H*.34,t,{rim:'255,110,110',ls:1,fx:1});zCap(g,W,H,'HEITOR','A CHAVE',sse(.4,1,5));zLine(g,W,H,'— Eu só queria que ela voltasse.',sse(1.4,2,5),'HEITOR');mFX(g,W,H,t,{vig:.5,date:'.EXE'})}
-MEMS.amg=[{id:'amg_k',n:'🎧 HEITOR · personagem + crônica',cap:'Uma música no fone. Do outro lado da rua, alguém que ele queria de volta.',at:99999,draw:memAmgK}];
+MEMS.amg=[{id:'amg_k',n:'🎧 HEITOR · personagem (só amigos)',cap:'Uma música no fone. Do outro lado da rua, alguém que ele queria de volta.',at:99999,draw:memAmgK}];
 Object.assign(BANS,{'b:amg':{n:'Volta Pra Mim'}});
 BAND['b:amg']=function(g,W,H,t){amgSky(g,W,H,t);g.save();g.translate(W*.7,H*.95);g.scale(H*.36,H*.36);drawAmg(g,{t,run:0});g.restore()};
 Object.assign(PRC,{amg:'255,90,90'});Object.assign(CHCOL,{amg:'235,90,90'});Object.assign(DCOL,{amg:'255,90,90'});
@@ -28177,8 +28178,8 @@ if(typeof fb!=='undefined'&&!fb.amg)fb.amg={frag:[],type:'amg',fx:1,fy:.1,anim:{
 function amgOn(){try{return !!(PF&&(PF.mem.includes('amg_k')||PF.amgSelf))}catch(e){return false}}
 function amgSync(){const on=amgOn(),i=ORDER.indexOf('amg');
  if(on&&i<0){ORDER.push('amg');if(typeof fb!=='undefined'&&!fb.amg)fb.amg={frag:[],type:'amg',fx:1,fy:.1,anim:{t:0,run:0,atk:0,hurt:0},ammo:3,show:0,charging:0,star:false,dash:null,reflect:0,aura:0,unst:0,combo:0,mem:[]};
-  if(!PERS.some(p=>p.t==='amg'))PERS.push(AMG_PERS);rosterDirty=true}
- else if(!on&&i>=0){ORDER.splice(i,1);const j=PERS.findIndex(p=>p.t==='amg');if(j>=0)PERS.splice(j,1);if(sel==='amg')sel='kairo';rosterDirty=true}
+  rosterDirty=true}
+ else if(!on&&i>=0){ORDER.splice(i,1);if(sel==='amg')sel='kairo';rosterDirty=true}
  return on}
 setInterval(()=>{try{amgSync()}catch(e){}},1200);
 
