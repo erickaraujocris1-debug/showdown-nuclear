@@ -6,7 +6,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="theme-color" content="#07080c">
-<script>window.__BUILD="20261213133159"</script>
+<script>window.__BUILD="20261213144519"</script>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" href="icons/icon-192.png">
 <link rel="apple-touch-icon" href="icons/icon-180.png">
@@ -10657,6 +10657,7 @@ function drawPavio(c,o){
  if(ser){brow(-.125,-.052,-.065,-.03,-.004,.012);brow(.032,.012,.094,-.03,.156,-.052)}
  else{brow(-.122,-.046,-.065,-.042,-.006,-.01);brow(.034,-.01,.094,-.042,.154,-.046)}
  // máscara preta (nariz ao queixo) com sorriso costurado, como a mãe fez
+ c.save();c.translate(0,.1);c.scale(.8,.8);c.translate(0,-.1);
  c.fillStyle=kzLG(c,-.18,.1,.18,.4,[P.msH,P.ms,'#0b0c10']);c.strokeStyle=INK;c.lineWidth=O*.8;c.beginPath();c.moveTo(-.178,.13);c.quadraticCurveTo(-.06,.1,.02,.085);c.quadraticCurveTo(.1,.1,.188,.13);c.quadraticCurveTo(.19,.27,.15,.29);c.quadraticCurveTo(.1,.41,.02,.425);c.quadraticCurveTo(-.06,.41,-.13,.29);c.quadraticCurveTo(-.185,.25,-.178,.13);c.closePath();c.fill();c.stroke();
  c.strokeStyle='rgba(255,255,255,.07)';c.lineWidth=.008;c.beginPath();c.moveTo(.02,.09);c.quadraticCurveTo(.035,.25,.02,.42);c.stroke();
  c.strokeStyle='rgba(255,255,255,.12)';c.lineWidth=.01;c.beginPath();c.moveTo(-.14,.15);c.quadraticCurveTo(-.06,.125,.0,.115);c.stroke();
@@ -10666,6 +10667,7 @@ function drawPavio(c,o){
   if(!ser){c.beginPath();c.moveTo(pts[0][0],pts[0][1]);c.lineTo(pts[0][0]-.012,pts[0][1]-.016);c.moveTo(pts[8][0],pts[8][1]);c.lineTo(pts[8][0]+.012,pts[8][1]-.016);c.stroke()}}
  c.strokeStyle=P.rlH;c.lineWidth=.007;c.beginPath();c.moveTo(-.135,.17);c.lineTo(-.105,.2);c.moveTo(-.105,.17);c.lineTo(-.135,.2);c.stroke(); // remendo em X
  c.strokeStyle='#0a0b0f';c.lineWidth=.016;c.beginPath();c.moveTo(-.178,.15);c.lineTo(-.19,.1);c.moveTo(.188,.15);c.lineTo(.2,.1);c.stroke();
+ c.restore();
  // cabelo vermelho espetado, volumoso, franja em pontas
  const flk=ser?.022:.009,wv=(k)=>Math.sin(t*(ser?5:2.4)+k)*flk;
  {const M=[[-.2,.07],[-.27,-.02],[-.34,-.08],[-.27,-.13],[-.38,-.23+wv(1)],[-.24,-.24],[-.31,-.39+wv(2)],[-.16,-.31],[-.17,-.5+wv(3)],[-.06,-.36],[-.02,-.58+wv(4)],[.05,-.38],[.15,-.55+wv(5)],[.15,-.33],[.3,-.44+wv(6)],[.24,-.24],[.38,-.22+wv(7)],[.27,-.12],[.31,-.02],[.2,.03],[.2,.05],[.12,-.1],[.02,-.15],[-.09,-.13]];
