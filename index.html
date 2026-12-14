@@ -6,7 +6,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="theme-color" content="#07080c">
-<script>window.__BUILD="20261214160006"</script>
+<script>window.__BUILD="20261214161559"</script>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" href="icons/icon-192.png">
 <link rel="apple-touch-icon" href="icons/icon-180.png">
@@ -1435,15 +1435,15 @@ Object.assign(BR,{
 });
 
 Object.assign(BR,{
- kael:{id:'kael',name:'KAEL',title:'O Último Mito de Astéria',hp:4600,speed:3.7,ammo:3,reload:1.5,range:6.6,radius:.38,superNeed:7600,
+ kael:{id:'kael',name:'KAEL',title:'O Último Mito de Astéria',hp:4600,speed:3.7,ammo:3,reload:1.5,range:6.6,radius:.38,superNeed:6000,
   atk:{dmg:780,spd:26},
   desc:[['Lenda de Astéria, mandado por Edrian','Kael é de <em>Astéria</em>, um mundo de reinos e povos com <em>Dádivas</em>. Derrotou Ordan, o Colosso, superou Seraphine, venceu a criatura Vaelthar e ganhou o torneio das Sete Coroas, recusando todo título. Foi escolhido por <em>Edrian</em>, o zelador de Astéria. Chega enfraquecido: a Rachadura ficou com um quarto do poder dele e o <em>selo de Vaelthar</em> limita o resto. Calmo, nobre, irônico e <em>sem pressa nenhuma</em>.'],
         ['Ataque · Veredito','Comprime a Dádiva e solta um <em>corte prateado em linha reta</em> (alcance 6,6): <em>780 de dano</em>. Há um instante de preparação antes do corte sair. Atinge o primeiro inimigo do caminho.'],
         ['Passiva · Peso de Rei','É <em>lento e firme</em>: a vida é alta e a caminhada é pesada, mas ele responde rápido ao comando.'],
-        ['Super · Decreto Absoluto','Ergue a mão devagar e uma <em>marca prateada</em> surge no chão. Uma onda cobre a arena (R 7,4) e <em>marca</em> os inimigos por 5s: eles ficam <em>lentos</em>, causam <em>28% menos dano em Kael</em> e levam <em>+38% no próximo ataque dele</em>. Kael fica <em>22% mais rápido</em> enquanto durar.'],
-        ['Gadget · Passo Soberano','Um <em>deslocamento curto e firme</em> (até 3,6 casas) na direção mirada, deixando uma <em>imagem residual</em>. Ao parar, uma <em>onda de impacto</em> empurra quem estiver perto (280 de dano). Recarga 8,5s.'],
-        ['Gadget 2 · Imposição','Ergue a mão e <em>marca uma área</em> do chão (R 2,7) por <em>4,5s</em>. Inimigos dentro ficam <em>mais lentos</em> e <em>atacam mais devagar</em>. Recarga 13s.'],
-        ['Estrela Nuclear ✦ · Soberania Desperta','O selo racha e a energia ganha <em>detalhes dourados</em>. <em>+8% de dano</em>. O <em>3º ataque seguido no mesmo alvo</em> explode. A imagem residual do Passo <em>explode</em> depois. A Imposição dura <em>7s</em> e quebra escudos. O Decreto ganha uma <em>segunda expansão</em> (460 de dano) e dá <em>escudo</em> a Kael por inimigo atingido.']],
+        ['Super · Decreto Absoluto','Ergue a mão devagar e uma <em>marca prateada</em> surge no chão. Uma onda cobre a arena (R 8,2): <em>900 de dano</em>, <em>atordoa 0,9s</em>, dá <em>escudo</em> a Kael e <em>marca</em> os inimigos por 5s: eles ficam <em>lentos</em>, causam <em>28% menos dano em Kael</em> e levam <em>+38% no próximo ataque dele</em>. Kael fica <em>22% mais rápido</em> enquanto durar.'],
+        ['Gadget · Passo Soberano','Um <em>deslocamento curto e firme</em> (até 4,2 casas), <em>invulnerável</em> durante o passo, deixando uma <em>imagem residual</em>. Ao parar, uma <em>onda de impacto</em> empurra e <em>atordoa 0,5s</em> (640 de dano) e dá <em>escudo</em> a Kael. Recarga 6s.'],
+        ['Gadget 2 · Imposição','Ergue a mão e <em>marca uma área</em> do chão (R 3) por <em>5,5s</em>. Inimigos dentro ficam <em>mais lentos</em>, <em>atacam mais devagar</em> e <em>sofrem dano</em> constante (200 a cada 0,4s); Kael ganha escudo dentro dela. Recarga 10s.'],
+        ['Estrela Nuclear ✦ · Soberania Desperta','O selo racha e a energia ganha <em>detalhes dourados</em>. <em>+8% de dano</em>. O <em>3º ataque seguido no mesmo alvo</em> explode. A imagem residual do Passo <em>explode</em> depois. A Imposição dura <em>7s</em> e quebra escudos. O Decreto ganha uma <em>segunda expansão</em> (950 de dano) e dá <em>escudo</em> a Kael por inimigo atingido.']],
   stats:[['Vida',4600/5000],['Velocidade',.55],['Munição',3/3]],ammoTxt:'3 vereditos'}
 });
 
@@ -11473,40 +11473,40 @@ function stepKaW(dt){for(let i=kaW.length-1;i>=0;i--){const S=kaW[i],o=S.o;S.t+=
 function kaBlast(b,x,y,R,dm,st){const m=mult(b)*kaMul(b);for(const e of brawlers){if(!e.alive||e===b||e.team===b.team||e.invuln>0)continue;const dx=e.x-x,dy=e.y-y,d=hyp(dx,dy);if(d>R+e.B.radius)continue;hurt(e,dm*m,b,dx/(d||1),dy/(d||1),3)}
  boxesNear(x,y,R,dm*1.4,b);kaAdd({k:'boom',x,y,t:0,life:.7,R,st:st?1:0});sfx('kaWave',x,y);shakeNear(x,y,.35)}
 /* ---- gadget 1: PASSO SOBERANO (deslocamento curto e firme, imagem residual, onda de impacto) ---- */
-function kaGadget(b){const st=kaStar(b);b.gadMax=b.gadCd=st?7:8.5;const P=kaPoint(b,3.6,2.6,3.2),D=Math.min(P.d,3.6);
- b.fx=P.ux;b.fy=P.uy;b.charging=0;b.burst=null;b.kStp={ux:P.ux,uy:P.uy,left:D,t:0,st:st?1:0};b.anim.atk=.3;
+function kaGadget(b){const st=kaStar(b);b.gadMax=b.gadCd=st?5:6;const P=kaPoint(b,4.2,2.8,3.6),D=Math.min(P.d,4.2);
+ b.fx=P.ux;b.fy=P.uy;b.charging=0;b.burst=null;b.kStp={ux:P.ux,uy:P.uy,left:D,t:0,st:st?1:0};b.invuln=Math.max(b.invuln,.45);b.anim.atk=.3;
  kaG.push({x:b.x,y:b.y,t:0,o:b,st:st?1:0,life:st?.95:.8,boom:st});
  kaAdd({k:'ghost',x:b.x,y:b.y,t:0,life:st?.95:.8,st:st?1:0,sg:b.fx<0?-1:1});sfx('kaStep',b.x,b.y);
  say(b,['Permissão concedida.','Com licença.','Apenas um passo.'][rint(0,2)])}
 function kaStepRun(b,dt){const Sx=b.kStp;if(!Sx)return false;Sx.t+=dt;b.spdFx=0;
  const sp=Math.min(Sx.left,(Sx.left>0?11:0)*dt+0),ox=b.x,oy=b.y;const ds=Math.min(Sx.left,Math.max(.01,10.5*dt));moveEnt(b,Sx.ux*ds,Sx.uy*ds,b.B.radius*.85);const mv=hyp(b.x-ox,b.y-oy);Sx.left-=Math.max(mv,.01);
  if(Math.random()<.7)kaAdd({k:'trail',x:ox,y:oy,x2:b.x,y2:b.y,t:0,life:.3,st:Sx.st});
- if(Sx.left<=.03||mv<.004){b.kStp=null;const R=Sx.st?2.7:2.4,m=mult(b)*kaMul(b);
-  for(const e of brawlers){if(!e.alive||e===b||e.team===b.team||e.invuln>0)continue;const dx=e.x-b.x,dy=e.y-b.y,d=hyp(dx,dy);if(d>R+e.B.radius)continue;hurt(e,280*m,b,dx/(d||1),dy/(d||1),4.6)}
-  boxesNear(b.x,b.y,R,700,b);kaAdd({k:'wave',x:b.x,y:b.y,t:0,life:.5,R,st:Sx.st});sfx('kaWave',b.x,b.y);shakeNear(b.x,b.y,.25)}
+ if(Sx.left<=.03||mv<.004){b.kStp=null;const R=Sx.st?3.2:2.8,m=mult(b)*kaMul(b);b.kSh=Math.min(900,(b.kSh||0)+(Sx.st?350:220));b.kShT=5;
+  for(const e of brawlers){if(!e.alive||e===b||e.team===b.team||e.invuln>0)continue;const dx=e.x-b.x,dy=e.y-b.y,d=hyp(dx,dy);if(d>R+e.B.radius)continue;hurt(e,640*m,b,dx/(d||1),dy/(d||1),4.6);e.stun=Math.max(e.stun||0,Sx.st?.7:.5)}
+  boxesNear(b.x,b.y,R,1100,b);kaAdd({k:'wave',x:b.x,y:b.y,t:0,life:.5,R,st:Sx.st});sfx('kaWave',b.x,b.y);shakeNear(b.x,b.y,.25)}
  return true}
 function stepKaG(dt){for(let i=kaG.length-1;i>=0;i--){const G=kaG[i];G.t+=dt;if(!G.o.alive){kaG.splice(i,1);continue}
-  if(G.t>=G.life){if(G.boom)kaBlast(G.o,G.x,G.y,2.1,380,true);kaG.splice(i,1)}}}
+  if(G.t>=G.life){if(G.boom)kaBlast(G.o,G.x,G.y,2.6,760,true);kaG.splice(i,1)}}}
 /* ---- gadget 2: IMPOSIÇÃO (marca de Soberania no chão: lentidão e ataques mais lentos) ---- */
-function kaZone(b){const st=kaStar(b);b.kZCd=st?10:13;const P=kaPoint(b,6.2,1.5,3.6);let zx=b.x+P.ux*P.d,zy=b.y+P.uy*P.d;if(solidCell(zx|0,zy|0)){zx=b.x+P.ux*Math.max(1.2,P.d-1.3);zy=b.y+P.uy*Math.max(1.2,P.d-1.3)}
- b.fx=P.ux;b.fy=P.uy;b.kCast={t:0,dur:.55,ty:1};b.anim.atk=0;kaZ.push({o:b,x:zx,y:zy,R:st?3.1:2.7,t:-.45,life:st?7:4.5,st:st?1:0,team:b.team});sfx('kaZone',zx,zy);say(b,['De joelhos, não.','Fiquem onde estão.'][rint(0,1)])}
-function stepKaZ(dt){for(let i=kaZ.length-1;i>=0;i--){const Z=kaZ[i];Z.t+=dt;if(Z.t>=Z.life||!Z.o.alive){kaZ.splice(i,1);continue}if(Z.t<0)continue;const R=Z.R*Math.min(1,Z.t/.3+.1);
-  for(const e of brawlers){if(!e.alive||e.team===Z.team)continue;if(hyp(e.x-Z.x,e.y-Z.y)<R+e.B.radius*.5){e.slowT=Math.max(e.slowT||0,.3);if(e.shotCd>0)e.shotCd+=dt*.6;e.kIm=.2;
+function kaZone(b){const st=kaStar(b);b.kZCd=st?8:10;const P=kaPoint(b,6.2,1.5,3.6);let zx=b.x+P.ux*P.d,zy=b.y+P.uy*P.d;if(solidCell(zx|0,zy|0)){zx=b.x+P.ux*Math.max(1.2,P.d-1.3);zy=b.y+P.uy*Math.max(1.2,P.d-1.3)}
+ b.fx=P.ux;b.fy=P.uy;b.kCast={t:0,dur:.55,ty:1};b.anim.atk=0;kaZ.push({o:b,x:zx,y:zy,R:st?3.4:3,t:-.45,life:st?7:5.5,tk:0,st:st?1:0,team:b.team});sfx('kaZone',zx,zy);say(b,['De joelhos, não.','Fiquem onde estão.'][rint(0,1)])}
+function stepKaZ(dt){for(let i=kaZ.length-1;i>=0;i--){const Z=kaZ[i];Z.t+=dt;if(Z.t>=Z.life||!Z.o.alive){kaZ.splice(i,1);continue}if(Z.t<0)continue;const R=Z.R*Math.min(1,Z.t/.3+.1);Z.tk=(Z.tk||0)+dt;const tick=Z.tk>=.4;if(tick)Z.tk=0;const zm=mult(Z.o)*kaMul(Z.o);if(tick&&hyp(Z.o.x-Z.x,Z.o.y-Z.y)<R){Z.o.kSh=Math.min(900,(Z.o.kSh||0)+60);Z.o.kShT=5}
+  for(const e of brawlers){if(!e.alive||e.team===Z.team)continue;if(hyp(e.x-Z.x,e.y-Z.y)<R+e.B.radius*.5){e.slowT=Math.max(e.slowT||0,.3);if(tick){hurt(e,(Z.st?280:200)*zm,Z.o,0,0,0);kaAdd({k:'pop',x:e.x,y:e.y,t:0,life:.3,st:Z.st})}if(e.shotCd>0)e.shotCd+=dt*.6;e.kIm=.2;
     if(Z.st){if(e.kSh>0)e.kSh=Math.max(0,e.kSh-500*dt);if(e.ryS>0)e.ryS=Math.max(0,e.ryS-dt*1.6)}}}
   if(Math.random()<dt*10)parts.push({x:Z.x+rnd(-R,R)*.8,y:Z.y+rnd(-R,R)*.5,z:rnd(.05,.6),vx:0,vy:0,vz:rnd(.1,.4),grav:0,t:0,life:1.2,col:Z.st?'#ffe9a8':'#e8eef9',size:.04})}}
 /* ---- super: DECRETO ABSOLUTO ---- */
 function kaSuper(b,A){const st=kaStar(b);b.charging=0;b.burst=null;b.fx=A&&A.dx!=null?A.dx:b.fx;b.fy=A&&A.dy!=null?A.dy:b.fy;
- b.kCast={t:0,dur:.95,ty:0};b.kSupT={t:0,st:st?1:0,fired:0,fired2:0};b.invuln=Math.max(b.invuln,1.05);b.anim.atk=0;
+ b.kCast={t:0,dur:.95,ty:0};b.kSupT={t:0,st:st?1:0,fired:0,fired2:0};b.invuln=Math.max(b.invuln,1.05);b.anim.atk=0;b.kSh=Math.min(1200,(b.kSh||0)+500);b.kShT=8;
  sfx('kaDecree',b.x,b.y);kaAdd({k:'seal',x:b.x,y:b.y,t:0,life:1.6,R:2.4,st:st?1:0});say(b,st?['Ajoelhem-se.'][0]:['Eu decreto.','Basta.'][rint(0,1)]);if(b.isPlayer){vibrate([20,30,50])}}
 function kaSupStep(b,dt){const S=b.kSupT;if(!S)return false;S.t+=dt;b.spdFx=0;b.invuln=Math.max(b.invuln,.1);
- if(!S.fired&&S.t>=.95){S.fired=1;const R=7.4,m=mult(b);kaS.push({o:b,x:b.x,y:b.y,t:0,R,st:S.st,hit:[],n:0,pass:1});sfx('kaWave',b.x,b.y);kaAdd({k:'wave',x:b.x,y:b.y,t:0,life:.8,R:R*.9,st:S.st});if(b.isPlayer){cam.shake=Math.max(cam.shake,.4);vibrate([40,20,60])}}
- if(S.st&&S.fired&&!S.fired2&&S.t>=1.7){S.fired2=1;kaS.push({o:b,x:b.x,y:b.y,t:0,R:7.4,st:1,hit:[],n:0,pass:2});sfx('kaWave',b.x,b.y);kaAdd({k:'wave',x:b.x,y:b.y,t:0,life:.8,R:6.8,st:1})}
+ if(!S.fired&&S.t>=.95){S.fired=1;const R=8.2,m=mult(b);kaS.push({o:b,x:b.x,y:b.y,t:0,R,st:S.st,hit:[],n:0,pass:1});sfx('kaWave',b.x,b.y);kaAdd({k:'wave',x:b.x,y:b.y,t:0,life:.8,R:R*.9,st:S.st});kaAdd({k:'wave',x:b.x,y:b.y,t:0,life:.5,R:R*.5,st:S.st});kaAdd({k:'boom',x:b.x,y:b.y,t:0,life:.7,R:R*.35,st:S.st});floatText(b.x,b.y,3,'DECRETO ABSOLUTO','#fff1b8',true);if(b.isPlayer){cam.shake=Math.max(cam.shake,.4);vibrate([40,20,60])}}
+ if(S.st&&S.fired&&!S.fired2&&S.t>=1.7){S.fired2=1;kaS.push({o:b,x:b.x,y:b.y,t:0,R:8.2,st:1,hit:[],n:0,pass:2});sfx('kaWave',b.x,b.y);kaAdd({k:'wave',x:b.x,y:b.y,t:0,life:.8,R:7.4,st:1})}
  if(S.t>=(S.st?2.5:1.45)){b.kSupT=null}
  return true}
 function stepKaS(dt){for(let i=kaS.length-1;i>=0;i--){const W=kaS[i];W.t+=dt;const o=W.o;if(!o.alive){kaS.splice(i,1);continue}const r=W.R*Math.min(1,W.t/.55);W.x=o.x;W.y=o.y;
   for(const e of brawlers){if(!e.alive||e===o||e.team===o.team||W.hit.includes(e))continue;if(hyp(e.x-o.x,e.y-o.y)<=r+e.B.radius){W.hit.push(e);W.n++;
-   if(W.pass===1){e.kMk=W.st?6:5;e.kMb=true;e.kMkO=o;kaAdd({k:'pop',x:e.x,y:e.y,t:0,life:.4,st:W.st});floatText(e.x,e.y,2.4,'MARCADO','#dfe8f8',true)}
-   else if(e.kMk>0){const m=mult(o);hurt(e,460*m,o,(e.x-o.x)/(hyp(e.x-o.x,e.y-o.y)||1),(e.y-o.y)/(hyp(e.x-o.x,e.y-o.y)||1),3.6);e.stun=Math.max(e.stun||0,.25);o.kSh=Math.min(900,(o.kSh||0)+280);o.kShT=6;kaAdd({k:'pop',x:e.x,y:e.y,t:0,life:.4,st:1})}}}
+   if(W.pass===1){e.kMk=W.st?6:5;e.kMb=true;e.kMkO=o;{const dd=hyp(e.x-o.x,e.y-o.y)||1;hurt(e,(W.st?1050:900)*mult(o)*kaMul(o),o,(e.x-o.x)/dd,(e.y-o.y)/dd,4.2);e.stun=Math.max(e.stun||0,W.st?1.1:.9);o.kSh=Math.min(1200,(o.kSh||0)+300);o.kShT=8}kaAdd({k:'pop',x:e.x,y:e.y,t:0,life:.4,st:W.st});floatText(e.x,e.y,2.4,'MARCADO','#dfe8f8',true)}
+   else if(e.kMk>0){const m=mult(o);hurt(e,950*m,o,(e.x-o.x)/(hyp(e.x-o.x,e.y-o.y)||1),(e.y-o.y)/(hyp(e.x-o.x,e.y-o.y)||1),3.6);e.stun=Math.max(e.stun||0,.25);o.kSh=Math.min(900,(o.kSh||0)+280);o.kShT=6;kaAdd({k:'pop',x:e.x,y:e.y,t:0,life:.4,st:1})}}}
   if(W.t>=.62){if(W.pass===1&&W.n>0){o.kSpT=Math.max(o.kSpT||0,W.st?6:5)}kaS.splice(i,1)}}}
 /* ---- passo a passo ---- */
 function kaTick(b,c,dt){const st=kaStar(b);if(b.kaInit===undefined){b.kaInit=1;b.kEnT=1.7;b.kSg=b.fx<0?-1:1;b.kTurn=0}
