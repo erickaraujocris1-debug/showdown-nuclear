@@ -6,7 +6,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="theme-color" content="#07080c">
-<script>window.__BUILD="20261214120437"</script>
+<script>window.__BUILD="20261214121048"</script>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" href="icons/icon-192.png">
 <link rel="apple-touch-icon" href="icons/icon-180.png">
@@ -11066,18 +11066,23 @@ function stepLeZ(dt){for(let i=leZ.length-1;i>=0;i--){const Z=leZ[i];Z.t+=dt;if(
   const ap=Math.min(1,Z.t/.3);const R=Z.R*ap;
   for(const e of brawlers){if(!e.alive||e.team===Z.team)continue;if(hyp(e.x-Z.x,e.y-Z.y)<R+e.B.radius*.5){e.slowT=Math.max(e.slowT||0,.3);e.leSlowT=.3;e.shotCd=Math.max(e.shotCd||0,.12);e.zonedBy=Z.o}}
   for(const p of projs){if(p.owner&&p.owner.team===Z.team)continue;const ins=hyp(p.x-Z.x,p.y-Z.y)<R;if(ins&&!p._lz){const f=.28;p.vx*=f;p.vy*=f;p.spd*=f;p._lz=f}else if(!ins&&p._lz){const f=p._lz;p.vx/=f;p.vy/=f;p.spd/=f;p._lz=0}}
-  leSlowArrs(Z.x,Z.y,R,Z.team,'_lzz',.28);
+  leSlowArrs(Z.x,Z.y,R,Z.team,'_lzz',.28,dt);
   if(Math.random()<dt*14)parts.push({x:Z.x+rnd(-R,R)*.8,y:Z.y+rnd(-R,R)*.5,z:rnd(.1,1.8),vx:0,vy:0,vz:rnd(.05,.25),grav:0,t:0,life:1.4,col:Math.random()<.5?(Z.st?'#ffe9a0':'#aef4ff'):'#ffffff',size:.04})}
  // devolve velocidade a projéteis cuja zona acabou
  for(const p of projs){if(p._lz&&!leZ.some(Z=>hyp(p.x-Z.x,p.y-Z.y)<Z.R)&&!(p._lb)){const f=p._lz;p.vx/=f;p.vy/=f;p.spd/=f;p._lz=0}}}
-const leArrs=()=>[typeof ryB!=='undefined'?ryB:[],typeof nvB!=='undefined'?nvB:[],typeof zlB!=='undefined'?zlB:[],typeof otM!=='undefined'?otM:[],typeof ngH!=='undefined'?ngH:[],typeof znB!=='undefined'?znB:[],typeof slW!=='undefined'?slW:[]];
-function leSlowArrs(x,y,R,team,flag,f){for(const arr of leArrs())for(const S of arr){if(!S.o||S.o.team===team||S.spd===undefined)continue;const ins=hyp(S.x-x,S.y-y)<R;if(ins&&!S[flag]){S[flag]=f;S.spd*=f}else if(!ins&&S[flag]){S.spd/=S[flag];S[flag]=0}}}
+const leArrs=()=>[typeof ryB!=='undefined'?ryB:[],typeof nvB!=='undefined'?nvB:[],typeof zlB!=='undefined'?zlB:[],typeof otM!=='undefined'?otM:[],typeof ngH!=='undefined'?ngH:[],typeof znB!=='undefined'?znB:[],typeof slW!=='undefined'?slW:[],typeof tmShots!=='undefined'?tmShots:[],typeof etShots!=='undefined'?etShots:[],typeof mrB!=='undefined'?mrB:[],typeof kzW!=='undefined'?kzW:[],typeof hvW!=='undefined'?hvW:[],typeof seHands!=='undefined'?seHands:[],typeof ceFans!=='undefined'?ceFans:[],typeof asC!=='undefined'?asC:[]];
+const leTimeArrs=()=>[typeof lobs!=='undefined'?lobs:[],typeof rads!=='undefined'?rads:[],typeof zbombs!=='undefined'?zbombs:[],typeof bdiscs!=='undefined'?bdiscs:[]];
+const leOwn=S=>S.o||S.owner||S.b||S.own;
+function leSlowArrs(x,y,R,team,flag,f,dt){
+ for(const arr of leArrs())for(const S of arr){const o=leOwn(S);if(!o||o.team===team||S.spd===undefined||S.x===undefined)continue;const ins=hyp(S.x-x,S.y-y)<R;if(ins&&!S[flag]){S[flag]=f;S.spd*=f}else if(!ins&&S[flag]){S.spd/=S[flag];S[flag]=0}}
+ // projéteis em arco (vêm de cima): atrasa o relógio deles
+ if(dt)for(const arr of leTimeArrs())for(const S of arr){const o=leOwn(S);if(!o||o.team===team||S.t===undefined||S.x===undefined)continue;if(hyp(S.x-x,S.y-y)<R)S.t=Math.max(0,S.t-dt*(1-f))}}
 function leRestoreArrs(flag){for(const arr of leArrs())for(const S of arr){if(S[flag]){S.spd/=S[flag];S[flag]=0}}}
 /* ---- gadget 3: Tempo Lento (projéteis perto ficam lentíssimos) ---- */
 function leBT(b){const st=leStar(b);b.leBCd=st?12:16;b.leBT=st?5.5:4;b.leBTR=st?8:6.5;sfx('leSlow',b.x,b.y);leAdd({k:'btring',o:b,x:b.x,y:b.y,t:0,life:b.leBT,R:b.leBTR,st:st?1:0});floatText(b.x,b.y,2.6,'TEMPO LENTO','#aef4ff',true);say(b,['Tudo parou.','Agora eu vejo.'][rint(0,1)]);if(b.isPlayer)vibrate([15,10,30])}
 function leBTStep(b,dt){if(!(b.leBT>0))return;b.leBT-=dt;const R=b.leBTR,f=.14;b.spdFx=(b.spdFx===undefined?1:b.spdFx)*1.25;
  for(const p of projs){if(p.owner&&p.owner.team===b.team)continue;const ins=hyp(p.x-b.x,p.y-b.y)<R;if(ins&&!p._lb){const g=p._lz?1:f;if(g!==1){p.vx*=g;p.vy*=g;p.spd*=g}p._lb=g;if(!p._lz)p._lz=0}else if(!ins&&p._lb){const g=p._lb;if(g!==1){p.vx/=g;p.vy/=g;p.spd/=g}p._lb=0}}
- leSlowArrs(b.x,b.y,R,b.team,'_lbb',f);
+ leSlowArrs(b.x,b.y,R,b.team,'_lbb',f,dt);
  if(b.leBT<=0){b.leBT=0;for(const p of projs){if(p._lb){const g=p._lb;if(g!==1){p.vx/=g;p.vy/=g;p.spd/=g}p._lb=0}}leRestoreArrs('_lbb')}}
 /* ---- gadget 4: Respiração Profunda (para, respira e solta um poderzinho) ---- */
 function leBreath(b){const st=leStar(b);b.leRCd=st?14:18;b.leBr=st?1.6:2.2;b.leBrT=b.leBr;b.charging=0;b.burst=null;sfx('leBreath',b.x,b.y);leAdd({k:'breath',o:b,x:b.x,y:b.y,t:0,life:b.leBr,st:st?1:0});say(b,['...respira.','Inspira... expira.'][rint(0,1)])}
