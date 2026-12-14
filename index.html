@@ -6,7 +6,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="theme-color" content="#07080c">
-<script>window.__BUILD="20261214142240"</script>
+<script>window.__BUILD="20261214144007"</script>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" href="icons/icon-192.png">
 <link rel="apple-touch-icon" href="icons/icon-180.png">
@@ -18528,7 +18528,7 @@ const QZB=[
 ['cap5','Quantas pessoas assinaram?','Seis','Sete','Cinco','Três','Seis assinaram. A sétima cadeira ficou vazia.'],
 ['cap5','Quem manda a partir da sétima cadeira?','A Central, de identidade desconhecida','Ordon','Áureo','Celeste','A sétima cadeira manda em todos, e ninguém sabe quem é.'],
 ['cap6','A que horas o portal se abriu na Noite Zero?','23:59','17:58','00:00','23:41','A porta se abriu às 23:59, torta.'],
-['cap6','Qual era a chave do plano da Mesa?','A estrela (Item 7)','Uma chave de metal','O reator','A máscara','A chave era a estrela, o Item 7.'],
+['cap6','Qual era a chave do plano da Mesa?','A chave (Item 7)','Uma chave de metal comum','O reator','A máscara','A chave era o Item 7, entregue na mesa errada.'],
 ['cap6','Quem eram as sete âncoras?','Crianças','Soldados','Investidores','Robôs','As âncoras eram sete crianças.'],
 ['cap6','Quantas crianças atravessaram a porta?','Seis','Sete','Nenhuma','Cinco','Seis atravessaram. A sétima ficou do lado de cá.'],
 ['cap7','Quem é a Sete de verdade?','Lia, filha do Ordon','Filha da Celeste','Irmã do Kairo','Neta do Áureo','Sete é a Lia.'],
@@ -24688,7 +24688,7 @@ const MEMS={kairo:[
  brasa:[
  {id:'brasa:1',cap:'Formatura. Minha mãe chorou mais que eu. A farda nova veio com uma etiqueta: Ateliê Linhares.',at:20,draw:(g,W,H,t)=>memR1(g,W,H,t)},
  {id:'brasa:2',cap:'Primeiro resgate. A menina não soltou a minha mão.',at:150,draw:(g,W,H,t)=>memR2(g,W,H,t)},
- {id:'brasa:3',cap:'Turno da noite. O Rafa sempre trazia bolo. Ele era o quarto.',secret:true,trig:'helmet',draw:(g,W,H,t)=>memR3(g,W,H,t)},
+ {id:'brasa:3',cap:'Turno da noite. O Beto sempre trazia bolo. Ele era o quarto.',secret:true,trig:'helmet',draw:(g,W,H,t)=>memR3(g,W,H,t)},
  {id:'brasa:4',cap:'Eu não consegui segurar.',video:true,need:['brasa:1','brasa:2','brasa:3'],vdraw:(g,W,H,t)=>brasaVidDraw(g,W,H,t),vsound:t=>brasaVidSound(t),vdur:37,draw:(g,W,H,t)=>memR4(g,W,H,t)}],
  eco:[
  {id:'eco:1',cap:'Ponto ??. Eu estava esperando alguém... quem?',at:20,draw:(g,W,H,t)=>memE1(g,W,H,t)},
@@ -25213,7 +25213,7 @@ SKINS.tome=[{id:'',n:'Clássica',r:'CLÁSSICA'},
 MEMQ.tome='Eu sou só o cara do reembolso. Era pra ser só isso.';
 MEMS.tome=[
  {id:'tome:1',cap:'Dezoito anos no mesmo cubículo. Ninguém lembrava meu nome. Eu também nunca reclamei.',at:20,draw:memTm1},
- {id:'tome:2',cap:'Chegou uma caixa errada no meu setor, com o carimbo da Mesa Sete. "Item 7 · Não abrir". Eu abri. Era um pedaço de estrela.',at:150,draw:memTm2},
+ {id:'tome:2',cap:'Chegou uma caixa errada no meu setor, com o carimbo da Mesa Sete. "Item 7 · Não abrir". Eu abri. Tinha uma chave e, ao lado, uma pedra verde.',at:150,draw:memTm2},
  {id:'tome:3',rad:true,cap:'Pensei "queria que isso acabasse" e o andar inteiro do escritório ficou em branco. Mesas, papéis, paredes. Um minuto depois tudo voltou. Eu desmaiei.',at:400,draw:memTm3},
  {id:'tome:4',rad:true,cap:'Eu consigo editar o que está ao meu redor: apagar, trocar, puxar. Quanto maior a mudança, menos ela dura e mais ela cobra.',at:600,draw:memTm4}];
 Object.assign(BANS,{'b:tome':{n:'18h em Ponto'}});
@@ -25657,7 +25657,7 @@ function c2d(g,W,H,lt,t){H_l2=H;bGrad(g,W,H,['#1a1812','#0a0906'],1);g.fillStyle
  g.fillStyle='#6a1a1a';g.textAlign='center';g.font='bold '+Math.round(H*.022)+"px 'Courier New',monospace";g.fillText('ITEM 7',bx,by+bw*.52);g.font='bold '+Math.round(H*.014)+"px 'Courier New',monospace";g.fillText('NÃO ABRIR',bx,by+bw*.68);
  const op=sse(3,4.5,lt);if(op>0){g.save();g.globalCompositeOperation='lighter';zGlow(g,bx,by,H*.4*op,'255,246,200',.6*op);g.restore();l2Star(g,bx,by-bw*.3*op,H*.04*op,op,t,'#fff6c0')}
  try{stChar(g,'tome',W*.22,H*.98,H*.28,t,{rim:'200,210,230',ls:1,fx:1})}catch(e){}
- vText(g,W,H,'A Mesa já guardava uma estrela.',sse(.6,1,lt)*(1-sse(3,3.4,lt)),H*.14,.05);vText(g,W,H,'Item 7. Entregue na mesa errada.',sse(3.6,4,lt),H*.14,.05)}
+ vText(g,W,H,'A Mesa já guardava uma chave.',sse(.6,1,lt)*(1-sse(3,3.4,lt)),H*.14,.05);vText(g,W,H,'Item 7. Entregue na mesa errada.',sse(3.6,4,lt),H*.14,.05)}
 function c2e(g,W,H,lt,t){H_l2=H;bGrad(g,W,H,['#06040e','#02010a'],1);l2Stars(g,W,H,t,50);
  const cols=['#ff9ab8','#7ad8ff','#ffd34d','#a070ff','#7dffa0','#ff9a40','#e8e8ff'];
  cols.forEach((c,i)=>{const x=W*(.1+i*.13),ye=H*(.5+.12*Math.sin(i*2.1)),a=sse(.3+i*.3,1+i*.3,lt);if(a<=0)return;g.save();g.globalAlpha=a;l2Thread(g,x,-H*.02,ye,t,c,i,i===0);if(i){g.fillStyle='rgba(220,220,240,.7)';g.font='bold '+Math.round(H*.04)+"px 'Courier New',monospace";g.textAlign='center';g.fillText('?',x,ye+H*.07)}g.restore()});
@@ -26506,7 +26506,7 @@ const C12F=[
   l:["Jogador frio, de casa de apostas.","Segurou o Lustre na Noite Zero.","A terceira carta desfaz o blefe."]},
  {k:"herda",n:"HERDA",t:"A Herdeira de Todas",w:"HEREDITÁRIO",z:"Selo",col:"230,110,140",sy:3,
   l:["Nove gerações num só corpo.","Os antepassados lutam junto com ela.","A única capaz de quebrar a Raiz."]},
- {k:"mare",n:"MARÉ",t:"A Que Puxa o Fundo",w:"SUBMERSO",z:"Velo",col:"90,200,255",sy:4,
+ {k:"mare",n:"CORRENTEZA",t:"A Que Puxa o Fundo",w:"SUBMERSO",z:"Nelo",col:"90,200,255",sy:4,
   l:["Comanda a maré e o peso da água.","Afoga uma rua inteira de uma vez."]},
  {k:"bigorna",n:"BIGORNA",t:"O Soldado Forjado",w:"FERRO",z:"Telo",col:"255,170,90",sy:5,
   l:["Feito de metal, nunca cansa.","Cada golpe amassa o que toca."]},
@@ -26516,9 +26516,9 @@ const C12F=[
   l:["Velho guardião de raízes vivas.","Onde pisa, a floresta se levanta."]},
  {k:"geada",n:"GEADA",t:"A Do Mundo Frio",w:"FRIO",z:"Quelo",col:"190,235,255",sy:8,
   l:["Vem do mundo onde uma ponta do fio caiu.","Congela o ar entre um golpe e outro."]},
- {k:"corvo",n:"CORVO",t:"O Senhor das Ilhas",w:"SUSPENSO",z:"Anelo",col:"200,170,255",sy:9,
-  l:["Mora em ilhas que flutuam sem chão.","Vive caindo e voltando sem se machucar."]}];
-const C12FN=["BREU","NINGUÉM","TRANCA","HERDA","MARÉ","BIGORNA","MIRAGEM","CEDRO","GEADA","CORVO"];
+ {k:"corvo",n:"CORVO",t:"O Senhor dos Penhascos",w:"PENHASCOS",z:"Anelo",col:"200,170,255",sy:9,
+  l:["Mora nos penhascos de uma cordilheira sem fundo.","Vive caindo e voltando sem se machucar."]}];
+const C12FN=["BREU","NINGUÉM","TRANCA","HERDA","CORRENTEZA","BIGORNA","MIRAGEM","CEDRO","GEADA","CORVO"];
 function c12Arena(g,W,H,t,tint){bGrad(g,W,H,[tint||"#0a0e16","#020306"],1);g.fillStyle="#0d131b";g.fillRect(0,H*.7,W,H*.3);
  g.strokeStyle="rgba(150,170,200,.16)";g.lineWidth=1;for(let i=0;i<9;i++){const y=H*.7+(H*.3)*Math.pow(i/8,1.7);g.beginPath();g.moveTo(0,y);g.lineTo(W,y);g.stroke()}
  for(let i=-6;i<=6;i++){g.beginPath();g.moveTo(W/2+i*W*.02,H*.7);g.lineTo(W/2+i*W*.13,H);g.stroke()}
@@ -26623,7 +26623,7 @@ function c12e(g,W,H,lt,t){H_l2=H;c12Arena(g,W,H,t);c12Card(g,W,H,2,W*.27,H*.15,W
  c7Say(g,W,H,"Tranca paga a dívida do Cielo. Herda sai da Raiz porque o Selo a teme.",lt,1,7,0,.039);c7Say(g,W,H,"Nenhum dos dois foi mandado por afeto. Foi por conta.",lt,7.6,13.2,0,.044)}
 /* 6 e 7 — os de fora, só pra crônica */
 function c12f(g,W,H,lt,t){H_l2=H;c12Arena(g,W,H,t);for(let k=0;k<3;k++)c12Card(g,W,H,4+k,W*(.19+k*.31),H*.15,W*.29,H*.66,lt,.4+k*1.3,0);
- c7Say(g,W,H,"De outros mundos vieram outros fortes. Só a crônica os conhece.",lt,1,6.6,0,.042);c7Say(g,W,H,"Maré, Bigorna e Miragem: três zeladores, três escolhas frias.",lt,6.8,11.8,0,.041)}
+ c7Say(g,W,H,"De outros mundos vieram outros fortes. Só a crônica os conhece.",lt,1,6.6,0,.042);c7Say(g,W,H,"Correnteza, Bigorna e Miragem: três zeladores, três escolhas frias.",lt,6.8,11.8,0,.041)}
 function c12g(g,W,H,lt,t){H_l2=H;c12Arena(g,W,H,t);for(let k=0;k<3;k++)c12Card(g,W,H,7+k,W*(.19+k*.31),H*.15,W*.29,H*.66,lt,.4+k*1.3,0);
  c7Say(g,W,H,"Cedro, Geada e Corvo completam a lista.",lt,1,5.6,0,.046);c7Say(g,W,H,"A Geada vem do mundo frio, onde uma ponta do fio caiu.",lt,6,11.8,0,.043)}
 /* 8 — força de verdade */
@@ -27363,7 +27363,7 @@ function c22Mass(g,x,y,r,t,a,eyes){g.save();g.globalAlpha=a;g.fillStyle="#050308
 function c22a(g,W,H,lt,t){H_l2=H;c22Bg(g,W,H,t,0);const a=sse(.3,1.2,lt);
  ckTxt(g,"O AVESSO",W*.5,H*.16,H*.06,"#d8ccff",sse(.6,1.6,lt));ckTxt(g,"onde cai o que os mundos esquecem",W*.5,H*.23,H*.028,"#9a8ab8",sse(1.4,2.4,lt));
  c22Ch(g,"elo",W*.5,H*.97,H*.28,t,{alpha:a});
- c7Say(g,W,H,"Todo mundo tem um avesso. É o lado onde cai o que os mundos esquecem.",lt,.8,5.6,0,.04);c7Say(g,W,H,"Nomes, rostos, promessas. Lá embaixo não chega luz, e não tem novelo.",lt,6,10.8,0,.04)}
+ c7Say(g,W,H,"Todo mundo tem um avesso. É o lado onde cai o que os mundos esquecem.",lt,.8,5.6,0,.04);c7Say(g,W,H,"Nomes, rostos, promessas. Lá embaixo não chega luz, e o novelo é uma corrente.",lt,6,10.8,0,.04)}
 function c22b(g,W,H,lt,t){H_l2=H;c22Bg(g,W,H,t,0);const g2=sse(.5,8,lt);
  c22Mass(g,W*.5,H*.55,H*(.14+g2*.2),t,1,lt>3);
  for(let i=0;i<16;i++){const p=((lt*.25+i*.06)%1),an=i/16*TAU;g.fillStyle="rgba(200,190,255,.7)";g.fillRect(W*.5+Math.cos(an)*H*.7*(1-p),H*.55+Math.sin(an)*H*.55*(1-p),5,5)}
@@ -29196,7 +29196,7 @@ function memEl4(g,W,H,t){const lt=5;elVoid(g,W,H,t,.5);const gl=sse(1.4,3,lt);g.
  stChar(g,'elo',W*.45,H*1.0,H*.36,t,{rim:'255,240,190',ls:1,fx:1,star:lt>2.4?1:0,cast:lt>1.6?1:0});
  vText(g,W,H,'O céu rachou até onde nunca chega luz.',sse(.3,.7,lt)*(1-sse(2.2,2.6,lt)),H*.13,.05);vText(g,W,H,'Nada me atingiu. A corrente só ficou mais pesada.',sse(2.9,3.3,lt),H*.13,.045);mFX(g,W,H,t,{vig:.6,date:'✦'})}
 MEMS.elo=[
- {id:'elo:1',cap:'Todo mundo tem um avesso: o lado onde cai o que os mundos esquecem. Lá não tem novelo. Tem uma corrente, e alguém que segura ela. Eu.',at:20,draw:memEl1},
+ {id:'elo:1',cap:'Todo mundo tem um avesso: o lado onde cai o que os mundos esquecem. Lá o novelo é uma corrente, e alguém que segura ela. Eu.',at:20,draw:memEl1},
  {id:'elo:2',cap:'O novelo do Zelo une os mundos. A minha corrente prende: cada elo segura uma coisa que não pode sair. Toda noite eu conto. Nunca faltou nenhum.',at:150,draw:memEl2},
  {id:'elo:3',cap:'Na noite em que o céu rachou, um elo arrebentou. Pela primeira vez, faltou um. Alguma coisa saiu pela fresta, e eu não sei o quê.',at:400,draw:memEl3},
  {id:'elo:4',cap:'O céu rachou até o Avesso, onde nunca chega luz. Nada me atingiu e não ganhei poder novo: a corrente é herança minha, só ficou mais pesada. Subi pela fresta pra buscar o que saiu.',at:600,draw:memEl4}];
@@ -30511,7 +30511,7 @@ function memR3(g,W,H,t){
  g.fillStyle='#2a6a4a';g.fillRect(W*.04,H*.1,W*.22,H*.12);g.fillStyle='#fff';fitFont(g,'REATOR CENTRAL · COPA',H*.035,W*.2,'sans-serif');g.textAlign='center';g.fillText('REATOR CENTRAL · COPA',W*.15,H*.18);
  mTech(g,W*.2,H*.85,H*.2,t,{laugh:1,skin:'#e0b896',hair:'#5a3a1a'});mTech(g,W*.33,H*.82,H*.19,t+1,{laugh:1,skin:'#8a5a3e'});mTech(g,W*.74,H*.82,H*.19,t+2,{laugh:1,skin:'#c89a7a',hair:'#8a8a8a',arm:1});
  mChar(g,'brasa',W*.56,H*.98,H*.26,t,{});
- // o Rafa, o mais novo, segurando o bolo
+ // o Beto, o mais novo, segurando o bolo
  mTech(g,W*.44,H*.86,H*.2,t+3,{laugh:1,skin:'#b07a58',hair:'#1a1410'});
  g.fillStyle='#e8c8a0';g.strokeStyle='#5a3a1a';g.lineWidth=1.5;g.fillRect(W*.4,H*.6,W*.09,H*.06);g.strokeRect(W*.4,H*.6,W*.09,H*.06);g.fillStyle='#6a3a1a';g.fillRect(W*.4,H*.6,W*.09,H*.018);
  for(let k=0;k<3;k++){g.fillStyle='#ff6a8a';g.fillRect(W*(.415+k*.025),H*.565,2,H*.035);g.fillStyle='rgba(255,200,80,'+(.7+.3*Math.sin(t*8+k))+')';g.beginPath();g.ellipse(W*(.415+k*.025)+1,H*.555,2.5,4,0,0,TAU);g.fill()}
