@@ -6,7 +6,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="theme-color" content="#07080c">
-<script>window.__BUILD="20261213213013"</script>
+<script>window.__BUILD="20261213221103"</script>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" href="icons/icon-192.png">
 <link rel="apple-touch-icon" href="icons/icon-180.png">
@@ -1715,11 +1715,12 @@ const inp={mx:0,my:0,move:null,aim:null,sup:null,keys:{},fireReq:null,supReq:nul
 
 function mkBrawler(id,type,x,y,isPlayer,name){
  const B=BR[type];
- return {id,type,B,isPlayer,name,x,y,vx:0,vy:0,kx:0,ky:0,hp:B.hp,maxhp:B.hp,ammo:B.ammo,shotCd:0,cubes:0,cubesGot:0,
+ return {id,type,B,isPlayer,name,x,y,vx:0,vy:0,kx:0,ky:0,hp:B.hp*(BALH[type]||1),maxhp:B.hp*(BALH[type]||1),ammo:B.ammo,shotCd:0,cubes:0,cubesGot:0,
   charge:0,dmgDealt:0,alive:true,fx:1,fy:0,anim:{t:rnd(0,10),run:0,atk:0,hurt:0},invuln:0,dash:null,stun:0,reflect:0,show:0,
   gadgets:1,gadCd:0,sqCd:0,radCd:0,spkCd:0,beamCd:0,bm:null,zbCd:0,zsCd:0,spray:0,sprayA:0,sprayT:0,sq:null,rdodge:0,chg:null,frag:[],idm:0,idLast:null,fuse:null,nuc:false,aimMag:0,echo:false,burn:0,vuln:0,ghost:0,fragPulse:0,fa:0,gadMax:12,revealT:0,charging:0,burst:null,inBush:false,dodgeAnim:0,dodgeSign:1,idle:0,regT:0,castT:0,sayT:0,sayCd:0,team:id,dmgMul:1,minion:false,owner:null,life:0,place:0,kills:0,bot:null,smokeT:0,trail:[],star:false,speedMul:1,hidden:false,inSmoke:false,respT:undefined,dm:null,home:null,bat:0,lunge:null,latch:null,slowT:0,grabbed:null,inv:0,aura:0,auraTick:0,auraR:3.2,unst:0,unstHit:null,combo:0,comboT:0,eco:type==='eco',gad2Cd:0,gad2Max:18,order:null,ordCd:0,micro:false,arm:null,armT:0,form:null,formT:0,mem:[],cSpd:1,dr:0,ls:0,slowHit:false,trait:null};
 }
-const mult=b=>(1+.1*b.cubes)*b.dmgMul*(b.show>0?1.2:1)*(b.bAuT>0?1.25:1)*tmMul(b)*etMul(b)*kzMul(b)*ryMul(b)*nvMul(b)*triMul(b)*zlMul(b)*mrMul(b)*znMul(b)*astMul(b)*otMul(b)*elMul(b)*slMul(b)*ngMul(b)*bzMul(b)*trMul(b)*heMul(b)*soMul(b)*pvMul(b);
+/* balanceamento (simulações de 10 bots) */const BALH={"herda": 0.65, "breu": 0.75, "tranca": 0.85, "selo": 0.85, "hera": 1.4, "nulo": 1.25, "eco": 1.2, "bia": 1.4},BALD={"herda": 0.45, "breu": 0.45, "tranca": 0.6, "selo": 0.8, "novelo": 0.9, "hera": 2.6, "nulo": 3.0, "eco": 2.2, "rupt": 1.45, "zac": 1.4, "vamp": 1.7, "bia": 1.7, "oito": 1.4, "et": 1.3, "mare": 1.3, "brasa": 1.3, "tome": 1.3, "kairo": 1.2, "ordon": 1.5, "elo": 1.4, "raya": 1.4, "zen": 1.3, "tico": 1.3, "trico": 1.4, "zelo": 1.25, "tarja": 1.4, "aureo": 1.1, "celeste": 1.2, "agulha": 1.1, "kenzo": 1.3, "soma": 0.9, "aster": 0.95};const balD=b=>b.minion?1:(BALD[b.type]||1);
+const mult=b=>(1+.1*b.cubes)*b.dmgMul*(b.show>0?1.2:1)*(b.bAuT>0?1.25:1)*tmMul(b)*etMul(b)*kzMul(b)*ryMul(b)*nvMul(b)*triMul(b)*zlMul(b)*mrMul(b)*znMul(b)*astMul(b)*otMul(b)*elMul(b)*slMul(b)*ngMul(b)*bzMul(b)*trMul(b)*heMul(b)*soMul(b)*pvMul(b)*balD(b);
 function pburst(x,y,z,n,cols,spd,life,size,grav){
  if(parts.length>GQ.parts)return;
  if(GQ.fxm<1)n=Math.max(1,Math.round(n*GQ.fxm));
