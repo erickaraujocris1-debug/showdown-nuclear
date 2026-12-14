@@ -6,7 +6,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="theme-color" content="#07080c">
-<script>window.__BUILD="20261214202215"</script>
+<script>window.__BUILD="20261214202803"</script>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" href="icons/icon-192.png">
 <link rel="apple-touch-icon" href="icons/icon-180.png">
@@ -24292,6 +24292,8 @@ function nPredict(c,dt){const b=player;if(!b||!b.alive||b.tx===undefined)return;
 function nHandle(ev,o){
  if(NET.role==='spec'){spHandle(ev,o);return}
  if(ev==='sp'&&NET.role==='host'&&NET.on&&!NET.party){spHostIn(o);return}
+ if(ev==='sr'&&NET.role==='host'&&NET.on&&!NET.party){spHostReact(o);return}
+ if(ev==='sx'&&NET.role==='guest'&&NET.on){spShow(o&&o.n,o&&o.i);return}
  if(ev==='spx'&&NET.role==='host'){if(o&&typeof o.u==='string')SP.specs.delete(o.u);return}
  if(ev==='hi'&&NET.role==='host'&&!NET.on){
   if(!NET.inv||o.uid!==NET.inv.target)return;
@@ -24556,6 +24558,16 @@ async function spLoad(){if(!CL||SP.busy)return;SP.busy=true;
 function spRows(){const L=SP.list;if(!L)return'<p>Procurando partidas…</p>';if(!L.length)return'<p>Nenhuma partida ao vivo agora. Quando um amigo (ou alguém na ranqueada) estiver jogando online, ela aparece aqui. 🙂</p>';
  return'<div class="clr">'+L.map(g=>{const f=frFr(g.host),md=g.rk?'🏅 RANQUEADA':g.mode==='duo'?'👥 DUPLA':g.free?'🔓 LIBERADO':'⚔ 1v1',tn=t=>(BR[t]&&BR[t].name)||t,sec=Math.max(0,Math.round((Date.now()-new Date(g.started_at).getTime())/1000)),mm=Math.floor(sec/60);
   return'<div class="clrow frr"><span class="frn">'+escH(g.hn)+' <small style="display:inline;opacity:.7">('+escH(tn(g.ht))+')</small> ⚔ '+escH(g.gn)+' <small style="display:inline;opacity:.7">('+escH(tn(g.gt))+')</small><small>'+md+(f?' · amigo':'')+' · há '+(mm>0?mm+' min':sec+'s')+'</small></span><button class="btn sm gold" data-sw="'+escH(g.room)+'">👁 ASSISTIR</button></div>'}).join('')+'</div>'}
+/* ---- reações da plateia ---- */
+const SPR=['👏 Boa!','GG!','Jogou bem!','Muito ruim!','🔥','😂','😮','💀','❤','Vira!','Que isso!','Mais um!'];
+function spShow(n,i){i=i|0;if(i<0||i>=SPR.length)return;let f=$('spfeed');if(!f){f=document.createElement('div');f.id='spfeed';f.style.cssText='position:fixed;left:1.5vh;top:26vh;z-index:55;pointer-events:none;display:flex;flex-direction:column;gap:.7vh;font:800 2.5vh system-ui,sans-serif;color:#fff';document.body.appendChild(f)}
+ const d=document.createElement('div'),big=SPR[i].length<=2;d.style.cssText='background:rgba(8,10,16,.78);border:1px solid rgba(125,255,208,.45);border-radius:1.6vh;padding:.6vh 1.4vh;transition:opacity .6s,transform .6s;opacity:0;transform:translateX(-3vh)';
+ d.innerHTML='<span style="opacity:.75;font-size:2vh">👁 '+escH(String(n||'Plateia').slice(0,14))+'</span> <span style="font-size:'+(big?'4vh':'2.6vh')+'">'+escH(SPR[i])+'</span>';
+ f.appendChild(d);requestAnimationFrame(()=>{d.style.opacity='1';d.style.transform='none'});while(f.children.length>5)f.firstChild.remove();
+ try{sfx('click')}catch(e){}setTimeout(()=>{d.style.opacity='0';setTimeout(()=>d.remove(),700)},4200)}
+function spHostReact(o){if(!o||typeof o.u!=='string'||!SP.reg)return;const v=SP.specs.get(o.u);if(!v)return;const i=o.i|0;if(i<0||i>=SPR.length)return;
+ const now=performance.now();if(now-(v.rt||0)<900)return;v.rt=now;spShow(v.n,i);rtSend('sx',{n:v.n,i,u:o.u})}
+function spReact(i){if(NET.role!=='spec'||!NET.on||!SP.begun||SP.endT)return;const now=performance.now();if(now-(SP.rt||0)<1500){toast('Calma! Espere um pouquinho.');return}SP.rt=now;spShow(PF.name,i);rtSend('sr',{u:CL.uid,i});$('spRP').style.display='none'}
 function spCand(){return brawlers.filter(b=>!b.minion&&!b.micro)}
 function spFollow(id){SP.f=id;NET.myId=id;for(const b of brawlers)b.isPlayer=b.id===id;const b=brawlers.find(x=>x.id===id);if(b){player=b;viewer=b;cam.x=b.x;cam.y=b.y}spDU()}
 function spDU(){if(!duel)return;const o=spCand().find(b=>b.id!==SP.f);if(o){DU.on=o.name;DU.ot=o.type;DU.os=o.skin||''}}
@@ -24594,6 +24606,7 @@ function spHandle(ev,o){
  if(ev==='end'){if(!SP.begun)return;try{NET.applied=-1;NET.mapMn=o.mn;nApply(o.s)}catch(e){}
   const w=o.w||[0,0],hostWon=w[0]>w[1],names=SP.info||{};SP.endT=performance.now();SP.endMsg=duel?'🏁 FIM! Vencedor: '+(hostWon?names.hn:w[1]>w[0]?names.gn:'empate'):'🏁 FIM DA PARTIDA';
   setTimeout(()=>{if(NET.role==='spec')spLeave(true)},5200);return}
+ if(ev==='sx'){if(o&&o.u===(CL&&CL.uid))return;spShow(o&&o.n,o&&o.i);return}
  if(ev==='bye'&&o&&o.h){SP.endT=SP.endT||performance.now();SP.endMsg='🚪 O dono saiu da partida';setTimeout(()=>{if(NET.role==='spec')spLeave(true)},1800)}}
 function spLeave(fromGame){
  const was=NET.role==='spec';if(!was)return;clearInterval(NET.pollT);
@@ -24601,11 +24614,15 @@ function spLeave(fromGame){
  SP.begun=false;SP.f=-1;SP.endT=0;nClose(false);closeOv();if(fromGame||state==='play'||state==='result'||state==='netwait')toMenu();spUI()}
 /* painel: quem está assistindo + botões */
 const spUi=document.createElement('div');spUi.id='spui';spUi.style.cssText='position:fixed;left:50%;bottom:2.2vh;transform:translateX(-50%);z-index:60;display:none;gap:1.2vh;align-items:center;font:700 2.4vh system-ui,sans-serif;color:#fff;background:rgba(8,10,16,.82);border:1px solid rgba(125,255,208,.5);border-radius:2vh;padding:1vh 1.6vh;touch-action:manipulation;user-select:none';
-spUi.innerHTML='<span id="spLbl">👁 Assistindo</span><button id="spSw" class="btn small gold" style="font-size:2.2vh;padding:.8vh 1.6vh">⟲ TROCAR</button><button id="spOut" class="btn small dark" style="font-size:2.2vh;padding:.8vh 1.6vh">🚪 SAIR</button>';document.body.appendChild(spUi);
+spUi.innerHTML='<span id="spLbl">👁 Assistindo</span><button id="spRe" class="btn small blue" style="font-size:2.2vh;padding:.8vh 1.6vh">💬 REAGIR</button><button id="spSw" class="btn small gold" style="font-size:2.2vh;padding:.8vh 1.6vh">⟲ TROCAR</button><button id="spOut" class="btn small dark" style="font-size:2.2vh;padding:.8vh 1.6vh">🚪 SAIR</button>';document.body.appendChild(spUi);
+const spRP=document.createElement('div');spRP.id='spRP';spRP.style.cssText='position:fixed;left:50%;bottom:11vh;transform:translateX(-50%);z-index:61;display:none;flex-wrap:wrap;justify-content:center;gap:1vh;max-width:70vw;background:rgba(8,10,16,.92);border:1px solid rgba(125,255,208,.5);border-radius:2vh;padding:1.2vh';document.body.appendChild(spRP);
+spRP.innerHTML=SPR.map((t,i)=>'<button class="btn small dark" data-r="'+i+'" style="font-size:2.4vh;padding:.9vh 1.5vh">'+t+'</button>').join('');
+['pointerdown','touchstart','mousedown'].forEach(k=>spRP.addEventListener(k,e=>e.stopPropagation()));
+spRP.querySelectorAll('[data-r]').forEach(b=>b.onclick=e=>{e.stopPropagation();spReact(+b.dataset.r)});
 ['pointerdown','touchstart','mousedown'].forEach(k=>spUi.addEventListener(k,e=>e.stopPropagation()));
-$('spSw').onclick=e=>{e.stopPropagation();spCycle()};$('spOut').onclick=e=>{e.stopPropagation();spLeave(true)};
-function spUI(){const on=NET.role==='spec'&&NET.on&&(state==='play');spUi.style.display=on?'flex':'none';if(!on)return;
- const b=brawlers.find(x=>x.id===SP.f);$('spLbl').textContent=SP.endT?(SP.endMsg||'🏁 Fim'):'👁 '+(b?b.name:'…')+(b&&!b.alive?' (eliminado)':'');$('spSw').style.display=SP.endT?'none':''}
+$('spRe').onclick=e=>{e.stopPropagation();sfx('click');spRP.style.display=spRP.style.display==='flex'?'none':'flex'};$('spSw').onclick=e=>{e.stopPropagation();spCycle()};$('spOut').onclick=e=>{e.stopPropagation();spLeave(true)};
+function spUI(){const on=NET.role==='spec'&&NET.on&&(state==='play');spUi.style.display=on?'flex':'none';if(!on){spRP.style.display='none';return}
+ const b=brawlers.find(x=>x.id===SP.f);$('spLbl').textContent=SP.endT?(SP.endMsg||'🏁 Fim'):'👁 '+(b?b.name:'…')+(b&&!b.alive?' (eliminado)':'');$('spSw').style.display=SP.endT?'none':'';$('spRe').style.display=SP.endT?'none':'';if(SP.endT)spRP.style.display='none'}
 setInterval(()=>{try{spUI();
  if(NET.role==='spec'&&state==='play'&&!SP.endT){const b=brawlers.find(x=>x.id===SP.f);if(b&&!b.alive&&performance.now()-SP.swT>1800){const c=spCand().find(x=>x.alive);if(c){spFollow(c.id);SP.swT=performance.now()}}}
  if(NET.role==='spec'&&NET.on&&SP.begun)rtSend('sp',{u:CL.uid,n:PF.name})}catch(e){}},1500);
