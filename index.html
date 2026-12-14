@@ -6,7 +6,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="theme-color" content="#07080c">
-<script>window.__BUILD="20261213171221"</script>
+<script>window.__BUILD="20261213213013"</script>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" href="icons/icon-192.png">
 <link rel="apple-touch-icon" href="icons/icon-180.png">
@@ -1797,7 +1797,7 @@ function damageCell(cx,cy,dmg,src){
  if(cx<1||cy<1||cx>=N-1||cy>=N-1)return;
  const i=idx(cx,cy),v=grid[i];
  if(v===2){wallHp[i]-=dmg;pburst(cx+.5,cy+1,.6,4,['#9a7a52','#5e4529'],2.5,.4,.08);if(wallHp[i]<=0)breakWall(cx,cy)}
- else if(v===4){const bx=boxAt.get(i);if(!bx)return;bx.hp-=dmg;bx.hit=.25;pburst(bx.x,bx.y,.7,4,['#d77bff','#c9a14b'],2.5,.4,.08);if(bx.hp<=0)breakBox(bx)}
+ else if(v===4){const bx=boxAt.get(i);if(!bx)return;bx.hp-=dmg;bx.hit=.25;if(src&&src.alive!==undefined)src.mbHit=T;pburst(bx.x,bx.y,.7,4,['#d77bff','#c9a14b'],2.5,.4,.08);if(bx.hp<=0)breakBox(bx)}
 }
 function breakWall(cx,cy){
  grid[idx(cx,cy)]=0;mmDirty=true;pburst(cx+.5,cy+.7,.6,16,['#9a7a52','#5e4529','#b08a5a'],4,.7,.12);sfx('boxbreak',cx+.5,cy+.5);
@@ -1810,7 +1810,7 @@ function breakBox(bx){
 }
 
 /* ---- ações dos brawlers ---- */
-function doAttack(b,dx,dy){
+function doAttack(b,dx,dy){mbStart(b,dx,dy);
  if(b.eco&&b.arm&&b.type==='eco'&&!b.form){ecoArmAttack(b,dx,dy);return}
  const d=hyp(dx,dy)||1;dx/=d;dy/=d;b.idle=0;b.regT=0;b.fx=dx;b.fy=dy;b.ammo-=1;b.revealT=1;
  if(b.type==='kairo'){
@@ -11737,19 +11737,39 @@ function botThink0(b,dt){
 
 /* ---- jogador ---- */
 function autoAim(b){
- let best=null,bd=99;const rng=b.B.range*1.1;
+ const rng=b.B.range*1.1,sp=b.B.atk.spd||99;let best=null,bd=1e9,bt=0;
  for(const e of brawlers){
   if(e===b||!e.alive||e.team===b.team)continue;const d=hyp(e.x-b.x,e.y-b.y);
-  if(e.inBush&&e.revealT<=0&&d>2.4)continue;if(trioHide(b,e,d))continue;if(d<rng&&d<bd){bd=d;best=e}
+  if(e.inBush&&e.revealT<=0&&d>2.4)continue;if(d-e.B.radius*.6>rng)continue;
+  const clr=lineClear(b.x,b.y,e.x,e.y);const sc=d+(clr?0:50);if(sc<bd){bd=sc;best=e;bt=1}
  }
- if(!best)for(const bx of boxes){const d=hyp(bx.x-b.x,bx.y-b.y);if(d<rng*.8&&d<bd){bd=d;best=bx}}
+ if(!best||bd>=50){
+  let bb=null,bbd=1e9;
+  for(const bx of boxes){const d=hyp(bx.x-b.x,bx.y-b.y);if(d-.55>rng)continue;if(d<bbd){bbd=d;bb=bx}}
+  if(bb){best=bb;bd=bbd;bt=2}
+ }
  if(best){
   let tx=best.x,ty=best.y;
-  if(b.type!=='bia'&&best.vx!==undefined){const t=bd/b.B.atk.spd;tx+=best.vx*t*.6;ty+=best.vy*t*.6}
+  if(bt===1&&b.type!=='bia'&&best.vx!==undefined&&sp<90){const t=hyp(tx-b.x,ty-b.y)/sp;tx+=best.vx*t*.6;ty+=best.vy*t*.6}
   const dx=tx-b.x,dy=ty-b.y,m=hyp(dx,dy)||1;return{dx:dx/m,dy:dy/m};
  }
  return{dx:b.fx,dy:b.fy};
 }
+/* mira assistida de curto alcance: puxa o golpe pro alvo mais próximo da linha de mira */
+function meleeAssist(b,dir){
+ if(!b||!dir||b.B.range>5.7)return dir;const m0=hyp(dir.dx,dir.dy);if(m0<.01)return dir;
+ const a0=Math.atan2(dir.dy,dir.dx),R=b.B.range;let best=null,bs=1e9;
+ for(const e of brawlers){if(e===b||!e.alive||e.team===b.team)continue;if(e.inBush&&e.revealT<=0)continue;const dx=e.x-b.x,dy=e.y-b.y,d=hyp(dx,dy);if(d-e.B.radius>R+.3)continue;
+  let da=Math.abs(Math.atan2(dy,dx)-a0);if(da>Math.PI)da=TAU-da;if(da>.38+Math.atan2(e.B.radius,Math.max(d,.5)))continue;if(!lineClear(b.x,b.y,e.x,e.y))continue;const sc=da-.15;if(sc<bs){bs=sc;best=[dx,dy]}}
+ if(!best){for(const bx of boxes){const dx=bx.x-b.x,dy=bx.y-b.y,d=hyp(dx,dy);if(d-.55>R+.1)continue;let da=Math.abs(Math.atan2(dy,dx)-a0);if(da>Math.PI)da=TAU-da;if(da>.3+Math.atan2(.5,Math.max(d,.5)))continue;if(da<bs){bs=da;best=[dx,dy]}}}
+ if(!best)return dir;const m=hyp(best[0],best[1])||1;return Object.assign({},dir,{dx:best[0]/m,dy:best[1]/m});
+}
+/* rede de segurança: se o golpe de curto alcance não quebrou nenhuma caixa que estava ao alcance, quebra */
+function mbStart(b,dx,dy){if(!b||b.B.range>5.7||b.minion||b.type==='dummy')return;const d=hyp(dx,dy)||1;b.mb={t:0,delay:b.type==='bia'?.62:.34,a:Math.atan2(dy/d,dx/d),since:T}}
+function mbStep(dt){for(const b of brawlers){const m=b.mb;if(!m)continue;if(!b.alive){b.mb=null;continue}m.t+=dt;if(m.t<m.delay)continue;b.mb=null;
+  if((b.mbHit||-9)>=m.since)continue;const R=b.B.range;let best=null,bd=1e9;
+  for(const bx of boxes){const dx=bx.x-b.x,dy=bx.y-b.y,d=hyp(dx,dy);if(d-.55>R+.2)continue;let da=Math.abs(Math.atan2(dy,dx)-m.a);if(da>Math.PI)da=TAU-da;if(da>.5+Math.atan2(.5,Math.max(d,.5)))continue;if(d<bd){bd=d;best=bx}}
+  if(best){damageCell(best.cx,best.cy,b.B.atk.dmg*mult(b)*.7,b)}}}
 function playerCtrl(){
  const c={mx:inp.mx,my:inp.my,fire:null,sup:null,gad:false,face:null},k=inp.keys;
  const kx=(k.d||k.arrowright?1:0)-(k.a||k.arrowleft?1:0),ky=(k.s||k.arrowdown?1:0)-(k.w||k.arrowup?1:0);
@@ -11757,7 +11777,7 @@ function playerCtrl(){
  if(inp.aim&&inp.aim.mouse)mouseStick(inp.aim,inp.mx0,inp.my0);if(inp.sup&&inp.sup.mouse)mouseStick(inp.sup,inp.mx0,inp.my0);
  if(inp.aim&&inp.aim.mag>.18)c.face={dx:inp.aim.dx,dy:inp.aim.dy};
  else if(inp.sup&&inp.sup.mag>.18)c.face={dx:inp.sup.dx,dy:inp.sup.dy};
- if(inp.fireReq){c.fire=inp.fireReq;inp.fireReq=null}
+ if(inp.fireReq){c.fire=meleeAssist(player,inp.fireReq);inp.fireReq=null}
  if(inp.supReq){c.sup=inp.supReq;inp.supReq=null}
  if(inp.gadReq){c.gad=true;inp.gadReq=false}
  if(inp.gad2Req){c.gad2=true;inp.gad2Req=false}
@@ -11801,7 +11821,7 @@ function update_(dt){
   const c=cubes[i];c.t+=dt;if(c.t<.4)continue;
   for(const b of brawlers){if(b.alive&&!b.minion&&hyp(b.x-c.x,b.y-c.y)<.85){pickCube(b,c);cubes.splice(i,1);break}}
  }
- for(const bx of boxes)if(bx.hit>0)bx.hit-=dt;
+ for(const bx of boxes)if(bx.hit>0)bx.hit-=dt;mbStep(dt);
  for(const b of brawlers){
   if(!b.alive)continue;
   b.inSmoke=hyp(b.x-CX,b.y-CY)>smoke.r;
