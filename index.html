@@ -6,7 +6,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="theme-color" content="#07080c">
-<script>window.__BUILD="20261214172611"</script>
+<script>window.__BUILD="20261214181140"</script>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" href="icons/icon-192.png">
 <link rel="apple-touch-icon" href="icons/icon-180.png">
@@ -1437,13 +1437,13 @@ Object.assign(BR,{
 Object.assign(BR,{
  kael:{id:'kael',name:'KAEL',title:'O Último Mito de Astéria',hp:4600,speed:3.7,ammo:3,reload:1.5,range:6.6,radius:.38,superNeed:6000,
   atk:{dmg:780,spd:26},
-  desc:[['Lenda de Astéria, mandado por Edrian','Kael é de <em>Astéria</em>, um mundo de reinos e povos com <em>Dádivas</em>. Derrotou Ordan, o Colosso, superou Seraphine, venceu a criatura Vaelthar e ganhou o torneio das Sete Coroas, recusando todo título. Foi escolhido por <em>Edrian</em>, o zelador de Astéria. Chega enfraquecido: a Rachadura ficou com um quarto do poder dele e o <em>selo de Vaelthar</em> limita o resto. Calmo, nobre, irônico e <em>sem pressa nenhuma</em>.'],
+  desc:[['Lenda de Astéria, mandado por Edrian','Kael é de <em>Astéria</em>, um mundo de reinos e povos com <em>Dádivas</em>. Derrotou Ordan, o Colosso, superou Seraphine, venceu a criatura Vaelthar e ganhou o torneio das Sete Coroas, recusando todo título. Foi escolhido por <em>Edrian</em>, o zelador de Astéria. Chega enfraquecido: a Rachadura ficou com um quarto do poder dele e o <em>lacre de Vaelthar</em> limita o resto. Calmo, nobre, irônico e <em>sem pressa nenhuma</em>.'],
         ['Ataque · Veredito','Comprime a Dádiva e solta um <em>corte prateado em linha reta</em> (alcance 6,6): <em>780 de dano</em>. Há um instante de preparação antes do corte sair. Atinge o primeiro inimigo do caminho.'],
         ['Passiva · Peso de Rei','É <em>lento e firme</em>: a vida é alta e a caminhada é pesada, mas ele responde rápido ao comando.'],
         ['Super · Decreto Absoluto','Ergue a mão devagar e uma <em>marca prateada</em> surge no chão. Uma onda cobre a arena (R 8,2): <em>900 de dano</em>, <em>atordoa 0,9s</em>, dá <em>escudo</em> a Kael e <em>marca</em> os inimigos por 5s: eles ficam <em>lentos</em>, causam <em>28% menos dano em Kael</em> e levam <em>+38% no próximo ataque dele</em>. Kael fica <em>22% mais rápido</em> enquanto durar.'],
         ['Gadget · Passo Soberano','Um <em>deslocamento curto e firme</em> (até 4,2 casas), <em>invulnerável</em> durante o passo, deixando uma <em>imagem residual</em>. Ao parar, uma <em>onda de impacto</em> empurra e <em>atordoa 0,5s</em> (640 de dano) e dá <em>escudo</em> a Kael. Recarga 6s.'],
         ['Gadget 2 · Imposição','Ergue a mão e <em>marca uma área</em> do chão (R 3) por <em>5,5s</em>. Inimigos dentro ficam <em>mais lentos</em>, <em>atacam mais devagar</em> e <em>sofrem dano</em> constante (200 a cada 0,4s); Kael ganha escudo dentro dela. Recarga 10s.'],
-        ['Estrela Nuclear ✦ · Soberania Desperta','O selo racha e a energia ganha <em>detalhes dourados</em>. <em>+8% de dano</em>. O <em>3º ataque seguido no mesmo alvo</em> explode. A imagem residual do Passo <em>explode</em> depois. A Imposição dura <em>7s</em> e quebra escudos. O Decreto ganha uma <em>segunda expansão</em> (950 de dano) e dá <em>escudo</em> a Kael por inimigo atingido.']],
+        ['Estrela Nuclear ✦ · Soberania Desperta','O lacre racha e a energia ganha <em>detalhes dourados</em>. <em>+8% de dano</em>. O <em>3º ataque seguido no mesmo alvo</em> explode. A imagem residual do Passo <em>explode</em> depois. A Imposição dura <em>7s</em> e quebra escudos. O Decreto ganha uma <em>segunda expansão</em> (950 de dano) e dá <em>escudo</em> a Kael por inimigo atingido.']],
   stats:[['Vida',4600/5000],['Velocidade',.55],['Munição',3/3]],ammoTxt:'3 vereditos'}
 });
 
@@ -11524,7 +11524,7 @@ function kaTick(b,c,dt){const st=kaStar(b);if(b.kaInit===undefined){b.kaInit=1;b
  // marca de Soberania em inimigos
  if(b.kSpT>0){b.kSpT-=dt;if(!b.kStp&&!b.kSupT)b.spdFx=(b.spdFx===undefined?1:b.spdFx)*1.22}
  if(b.kSh>0){b.kShT-=dt;if(b.kShT<=0)b.kSh=0}
- if(st&&!b.kaWas){b.kaWas=true;b.kStT=1.9;kaAdd({k:'ring',x:b.x,y:b.y,t:0,life:1,R:3.6,st:1});kaAdd({k:'boom',x:b.x,y:b.y,t:0,life:.9,R:2.6,st:1});sfx('kaStar',b.x,b.y);say(b,'O selo cede.')}else if(!st&&b.kaWas)b.kaWas=false;
+ if(st&&!b.kaWas){b.kaWas=true;b.kStT=1.9;kaAdd({k:'ring',x:b.x,y:b.y,t:0,life:1,R:3.6,st:1});kaAdd({k:'boom',x:b.x,y:b.y,t:0,life:.9,R:2.6,st:1});sfx('kaStar',b.x,b.y);say(b,'O lacre cede.')}else if(!st&&b.kaWas)b.kaWas=false;
  for(const e of brawlers){if(e.kMk>0){e.kMk-=dt;if(e.alive){e.slowT=Math.max(e.slowT||0,.2)}if(e.kMk<=0){e.kMk=0;e.kMb=false}}}
  if(b.kIm>0)b.kIm-=dt}
 function stepKa(dt){stepKaW(dt);stepKaZ(dt);stepKaS(dt);stepKaG(dt);for(let i=kaFx.length-1;i>=0;i--){const F=kaFx[i];F.t+=dt;if(F.t>=F.life||(F.k==='gather'&&!F.o.alive))kaFx.splice(i,1)}}
@@ -17119,7 +17119,7 @@ function hSound(t){
 const ORIG={kael:'nat',lee:'est',zac:'hum',tome:'estv',et:'est',kenzo:'est',raya:'est',novelo:'est',trico:'est',zelo:'est',aster:'est',amg:'nat',oito:'nat',elo:'nat',selo:'nat',ninguem:'nat',breu:'est',tranca:'nat',herda:'nat',soma:'est',pavio:'nat'};
 const ORIGD={rad:{i:'☢️',n:'RADIAÇÃO',c:'#7dff5a',g:'rgba(125,255,90,.28)',t:'Ganhou poderes na Noite Zero, atingido pela radiação do reator.'},est:{i:'🌠',n:'ESTRELA BRANCA',c:'#ffe27a',g:'rgba(255,226,122,.28)',t:'Não foi atingido pela explosão. A Estrela Branca não tem radiação: ela não cria poder, ela escuta. Amplifica o dom que a pessoa já tinha, sem mudar o corpo.'},estv:{i:'☄️',n:'ESTRELA VERDE',c:'#b6ff3a',g:'rgba(182,255,58,.28)',t:'Tocou a Estrela Verde, o “Item 7” que a Mesa escondia. Tem radiação e dá o poder de editar o que está em volta: apagar, trocar de lugar, puxar. É forte, mas tem alcance curto, dura pouco e cobra do corpo.'},nat:{i:'🌍',n:'NATIVO',c:'#c9b8ff',g:'rgba(201,184,255,.28)',t:'Não foi atingido por nada: nem pela radiação, nem pela estrela. O poder já era dele, do próprio mundo.'},hum:{i:'🛡️',n:'HUMANO',c:'#8cc8ff',g:'rgba(140,200,255,.28)',t:'Escapou da radiação. Sem poderes: só coragem, armas e a gangue.'}};
 const ORIGX={
- kael:'Nativo de Astéria. A Dádiva Soberania é dele desde sempre: ninguém lhe deu isso, nem radiação, nem estrela. Edrian, o zelador, o manda por ser o mais lógico, e o selo de Vaelthar limita o resto.',
+ kael:'Nativo de Astéria. A Dádiva Soberania é dele desde sempre: ninguém lhe deu isso, nem radiação, nem estrela. Edrian, o zelador, o manda por ser o mais lógico, e o lacre de Vaelthar limita o resto.',
  lee:'Corredor de Anemoi. O dom de correr já era dele e a estrela branca só o amplificou. Ninguém em Anemoi foi irradiado.',
  pavio:'Nativo da Zona e prodígio de nascença: acerta o que mira sem nunca ter treinado. Não tem ligação com Ordon nem com a Central. O nome dele não está na tabela do Contador, e ninguém sabe dizer por quê.',
  soma:'Nascido na Zona, onde sempre sentiu a chance das coisas. A Estrela Branca não deu poder novo: amplificou o dom que ele já tinha, e agora ele pesa cada fio. Trabalha para a Sombra sem nunca ter visto seu rosto.',
@@ -19015,7 +19015,7 @@ const QZB=[
 ['cap25','Quem está em cena na simulação mais cara?','Herda e Pavio','Kairo e Zac','Selo e Elo','Soma e Tarja','A simulação #0412 é Herda contra Pavio.'],
 ['cap25','O que acontece com Pavio no meio da luta?','Fica sério, olhos vermelhos e Mira Fria','Foge','Dorme','Vira gato','Quando a coisa aperta a costura da máscara fecha numa linha reta.'],
 ['cap25','Por que o final custa o dobro?','A simulação corta na hora em que ela vai vencer','Foi apagado','Ninguém pediu','O Soma já sabia','O final é a parte mais valiosa, e ele só entrega a quem pagar de novo.'],
-['cap26','O que a Central entrega a cada finalista na véspera?','Um envelope com a pergunta: o que você pediria à estrela?','Uma arma','Um mapa','Uma máscara','Ninguém lê o que está dentro, só recolhem depois.'],
+['cap26','O que a Central entrega a cada nome da lista na véspera?','Um envelope com a pergunta: o que você pediria à estrela?','Uma arma','Um mapa','Uma máscara','Ninguém lê o que está dentro, só recolhem depois.'],
 ['cap26','Por que Kairo deixa o papel pela metade?','Se pedir pra ser humano, esquece o que viu','Perdeu a caneta','Não sabe escrever','A bola caiu','Voltar a ser humano custaria a memória.'],
 ['cap26','O que Pavio revela sobre o jeito brincalhão dele?','Brinca porque tem medo','Brinca porque é fácil','Brinca por ordem da Central','Brinca porque perdeu','Ele brinca porque tem medo, não porque não tem.'],
 ['cap26','O que acontece com os envelopes no fim?','Nove voltam lacrados e um volta em branco, sem nome','Todos somem','Ordon queima todos','Soma lê todos','Alguém sem rosto recolhe os envelopes.'],
@@ -28175,7 +28175,7 @@ function c22h(g,W,H,lt,t){H_l2=H;c22Bg(g,W,H,t,1);const a=sse(.3,1.2,lt);
  c22Mass(g,W*.8,H*.64,H*.17,t,.9,1);c22Chain(g,W*.2,H*.6,W*.8,H*.64,14,"#bfb0e8",1,H*.05);c22Ch(g,"elo",W*.2,H*.97,H*.28,t,{alpha:a});
  const p=sse(1,4,lt);g.save();g.strokeStyle="#b48aff";g.lineWidth=7;g.lineCap="round";g.beginPath();g.moveTo(W*.54,0);g.lineTo(W*.54,H*.3*p);g.lineTo(W*.57,H*.45*p);g.stroke();g.restore();
  const m=sse(4,6,lt);g.save();g.globalAlpha=m;g.strokeStyle="#ff4a4a";g.lineWidth=3;g.setLineDash([8,6]);g.beginPath();g.arc(W*.52,H*.62,H*.1,0,TAU);g.stroke();g.restore();ckTxt(g,"elo arrebentado pra fora",W*.52,H*.5,H*.026,"#ffffff",m);
- zLine(g,W,H,"— Esse elo foi puxado de cima, não de dentro.",c7A(lt,2,6,.2),"ELO");zLine(g,W,H,"— Esse fio roxo... eu vi essa cor nos Gatinhos.",c7A(lt,6.4,10.6,.2),"ELO");
+ zLine(g,W,H,"— Esse elo foi puxado do outro lado, não de dentro.",c7A(lt,2,6,.2),"ELO");zLine(g,W,H,"— Esse fio roxo... eu vi essa cor nos Gatinhos.",c7A(lt,6.4,10.6,.2),"ELO");
  c7Say(g,W,H,"O Elo examinou o elo partido e reparou numa coisa estranha.",lt,.3,1.8,0,.04)}
 function c22i(g,W,H,lt,t){H_l2=H;c22Bg(g,W,H,t,1);const a=sse(.3,1.2,lt),go=sse(3,8,lt);
  c22Ch(g,"elo",W*.22,H*.97,H*.28,t,{alpha:a});c22Ch(g,"ninguem",lerp(W*.55,W*.8,go),H*.97,H*.27*(1-go*.2),t,{alpha:a*(1-sse(7.4,9,lt)),rim:"255,255,255",run:go>0&&go<1?1:0});
@@ -28378,7 +28378,7 @@ function c24f(g,W,H,lt,t){H_l2=H;const sh=lt>2?Math.sin(t*55)*H*.008*(1-sse(8,10
  g.strokeStyle="#b48aff";g.lineWidth=7;g.lineCap="round";const p=sse(3.4,6,lt);g.shadowColor="#b48aff";g.shadowBlur=H*.03;g.beginPath();g.moveTo(W*.62,0);g.lineTo(W*.62,H*.22*p);g.lineTo(W*.65,H*.34*p);g.stroke();g.shadowBlur=0;
  c24Ch(g,"selo",W*.25,H*.99,H*.36,t,{alpha:1});
  g.save();g.globalCompositeOperation="lighter";g.globalAlpha=.4*cr*(.5+.5*Math.sin(t*20));g.fillStyle="#ff3a1a";g.fillRect(0,0,W,H);g.restore();g.restore();
- zLine(g,W,H,"— Segura... segura!",c7A(lt,2.4,5.2,.2),"SELO");zLine(g,W,H,"— Tem alguém puxando por cima.",c7A(lt,6.4,10.8,.2),"SELO");
+ zLine(g,W,H,"— Segura... segura!",c7A(lt,2.4,5.2,.2),"SELO");zLine(g,W,H,"— Tem alguém puxando do outro lado.",c7A(lt,6.4,10.8,.2),"SELO");
  c7Say(g,W,H,"Na Noite Zero, a Raiz tremeu inteira.",lt,.2,2.2,0,.046)}
 function c24g(g,W,H,lt,t){H_l2=H;c24Bg(g,W,H,t,0);const k=sse(1,6,lt),cols=["255,120,60","120,200,255","255,230,110","170,255,150","255,150,220","200,160,255","255,180,100","140,255,230","255,100,100"],wd=["FOGO","VENTO","GELO","MATO","SOM","SONHO","FERRO","LUZ","SANGUE"];
  for(let i=0;i<9;i++){const an=Math.PI*(1.05+i/8*.9),x=W*.5+Math.cos(an)*W*.36,y=H*.62+Math.sin(an)*H*.45,a=k*(.35+.2*Math.sin(t*2+i));c24Per(g,x,y+H*.12,H*.14,a,0,"#0a0406");g.save();g.globalCompositeOperation="lighter";zGlow(g,x,y,H*.1,cols[i],.35*k);g.restore();ckTxt(g,wd[i]+"!",x,y-H*.06,H*.026,"#ffe8c8",k*(.5+.4*Math.sin(t*3+i*2)))}
@@ -28637,7 +28637,7 @@ function c26a(g,W,H,lt,t){H_l2=H;bGrad(g,W,H,["#120e0a","#030201"],1);
  for(let i=0;i<10;i++){const a=sse(1+i*.45,1.6+i*.45,lt),x=W*(.14+i*.08),y=H*.6-(1-a)*H*.06;c26Env(g,x,y,W*.026,a,cols[i]);if(a>.4){g.save();g.globalCompositeOperation="lighter";zGlow(g,x,y,H*.05,cols[i],.22*a);g.restore()}}
  c26Ch(g,"ordon",W*.84,H*.97,H*.3,t,{rim:"255,200,120",fx:-1,alpha:sse(.3,1.2,lt)});
  ckTxt(g,"A NOITE ANTES",W*.5,H*.2,H*.06,"#f2e6d0",sse(.4,1.4,lt)*(1-sse(7,8,lt)));c26Vig(g,W,H,.6);
- c7Say(g,W,H,"Na véspera da última rodada,",lt,.5,3,0,.04);c7Say(g,W,H,"a Central entrega um envelope a cada finalista.",lt,3.2,6.4,0,.04);c7Say(g,W,H,"Uma pergunta só: o que você pediria à estrela?",lt,6.6,10.8,0,.04)}
+ c7Say(g,W,H,"Na véspera da última rodada,",lt,.5,3,0,.04);c7Say(g,W,H,"a Central entrega um envelope a cada nome da lista.",lt,3.2,6.4,0,.04);c7Say(g,W,H,"Uma pergunta só: o que você pediria à estrela?",lt,6.6,10.8,0,.04)}
 
 function c26b(g,W,H,lt,t){H_l2=H;c26Sky(g,W,H,t,"#0a1226","#03060c");c26Ground(g,W,H,"#0a0d14");
  g.strokeStyle="#2a3446";g.lineWidth=5;g.beginPath();g.moveTo(W*.78,H*.88);g.lineTo(W*.78,H*.34);g.lineTo(W*.68,H*.34);g.stroke();g.strokeStyle="#c9702a";g.lineWidth=4;g.beginPath();g.ellipse(W*.64,H*.37,W*.04,H*.014,0,0,TAU);g.stroke();
@@ -28772,7 +28772,7 @@ function c27d(g,W,H,lt,t){H_l2=H;bGrad(g,W,H,["#2a1812","#0a0605"],1);g.fillStyl
 function c27e(g,W,H,lt,t){H_l2=H;c27Day(g,W,H,t,"#f2b070","#3a2a40");c27Skyline(g,W,H,t,"#3a2a40",H*.7,10);g.fillStyle="#2a2030";g.fillRect(0,H*.8,W,H*.3);
  c27Crowd(g,W,H,t,H*.97,8,"#1a1220",1);
  c27Ch(g,"herda",W*.3,H*.96,H*.3,t,{rim:"255,170,110"});c27Ch(g,"pavio",W*.7,H*.96,H*.28,t,{rim:"255,150,100",fx:-1,pvEat:lt>6,alpha:sse(.4,1.2,lt)});
- zLine(g,W,H,"— Bem-vinda à Zona. Eu moro aqui.",c7A(lt,1.6,4.6,.2),"PAVIO");zLine(g,W,H,"— Você não tem medo de mim?",c7A(lt,4.8,7.2,.2),"HERDA");zLine(g,W,H,"— Tenho medo de tudo. Quer chips?",c7A(lt,7.4,10.9,.2),"PAVIO");
+ zLine(g,W,H,"— Bem-vinda à Zona. Eu moro aqui. Ninguém me mandou.",c7A(lt,1.6,4.6,.2),"PAVIO");zLine(g,W,H,"— Você não tem medo de mim?",c7A(lt,4.8,7.2,.2),"HERDA");zLine(g,W,H,"— Tenho medo de tudo. Quer chips?",c7A(lt,7.4,10.9,.2),"PAVIO");
  c26Vig(g,W,H,.35)}
 
 function c27f(g,W,H,lt,t){H_l2=H;c27Day(g,W,H,t,"#f0a060","#33243a");g.fillStyle="#2a2030";g.fillRect(0,H*.82,W,H*.3);
@@ -28804,7 +28804,7 @@ function c27i(g,W,H,lt,t){H_l2=H;bGrad(g,W,H,["#0a0f1e","#04050c"],1);g.save();f
  g.fillStyle="#0e1630";g.fillRect(W*.14,H*.28,W*.36,H*.46);g.strokeStyle="#c99a60";g.lineWidth=3;g.strokeRect(W*.14,H*.28,W*.36,H*.46);g.beginPath();g.moveTo(W*.32,H*.28);g.lineTo(W*.32,H*.74);g.stroke();
  c27Ch(g,"herda",W*.66,H*.95,H*.34,t,{rim:"255,170,110",fx:-1});
  g.save();g.globalAlpha=.4*sse(3,6,lt);for(let i=0;i<9;i++)c24Per(g,W*(.56+i*.04),H*.94,H*.12,.7,0,"#000");g.restore();
- zLine(g,W,H,"— Selo. Daqui não dá pra ver a sua estátua.",c7A(lt,.8,4.8,.2),"HERDA");zLine(g,W,H,"— Você me mandou. Mas não perguntou.",c7A(lt,5,10.9,.2),"HERDA");
+ zLine(g,W,H,"— (pelo fio) Selo. Daqui não dá pra ver a sua estátua.",c7A(lt,.8,4.8,.2),"HERDA");zLine(g,W,H,"— Você me mandou. Mas não perguntou.",c7A(lt,5,10.9,.2),"HERDA");
  c26Vig(g,W,H,.55)}
 
 function c27j(g,W,H,lt,t){H_l2=H;bGrad(g,W,H,["#0c0816","#020106"],1);c27Skyline(g,W,H,t,"#0a0610",H*.82,12);
@@ -29169,7 +29169,7 @@ function c30a(g,W,H,lt,t){H_l2=H;c30Room(g,W,H,t,"#1a0e14","#2a1418","#1a0c0e");
  for(let i=0;i<9;i++){const x=W*(.1+i*.1),a=sse(.8+i*.25,1.6+i*.25,lt);c30Anc(g,x,H*.66-Math.abs(i-4)*H*.012,H*.5,t,i,a*.85)}
  c30Adult(g,W*.16,H*.95,H*.4,t,{k:"vovo",mood:"calm"});c30Adult(g,W*.84,H*.95,H*.42,t,{k:"mae",belly:1,fx:-1,mood:lt>7?"sad":"calm"});
  const lk=sse(8.2,10.4,lt);if(lk>0){g.save();g.globalCompositeOperation="lighter";for(let i=0;i<9;i++){const x0=W*(.1+i*.1),y0=H*.45,x1=W*.82,y1=H*.7,q=clamp(lk*1.3-i*.03,0,1);g.strokeStyle="rgba("+C30EC[i]+","+.7*(1-lk*.3)+")";g.lineWidth=2.5;g.beginPath();g.moveTo(x0,y0);g.quadraticCurveTo((x0+x1)/2,H*.2,lerp(x0,x1,q),lerp(y0,y1,q)-Math.sin(q*Math.PI)*H*.15);g.stroke();g.globalAlpha=.9;zGlow(g,lerp(x0,x1,q),lerp(y0,y1,q)-Math.sin(q*Math.PI)*H*.12,H*.03,C30EC[i],.9);g.globalAlpha=1}g.restore()}
- c28Zl(g,W,H,"— Nove gerações dividiram o poder.",c7A(lt,1.2,3.2,.2),"VOVÓ");c28Zl(g,W,H,"— Cada uma ficou mais fraca.",c7A(lt,3.4,5.2,.2),"VOVÓ");c28Zl(g,W,H,"— Agora uma só recebe as nove.",c7A(lt,5.4,8,.2),"VOVÓ");c28Zl(g,W,H,"— Ela nem nasceu. Vocês escolhem por ela.",c7A(lt,8.2,10.9,.2),"MÃE");
+ c28Zl(g,W,H,"— Cada geração passava só um pedaço.",c7A(lt,1.2,3.2,.2),"VOVÓ");c28Zl(g,W,H,"— Ninguém nunca juntou os nove.",c7A(lt,3.4,5.2,.2),"VOVÓ");c28Zl(g,W,H,"— Agora uma só recebe as nove.",c7A(lt,5.4,8,.2),"VOVÓ");c28Zl(g,W,H,"— Ela nem nasceu. Vocês escolhem por ela.",c7A(lt,8.2,10.9,.2),"MÃE");
  ckTxt(g,"ANTES DE NASCER",W*.5,H*.19,H*.045,"#ffe0b0",sse(.3,1,lt)*(1-sse(3,4,lt)));c28Sy(g,W,H,"A família decidiu antes que ela abrisse os olhos.",lt,.4,3.6,0,.04);c26Vig(g,W,H,.5)}
 
 function c30b(g,W,H,lt,t){H_l2=H;c30Room(g,W,H,t,"#10081c","#241030","#1a0c18",[.62,.12,.3,.4,"#1a0a30"]);
@@ -29241,7 +29241,7 @@ function c30h(g,W,H,lt,t){H_l2=H;bGrad(g,W,H,["#6a5a7a","#d8a880"],1);g.fillStyl
  if(lt>6.4){const k=sse(6.4,7.4,lt);c28Ch(g,"selo",lerp(W*.28,W*.18,k),H*.92,H*.22,t,{rim:"255,225,140",fx:-1,run:0});}
  if(lt>6.4){g.save();g.globalAlpha=sse(6.6,7.4,lt)*(1-sse(10,10.8,lt));ckTxt(g,"...",W*.24,H*.52,H*.04,"#ffd9a0",1);g.restore()}
  c28Zl(g,W,H,"— Oi! Você é o Selo?",c7A(lt,5.2,7,.2),"HERDA");c28Zl(g,W,H,"— Ele me olhou como se eu fosse maior que a casa.",c7A(lt,7.8,10.2,.2),"HERDA");
- ckTxt(g,"11 ANOS · O VISITANTE",W*.5,H*.19,H*.04,"#fff0d0",sse(.3,1,lt)*(1-sse(2.6,3.6,lt)));c28Sy(g,W,H,"O Selo veio ver a menina que a Raiz inteira comentava.",lt,.6,4.8,0,.038);c28Sy(g,W,H,"Ele não disse uma palavra. Deu um passo pra trás.",lt,7.4,10.9,0,.036);c26Vig(g,W,H,.4)}
+ ckTxt(g,"11 ANOS · O VISITANTE",W*.5,H*.19,H*.04,"#fff0d0",sse(.3,1,lt)*(1-sse(2.6,3.6,lt)));c28Sy(g,W,H,"O Selo veio ver a menina, na casa colada à Raiz, sem largar o posto.",lt,.6,4.8,0,.038);c28Sy(g,W,H,"Ele não disse uma palavra. Deu um passo pra trás.",lt,7.4,10.9,0,.036);c26Vig(g,W,H,.4)}
 
 function c30i(g,W,H,lt,t){H_l2=H;bGrad(g,W,H,["#06081a","#1a1a3a"],1);g.save();for(let i=0;i<80;i++){g.globalAlpha=.4+.5*Math.sin(t*1.1+i);g.fillStyle="#fff";g.fillRect(sr(i,1)*W,sr(i,2)*H*.7,i%7?2:3,i%7?2:3)}g.restore();
  g.save();g.globalCompositeOperation="lighter";g.strokeStyle="rgba(190,120,255,.5)";g.lineWidth=H*.012;g.beginPath();g.moveTo(W*.9,H*.8);g.bezierCurveTo(W*.85,H*.5,W*.95,H*.3,W*.9,0);g.stroke();zGlow(g,W*.9,H*.6,H*.5,"170,90,255",.25);g.restore();
@@ -29397,7 +29397,7 @@ function c31b(g,W,H,lt,t){H_l2=H;kaSky(g,W,H,t,1);kaCity(g,W,H,t,1,0);kaCrack(g,
  c28Ch(g,"kael",W*.2,H*.915,H*.27,t,{mode:"seat",set:{kStand:0},rim:"205,225,250"});
  const th=sse(3,4.2,lt);c31Thread(g,W*.8,-H*.044,W*.7,H*.45,t,th,3);
  c31Voice(g,W,H,lt,4.4,6.4,"MANDE UM.");
- c28Zl(g,W,H,"— Eu guardo a Rachadura. Não saio daqui, e não entro no torneio.",c7A(lt,.6,3.1,.2),"EDRIAN");
+ c28Zl(g,W,H,"— Eu guardo o Anel. Não saio daqui, e não entro no torneio.",c7A(lt,.6,3.1,.2),"EDRIAN");
  c28Zl(g,W,H,"— Pedem um. Só um.",c7A(lt,6.6,8,.2),"EDRIAN");
  c28Zl(g,W,H,"— Só existe um que eu possa mandar. E ele não gosta de ser chamado de nada.",c7A(lt,8.2,10.95,.2),"EDRIAN");c26Vig(g,W,H,.5)}
 
@@ -29411,7 +29411,7 @@ function c31c(g,W,H,lt,t){H_l2=H;
  c28Zl(g,W,H,"— Você também ouviu.",c7A(lt,1.6,3.6,.2),"VELO");
  c28Zl(g,W,H,"— Duas vozes na mesma linha. Nunca vi isso.",c7A(lt,3.8,5.8,.2),"EDRIAN");
  c28Zl(g,W,H,"— O fio é roxo. O do meu vento nunca foi.",c7A(lt,6,8,.2),"VELO");
- c28Zl(g,W,H,"— O da minha Rachadura também não. Alguém puxa de fora.",c7A(lt,8.2,10.95,.2),"EDRIAN");c26Vig(g,W,H,.5)}
+ c28Zl(g,W,H,"— O da minha fenda também não. Alguém puxa do outro lado.",c7A(lt,8.2,10.95,.2),"EDRIAN");c26Vig(g,W,H,.5)}
 
 /* 4 · Velo manda Lee: doze dias */
 function c31d(g,W,H,lt,t){H_l2=H;leSky(g,W,H,t,2);leClouds(g,W,H,t,W*.03,.5);leIsle(g,W*.12,H*.3,W*.2,H*.18,t,4,false);
@@ -29437,7 +29437,7 @@ function c31e(g,W,H,lt,t){H_l2=H;kaSky(g,W,H,t,0);kaCity(g,W,H,t,0,t);kaTerrace(
  c28Zl(g,W,H,"— E ele pesa. Todo dia.",c7A(lt,3.4,5.2,.2),"KAEL");
  c28Zl(g,W,H,"— Tire o anel e as três cidades acordam com ele.",c7A(lt,5.4,7.6,.2),"EDRIAN");
  c28Zl(g,W,H,"— Então eu não tiro.",c7A(lt,7.8,9,.2),"KAEL");
- c28Zl(g,W,H,"— E um quarto do que sobrar fica na Rachadura. — Um quarto de quase tudo ainda é bastante.",c7A(lt,9.2,10.95,.2),"EDRIAN");c26Vig(g,W,H,.45)}
+ c28Zl(g,W,H,"— E um quarto do que sobrar fica do outro lado. — Um quarto de quase tudo ainda é bastante.",c7A(lt,9.2,10.95,.2),"EDRIAN");c26Vig(g,W,H,.45)}
 
 /* 6 · a travessia: dois quartos que o fio roxo leva */
 function c31f(g,W,H,lt,t){H_l2=H;ckVoid(g,W,H,t,"#0a0d18","#020306");
@@ -29470,7 +29470,7 @@ function c31g(g,W,H,lt,t){H_l2=H;kaSky(g,W,H,t,3);
  c28Zl(g,W,H,"— Treze segundos! Sobraram treze!",c7A(lt,2.5,4.3,.2),"LEE");
  c28Zl(g,W,H,"— Faltam doze. Mais alguém?",c7A(lt,4.5,6.3,.2),"TARJA");
  c28Zl(g,W,H,"— Cheguei. Sem pressa.",c7A(lt,7.1,8.4,.2),"KAEL");
- c28Zl(g,W,H,"— Aceite os dois.",c7A(lt,8.5,9.7,.2),"A VOZ");
+ c28Zl(g,W,H,"— Abra duas vagas extras. Aceite os dois.",c7A(lt,8.5,9.7,.2),"A VOZ");
  c28Zl(g,W,H,"— ...Aceito os dois.",c7A(lt,9.8,10.95,.2),"ORDON");c26Vig(g,W,H,.5)}
 
 /* 8 · a conta do Soma que não fecha */
@@ -31196,7 +31196,7 @@ function kaF5(g,W,H,lt,t){kaSky(g,W,H,t,2);
  if(seal>0){g.save();g.globalAlpha=seal;g.strokeStyle='rgba(205,215,235,.8)';g.lineWidth=H*.006;const cx=kx,cy=H*.915-H*.27*1.1;g.beginPath();g.ellipse(cx,cy,H*.12,H*.3,0,0,TAU);g.stroke();for(let i=0;i<6;i++){const a=i*1.05;g.beginPath();g.moveTo(cx+Math.cos(a)*H*.12,cy+Math.sin(a)*H*.3);g.lineTo(cx+Math.cos(a)*H*.17,cy+Math.sin(a)*H*.4);g.stroke()}g.restore()}
  zCap(g,W,H,'A RACHADURA','O PREÇO DA TRAVESSIA',sse(.5,1.2,lt)*(1-sse(3.6,4.2,lt)));
  zLine(g,W,H,'— Quem atravessa paga. Um quarto do poder fica do outro lado.',sse(5,5.4,lt)*(1-sse(7.8,8.2,lt)),'EDRIAN');
- zLine(g,W,H,'— E o selo de Vaelthar trancou o resto.',sse(8.4,8.8,lt)*(1-sse(10.4,10.8,lt)));
+ zLine(g,W,H,'— E o lacre de Vaelthar trancou o resto.',sse(8.4,8.8,lt)*(1-sse(10.4,10.8,lt)));
  zLine(g,W,H,'— Hm. Então é assim que se sente ser comum.',sse(11,11.4,lt),'KAEL')}
 
 /* ---- F6: o outro lado, a arena ---- */
@@ -31215,7 +31215,7 @@ function kaF6(g,W,H,lt,t){kaSky(g,W,H,t,3);
  zLine(g,W,H,'— Todos aqui gritam. Que cansativo.',sse(5.6,6,lt)*(1-sse(8.2,8.6,lt)),'KAEL');
  zLine(g,W,H,'— Nenhum deles parece saber quem eu sou. Ótimo.',sse(8.8,9.2,lt)*(1-sse(12.2,12.6,lt)),'KAEL')}
 
-/* ---- F7: a Estrela e o selo que racha ---- */
+/* ---- F7: a Estrela e o lacre que racha ---- */
 function kaF7(g,W,H,lt,t){kaSky(g,W,H,t,4);zGlow(g,W*.5,H*.55,W*.6,'200,255,170',.12+.1*kaC(4,8,lt));
  g.fillStyle='#161d18';g.fillRect(0,H*.915,W,H);g.fillStyle='#3a4a3c';g.fillRect(0,H*.915,W,3);
  g.fillStyle='rgba(120,255,110,.07)';g.beginPath();g.ellipse(W*.5,H*.915,W*.4,H*.04,0,0,TAU);g.fill();
@@ -31251,9 +31251,9 @@ MEMS.kael=[
  {id:'kael:1',cap:'Em Astéria todo mundo nasce com uma Dádiva, e a minha se chama Soberania. Nunca pedi por ela. Passei a vida sendo chamado de coisas que eu não escolhi.',at:20,draw:memKa1},
  {id:'kael:2',cap:'Venci Ordan, o Colosso, em Vardem. Venci Seraphine. Venci Vaelthar, que carregava três cidades nas costas. Ganhei as Sete Coroas e recusei todas. Eu não gosto de títulos.',at:150,draw:memKa2},
  {id:'kael:3',cap:'Edrian guarda a Rachadura e não pode sair do posto. Disse que podia mandar um só, o mais forte. Eu perguntei se existia alguém mais forte que eu. Ele não respondeu, e foi a resposta.',at:400,draw:memKa3},
- {id:'kael:4',cap:'Atravessar custou um quarto do meu poder. O selo de Vaelthar trancou o resto. Ainda sei tudo o que sabia, só não posso tudo o que podia. Imagino que isso seja o normal para vocês.',at:600,draw:memKa4}];
+ {id:'kael:4',cap:'Atravessar custou um quarto do meu poder. O lacre de Vaelthar trancou o resto. Ainda sei tudo o que sabia, só não posso tudo o que podia. Imagino que isso seja o normal para vocês.',at:600,draw:memKa4}];
 Object.assign(CHDUR,{kael:KAFD});
-PERS.push({t:'kael',n:'KAEL',name:'O ÚLTIMO MITO DE ASTÉRIA',desc:'Lenda de Astéria, o mundo onde cada um nasce com uma Dádiva. Derrotou Ordan, o Colosso, superou Seraphine, venceu Vaelthar e ganhou as Sete Coroas, recusando todas. Não foi irradiado: a Soberania é dele desde sempre. O zelador Edrian, que não pode deixar a Rachadura, mandou o mais forte. A travessia custou um quarto do poder dele, e o selo de Vaelthar prende o resto.',play:()=>stStart('kael')});
+PERS.push({t:'kael',n:'KAEL',name:'O ÚLTIMO MITO DE ASTÉRIA',desc:'Lenda de Astéria, o mundo onde cada um nasce com uma Dádiva. Derrotou Ordan, o Colosso, superou Seraphine, venceu Vaelthar e ganhou as Sete Coroas, recusando todas. Não foi irradiado: a Soberania é dele desde sempre. O zelador Edrian, que não pode deixar a Rachadura, mandou o mais forte. A travessia custou um quarto do poder dele, e o lacre de Vaelthar prende o resto.',play:()=>stStart('kael')});
 
 function memMusic(on){clearInterval(memMusic.iv);clearTimeout(memDemo.tm);if(!on){AU.boost=1;return}auInit();AU.boost=0;if(MEMT==='bia'){memMusicBia();return}if(MEMT==='hera'){memMusicHera();return}if(MEMT==='brasa'){memMusicBrasa();return}if(MEMT==='eco'){memMusicEco();return}if(MEMT==='nulo'){memMusicNulo();return}if(MEMT==='ordon'){memMusicOrdon();return}if(MEMT==='zac'){memMusicZac();return}if(MEMT==='vamp'){memMusicVamp();return}if(MEMT==='rupt'){memMusicRupt();return}if(MEMT==='tarja'){memMusicTarja();return}if(MEMT==='tico'){memMusicTico();return}if(MEMT==='agulha'){memMusicAgulha();return}
  const P=[[220,262,330,392],[175,220,262,349],[131,196,262,330],[196,247,294,392]];let k=0;
