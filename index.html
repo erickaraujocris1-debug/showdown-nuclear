@@ -6,7 +6,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="theme-color" content="#07080c">
-<script>window.__BUILD="20261214172129"</script>
+<script>window.__BUILD="20261214172611"</script>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" href="icons/icon-192.png">
 <link rel="apple-touch-icon" href="icons/icon-180.png">
@@ -1460,9 +1460,9 @@ Object.assign(BR,{
 });
 for(const k of['kairo','bia','zac','vamp','rupt','eco','nulo','brasa','hera','ordon','agulha','tico','tarja','aureo','sete','celeste','tome','et','kenzo','raya','novelo','trico','zelo','mare','zen','aster','oito','elo','selo','ninguem','breu','tranca','herda','soma','pavio','lee','kael']){BR[k].hp=Math.round(BR[k].hp*1.6);BR[k].stats[0][1]=BR[k].hp/8000}
 const DIFF={
- easy:{react:.6,err:.34,dodge:.12,fireGap:.95,spd:.82,lead:0,aggr:.45,gad:.1,sup:.35},
- medium:{react:.32,err:.17,dodge:.45,fireGap:.55,spd:.93,lead:.5,aggr:.72,gad:.4,sup:.7},
- hard:{react:.14,err:.06,dodge:.84,fireGap:.3,spd:1,lead:1,aggr:.95,gad:.8,sup:1}
+ easy:{react:.85,err:.42,dodge:.08,fireGap:1.2,spd:.78,lead:0,aggr:.35,gad:.06,sup:.2},
+ medium:{react:.58,err:.28,dodge:.24,fireGap:.9,spd:.87,lead:.2,aggr:.55,gad:.2,sup:.38},
+ hard:{react:.22,err:.1,dodge:.65,fireGap:.42,spd:.97,lead:.8,aggr:.88,gad:.6,sup:.85}
 };
 const ORDER=['kairo','bia','zac','vamp','rupt','eco','nulo','brasa','hera','ordon','agulha','tico','tarja','aureo','sete','celeste','tome','et','kenzo','raya','novelo','trico','zelo','mare','zen','aster','oito','elo','selo','ninguem','breu','tranca','herda','soma','pavio','lee','kael'];
 const BOT_NAMES=['Tutu','Bolt','Mica','Zeca','Lulu','Rex','Nina','Dudu','Kiko','Fefê','Bento','Jujuba'];
@@ -14419,7 +14419,7 @@ function betCash(){if(typeof PF.cash!=='number')PF.cash=3000;return PF.cash}
 function betInit(){betCash();
  Object.assign(BET,{bonus:0,bn:0,salary:0,who:BWHO(),bets:[],deals:[],sus:0,busted:false,chip:1,lastAct:-99,prop:null,propT:rnd(14,20),msg:null,emo:[],hit:[],log:[],fol:null,folT:0,warned:0,spent:0,upfront:0,start:PF.cash,info:-1,cd:{heal:0,wave:0}});
  const ids=brawlers.filter(b=>!b.minion);
- for(const b of ids){const m=DIFF.medium;b.bD={react:m.react*rnd(.5,1.7),err:m.err*rnd(.45,1.7),dodge:clamp(m.dodge*rnd(.5,1.5),.05,.9),fireGap:m.fireGap*rnd(.7,1.4),spd:m.spd*rnd(.95,1.05),lead:rnd(0,1),aggr:clamp(m.aggr*rnd(.6,1.35),.2,1),gad:rnd(.2,.8),sup:rnd(.4,1)};
+ for(const b of ids){const m=DIFF.medium;b.bD={react:m.react*rnd(.5,1.7),err:m.err*rnd(.45,1.7),dodge:clamp(m.dodge*rnd(.5,1.5),.05,.9),fireGap:m.fireGap*rnd(.7,1.4),spd:m.spd*rnd(.95,1.05),lead:rnd(0,.5),aggr:clamp(m.aggr*rnd(.6,1.35),.2,1),gad:rnd(.1,.5),sup:rnd(.2,.6)};
   const k=rnd(.88,1.14);b.maxhp=b.hp=Math.round(b.maxhp*k);b.dmgMul*=rnd(.88,1.14);b.pub=rnd(.8,1.25)}
  BTBL.forEach(m=>{m.fav=ids[rint(0,ids.length-1)];m.stake=r100(rnd(800,3000));m.cash=r100(rnd(6000,20000))-m.stake;m.odds=0;m.mood='neutro';m.moodT=0;m.asked=false;m.talk=0});
  BET.fol=ids[rint(0,ids.length-1)];
