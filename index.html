@@ -6,7 +6,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="theme-color" content="#07080c">
-<script>window.__BUILD="20261214000032"</script>
+<script>window.__BUILD="20261214114558"</script>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" href="icons/icon-192.png">
 <link rel="apple-touch-icon" href="icons/icon-180.png">
@@ -1566,7 +1566,13 @@ function hitsWall(x,y,r){
   const nx=clamp(x,cx,cx+1),ny=clamp(y,cy,cy+1);if((x-nx)*(x-nx)+(y-ny)*(y-ny)<r*r)return true}
  return false;
 }
+function unstick(e,r){
+ if(!hitsWall(e.x,e.y,r))return;
+ for(let k=1;k<=14;k++){const d=k*.1;for(let j=0;j<16;j++){const a=j/16*TAU,x=e.x+Math.cos(a)*d,y=e.y+Math.sin(a)*d;
+  if(!hitsWall(x,y,r)&&x>1&&y>1&&x<N-1&&y<N-1){e.x=x;e.y=y;return}}}
+}
 function moveEnt(e,dx,dy,r){
+ unstick(e,r);
  const n=Math.ceil(hyp(dx,dy)/.18)||1;dx/=n;dy/=n;
  for(let i=0;i<n;i++){if(!hitsWall(e.x+dx,e.y,r))e.x+=dx;if(!hitsWall(e.x,e.y+dy,r))e.y+=dy}
 }
@@ -11752,7 +11758,7 @@ function autoAim(b){
  if(best){
   let tx=best.x,ty=best.y;
   if(bt===1&&b.type!=='bia'&&best.vx!==undefined&&sp<90){const t=hyp(tx-b.x,ty-b.y)/sp;tx+=best.vx*t*.6;ty+=best.vy*t*.6}
-  const dx=tx-b.x,dy=ty-b.y,m=hyp(dx,dy)||1;return{dx:dx/m,dy:dy/m};
+  const dx=tx-b.x,dy=ty-b.y,m=hyp(dx,dy)||1;return{dx:dx/m,dy:dy/m,d:m};
  }
  return{dx:b.fx,dy:b.fy};
 }
@@ -11779,7 +11785,12 @@ function playerCtrl(){
  if(inp.aim&&inp.aim.mag>.18)c.face={dx:inp.aim.dx,dy:inp.aim.dy};
  else if(inp.sup&&inp.sup.mag>.18)c.face={dx:inp.sup.dx,dy:inp.sup.dy};
  if(inp.fireReq){c.fire=meleeAssist(player,inp.fireReq);inp.fireReq=null}
- if(inp.supReq){c.sup=inp.supReq;inp.supReq=null}
+ if(inp.supReq){const s=inp.supReq;if(s.d===undefined&&s.mag>=.25)s.d=clamp(s.mag*7.4*1.05,1.5,7.8);c.sup=s;inp.supReq=null}
+ const gq=inp.gadReq||inp.gad2Req||inp.gad3Req||inp.gad4Req||inp.gad5Req;
+ if(gq&&player&&player.alive){let a=null;
+  if(inp.aim&&inp.aim.mag>.18)a={dx:inp.aim.dx,dy:inp.aim.dy};
+  else{let bd=1e9;for(const e of brawlers){if(e===player||!e.alive||e.team===player.team||e.minion)continue;if(e.inBush&&e.revealT<=0)continue;const d=hyp(e.x-player.x,e.y-player.y);if(d>9.5)continue;const sc=d+(lineClear(player.x,player.y,e.x,e.y)?0:6);if(sc<bd){bd=sc;a={dx:(e.x-player.x)/(d||1),dy:(e.y-player.y)/(d||1)}}}}
+  if(a){player.fx=a.dx;player.fy=a.dy;c.face=c.face||a}}
  if(inp.gadReq){c.gad=true;inp.gadReq=false}
  if(inp.gad2Req){c.gad2=true;inp.gad2Req=false}
  if(inp.gad3Req){c.gad3=true;inp.gad3Req=false}if(inp.gad4Req){c.gad4=true;inp.gad4Req=false}if(inp.gad5Req){c.gad5=true;inp.gad5Req=false}
