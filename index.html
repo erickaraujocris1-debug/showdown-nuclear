@@ -6,7 +6,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="theme-color" content="#07080c">
-<script>window.__BUILD="20261214124917"</script>
+<script>window.__BUILD="20261214130908"</script>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" href="icons/icon-192.png">
 <link rel="apple-touch-icon" href="icons/icon-180.png">
@@ -23021,7 +23021,7 @@ function rtOpen(room){return new Promise(async(res,rej)=>{
 function rtSend(ev,p){const ws=NET.ws;if(!ws||ws.readyState!==1)return false;try{ws.send(JSON.stringify({topic:NET.topic,event:'broadcast',payload:{type:'broadcast',event:ev,payload:p},ref:String(NET.ref++),join_ref:NET.jref}));return true}catch(e){return false}}
 
 /* --- WebRTC direto entre os aparelhos (sem gastar o servidor) --- */
-const NICE={iceServers:[{urls:['stun:stun.l.google.com:19302','stun:stun1.l.google.com:19302']},{urls:'stun:stun.cloudflare.com:3478'},{urls:['turn:openrelay.metered.ca:80','turn:openrelay.metered.ca:443','turn:openrelay.metered.ca:443?transport=tcp'],username:'openrelayproject',credential:'openrelayproject'}]};
+const NICE={iceServers:[{urls:['stun:stun.l.google.com:19302','stun:stun1.l.google.com:19302']},{urls:['stun:stun.cloudflare.com:3478','stun:global.stun.twilio.com:3478','stun:stun2.l.google.com:19302']},{urls:['turn:openrelay.metered.ca:80','turn:openrelay.metered.ca:443','turn:openrelay.metered.ca:443?transport=tcp'],username:'openrelayproject',credential:'openrelayproject'}]};
 function rtcDc(ch){ch.binaryType='arraybuffer';
  ch.onopen=()=>{if(NET.du&&NET.du.readyState==='open'&&NET.dr&&NET.dr.readyState==='open'){NET.p2p=true;NET.stat='direta'}};
  ch.onclose=()=>{NET.p2p=false;NET.stat='servidor'};
@@ -23030,6 +23030,10 @@ function rtcStart(host){if(typeof RTCPeerConnection==='undefined')return;
  try{const pc=new RTCPeerConnection(NICE);NET.pc=pc;
   pc.onicecandidate=e=>{if(e.candidate)rtSend('sig',{ice:e.candidate.toJSON?e.candidate.toJSON():e.candidate})};
   pc.onconnectionstatechange=()=>{if(['failed','closed'].includes(pc.connectionState)){NET.p2p=false;NET.stat='servidor'}};
+  /* o host tenta de novo (ICE restart) a cada 4s ate 6 vezes se a conexao direta nao abriu ou caiu */
+  if(host){let tr=0;const tm=setInterval(()=>{if(NET.pc!==pc||pc.connectionState==='closed'||++tr>6){clearInterval(tm);return}
+   const ok=NET.p2p&&pc.connectionState==='connected';if(ok)return;
+   pc.createOffer({iceRestart:true}).then(o=>pc.setLocalDescription(o)).then(()=>rtSend('sig',{sdp:{type:pc.localDescription.type,sdp:pc.localDescription.sdp}})).catch(()=>{})},4000)}
   if(host){NET.du=pc.createDataChannel('u',{ordered:false,maxRetransmits:0});NET.dr=pc.createDataChannel('r',{ordered:true});rtcDc(NET.du);rtcDc(NET.dr);
    pc.createOffer().then(o=>pc.setLocalDescription(o)).then(()=>rtSend('sig',{sdp:pc.localDescription.toJSON?pc.localDescription.toJSON():{type:pc.localDescription.type,sdp:pc.localDescription.sdp}})).catch(()=>{})}
   else pc.ondatachannel=e=>{if(e.channel.label==='u')NET.du=e.channel;else NET.dr=e.channel;rtcDc(e.channel)}
