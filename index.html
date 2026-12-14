@@ -6,7 +6,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="theme-color" content="#07080c">
-<script>window.__BUILD="20261214164804"</script>
+<script>window.__BUILD="20261214165719"</script>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" href="icons/icon-192.png">
 <link rel="apple-touch-icon" href="icons/icon-180.png">
@@ -20091,7 +20091,7 @@ const BANS={padrao:{n:'Padrão',how:'inicial'},novato:{n:'Iniciante da Zona',how
  'b:kairo':{n:'Quadra Vazia'},'b:bia':{n:'Última Noite da Casa Bass'},'b:zac':{n:'Radiação é Lenda'},'b:vamp':{n:'Revoada Radioativa'},'b:rupt':{n:'Manchete'},
  'b:eco':{n:'Quem Sou Eu?'},'b:nulo':{n:'Fragmentos'},'b:brasa':{n:'Brasa no Peito'},'b:hera':{n:'A Flor que Me Protegeu'},'b:ordon':{n:'O Preço'},'b:agulha':{n:'Ponto por Ponto'},'b:tico':{n:'A Última Sessão'},'b:tarja':{n:'Protocolo 23:59'}};
 const banHow=id=>unlOf('ban',id)?uHow(unlOf('ban',id)):id.startsWith('b:')?'300 🏆 com '+BR[id.slice(2)].name:BANS[id].how;
-const allBans=()=>['padrao','novato','veterano'].concat(typeof BANX_IDS!=='undefined'?BANX_IDS:[],ORDER.map(t=>'b:'+t)).sort((a,b)=>rRank(banRar(a))-rRank(banRar(b)));
+const allBans=()=>['padrao','novato','veterano'].concat(typeof BANX_IDS!=='undefined'?BANX_IDS:[],ORDER.map(t=>'b:'+t)).filter(id=>BANS[id]).sort((a,b)=>rRank(banRar(a))-rRank(banRar(b)));
 function bGrad(g,W,H,stops,v){const gr=v?g.createLinearGradient(0,0,0,H):g.createLinearGradient(0,0,W,H);stops.forEach((c,i)=>gr.addColorStop(i/(stops.length-1),c));g.fillStyle=gr;g.fillRect(0,0,W,H)}
 function bGlow(g,x,y,r,col,a){if(r<=0)return;const gr=g.createRadialGradient(x,y,0,x,y,r);gr.addColorStop(0,'rgba('+col+','+a+')');gr.addColorStop(1,'rgba('+col+',0)');g.fillStyle=gr;g.fillRect(x-r,y-r,r*2,r*2)}
 function bHex(g,x,y,r){g.beginPath();for(let k=0;k<6;k++){const a=k*Math.PI/3;g.lineTo(x+Math.cos(a)*r,y+Math.sin(a)*r)}g.closePath()}
@@ -20345,6 +20345,13 @@ function drawBanner(c,id,t){if(!c)return;fitCanvas(c);const g=c.getContext('2d')
 /*BAN_END*/
 $('pProf').onclick=()=>{openOv('profov');profTab('geral')};
 
+{const NB={ninguem:'Sem Nome',breu:'Escuridão Total',tranca:'Porta Trancada',herda:'Herança de Ouro',soma:'A Conta Fecha',pavio:'Pavio Curto',lee:'Lee na Pista',kael:'Decreto Absoluto'};
+ for(const t of ORDER){if(BANS['b:'+t])continue;BANS['b:'+t]={n:NB[t]||BR[t].name,r:'ÉPICA'};
+  BAND['b:'+t]=function(g,W,H,tm){const c=DCOL[t]||'200,200,220';bGrad(g,W,H,['#070a10','rgba('+c+',.35)','#05070c'],0);g.save();g.globalCompositeOperation='lighter';bGlow(g,W*.72,H*.5,H*1.1,c,.35+.08*Math.sin(tm*2));g.restore();
+   g.strokeStyle='rgba('+c+',.18)';g.lineWidth=2;for(let i=0;i<7;i++){g.beginPath();g.moveTo(W*(.05+i*.06),H);g.lineTo(W*(.3+i*.06),0);g.stroke()}
+   g.fillStyle='rgba(0,0,0,.35)';g.fillRect(0,H*.82,W,H*.18);bChar(g,t,W*.8,H*.98,H*.3,{at:tm});
+   g.font='bold '+Math.round(H*.26)+'px Impact,Arial Black,sans-serif';g.textBaseline='middle';g.fillStyle='#fff';g.strokeStyle='#05070c';g.lineWidth=H*.04;g.lineJoin='round';const nm=(NB[t]||BR[t].name).toUpperCase();g.strokeText(nm,W*.06,H*.45);g.fillText(nm,W*.06,H*.45);
+   g.font=Math.round(H*.11)+'px Helvetica,Arial,sans-serif';g.fillStyle='rgba('+c+',1)';g.fillText(BR[t].name.toUpperCase(),W*.065,H*.72)}}}
 BAND['b:agulha']=function(g,W,H,t){
  bGrad(g,W,H,['#1a0c12','#0a0408'],1);
  g.save();g.globalCompositeOperation='lighter';bGlow(g,W*.7,H*.45,H*.9,'255,58,92',.22);g.restore();
