@@ -6,7 +6,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="theme-color" content="#07080c">
-<script>window.__BUILD="20261214195131"</script>
+<script>window.__BUILD="20261214202215"</script>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" href="icons/icon-192.png">
 <link rel="apple-touch-icon" href="icons/icon-180.png">
@@ -15244,7 +15244,7 @@ function admHud(u){ADMB.forEach(([l,c],i)=>{const x=1.5*u,y=30*u+i*6.4*u;panel(x
 function admHit(x,y){const u=H/100;for(let i=0;i<3;i++){const bx=1.5*u,by=30*u+i*6.4*u;if(x>bx&&x<bx+13*u&&y>by&&y<by+5.2*u){const p=player;
   if(i===0){for(const b of brawlers)if(!b.isPlayer&&!b.minion&&b.alive)kill(b,p)}else if(i===1){if(!p.star)takeStar(p)}else p.charge=1;sfx('click');return true}}return false}
 function drawControls(){
- const p=player,u=H/100;
+ const p=player,u=H/100;if(NET.role!=='spec'){
  stickVis(inp.move,Math.min(H,W*.5,620)*.2,H-Math.min(H,W*.5,620)*.28,'rgba(255,255,255,.4)');
  const A=L.A,act=!!inp.aim;
  if(act)stickVis(inp.aim,A.x,A.y,'rgba(255,100,70,.7)');
@@ -15326,7 +15326,7 @@ function drawControls(){
    ctx.strokeStyle=on3||p.bAura>0?'#c8ff3a':'#666';ctx.lineWidth=G3.r*.1;ctx.lineCap='round';for(let i=0;i<3;i++){ctx.beginPath();ctx.arc(G3.x-G3.r*.1,G3.y,G3.r*(.25+.17*i),-.7,.7);ctx.stroke()}ctx.lineCap='butt'}
   if(p.bAura>0){ctx.strokeStyle='#fff';ctx.lineWidth=G3.r*.12;ctx.beginPath();ctx.arc(G3.x,G3.y,G3.r*1.1,-Math.PI/2,-Math.PI/2+TAU*clamp(p.bAura/5,0,1));ctx.stroke()}
   else if(!on3){ctx.fillStyle='rgba(0,0,0,.5)';ctx.beginPath();ctx.arc(G3.x,G3.y,G3.r*.92,0,TAU);ctx.fill();txt(''+Math.ceil(p.beamCd),G3.x,G3.y+G3.r*.04,G3.r*.75,'#fff')}
- }
+ }}
  bhHUD(p);
  if(training){
   panel(W/2-10*u,1.4*u,20*u,11.4*u,1.2*u);
@@ -15376,7 +15376,7 @@ function duelHUD(p,u){
   ctx.fillStyle=f<.3?(Math.sin(T*10)>0?'#ff3a3a':col):col;if(me)ctx.fillRect(x0+.6*u+iw-fw,2.3*u,fw,4*u);else ctx.fillRect(x0+.6*u,2.3*u,fw,4*u);
   ctx.fillStyle='rgba(255,255,255,.25)';if(me)ctx.fillRect(x0+.6*u+iw-fw,2.3*u,fw,1.2*u);else ctx.fillRect(x0+.6*u,2.3*u,fw,1.2*u);
   if(b)txt(''+Math.max(0,Math.ceil(b.alive?b.hp:0)),x0+bw/2,4.4*u,2.6*u,'#fff');
-  const nm=b?(me?'VOCÊ':b.name.toUpperCase())+' · '+((b.eco?BR.eco:BR[b.type]).name||'').toUpperCase():'';
+  const nm=b?(me&&NET.role!=='spec'?'VOCÊ':b.name.toUpperCase())+' · '+((b.eco?BR.eco:BR[b.type]).name||'').toUpperCase():'';
   txt(nm,me?x0+bw:x0,9.2*u,2.1*u,me?'#bfffe0':'#ffc4c4',me?'right':'left');
   for(let i=0;i<2;i++){const qx=me?x0+bw-1.3*u-i*3*u:x0+1.3*u+i*3*u;circ(ctx,qx,12.4*u,1.05*u,DU.wins[me?0:1]>i?'#ffd84a':'rgba(255,255,255,.12)','rgba(0,0,0,.7)',1.5)}
   if(b&&b.star)txt('☢',me?x0-2*u:x0+bw+2*u,4.4*u,3*u,'#c8ff3a');
@@ -23913,13 +23913,15 @@ function frHTML(){
  if(!CL)return'<div class="frw"><div class="clw"><div class="clc"><h3>👥 AMIGOS</h3><p>Conecte sua conta para adicionar amigos, ver o perfil deles e aceitar pedidos.</p><div class="clb"><button class="btn small gold" id="frAcc">☁ CONECTAR CONTA</button></div></div></div></div>';
  if(FR.chat)return chHTML();
  const R=FR.rows||[],am=R.filter(x=>x.st==='accepted'),inc=R.filter(x=>x.st==='pending'&&x.dir==='in'),out=R.filter(x=>x.st==='pending'&&x.dir==='out'),wb=frWait(),wun=wb.reduce((a,g)=>a+g.un,0);
- let h='<div class="frw"><div class="ptabs frt"><button data-ft="amigos" class="'+(FR.tab==='amigos'?'on':'')+'">👥 AMIGOS '+am.length+(FR.un-wun>0?' <i>● '+(FR.un-wun)+'</i>':'')+'</button><button data-ft="online" class="'+(FR.tab==='online'?'on':'')+'">🟢 ONLINE</button><button data-ft="pedidos" class="'+(FR.tab==='pedidos'?'on':'')+'">📨 PEDIDOS'+(inc.length?' <i>● '+inc.length+'</i>':'')+'</button><button data-ft="espera" class="'+(FR.tab==='espera'?'on':'')+'">📥 ESPERA'+(wun?' <i>● '+wun+'</i>':'')+'</button><button data-ft="buscar" class="'+(FR.tab==='buscar'?'on':'')+'">🔎</button></div><div class="clw"><div class="clc" style="flex:1">';
+ let h='<div class="frw"><div class="ptabs frt"><button data-ft="amigos" class="'+(FR.tab==='amigos'?'on':'')+'">👥 AMIGOS '+am.length+(FR.un-wun>0?' <i>● '+(FR.un-wun)+'</i>':'')+'</button><button data-ft="online" class="'+(FR.tab==='online'?'on':'')+'">🟢 ONLINE</button><button data-ft="vivo" class="'+(FR.tab==='vivo'?'on':'')+'">👁 AO VIVO</button><button data-ft="pedidos" class="'+(FR.tab==='pedidos'?'on':'')+'">📨 PEDIDOS'+(inc.length?' <i>● '+inc.length+'</i>':'')+'</button><button data-ft="espera" class="'+(FR.tab==='espera'?'on':'')+'">📥 ESPERA'+(wun?' <i>● '+wun+'</i>':'')+'</button><button data-ft="buscar" class="'+(FR.tab==='buscar'?'on':'')+'">🔎</button></div><div class="clw"><div class="clc" style="flex:1">';
  if(FR.err)h+='<p class="clm">'+escH(FR.err)+'</p>';
  if(FR.tab==='amigos'){
   h+=!FR.rows?'<p>Carregando…</p>':!am.length?'<p>Você ainda não tem amigos. Veja quem está na aba <b>🟢 ONLINE</b>, toque no nome de alguém no ranking ou use 🔎 pra pedir amizade!</p>':'<p class="cls" style="margin:0">Chame um amigo pra jogar online: <b>⚔ 1v1</b> (duelo), <b>🔓 LIBERADO</b> (1v1 com todos os lutadores) ou <b>👥 DUPLA</b> (vocês dois contra os bots). <b>💬</b> abre o chat.</p><div class="clr">'+am.map(x=>{const u=frUn(x.uid);return frRowH(x.p,'<button class="btn sm dark" data-chat="'+escH(x.uid)+'">💬'+(u?'<i class="chb">'+u+'</i>':'')+'</button><button class="btn sm gold" data-pl="duel" data-u="'+escH(x.uid)+'">⚔ 1v1</button><button class="btn sm green" data-pl="free" data-u="'+escH(x.uid)+'">🔓 LIBERADO</button><button class="btn sm blue" data-pl="duo" data-u="'+escH(x.uid)+'">👥 DUPLA</button>')}).join('')+'</div>'}
  else if(FR.tab==='online'){
   const L=FR.on;h+='<div class="clb" style="justify-content:space-between;align-items:center"><span class="cls" style="margin:0">'+(L?'🟢 <b>'+L.length+'</b> jogador'+(L.length===1?'':'es')+' online agora':'Procurando jogadores…')+'</span><button class="btn sm dark" id="onVis" style="flex:0 0 auto;width:auto">👁 APARECER ONLINE: '+(PF.hideOn?'NÃO':'SIM')+'</button></div>'+
    (!L?'<p>Carregando…</p>':!L.length?'<p>Ninguém online agora além de você. Chame um amigo ou volte daqui a pouco! 🙂</p>':'<div class="clr">'+L.map(p=>{const f=frFr(p.user_id),x=frRel(p.user_id);return frRowH(p,'<button class="btn sm dark" data-chat="'+escH(p.user_id)+'">💬</button><button class="btn sm gold" data-pl="duel" data-u="'+escH(p.user_id)+'">⚔ 1v1</button><button class="btn sm green" data-pl="free" data-u="'+escH(p.user_id)+'">🔓 LIBERADO</button>'+(f?'<span class="clm" style="color:#8fe9a8">✓ AMIGO</span>':!x?'<button class="btn sm blue" data-add="'+escH(p.user_id)+'">➕</button>':x.st==='pending'&&x.dir==='in'?'<button class="btn sm blue" data-acc="'+x.id+'">✅</button>':'<span style="font-size:1.8vh">⏳</span>'),'🟢 online'+(f?' · amigo':''))}).join('')+'</div>')}
+ else if(FR.tab==='vivo'){
+  h+='<div class="clb" style="justify-content:space-between;align-items:center"><span class="cls" style="margin:0">👁 Assista partidas online de amigos e da <b>ranqueada</b> ao vivo.</span><button class="btn sm dark" id="lvVis" style="flex:0 0 auto;width:auto">LIBERAR ASSISTIR: '+(PF.hideLive?'NÃO':'SIM')+'</button></div>'+spRows()}
  else if(FR.tab==='espera'){
   h+='<p class="cls" style="margin:0">📥 <b>Caixa de espera</b>: mensagens de quem ainda não é seu amigo. Só você vê. Abra, responda, aceite a amizade ou ignore.</p>'+
    (!FR.inbox?'<p>Carregando…</p>':!wb.length?'<p>Nenhuma mensagem na espera. 🎉</p>':'<div class="clr">'+wb.map(g=>{const p=frP(g.uid),x=frRel(g.uid);return'<div class="clrow frr"><span class="frn" data-u="'+escH(g.uid)+'">'+escH(p.name)+(g.un?' <i style="color:#ff5a7a;font-style:normal">● '+g.un+'</i>':'')+'<small>“'+escH(g.last.slice(0,60))+'”</small><small>'+escH(chT(g.at))+' · #'+clTag(g.uid)+'</small></span><button class="btn sm gold" data-chat="'+escH(g.uid)+'">ABRIR</button>'+(!x?'<button class="btn sm blue" data-add="'+escH(g.uid)+'">➕</button>':x.st==='pending'&&x.dir==='in'?'<button class="btn sm blue" data-acc="'+x.id+'">✅</button>':'')+'<button class="btn sm dark" data-ign="'+escH(g.uid)+'">🗑</button></div>'}).join('')+'</div>')}
@@ -23933,10 +23935,12 @@ function frHTML(){
 function frBind(B){
  const q=s=>B.querySelector(s);
  if(q('#frAcc'))q('#frAcc').onclick=()=>{sfx('click');openOv('profov');profTab('conta')};
- B.querySelectorAll('[data-ft]').forEach(b=>b.onclick=()=>{sfx('click');FR.tab=b.dataset.ft;if(FR.tab==='online'){prPing().then(onLoad)}if(FR.tab==='espera')frInbox(true);frUI()});
+ B.querySelectorAll('[data-ft]').forEach(b=>b.onclick=()=>{sfx('click');FR.tab=b.dataset.ft;if(FR.tab==='online'){prPing().then(onLoad)}if(FR.tab==='vivo'){spLoad()}if(FR.tab==='espera')frInbox(true);frUI()});
  B.querySelectorAll('[data-chat]').forEach(b=>b.onclick=()=>{sfx('click');chOpen(b.dataset.chat)});
  B.querySelectorAll('[data-add]').forEach(b=>b.onclick=()=>frDo('req',b.dataset.add));
  B.querySelectorAll('[data-ign]').forEach(b=>b.onclick=async()=>{sfx('click');try{const t=await clTok();await clReq('/rest/v1/messages?sender=eq.'+b.dataset.ign+'&target=eq.'+CL.uid,{m:'DELETE',h:{Prefer:'return=minimal'}},t);toast('🗑 Mensagens ignoradas.')}catch(e){toast(clErr(e))}frInbox(true)});
+ B.querySelectorAll('[data-sw]').forEach(b=>b.onclick=()=>{const g=(SP.list||[]).find(x=>x.room===b.dataset.sw);if(g)spWatch(g)});
+ if(q('#lvVis'))q('#lvVis').onclick=()=>{sfx('click');PF.hideLive=!PF.hideLive;savePF();toast(PF.hideLive?'👁 Ninguém poderá assistir suas partidas.':'👁 Seus amigos e a ranqueada podem assistir suas partidas.');frUI()};
  if(q('#onVis'))q('#onVis').onclick=async()=>{sfx('click');PF.hideOn=!PF.hideOn;savePF();if(PF.hideOn){try{const t=await clTok();await clReq('/rest/v1/presence?user_id=eq.'+CL.uid,{m:'DELETE',h:{Prefer:'return=minimal'}},t)}catch(e){}toast('👁 Você não aparece mais na lista online.')}else{await prPing();toast('🟢 Agora você aparece online.')}frUI()};
  if(q('#chBack'))q('#chBack').onclick=()=>{sfx('click');const i=$('chIn');FR.chat=null;FR.draft='';frUI();frInbox(true)};
  if(q('#chAdd'))q('#chAdd').onclick=()=>frDo('req',FR.chat.uid);
@@ -24046,7 +24050,7 @@ setTimeout(onbShow,1800);
 /* ----- timers de presença/chat ----- */
 setInterval(prPing,40000);setInterval(()=>frInbox(),12000);setTimeout(()=>{prPing();frInbox()},3500);
 setInterval(()=>{if(FR.chat&&$('friov').classList.contains('on')&&!document.hidden)chLoad()},3500);
-setInterval(()=>{if(FR.tab==='online'&&!FR.chat&&$('friov').classList.contains('on')&&!document.hidden){prPing();onLoad()}},10000);
+setInterval(()=>{if(FR.tab==='online'&&!FR.chat&&$('friov').classList.contains('on')&&!document.hidden){prPing();onLoad()}if(FR.tab==='vivo'&&!FR.chat&&$('friov').classList.contains('on')&&!document.hidden)spLoad()},8000);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden){prPing();frInbox()}});
 
 /* ================= ONLINE: partidas com amigos (host autoritativo) ================= */
@@ -24185,7 +24189,7 @@ function nHostNewMatch(){
  NET.mn=(NET.mn||0)+1;nRec(parts,NET.np);nRec(rings,NET.nr);nRec(floats,NET.nf);
  player.name=PF.name||'Host';
  const g=brawlers.find(b=>b.id===NET.gid);if(g){g.remote=true;g.isPlayer=false;g.name=NET.peer.name;g.skin=NET.peer.skin||''}
- NET.evq=[];NET.ctrl={mx:0,my:0,face:null};nSend('map',nMapMsg(),true);NET.snapAcc=1;NET.gWait=NET.peer?performance.now()+4500:0}
+ NET.evq=[];NET.ctrl={mx:0,my:0,face:null};nSend('map',nMapMsg(),true);SP.sentFor=NET.mn;try{spSendMap()}catch(e){}NET.snapAcc=1;NET.gWait=NET.peer?performance.now()+4500:0}
 function nDuelSetup(){const P=NET.peer;DU.ot=P.type;DU.on=P.name;DU.os=P.skin||''}
 function nFree(x,y){if(!hitsWall(x,y,.8))return{x,y};for(let r=1;r<6;r++)for(let a=0;a<8;a++){const X=x+Math.cos(a*TAU/8)*r*.9,Y=y+Math.sin(a*TAU/8)*r*.9;if(X>2&&Y>2&&X<N-2&&Y<N-2&&!hitsWall(X,Y,.8))return{x:X,y:Y}}return{x,y}}
 function nDuoSetup(){const P=NET.peer;let g=brawlers[1];
@@ -24209,8 +24213,8 @@ function nHostTick(rdt){
  if(!NET.on)return;
  if(performance.now()-Math.max(NET.lastIn,NET.heard||0)>7000&&!NET.lost){NET.lost=true;nGone();toast('📡 '+(NET.peer&&NET.peer.name||'Seu amigo')+' caiu'+(duel?' — você venceu o duelo':' — um bot assumiu o lugar'));nClose(true)}
  NET.snapAcc+=rdt;const iv=NET.p2p?1/20:1/15;
- if(NET.snapAcc>=iv&&state==='play'){NET.snapAcc=0;nSend('st',nSnap(),false)}}
-function nHostEnd(){if(!NET.on)return;NET.seq++;nSend('end',{mn:NET.mn,s:nSnap(),w:DU.wins},true);NET.phase='post';setTimeout(nPost,60)}
+ if(NET.snapAcc>=iv&&state==='play'){NET.snapAcc=0;const _S=nSnap();nSend('st',_S,false);try{spFeed(_S,iv)}catch(e){}}}
+function nHostEnd(){if(!NET.on)return;NET.seq++;{const _S=nSnap();nSend('end',{mn:NET.mn,s:_S,w:DU.wins},true);if(SP.specs.size)spWs('end',{mn:NET.mn,s:_S,w:DU.wins});spUnreg()}NET.phase='post';setTimeout(nPost,60)}
 
 /* o outro saiu no meio da partida: no 1v1 quem ficou vence, nos outros modos um bot assume */
 function nGone(){const g=brawlers.find(b=>b.remote);if(!g)return;g.remote=false;
@@ -24236,16 +24240,16 @@ function nApply(S){
  const nm=q=>NET.predT&&player&&_n-NET.predT<(NET.rtt||150)*1.5+250&&q&&hyp(q.x-player.x,q.y-player.y)<1.7;
  if(S.np)for(const p of nFix(S.np,M))if(!nm(p))parts.push(p);if(S.nr)for(const r of nFix(S.nr,M))if(!nm(r))rings.push(r);if(S.nf)for(const f of S.nf)floats.push(f);
  if(S.sq){const ps=NET.psfx||[];for(const q of S.sq){const i=ps.findIndex(p=>p[0]===q[0]&&_n-p[1]<1500);if(i>=0&&(q[1]===undefined||!player||hyp(q[1]-player.x,q[2]-player.y)<2.5)){ps.splice(i,1);continue}sfx(q[0],q[1],q[2])}}
- if(S.du){DU.wins=[S.du.w[1],S.du.w[0]];DU.round=S.du.r;if(S.du.cb!==DU.cb){DU.cb=S.du.cb;if(S.du.cb>0)tone('square',660,660,.12,.12);else if(S.du.cb===0)tone('square',990,1320,.35,.16)}}
+ if(S.du){DU.wins=NET.role==='spec'&&SP.f===SP.hid?[S.du.w[0],S.du.w[1]]:[S.du.w[1],S.du.w[0]];DU.round=S.du.r;if(S.du.cb!==DU.cb){DU.cb=S.du.cb;if(S.du.cb>0)tone('square',660,660,.12,.12);else if(S.du.cb===0)tone('square',990,1320,.35,.16)}}
  NET.evq=NET.evq.filter(e=>e[0]>(S.ia||0));
  if(player){if(NET.hpLast>=0&&player.hp<NET.hpLast-1){cam.shake=Math.min(.5,cam.shake+.18);if(player.hp<=0)vibrate([120,60,160]);else vibrate(25)}NET.hpLast=player.hp}
  if(state==='netwait'){state='play';closeOv();$('menu').classList.remove('on');$('result').classList.remove('on');$('dset').classList.remove('on')}}
 function nGuestStep(dt){
- T+=dt;nXPurge(0);
+ const SPC=NET.role==='spec';T+=dt;nXPurge(0);
  try{for(const a of nXArr()){for(let i=a.length-1;i>=0;i--){const S=a[i];if(!S||typeof S!=='object')continue;S._e=(S._e||0)+dt;if(typeof S.t==='number')S.t+=dt;
   if(typeof S.ux==='number'&&typeof S.spd==='number'&&typeof S.range==='number'){if(S.dist<S.range&&S._e<(S._pred?1.5:.25)){const v=S.spd*dt;S.x+=S.ux*v;S.y+=S.uy*v;S.dist+=v}else if(S._pred&&S.dist>=S.range)a.splice(i,1)}}}}catch(e){}
  {const pl=player;if(pl&&pl.alive){if(pl.shotCd>0)pl.shotCd-=dt;if(pl.castT>0)pl.castT-=dt;if(pl.gadCd>0)pl.gadCd-=dt;if(pl.stun>0)pl.stun-=dt}}
- for(const b of brawlers){if(b.anim){b.anim.t+=dt;if(b.anim.atk>0)b.anim.atk=Math.max(0,b.anim.atk-dt);if(b.anim.hurt>0)b.anim.hurt=Math.max(0,b.anim.hurt-dt)}if(b===player&&b.alive)continue;if(b.tx!==undefined){b.tt+=dt;const D=NET.sint||.06;let X,Y;if(b.tt<D&&b.sx!==undefined){const q=b.tt/D;X=b.sx+(b.tx-b.sx)*q;Y=b.sy+(b.ty-b.sy)*q}else{const e=Math.min(b.tt-D,NET.p2p?.1:.15);X=b.tx+(b.vx||0)*e;Y=b.ty+(b.vy||0)*e}const dd=hyp(X-b.x,Y-b.y);if(dd>3){b.x=X;b.y=Y}else{const k=1-Math.exp(-dt*28);b.x+=(X-b.x)*k;b.y+=(Y-b.y)*k}}}
+ for(const b of brawlers){if(b.anim){b.anim.t+=dt;if(b.anim.atk>0)b.anim.atk=Math.max(0,b.anim.atk-dt);if(b.anim.hurt>0)b.anim.hurt=Math.max(0,b.anim.hurt-dt)}if(!SPC&&b===player&&b.alive)continue;if(b.tx!==undefined){b.tt+=dt;const D=NET.sint||.06;let X,Y;if(b.tt<D&&b.sx!==undefined){const q=b.tt/D;X=b.sx+(b.tx-b.sx)*q;Y=b.sy+(b.ty-b.sy)*q}else{const e=Math.min(b.tt-D,NET.p2p?.1:.15);X=b.tx+(b.vx||0)*e;Y=b.ty+(b.vy||0)*e}const dd=hyp(X-b.x,Y-b.y);if(dd>3){b.x=X;b.y=Y}else{const k=1-Math.exp(-dt*28);b.x+=(X-b.x)*k;b.y+=(Y-b.y)*k}}}
  for(const p of projs){if(typeof p.vx==='number'&&typeof p.vy==='number'){p._e=(p._e||0)+dt;if(p._pred?p._e<1.5:p._e<(NET.p2p?.15:.25)){p.x+=p.vx*dt;p.y+=p.vy*dt}}}
  for(const S of asC){S._e=(S._e||0)+dt;S.t+=dt;S.sp+=dt*16;if(S._e<(S._pred?1.5:.2)){const v=S.spd*(S.ph?1.1:1)*dt;S.x+=S.ux*v;S.y+=S.uy*v}}
  for(const Z of asR){Z.t+=dt;for(const F of Z.fall)F.t+=dt}
@@ -24261,6 +24265,7 @@ function nGuestStep(dt){
  for(let i=floats.length-1;i>=0;i--){const f=floats[i];f.t+=dt;f.z+=1.2*dt;if(f.t>.9)floats.splice(i,1)}
  if(parts.length>GQ.parts*1.3)parts.splice(0,parts.length-GQ.parts);
  try{skStepAll(dt)}catch(e){}
+ if(SPC){if(NET.lastSnap&&performance.now()-NET.lastSnap>9000){toast('📡 Conexão com a partida perdida');spLeave(true)}return}
  // controles → host
  const c=playerCtrl(),now=performance.now();
  if(duel&&DU.cb!==0){c.fire=c.sup=null;c.gad=c.gad2=c.gad3=false;c.mx=c.my=0;c.face=null}
@@ -24285,6 +24290,9 @@ function nPredict(c,dt){const b=player;if(!b||!b.alive||b.tx===undefined)return;
 
 /* --- mensagens --- */
 function nHandle(ev,o){
+ if(NET.role==='spec'){spHandle(ev,o);return}
+ if(ev==='sp'&&NET.role==='host'&&NET.on&&!NET.party){spHostIn(o);return}
+ if(ev==='spx'&&NET.role==='host'){if(o&&typeof o.u==='string')SP.specs.delete(o.u);return}
  if(ev==='hi'&&NET.role==='host'&&!NET.on){
   if(!NET.inv||o.uid!==NET.inv.target)return;
   NET.peer={name:nmFix(String(o.name||'Amigo')).slice(0,14)||'Amigo',type:BR[o.type]?o.type:'kairo',skin:typeof o.skin==='string'?o.skin.slice(0,24):'',vc:typeof o.vc==='string'?o.vc.slice(0,60):'',uid:o.uid};
@@ -24321,7 +24329,8 @@ function nGuestStart(mode){
  NET.lastSnap=performance.now();state='netwait';nLobby('🎮 Entrando na partida de '+escH(NET.peer.name)+'…',false)}
 function nClose(keepGame){
  if(!keepGame){NET.free=false;NET.rk=false}
- try{if(NET.on)rtSend('bye',{g:(NET.party?PT.myGid:NET.myId)|0,h:NET.role==='host'?1:0})}catch(e){}
+ try{if(NET.role==='host'&&SP.reg)spUnreg()}catch(e){}
+ try{if(NET.on&&NET.role!=='spec')rtSend('bye',{g:(NET.party?PT.myGid:NET.myId)|0,h:NET.role==='host'?1:0})}catch(e){}
  clearInterval(NET.hb);clearInterval(NET.pollT);
  const ws=NET.ws;NET.ws=null;setTimeout(()=>{try{ws&&ws.close()}catch(e){}},300);
  try{NET.pc&&NET.pc.close()}catch(e){}
@@ -24408,7 +24417,7 @@ function nlCheck(){if(NET.role!=='host'||!NET.on||NET.phase!=='lobby'||NET.cdIv)
   clearInterval(NET.cdIv);NET.cdIv=0;tone('square',990,1320,.35,.16);nHostGo()},1000)}
 function nHostGo(){const P=NET.peer;NET.phase='game';NET.cdT=0;sel=NET.pk.type;NET.duo=NET.mode==='duo';NET.wasGuest=false;
  rtSend('go',{mode:NET.mode,gid:NET.gid});if(NET.p2p)nSend('go',{mode:NET.mode,gid:NET.gid},true);
- nlClose();closeOv();$('result').classList.remove('on');startGame(false,NET.mode==='duel')}
+ nlClose();closeOv();$('result').classList.remove('on');startGame(false,NET.mode==='duel');try{spReg()}catch(e){}}
 $('nlSk').onclick=()=>{if(!NET.on||!NET.pk)return;if(NET.cdT>0||NET.pk.ready){toast('Tire o PRONTO pra trocar a skin.');sfx('click');return}if(skCycle(NET.pk.type,1)){NET.pk.skin=mySkin(NET.pk.type);nlSend();nlRender()}};
 $('nlReady').onclick=()=>{if(!NET.on||!NET.pk||NET.cdT>0&&!NET.pk.ready)return;if(NET.peer&&NET.pk.type===NET.peer.type&&!NET.pk.ready){toast('Escolha outro personagem — '+NET.peer.name+' já está com '+BR[NET.pk.type].name);return}
  NET.pk.ready=!NET.pk.ready;sfx(NET.pk.ready?'claim':'click');nlSend();nlRender();nlCheck()};
@@ -24429,8 +24438,8 @@ function nPostRender(){const d=$('nlRes');if(!d)return;if(!NET.on||NET.phase!=='
  h.querySelectorAll('#nhList button').forEach(b=>b.onclick=e=>{e.stopPropagation();h.classList.remove('open');const i=+b.dataset.i;if(!NET.on||state!=='play'||(NET.emT>performance.now()))return;NET.emT=performance.now()+1500;sfx('click');
   if(NET.role==='host'){if(player&&player.alive)say(player,NEMO[i])}else nSend('emo',{i},true)});
  ['pointerdown','touchstart'].forEach(k=>h.addEventListener(k,e=>e.stopPropagation()));})();
-setInterval(()=>{NET.tx=NET.txN||0;NET.rx=NET.rxN||0;NET.txN=NET.rxN=0;const h=$('nhud');const on=NET.on&&NET.phase==='game'&&state==='play';h.style.display=on?'flex':'none';if(on){const r=NET.rtt?Math.round(NET.rtt):0;$('nhPing').textContent='📶 '+(r?r+'ms':'…')+' · '+(NET.p2p?'direta':'servidor')+' · ↑'+(NET.tx||0)+' ↓'+(NET.rx||0)+'/s'+(NET.jit?' · jitter '+Math.round(NET.jit)+'ms':'')}
- if(NET.on)nSend('pg',{t:performance.now()},true);
+setInterval(()=>{NET.tx=NET.txN||0;NET.rx=NET.rxN||0;NET.txN=NET.rxN=0;const h=$('nhud');const on=NET.on&&NET.phase==='game'&&state==='play'&&NET.role!=='spec';h.style.display=on?'flex':'none';if(on){const r=NET.rtt?Math.round(NET.rtt):0;$('nhPing').textContent='📶 '+(r?r+'ms':'…')+' · '+(NET.p2p?'direta':'servidor')+' · ↑'+(NET.tx||0)+' ↓'+(NET.rx||0)+'/s'+(NET.jit?' · jitter '+Math.round(NET.jit)+'ms':'')}
+ if(NET.on&&NET.role!=='spec')nSend('pg',{t:performance.now()},true);
  if(NET.on&&NET.phase!=='game'&&NET.heard&&performance.now()-NET.heard>15000){const n=NET.peer&&NET.peer.name||'Seu amigo';toast('📡 Conexão com '+n+' perdida');nClose(false);nPostRender()}
  if(NET.role==='guest'&&state==='netwait'&&NET.lastSnap&&performance.now()-NET.lastSnap>12000){toast('📡 Não deu pra entrar na partida');nClose(false)}
  if($('nlov').classList.contains('on'))nlPing()},1000);
@@ -24512,6 +24521,94 @@ function nPredAct(k,d,id){if(NET.predOff)return;const b=player;if(!b||!b.alive||
 {const _h=hurt;hurt=function(){if(NET.pred)return false;return _h.apply(this,arguments)}
  const _d=damageCell;damageCell=function(){if(NET.pred)return;return _d.apply(this,arguments)}
  const _s=sfx;sfx=function(n){if(NET.pred){const a=NET.psfx||(NET.psfx=[]);a.push([n,performance.now()]);if(a.length>24)a.shift()}return _s.apply(this,arguments)}}
+
+/* ================= ESPECTADOR: assistir partidas online (1v1, dupla e ranqueada) ================= */
+const SP={f:-1,hid:0,info:null,begun:false,specs:new Map(),acc:null,reg:false,hb:0,list:null,busy:false,t0:0,endT:0,swT:0};
+/* ---- HOST: anuncia a partida e manda o estado pra quem assiste ---- */
+async function spReg(){
+ if(!CL||PF.hideLive||NET.role!=='host'||NET.party||!NET.peer||!NET.room)return;
+ const P=NET.peer,b={room:NET.room,hn:String(PF.name||'Host').slice(0,14),gn:String(P.name||'Amigo').slice(0,14),ht:String(NET.pk&&NET.pk.type||sel).slice(0,24),gt:String(P.type||'kairo').slice(0,24),mode:NET.mode==='duo'?'duo':'duel',rk:!!NET.rk,free:!!NET.free,started_at:new Date().toISOString(),seen_at:new Date().toISOString()};
+ try{const t=await clTok();await clReq('/rest/v1/live_games?on_conflict=room',{m:'POST',h:{Prefer:'resolution=merge-duplicates,return=minimal'},b},t);SP.reg=true;
+  clearInterval(SP.hb);SP.hb=setInterval(async()=>{if(!SP.reg||NET.role!=='host'||!NET.on){spUnreg();return}try{const t2=await clTok();await clReq('/rest/v1/live_games?room=eq.'+NET.room,{m:'PATCH',h:{Prefer:'return=minimal'},b:{seen_at:new Date().toISOString()}},t2)}catch(e){}},15000)}catch(e){}}
+async function spUnreg(){clearInterval(SP.hb);SP.hb=0;const was=SP.reg,room=NET.room;SP.reg=false;SP.specs.clear();SP.acc=null;
+ if(was&&room&&CL)try{const t=await clTok();await clReq('/rest/v1/live_games?room=eq.'+room,{m:'DELETE',h:{Prefer:'return=minimal'}},t)}catch(e){}}
+async function spWs(ev,obj){const ws=NET.ws;if(!ws||ws.readyState!==1)return;if(ws.bufferedAmount>60000)return;
+ const js=JSON.stringify(obj);if(js.length>1500&&NCS){const z=await nZip(js);rtSend(ev,{z:b64e(z)})}else rtSend(ev,{j:js})}
+function spInfo(){const P=NET.peer||{};return{hid:player?player.id:0,hn:PF.name,gn:P.name,ht:NET.pk&&NET.pk.type,gt:P.type,duo:!!NET.duo,rk:!!NET.rk}}
+function spMapMsg(){if(!NET.g0||!NET.w0)return null;const w=[];for(let i=0;i<NET.g0.length;i++)if(NET.w0[i])w.push(i,Math.round(NET.w0[i]));
+ return{mn:NET.mn,g:b64e(NET.g0),w,sp:spawns,du:duel?{arena:DU.arena,wins:DU.wins,round:DU.round}:null,duel,duo:NET.duo,inf:spInfo()}}
+function spSendMap(){if(!SP.specs.size)return;const m=spMapMsg();if(m)spWs('smap',m)}
+function spHostIn(o){if(!SP.reg||!o||typeof o.u!=='string')return;const now=performance.now(),isNew=!SP.specs.has(o.u);
+ SP.specs.set(o.u,{n:String(o.n||'Alguém').slice(0,14),t:now});
+ if(isNew){toast('👁 '+SP.specs.get(o.u).n+' está assistindo');SP.mapT=0}
+ if(isNew||!SP.sentFor||SP.sentFor!==NET.mn||o.need){SP.sentFor=NET.mn;spSendMap()}}
+function spFeed(S,iv){if(!SP.specs.size)return;const now=performance.now();for(const[k,v]of SP.specs)if(now-v.t>16000)SP.specs.delete(k);if(!SP.specs.size)return;
+ const A=SP.acc||(SP.acc={np:[],nr:[],nf:[],sq:[],t:0});
+ if(S.np)for(const x of S.np)A.np.push(x);if(S.nr)for(const x of S.nr)A.nr.push(x);if(S.nf)for(const x of S.nf)A.nf.push(x);if(S.sq)for(const x of S.sq)A.sq.push(x);A.t+=iv;
+ if(A.t<.09)return;A.t=0;const X=Object.assign({},S,{np:A.np.slice(-80),nr:A.nr.slice(-30),nf:A.nf.slice(-30),sq:A.sq.slice(-30)});A.np=[];A.nr=[];A.nf=[];A.sq=[];delete X.ia;spWs('sst',X)}
+/* ---- ESPECTADOR ---- */
+async function spLoad(){if(!CL||SP.busy)return;SP.busy=true;
+ try{const t=await clTok(),since=new Date(Date.now()-40000).toISOString();
+  const r=await clReq('/rest/v1/live_games?select=room,host,hn,gn,ht,gt,mode,rk,free,started_at&seen_at=gt.'+encodeURIComponent(since)+'&order=started_at.desc&limit=30',{},t);
+  SP.list=(r||[]).filter(x=>x.host!==CL.uid&&/^[a-z0-9]{12,40}$/.test(x.room));FR.err=''}
+ catch(e){FR.err=clErr(e);if(!SP.list)SP.list=[]}
+ SP.busy=false;if(FR.tab==='vivo'&&!FR.chat)frUI()}
+function spRows(){const L=SP.list;if(!L)return'<p>Procurando partidas…</p>';if(!L.length)return'<p>Nenhuma partida ao vivo agora. Quando um amigo (ou alguém na ranqueada) estiver jogando online, ela aparece aqui. 🙂</p>';
+ return'<div class="clr">'+L.map(g=>{const f=frFr(g.host),md=g.rk?'🏅 RANQUEADA':g.mode==='duo'?'👥 DUPLA':g.free?'🔓 LIBERADO':'⚔ 1v1',tn=t=>(BR[t]&&BR[t].name)||t,sec=Math.max(0,Math.round((Date.now()-new Date(g.started_at).getTime())/1000)),mm=Math.floor(sec/60);
+  return'<div class="clrow frr"><span class="frn">'+escH(g.hn)+' <small style="display:inline;opacity:.7">('+escH(tn(g.ht))+')</small> ⚔ '+escH(g.gn)+' <small style="display:inline;opacity:.7">('+escH(tn(g.gt))+')</small><small>'+md+(f?' · amigo':'')+' · há '+(mm>0?mm+' min':sec+'s')+'</small></span><button class="btn sm gold" data-sw="'+escH(g.room)+'">👁 ASSISTIR</button></div>'}).join('')+'</div>'}
+function spCand(){return brawlers.filter(b=>!b.minion&&!b.micro)}
+function spFollow(id){SP.f=id;NET.myId=id;for(const b of brawlers)b.isPlayer=b.id===id;const b=brawlers.find(x=>x.id===id);if(b){player=b;viewer=b;cam.x=b.x;cam.y=b.y}spDU()}
+function spDU(){if(!duel)return;const o=spCand().find(b=>b.id!==SP.f);if(o){DU.on=o.name;DU.ot=o.type;DU.os=o.skin||''}}
+function spCycle(){const L=spCand();if(L.length<2)return;sfx('click');const i=L.findIndex(b=>b.id===SP.f),n=L[(i+1)%L.length];spFollow(n.id);SP.swT=performance.now()}
+async function spWatch(g){
+ if(!CL){toast('Conecte sua conta primeiro.');return}
+ if(NET.role){toast('Você já está numa sala.');return}
+ if(!g||!/^[a-z0-9]{12,40}$/.test(g.room))return;
+ nPrep();sfx('claim');
+ SP.f=-1;SP.begun=false;SP.info=g;SP.t0=performance.now();SP.endT=0;
+ Object.assign(NET,{role:'spec',room:g.room,on:false,free:false,rk:false,mapMn:-1,applied:-1,evq:[],evs:0,myId:-1,duo:false,wasGuest:false,heard:performance.now(),lastSnap:0});
+ nLobby('👁 Entrando na partida de <b>'+escH(g.hn)+'</b> contra <b>'+escH(g.gn)+'</b>…',true,'<button class="btn small dark" id="netCan">CANCELAR</button>');$('netCan').onclick=()=>spLeave(false);
+ try{await rtOpen(g.room);if(NET.role!=='spec')return;NET.on=true;NET.phase='game';NET.heard=performance.now();
+  let n=0;const hi=()=>{if(NET.role!=='spec'||SP.begun){clearInterval(NET.pollT);return}if(++n>16){spLeave(false);nLobby('⚠ Não deu pra entrar: a partida acabou ou o dono desativou.',true);return}rtSend('sp',{u:CL.uid,n:PF.name,need:1})};
+  hi();NET.pollT=setInterval(hi,2000)}
+ catch(e){if(NET.role==='spec'){spLeave(false);nLobby('⚠ Não deu pra entrar: '+escH(clErr(e)),true)}}}
+function spStart(m){
+ SP.begun=true;SP.info=Object.assign({},SP.info||{},m.inf||{});SP.hid=m.inf&&m.inf.hid!==undefined?m.inf.hid:0;
+ training=false;betting=false;duel=!!m.duel;auInit();AU.mode='game';
+ try{const el=document.documentElement;(el.requestFullscreen||el.webkitRequestFullscreen||function(){}).call(el)}catch(e){}
+ try{screen.orientation&&screen.orientation.lock&&screen.orientation.lock('landscape').catch(()=>{})}catch(e){}
+ brawlers=[];projs=[];cubes=[];parts=skArr();rings=skArr();SKPS=[];floats=[];feed=[];T=0;endT=-1;slow=0;tscale=1;hitstop=0;flash=0;killerRef=null;
+ NET.myId=SP.hid;SP.f=SP.hid;NET.duo=!!m.duo;NET.sm=new Map();
+ player=mkBrawler(SP.hid,nOk(sel),CX,CY,true,'');viewer=player;
+ inp.move=inp.aim=inp.sup=null;inp.mx=inp.my=0;inp.fireReq=inp.supReq=null;inp.gadReq=inp.gad2Req=inp.gad3Req=false;
+ NET.lastSnap=performance.now();state='netwait';NET.phase='game';NET.on=true}
+function spHandle(ev,o){
+ if(ev==='smap'){if(!SP.begun)spStart(o);else{duel=!!o.duel;NET.duo=!!o.duo}
+  nMapApply(o);NET.myId=SP.f<0?SP.hid:SP.f;
+  if(o.du){const w=o.du.wins;DU.wins=SP.f===SP.hid?[w[0],w[1]]:[w[1],w[0]];DU.round=o.du.round}
+  if(o.inf)SP.hid=o.inf.hid!==undefined?o.inf.hid:SP.hid;return}
+ if(ev==='sst'){if(!SP.begun)return;nApply(o);
+  if(brawlers.length){const me=brawlers.find(b=>b.id===SP.f);if(me){player=me;viewer=me}else if(SP.f>=0){const c=spCand().find(b=>b.alive)||spCand()[0];if(c)spFollow(c.id)}
+   spDU()}
+  return}
+ if(ev==='end'){if(!SP.begun)return;try{NET.applied=-1;NET.mapMn=o.mn;nApply(o.s)}catch(e){}
+  const w=o.w||[0,0],hostWon=w[0]>w[1],names=SP.info||{};SP.endT=performance.now();SP.endMsg=duel?'🏁 FIM! Vencedor: '+(hostWon?names.hn:w[1]>w[0]?names.gn:'empate'):'🏁 FIM DA PARTIDA';
+  setTimeout(()=>{if(NET.role==='spec')spLeave(true)},5200);return}
+ if(ev==='bye'&&o&&o.h){SP.endT=SP.endT||performance.now();SP.endMsg='🚪 O dono saiu da partida';setTimeout(()=>{if(NET.role==='spec')spLeave(true)},1800)}}
+function spLeave(fromGame){
+ const was=NET.role==='spec';if(!was)return;clearInterval(NET.pollT);
+ try{rtSend('spx',{u:CL&&CL.uid})}catch(e){}
+ SP.begun=false;SP.f=-1;SP.endT=0;nClose(false);closeOv();if(fromGame||state==='play'||state==='result'||state==='netwait')toMenu();spUI()}
+/* painel: quem está assistindo + botões */
+const spUi=document.createElement('div');spUi.id='spui';spUi.style.cssText='position:fixed;left:50%;bottom:2.2vh;transform:translateX(-50%);z-index:60;display:none;gap:1.2vh;align-items:center;font:700 2.4vh system-ui,sans-serif;color:#fff;background:rgba(8,10,16,.82);border:1px solid rgba(125,255,208,.5);border-radius:2vh;padding:1vh 1.6vh;touch-action:manipulation;user-select:none';
+spUi.innerHTML='<span id="spLbl">👁 Assistindo</span><button id="spSw" class="btn small gold" style="font-size:2.2vh;padding:.8vh 1.6vh">⟲ TROCAR</button><button id="spOut" class="btn small dark" style="font-size:2.2vh;padding:.8vh 1.6vh">🚪 SAIR</button>';document.body.appendChild(spUi);
+['pointerdown','touchstart','mousedown'].forEach(k=>spUi.addEventListener(k,e=>e.stopPropagation()));
+$('spSw').onclick=e=>{e.stopPropagation();spCycle()};$('spOut').onclick=e=>{e.stopPropagation();spLeave(true)};
+function spUI(){const on=NET.role==='spec'&&NET.on&&(state==='play');spUi.style.display=on?'flex':'none';if(!on)return;
+ const b=brawlers.find(x=>x.id===SP.f);$('spLbl').textContent=SP.endT?(SP.endMsg||'🏁 Fim'):'👁 '+(b?b.name:'…')+(b&&!b.alive?' (eliminado)':'');$('spSw').style.display=SP.endT?'none':''}
+setInterval(()=>{try{spUI();
+ if(NET.role==='spec'&&state==='play'&&!SP.endT){const b=brawlers.find(x=>x.id===SP.f);if(b&&!b.alive&&performance.now()-SP.swT>1800){const c=spCand().find(x=>x.alive);if(c){spFollow(c.id);SP.swT=performance.now()}}}
+ if(NET.role==='spec'&&NET.on&&SP.begun)rtSend('sp',{u:CL.uid,n:PF.name})}catch(e){}},1500);
 
 /* ================= SALA DA GALERA: vários amigos · Showdown em grupo · 2v2 · mini torneio ================= */
 const PT={kind:'galera',gm:'solo',df:'medium',code:'',tsz:1,chat:[],unread:0,noFF:false,mode:'show',slots:[],phase:'',spec:false,cur:null,tour:null,hbIv:0,joinIv:0,myType:null,myGid:-1,inMatch:false,b2g:{},g2b:{},post:null,cdT:0,cdTo:0,invShow:false,ready:false,team:0,sentAt:0};
@@ -33135,9 +33232,9 @@ function frame(now){
   if(slow>0){slow-=rdt;tscale=lerp(tscale,.3,.3)}else tscale=lerp(tscale,1,.15);
   let dt=Math.min(rdt,.066)*tscale*(ADM.spd||1);if(hitstop>0){hitstop-=rdt;dt=0}
   if(NET.on&&NET.role==='host'){const hl=NET.hostLast||0,gap=now-hl;dt=(hl&&gap<600?Math.min(.3,gap/1000):rdt)*(ADM.spd||1);NET.hostLast=now;hitstop=0;if(NET.gWait){if(now<NET.gWait)dt=0;else NET.gWait=0}}
-  if(NET.role==='guest'&&NET.on)nGuestStep(Math.min(rdt,.1));else if(dt>0){NUPD=1;try{const ns=Math.ceil(dt/.034),h=dt/ns;for(let i=0;i<ns;i++)update(h)}finally{NUPD=0}}
+  if((NET.role==='guest'||NET.role==='spec')&&NET.on)nGuestStep(Math.min(rdt,.1));else if(dt>0){NUPD=1;try{const ns=Math.ceil(dt/.034),h=dt/ns;for(let i=0;i<ns;i++)update(h)}finally{NUPD=0}}
   if(NET.role==='host'&&NET.on)try{nHostTick(rdt)}catch(e){console.warn(e)}
-  if(NET.role!=='guest'&&endT>=0){endT-=rdt;if(endT<0&&!(duel&&duelNext())){if(NET.role==='host')try{nHostEnd()}catch(e){}showResult()}}
+  if(NET.role!=='guest'&&NET.role!=='spec'&&endT>=0){endT-=rdt;if(endT<0&&!(duel&&duelNext())){if(NET.role==='host')try{nHostEnd()}catch(e){}showResult()}}
   let tg=player;if(betting)tg=betViewer();else if(!player.alive&&!training){tg=nAlly()||(killerRef&&killerRef.alive?killerRef:living()[0]||player)}
   viewer=tg;const k=1-Math.exp(-rdt*CAMS[GFX.cams]),bx=duel?clamp((CX-tg.x)*.3,-3.5,3.5):0,by=duel?clamp((CY-tg.y)*.2,-1.5,1.5):0;cam.x=lerp(cam.x,tg.x+bx,k);cam.y=lerp(cam.y,tg.y+by,k);
   cam.zt=lerp(cam.zt,1,Math.min(1,rdt*2.5));cam.zoom=lerp(cam.zoom,cam.zt,Math.min(1,rdt*10));
