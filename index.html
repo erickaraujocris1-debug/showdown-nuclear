@@ -6,7 +6,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="theme-color" content="#07080c">
-<script>window.__BUILD="20261214151521"</script>
+<script>window.__BUILD="20261214152134"</script>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" href="icons/icon-192.png">
 <link rel="apple-touch-icon" href="icons/icon-180.png">
@@ -11229,7 +11229,7 @@ function drawKael(c,o){
  let lean=(mv?.03:0)+prep*-.03+rel*.07+hurt*-.08+(kSt>0?-.03*Math.sin(kSt*Math.PI):0)+sitK*.0;
  const standUp=seat&&o.kStand!=null&&o.kStand>0&&o.kStand<1?Math.sin(o.kStand*Math.PI)*.12:0; lean+=standUp;
  const kn=kneel?1:0;
- const HIPY=-1.12+sitK*.38+kn*.52+(mv?.03:0)-prep*.03,HX0=idleW+(mv?Math.sin(ph)*.012:0)+prep*-.05+rel*.08;
+ const HIPY=-1.12+sitK*.38+kn*.52+(mv?.03:0)-prep*.03,HX0=idleW+(mv?Math.sin(ph)*.012:0)+prep*-.05+rel*.08-sitK*.16;
  const SHY=HIPY-.72-bob-(kn?.02:0),SHX=HX0+lean*.9; // centro dos ombros
  const hp=[HX0,HIPY],shB=[SHX-.23,SHY],shF=[SHX+.23,SHY];
  const HYY=SHY-.5+(kn?.1:0)+(hurt?.04:0),HXX=SHX+.03+lean*.5+(kn?.1:0)-hurt*.05;
@@ -15917,6 +15917,7 @@ function stFrame(now){
  if(ST.scene==='tome'){tmFilmDraw(c.getContext('2d'),w,h,t);tmFilmSound(t);if(t>=TMFDUR+.3)stStop();return}
  if(ST.scene==='et'){etFilmDraw(c.getContext('2d'),w,h,t);etFilmSound(t);if(t>=ETFDUR+.3)stStop();return}
  if(ST.scene==='kenzo'){kzFilmDraw(c.getContext('2d'),w,h,t);kzFilmSound(t);if(t>=KZFDUR+.3)stStop();return}
+ if(ST.scene==='kael'){kaFilmDraw(c.getContext('2d'),w,h,t);kaFilmSound(t);if(t>=KAFD+.3)stStop();return}
  if(ST.scene==='lee'){leFilmDraw(c.getContext('2d'),w,h,t);leFilmSound(t);if(t>=LEFDUR+.3)stStop();return}
  if(ST.scene==='pavio'){pvFilmDraw(c.getContext('2d'),w,h,t);pvFilmSound(t);if(t>=PVFDUR+.3)stStop();return}
  if(ST.scene==='soma'){soFilmDraw(c.getContext('2d'),w,h,t);soFilmSound(t);if(t>=SOFDUR+.3)stStop();return}
@@ -30433,6 +30434,198 @@ REACT.kael={sfx:'kaStep',L:['Hm.','Se me permite: não.','Vamos terminar isso co
 RES.kael={win:{q:'Foi... suficiente.'},lose:{q:'Interessante. Eu devia ter vindo inteiro.'}};
 const KSEL={s:'',t0:0};
 function kaSelMode(now){if(sel!=='kael'){KSEL.s=sel;return ''}if(KSEL.s!=='kael'){KSEL.s='kael';KSEL.t0=now}const k=clamp((now-KSEL.t0)/1000-.9,0,9)/2.6;fb.kael.kStand=k;return k<1?'seat':''}
+
+/* ================= KAEL: crônica "SEM TÍTULO" (Astéria, Edrian, a Rachadura) ================= */
+const KAT=[0,12,25,38,51,64,77],KAFD=91;
+const kaC=(a,b,x)=>{x=(x-a)/(b-a);return x<0?0:x>1?1:x};
+const kaK=(g,x,by,u,t,o)=>stChar(g,'kael',x,by,u,t,Object.assign({rim:'205,225,250',ls:-1,fx:1},o||{}));
+function kaSky(g,W,H,t,k){
+ const P=[['#2a1f48','#8a5a86','#f3b878'],['#04050d','#0a0e26','#1a2146'],['#0b0d16','#1d2233','#3d4660'],['#1a2220','#3a4a3c','#8d9a6a'],['#0a0b10','#1b1f2a','#34402f']][k];
+ bGrad(g,W,H,P,1);
+ if(k===1||k===0){for(let i=0;i<(k?90:30);i++){const tw=.5+.5*Math.sin(t*2+i);g.fillStyle='rgba(255,255,255,'+((k?.22:.12)+.5*tw*sr(i,5))+')';g.fillRect(sr(i,1)*W,sr(i,2)*H*.55,1.6,1.6)}}
+ if(k===0)zGlow(g,W*.2,H*.72,W*.6,'255,190,120',.4)}
+function kaCity(g,W,H,t,night,sh){ // torres de pedra clara de Astéria, em duas camadas
+ const base=H*.74;sh=sh||0;
+ for(let L=0;L<2;L++){const col=L?(night?'#0d1122':'#3a2c4c'):(night?'#141a30':'#54406a'),y=base+L*H*.02,sc=L?1:.7;
+  for(let i=0;i<14;i++){const bx=((i*W*.085+sh*(L?.5:.25))%(W*1.2))-W*.1,bw=W*(.04+.03*sr(i,L+3)),bh=H*(.16+.3*sr(i,L+4))*sc;
+   g.fillStyle=col;g.fillRect(bx,y-bh,bw,bh+H*.3);
+   if(sr(i,L+9)>.35){g.beginPath();g.moveTo(bx-bw*.08,y-bh);g.lineTo(bx+bw/2,y-bh-bw*(1.2+sr(i,L+7)));g.lineTo(bx+bw*1.08,y-bh);g.closePath();g.fill()}
+   if(L)for(let k=0;k<5;k++)if(sr(i*5+k,L+11)>.5){g.fillStyle='rgba(255,215,140,'+(night?.55:.4)+')';g.fillRect(bx+bw*(.2+.5*sr(k,i)),y-bh*(.15+.7*sr(i+k,2)),bw*.12,bw*.17)}}}
+ g.fillStyle=night?'#090c18':'#2a203a';g.fillRect(0,base+H*.03,W,H)}
+function kaTerrace(g,W,H,t,night){ // terraço de pedra clara com balaustrada
+ const y=H*.915;g.fillStyle=night?'#262b3e':'#5a4a6c';g.fillRect(0,y,W,H-y);g.fillStyle=night?'#3b415a':'#7c6a8c';g.fillRect(0,y,W,3);
+ g.fillStyle=night?'#1e2335':'#463858';for(let i=0;i<14;i++)g.fillRect(i*W/12,y,2,H-y);
+ const by=y-H*.1;g.fillStyle=night?'#2d3349':'#6b5a7c';g.fillRect(0,by,W,H*.012);
+ for(let i=0;i<22;i++){const x=i*W/20;g.fillStyle=night?'#262b3e':'#5e4e70';g.fillRect(x,by,W*.012,y-by);g.beginPath();g.arc(x+W*.006,by,W*.008,Math.PI,0);g.fill()}}
+function kaDadiva(g,x,y,t,col,seed){ // pequena Dádiva: luz que sobe de uma pessoa
+ for(let i=0;i<4;i++){const p=((t*.5+i*.25+seed*.13)%1),px=x+Math.sin(t*1.3+i+seed)*8*p,py=y-p*50;g.fillStyle='rgba('+col+','+(.8*(1-p))+')';g.beginPath();g.arc(px,py,2.5*(1-p)+.6,0,TAU);g.fill()}}
+function kaPerson(g,x,by,u,col,gcol,t,seed,flick){ // silhueta de um aldeão de Astéria com sua Dádiva
+ g.save();g.translate(x,by);g.fillStyle='#120e1c';g.beginPath();g.moveTo(-u*.16,0);g.lineTo(-u*.12,-u*.7);g.lineTo(u*.12,-u*.7);g.lineTo(u*.16,0);g.closePath();g.fill();g.beginPath();g.arc(0,-u*.82,u*.1,0,TAU);g.fill();
+ g.restore();if(flick<=0||Math.sin(t*30+seed*7)>-.3+flick*.3)kaDadiva(g,x+u*.12,by-u*.7,t,gcol,seed)}
+function kaCrack(g,W,H,t,x0,y0,x1,y1,open,col){ // a Rachadura: linha de luz entre mundos
+ if(open<=0)return;g.save();const n=14,pts=[];for(let i=0;i<=n;i++){const q=i/n,jx=(sr(i,31)-.5)*H*.09,jy=(sr(i,32)-.5)*H*.02;pts.push([x0+(x1-x0)*q+(i&&i<n?jx:0),y0+(y1-y0)*q+(i&&i<n?jy:0)])}
+ const m=Math.max(1,Math.floor(open*n));
+ g.globalCompositeOperation='lighter';
+ for(const[lw,al]of[[H*.05,.1],[H*.022,.22],[H*.008,.9]]){g.strokeStyle='rgba('+col+','+al*Math.min(1,open+.2)+')';g.lineWidth=lw;g.lineJoin='round';g.beginPath();pts.slice(0,m+1).forEach((p,i)=>i?g.lineTo(p[0],p[1]):g.moveTo(p[0],p[1]));g.stroke()}
+ const mid=pts[Math.min(m,n)];zGlow(g,mid[0],mid[1],H*.35*open,col,.35);g.restore()}
+function kaEdrian(g,x,by,u,t,fx,ga){ // zelador de Astéria: túnica cinza-azulada, capuz, barba branca, cajado com chaveiro
+ ga=ga||0;g.save();g.translate(x,by);g.scale(fx,1);const h=u*2.3,sw=Math.sin(t*1.4)*u*.015;
+ g.fillStyle='rgba(0,0,0,.4)';g.beginPath();g.ellipse(0,0,u*.6,u*.11,0,0,TAU);g.fill();
+ g.fillStyle='#2a3348';g.beginPath();g.moveTo(-u*.2,-h*.78);g.bezierCurveTo(-u*.5,-h*.45,-u*.55,-h*.12,-u*.5+sw,0);g.lineTo(u*.5+sw,0);g.bezierCurveTo(u*.55,-h*.12,u*.5,-h*.45,u*.2,-h*.78);g.closePath();g.fill();
+ g.fillStyle='#1d2436';g.beginPath();g.moveTo(0,-h*.78);g.lineTo(u*.2,-h*.78);g.bezierCurveTo(u*.5,-h*.45,u*.55,-h*.12,u*.5+sw,0);g.lineTo(u*.08,0);g.closePath();g.fill();
+ g.strokeStyle='#c9d4e6';g.lineWidth=u*.02;g.beginPath();g.moveTo(-u*.5+sw,-u*.08);g.lineTo(u*.5+sw,-u*.08);g.stroke();
+ g.strokeStyle='rgba(201,212,230,.5)';g.lineWidth=u*.012;g.beginPath();g.moveTo(-u*.03,-h*.76);g.quadraticCurveTo(u*.05,-h*.4,0,-u*.1);g.stroke();
+ g.fillStyle='#e3e8f0';g.beginPath();g.ellipse(0,-h*.83,u*.12,u*.14,0,0,TAU);g.fill(); // rosto
+ g.beginPath();g.moveTo(-u*.1,-h*.8);g.quadraticCurveTo(0,-h*.62,u*.1,-h*.8);g.quadraticCurveTo(u*.02,-h*.74,-u*.1,-h*.8);g.fill(); // barba
+ g.fillStyle='#1b2030';g.beginPath();g.moveTo(-u*.17,-h*.78);g.bezierCurveTo(-u*.2,-h*.97,u*.2,-h*.97,u*.17,-h*.78);g.quadraticCurveTo(u*.1,-h*.86,0,-h*.87);g.quadraticCurveTo(-u*.1,-h*.86,-u*.17,-h*.78);g.fill();
+ g.fillStyle='#10131c';g.fillRect(-u*.06,-h*.835,u*.04,u*.012);g.fillRect(u*.02,-h*.835,u*.04,u*.012);
+ { // cajado com chaveiro e luz pálida
+  const hx=u*.46,hy=-h*.4-ga*h*.1;g.strokeStyle='#2a3348';g.lineCap='round';g.lineWidth=u*.12;g.beginPath();g.moveTo(u*.14,-h*.7);g.quadraticCurveTo(u*.38,-h*.62,hx,hy);g.stroke();g.lineCap='butt';
+  g.save();g.translate(hx,hy);g.rotate(ga*.12);g.strokeStyle='#8c8f9c';g.lineWidth=u*.03;g.beginPath();g.moveTo(0,h*.4);g.lineTo(0,-h*.5);g.stroke();
+  g.strokeStyle='#d8dde8';g.lineWidth=u*.025;g.beginPath();g.arc(0,-h*.54,u*.08,0,TAU);g.stroke();
+  for(let i=0;i<3;i++){g.fillStyle='#dcb85c';g.beginPath();g.arc(Math.sin(t*2+i)*u*.012+(i-1)*u*.05,-h*.44+i*u*.03,u*.018,0,TAU);g.fill()}
+  zGlow(g,0,-h*.54,u*.3,'230,236,255',.4+ga*.25);g.restore();g.fillStyle='#e3e8f0';g.beginPath();g.arc(hx,hy,u*.055,0,TAU);g.fill()}
+ g.restore()}
+function kaStr(g,x,y,r,t,a){ // Estrela Nuclear: estrela de cinco pontas girando, brilho pálido esverdeado
+ g.save();g.translate(x,y);g.rotate(t*.6);zGlow(g,0,0,r*3.2,'190,255,170',.45*a);g.globalAlpha=a;g.beginPath();for(let i=0;i<10;i++){const rr=i%2?r*.45:r,an=-Math.PI/2+i*Math.PI/5;g.lineTo(Math.cos(an)*rr,Math.sin(an)*rr)}g.closePath();
+ g.fillStyle='#f4ffe0';g.shadowColor='#b8ff90';g.shadowBlur=r*.8;g.fill();g.restore()}
+function kaMural(g,W,H,t,sc){ // mural das lendas que rola atrás de Kael
+ const y=H*.915;bGrad(g,W,H,['#14101e','#2a2038','#4a3a58'],1);
+ for(let i=0;i<40;i++){g.fillStyle='rgba(255,230,180,'+(.06+.06*Math.sin(t+i))+')';g.fillRect(sr(i,3)*W,sr(i,4)*H*.8,2,2)}
+ const X=k=>W*(.7+k*1.1)-sc*W*1.1; // posição de cada lenda
+ // 0: Ordan, o Colosso (Vardem)
+ {const x=X(0),s=H*.8,a=kaC(-.2,.5,1);g.save();g.translate(x,y);g.fillStyle='#3a3250';g.beginPath();g.moveTo(-s*.25,0);g.lineTo(-s*.28,-s*.55);g.lineTo(-s*.4,-s*.62);g.lineTo(-s*.3,-s*.75);g.lineTo(-s*.1,-s*.78);g.lineTo(-s*.08,-s*.95);g.lineTo(s*.1,-s*.95);g.lineTo(s*.12,-s*.78);g.lineTo(s*.32,-s*.75);g.lineTo(s*.42,-s*.62);g.lineTo(s*.28,-s*.55);g.lineTo(s*.25,0);g.closePath();g.fill();
+  g.strokeStyle='rgba(180,170,210,.4)';g.lineWidth=2;g.stroke();g.fillStyle='rgba(255,170,90,.8)';g.fillRect(-s*.05,-s*.9,s*.03,s*.02);g.fillRect(s*.03,-s*.9,s*.03,s*.02);g.restore()}
+ // 1: Seraphine
+ {const x=X(1),s=H*.7;g.save();g.translate(x,y);g.fillStyle='#4a3a60';g.beginPath();g.moveTo(-s*.08,0);g.lineTo(-s*.06,-s*.5);g.lineTo(s*.06,-s*.5);g.lineTo(s*.08,0);g.closePath();g.fill();g.beginPath();g.arc(0,-s*.58,s*.06,0,TAU);g.fill();
+  for(const d of[-1,1]){g.beginPath();g.moveTo(d*s*.05,-s*.46);g.quadraticCurveTo(d*s*.5,-s*.75,d*s*.55,-s*.35);g.quadraticCurveTo(d*s*.3,-s*.45,d*s*.05,-s*.36);g.fill()}
+  g.strokeStyle='rgba(255,210,240,.5)';g.lineWidth=3;g.beginPath();g.arc(0,-s*.66,s*.1,0,TAU);g.stroke();g.restore()}
+ // 2: Vaelthar, o antigo, com três cidades nas costas
+ {const x=X(2),s=H*.8;g.save();g.translate(x,y);g.fillStyle='#2a2440';g.beginPath();g.moveTo(-s*.6,0);g.bezierCurveTo(-s*.55,-s*.35,-s*.2,-s*.55,s*.1,-s*.45);g.bezierCurveTo(s*.4,-s*.35,s*.55,-s*.2,s*.62,0);g.closePath();g.fill();
+  g.beginPath();g.moveTo(s*.4,-s*.35);g.quadraticCurveTo(s*.68,-s*.62,s*.5,-s*.78);g.quadraticCurveTo(s*.45,-s*.6,s*.36,-s*.45);g.fill();g.fillStyle='rgba(255,190,110,.8)';g.beginPath();g.arc(s*.52,-s*.72,s*.012,0,TAU);g.fill();
+  for(let i=0;i<3;i++){const cx=-s*.3+i*s*.25,cy=-s*.5+(i===1?-s*.07:0);g.fillStyle='#4e4468';for(let j=0;j<4;j++)g.fillRect(cx+j*s*.025,cy-s*(.04+.03*sr(i*4+j,1)),s*.018,s*(.04+.03*sr(i*4+j,1)))}g.restore()}
+ // 3: as Sete Coroas
+ {const x=X(3),s=H*.7;g.save();g.translate(x,y);for(let i=0;i<7;i++){const cx=(i-3)*s*.17,cy=-s*.35-Math.abs(i-3)*s*.02+Math.sin(t*1.4+i)*3;g.fillStyle='#dcb85c';g.beginPath();g.moveTo(cx-s*.06,cy);g.lineTo(cx-s*.07,cy-s*.07);g.lineTo(cx-s*.035,cy-s*.04);g.lineTo(cx,cy-s*.09);g.lineTo(cx+s*.035,cy-s*.04);g.lineTo(cx+s*.07,cy-s*.07);g.lineTo(cx+s*.06,cy);g.closePath();g.fill()}
+  zGlow(g,0,-s*.38,s*.7,'255,215,120',.18);g.restore()}
+ g.fillStyle='#1a1426';g.fillRect(0,y,W,H-y);g.fillStyle='#6a5a7c';g.fillRect(0,y,W,3)}
+
+/* ---- F1: Astéria, o mundo das Dádivas ---- */
+function kaF1(g,W,H,lt,t){kaSky(g,W,H,t,0);kaCity(g,W,H,t,0,t*2);kaTerrace(g,W,H,t,0);
+ const cols=[['255,150,90','255,196,120'],['120,200,255','180,230,255'],['170,255,150','210,255,190'],['255,130,200','255,190,230']];
+ for(let i=0;i<5;i++){const x=W*(.1+i*.14);kaPerson(g,x,H*.915-H*.1*0,H*.085,'#120e1c',cols[i%4][1],t,i,0)}
+ const ef=kaC(.2,1.6,lt);
+ kaK(g,W*.7,H*.915,H*.27,t,{mode:'seat',set:{kStand:0},alpha:ef});
+ zCap(g,W,H,'ASTÉRIA','O MUNDO DAS DÁDIVAS',sse(.5,1.2,lt)*(1-sse(3.8,4.3,lt)));
+ zLine(g,W,H,'— Em Astéria, todo mundo nasce com uma Dádiva.',sse(4.6,5,lt)*(1-sse(7.6,8,lt)));
+ zLine(g,W,H,'— A minha se chama Soberania. Nunca pedi por ela.',sse(8.4,8.8,lt)*(1-sse(11.4,11.8,lt)),'KAEL')}
+
+/* ---- F2: as lendas ---- */
+function kaF2(g,W,H,lt,t){const sc=kaC(0,12.4,lt)*3;kaMural(g,W,H,t,sc);
+ const slot=Math.min(3,Math.floor(sc+.0001)),f=sc-slot; // 0..1 dentro da lenda
+ const hit=slot<3?kaC(.18,.26,f)*(1-kaC(.3,.6,f)):0;
+ kaK(g,W*.28,H*.915,H*.27,t,{run:.9,set:{kcP:0}});
+ if(hit>0){g.save();g.globalCompositeOperation='lighter';g.strokeStyle='rgba(230,240,255,'+hit+')';g.lineWidth=H*.02;g.beginPath();g.moveTo(W*.34,H*.62);g.lineTo(W*.52,H*.62);g.stroke();zGlow(g,W*.5,H*.62,H*.3,'220,235,255',.5*hit);g.restore()}
+ const caps=[['ORDAN, O COLOSSO','CAIU EM VARDEM'],['SERAPHINE','NÃO SOBREVIVEU AO DUELO'],['VAELTHAR, O ANTIGO','TRÊS CIDADES SOBRE AS COSTAS DELE'],['AS SETE CORAS','ELE GANHOU. E RECUSOU TODAS']];caps[3][0]='AS SETE COROAS';
+ const a=sse(.05,.2,f)*(1-sse(.86,.98,f));zCap(g,W,H,caps[slot][0],caps[slot][1],a);
+ zLine(g,W,H,'— Chamam ele de lenda. Ele chama de "o que aconteceu".',sse(11.2,11.6,lt)*(1-sse(12.1,12.4,lt)))}
+
+/* ---- F3: a Noite Zero chega a Astéria ---- */
+function kaF3(g,W,H,lt,t){kaSky(g,W,H,t,1);kaCity(g,W,H,t,1,t*.5);
+ const op=sse(1.2,6.5,lt);kaCrack(g,W,H,t,W*.18,-H*.02,W*.62,H*.66,op,'235,245,255');kaTerrace(g,W,H,t,1);
+ const fl=sse(2,7,lt);for(let i=0;i<5;i++)kaPerson(g,W*(.1+i*.14),H*.915,H*.085,'#0c0f1c','200,215,255',t,i,fl);
+ const sk=sse(5.4,10.6,lt);
+ kaK(g,W*.7,H*.915,H*.27,t,{mode:'seat',set:{kStand:sk*.97}});
+ if(lt>6.8)g.fillStyle='rgba(255,255,255,'+.6*Math.max(0,1-(lt-6.8)*4)+')',g.fillRect(0,0,W,H);
+ zCap(g,W,H,'NOITE ZERO','O CÉU DE ASTÉRIA RACHOU',sse(.5,1.2,lt)*(1-sse(4.2,4.8,lt)));
+ zLine(g,W,H,'— O céu rachou numa noite só. Nenhuma Dádiva se apagou de vez.',sse(7.6,8,lt)*(1-sse(10.2,10.6,lt)));
+ zLine(g,W,H,'— Mas ficou claro que existia um lado de fora.',sse(10.8,11.2,lt)*(1-sse(12.6,12.9,lt)),'KAEL')}
+
+/* ---- F4: Edrian ---- */
+function kaF4(g,W,H,lt,t){kaSky(g,W,H,t,1);kaCity(g,W,H,t,1,0);kaCrack(g,W,H,t,W*.76,-H*.02,W*.86,H*.88,1,'235,245,255');
+ g.fillStyle='#262b3e';g.fillRect(0,H*.915,W,H);g.fillStyle='#3b415a';g.fillRect(0,H*.915,W,3);
+ for(let i=0;i<3;i++){g.fillStyle='rgba(235,245,255,'+(.05+.04*Math.sin(t+i))+')';g.beginPath();g.ellipse(W*.8,H*.915,W*(.08+i*.03),H*.015,0,0,TAU);g.fill()}
+ const k=kaC(.2,5.4,lt),kx=W*(.1+.34*k),walk=lt>.2&&lt<5.4?1:0;
+ kaEdrian(g,W*.78,H*.915,H*.26,t,-1,lt>3&&lt<7?1:0);
+ kaK(g,kx,H*.915,H*.27,t,{run:walk?.9:0,set:{kcP:0}});
+ zCap(g,W,H,'EDRIAN','ZELADOR DE ASTÉRIA',sse(.5,1.2,lt)*(1-sse(3.6,4.2,lt)));
+ zLine(g,W,H,'— Eu guardo a Rachadura. Não posso sair daqui, nem entrar no torneio de lá.',sse(4.6,5,lt)*(1-sse(7.4,7.8,lt)),'EDRIAN');
+ zLine(g,W,H,'— Posso mandar um só. O mais forte.',sse(7.9,8.3,lt)*(1-sse(9.8,10.2,lt)),'EDRIAN');
+ zLine(g,W,H,'— Então me diga que existe alguém mais forte. Seria uma novidade.',sse(10.3,10.7,lt)*(1-sse(11.9,12.3,lt)),'KAEL');
+ zLine(g,W,H,'— Não existe. Por isso eu chamei você.',sse(12.4,12.7,lt),'EDRIAN')}
+
+/* ---- F5: o preço da travessia ---- */
+function kaF5(g,W,H,lt,t){kaSky(g,W,H,t,2);
+ const cr=kaC(0,1.5,lt);kaCrack(g,W,H,t,W*.84,-H*.05,W*.9,H*1.0,cr,'235,245,255');
+ g.fillStyle='#1d2233';g.fillRect(0,H*.915,W,H);g.fillStyle='#3d4660';g.fillRect(0,H*.915,W,3);
+ const kx=W*(.3+.3*kaC(0,5,lt)),walk=lt<5?.9:0,tear=kaC(5.2,7.6,lt),seal=kaC(7.4,9.4,lt);
+ kaEdrian(g,W*.12,H*.915,H*.24,t,1,lt>2?1:0);
+ // anel de poder: um quarto é arrancado e flui para a Rachadura
+ {const cx=kx,cy=H*.915-H*.27*1.15;g.save();g.globalCompositeOperation='lighter';for(let q=0;q<4;q++){const a0=q*Math.PI/2+t*.2,a1=a0+Math.PI/2-.12,off=q===0?tear*W*.5:0,al=q===0?(1-tear*.9):.9;
+   g.strokeStyle='rgba(215,230,255,'+al*.8+')';g.lineWidth=H*.012;g.beginPath();g.ellipse(cx+(q===0?off:0),cy-(q===0?tear*H*.12:0),H*.25,H*.34,0,a0,a1);g.stroke()}
+  g.restore()}
+ kaK(g,kx,H*.915,H*.27,t,{run:walk,set:{kcP:0}});
+ if(tear>0&&tear<1)for(let i=0;i<10;i++){const p=((t*1.6+i*.1)%1),px=kx+(W*.86-kx)*p,py=(H*.915-H*.27*1.15)-(H*.3)*p*p+Math.sin(p*9+i)*6;g.fillStyle='rgba(225,238,255,'+(.8*(1-p))+')';g.fillRect(px,py,5,5)}
+ if(seal>0){g.save();g.globalAlpha=seal;g.strokeStyle='rgba(205,215,235,.8)';g.lineWidth=H*.006;const cx=kx,cy=H*.915-H*.27*1.1;g.beginPath();g.ellipse(cx,cy,H*.12,H*.3,0,0,TAU);g.stroke();for(let i=0;i<6;i++){const a=i*1.05;g.beginPath();g.moveTo(cx+Math.cos(a)*H*.12,cy+Math.sin(a)*H*.3);g.lineTo(cx+Math.cos(a)*H*.17,cy+Math.sin(a)*H*.4);g.stroke()}g.restore()}
+ zCap(g,W,H,'A RACHADURA','O PREÇO DA TRAVESSIA',sse(.5,1.2,lt)*(1-sse(3.6,4.2,lt)));
+ zLine(g,W,H,'— Quem atravessa paga. Um quarto do poder fica do outro lado.',sse(5,5.4,lt)*(1-sse(7.8,8.2,lt)),'EDRIAN');
+ zLine(g,W,H,'— E o selo de Vaelthar trancou o resto.',sse(8.4,8.8,lt)*(1-sse(10.4,10.8,lt)));
+ zLine(g,W,H,'— Hm. Então é assim que se sente ser comum.',sse(11,11.4,lt),'KAEL')}
+
+/* ---- F6: o outro lado, a arena ---- */
+function kaF6(g,W,H,lt,t){kaSky(g,W,H,t,3);
+ g.fillStyle='#0f1612';for(let i=0;i<16;i++){const bx=i*W*.07,bh=H*(.12+.3*sr(i,41));g.fillRect(bx,H*.74-bh,W*.05,bh+H*.2);if(sr(i,42)>.5)g.fillRect(bx+W*.01,H*.74-bh-H*.03,W*.02,H*.03)}
+ zGlow(g,W*.7,H*.74,W*.5,'170,255,130',.22);
+ g.fillStyle='#161d18';g.fillRect(0,H*.915,W,H);g.fillStyle='#3a4a3c';g.fillRect(0,H*.915,W,3);
+ // portão da arena com luzes
+ g.fillStyle='#10140f';g.fillRect(W*.62,H*.4,W*.06,H*.52);g.fillRect(W*.86,H*.4,W*.06,H*.52);g.fillRect(W*.62,H*.36,W*.3,H*.05);
+ for(let i=0;i<5;i++){zGlow(g,W*(.65+i*.055),H*.385,H*.05,'255,230,140',.8)}
+ // multidão que grita
+ for(let i=0;i<9;i++){const x=W*(.1+sr(i,50)*.85),jmp=Math.max(0,Math.sin(t*5+i*2))*H*.025;g.fillStyle='#070908';g.beginPath();g.arc(x,H*.88-jmp,H*.016,0,TAU);g.fill();g.fillRect(x-H*.012,H*.88-jmp+H*.01,H*.024,H*.03);g.fillRect(x-H*.03,H*.86-jmp,H*.01,H*.04);g.fillRect(x+H*.02,H*.86-jmp,H*.01,H*.04)}
+ const en=kaC(.5,4.6,lt),kx=W*(-.05+.5*en);
+ kaK(g,kx,H*.915,H*.27,t,{run:lt<5?.9:0,set:{kEnT:lt<5?1.7*(1-en):0,kcP:0}});
+ zCap(g,W,H,'O OUTRO LADO','ARENA · UM ANO DEPOIS DA EXPLOSÃO',sse(.5,1.2,lt)*(1-sse(3.6,4.2,lt)));
+ zLine(g,W,H,'— Todos aqui gritam. Que cansativo.',sse(5.6,6,lt)*(1-sse(8.2,8.6,lt)),'KAEL');
+ zLine(g,W,H,'— Nenhum deles parece saber quem eu sou. Ótimo.',sse(8.8,9.2,lt)*(1-sse(12.2,12.6,lt)),'KAEL')}
+
+/* ---- F7: a Estrela e o selo que racha ---- */
+function kaF7(g,W,H,lt,t){kaSky(g,W,H,t,4);zGlow(g,W*.5,H*.55,W*.6,'200,255,170',.12+.1*kaC(4,8,lt));
+ g.fillStyle='#161d18';g.fillRect(0,H*.915,W,H);g.fillStyle='#3a4a3c';g.fillRect(0,H*.915,W,3);
+ g.fillStyle='rgba(120,255,110,.07)';g.beginPath();g.ellipse(W*.5,H*.915,W*.4,H*.04,0,0,TAU);g.fill();
+ const sa=kaC(1.2,2.4,lt),sy=H*.38+Math.sin(t*1.5)*H*.012;kaStr(g,W*.68,sy,H*.045,t,sa);
+ const reach=kaC(3.2,5,lt),col=kaC(5,8.2,lt);
+ kaK(g,W*.4,H*.915,H*.27,t,{star:col>.5,set:{kStT:col>0&&col<1?1.9*(1-col):0,kcP:0}});
+ if(col>0)g.save(),g.globalCompositeOperation='lighter',zGlow(g,W*.4,H*.915-H*.27*1.4,H*.5*Math.sin(Math.min(1,col)*Math.PI),'255,214,120',.5),g.restore();
+ if(reach>0&&col<1){g.save();g.globalCompositeOperation='lighter';g.strokeStyle='rgba(200,255,170,'+.5*reach*(1-col)+')';g.lineWidth=H*.006;g.beginPath();g.moveTo(W*.68,sy);g.quadraticCurveTo(W*.55,sy-H*.1,W*.45,H*.915-H*.27*1.25);g.stroke();g.restore()}
+ zCap(g,W,H,'A ESTRELA NUCLEAR','O SELO RACHA. A SOBERANIA DESPERTA',sse(1,1.6,lt)*(1-sse(5.4,6,lt)));
+ zLine(g,W,H,'— Eu não vim atrás de coroa nenhuma.',sse(6.6,7,lt)*(1-sse(9.2,9.6,lt)),'KAEL');
+ zLine(g,W,H,'— Vim porque me pediram. Educadamente.',sse(9.8,10.2,lt)*(1-sse(12.2,12.6,lt)),'KAEL');
+ fTitle(g,W,H,sse(11.8,12.9,lt),'KAEL','O ÚLTIMO MITO DE ASTÉRIA','225,235,250')}
+
+function kaFilmDraw(g,W,H,t){g.setTransform(1,0,0,1,0,0);g.globalAlpha=1;g.globalCompositeOperation='source-over';g.shadowBlur=0;g.lineCap='butt';g.fillStyle='#000';g.fillRect(0,0,W,H);
+ let sc=0;for(let i=1;i<7;i++)if(t>=KAT[i])sc=i;[kaF1,kaF2,kaF3,kaF4,kaF5,kaF6,kaF7][sc](g,W,H,t-KAT[sc],t);fCine(g,W,H,t,KAT,KAFD,[])}
+function kaFilmSound(t){if(!AU.ctx)return;const F=ST.fired,ev=(k,at,fn)=>{if(!F[k]&&t>=at){F[k]=1;try{fn()}catch(e){}}};
+ ev('k1',.2,()=>{tone('sine',196,196,6,.04);tone('triangle',294,294,6,.03,.1);noise(8,.02,300,1000,'bandpass',.5)});
+ for(let i=0;i<4;i++)ev('kl'+i,KAT[1]+i*3.1+2.4,()=>{tone('sine',110,60,.5,.2);noise(.2,.18,1800,500,'bandpass',1)});
+ ev('k3a',KAT[2]+1.2,()=>{tone('sine',70,40,5,.12);noise(2,.12,200,4000,'bandpass',.9)});
+ ev('k3b',KAT[2]+6.8,()=>{tone('sine',1200,300,.8,.1);noise(.6,.2,800,6000,'bandpass',.8)});
+ ev('k4',KAT[3]+.3,()=>{tone('sine',98,98,9,.05);tone('triangle',147,147,9,.03,.5)});
+ ev('k5a',KAT[4]+5.1,()=>{noise(2.6,.14,400,3600,'bandpass',.9);tone('sawtooth',500,90,2.4,.05)});
+ ev('k5b',KAT[4]+7.6,()=>{tone('sine',90,60,1,.2);noise(.4,.2,1500,300,'lowpass',.8)});
+ ev('k6',KAT[5]+.2,()=>{noise(12,.05,200,900,'bandpass',.5)});
+ for(let i=0;i<5;i++)ev('k6s'+i,KAT[5]+.9+i*.95,()=>{tone('sine',105,52,.3,.2)});
+ ev('k7a',KAT[6]+3.3,()=>{tone('sine',392,784,1.4,.07);tone('triangle',587,1175,1.4,.05,.1)});
+ ev('k7b',KAT[6]+5.2,()=>{noise(1.1,.2,600,6000,'bandpass',.9);tone('sine',784,1568,1.2,.1);tone('sine',98,98,2,.14)})}
+function memKa1(g,W,H,t){kaF1(g,W,H,8,t);mFX(g,W,H,t,{vig:.45,date:'O MUNDO DAS DÁDIVAS'})}
+function memKa2(g,W,H,t){kaF2(g,W,H,9,t);mFX(g,W,H,t,{vig:.5,date:'AS LENDAS'})}
+function memKa3(g,W,H,t){kaF4(g,W,H,9,t);mFX(g,W,H,t,{vig:.5,date:'O ZELADOR DE ASTÉRIA'})}
+function memKa4(g,W,H,t){kaF5(g,W,H,9.2,t);mFX(g,W,H,t,{vig:.5,date:'A RACHADURA'})}
+MEMS.kael=[
+ {id:'kael:1',cap:'Em Astéria todo mundo nasce com uma Dádiva, e a minha se chama Soberania. Nunca pedi por ela. Passei a vida sendo chamado de coisas que eu não escolhi.',at:20,draw:memKa1},
+ {id:'kael:2',cap:'Venci Ordan, o Colosso, em Vardem. Venci Seraphine. Venci Vaelthar, que carregava três cidades nas costas. Ganhei as Sete Coroas e recusei todas. Eu não gosto de títulos.',at:150,draw:memKa2},
+ {id:'kael:3',cap:'Edrian guarda a Rachadura e não pode sair do posto. Disse que podia mandar um só, o mais forte. Eu perguntei se existia alguém mais forte que eu. Ele não respondeu, e foi a resposta.',at:400,draw:memKa3},
+ {id:'kael:4',cap:'Atravessar custou um quarto do meu poder. O selo de Vaelthar trancou o resto. Ainda sei tudo o que sabia, só não posso tudo o que podia. Imagino que isso seja o normal para vocês.',at:600,draw:memKa4}];
+Object.assign(CHDUR,{kael:KAFD});
+PERS.push({t:'kael',n:'KAEL',name:'O ÚLTIMO MITO DE ASTÉRIA',desc:'Lenda de Astéria, o mundo onde cada um nasce com uma Dádiva. Derrotou Ordan, o Colosso, superou Seraphine, venceu Vaelthar e ganhou as Sete Coroas, recusando todas. Não foi irradiado: a Soberania é dele desde sempre. O zelador Edrian, que não pode deixar a Rachadura, mandou o mais forte. A travessia custou um quarto do poder dele, e o selo de Vaelthar prende o resto.',play:()=>stStart('kael')});
 
 function memMusic(on){clearInterval(memMusic.iv);clearTimeout(memDemo.tm);if(!on){AU.boost=1;return}auInit();AU.boost=0;if(MEMT==='bia'){memMusicBia();return}if(MEMT==='hera'){memMusicHera();return}if(MEMT==='brasa'){memMusicBrasa();return}if(MEMT==='eco'){memMusicEco();return}if(MEMT==='nulo'){memMusicNulo();return}if(MEMT==='ordon'){memMusicOrdon();return}if(MEMT==='zac'){memMusicZac();return}if(MEMT==='vamp'){memMusicVamp();return}if(MEMT==='rupt'){memMusicRupt();return}if(MEMT==='tarja'){memMusicTarja();return}if(MEMT==='tico'){memMusicTico();return}if(MEMT==='agulha'){memMusicAgulha();return}
  const P=[[220,262,330,392],[175,220,262,349],[131,196,262,330],[196,247,294,392]];let k=0;
