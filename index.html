@@ -6,7 +6,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="theme-color" content="#07080c">
-<script>window.__BUILD="20261214151002"</script>
+<script>window.__BUILD="20261214151521"</script>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" href="icons/icon-192.png">
 <link rel="apple-touch-icon" href="icons/icon-180.png">
@@ -11231,7 +11231,7 @@ function drawKael(c,o){
  const kn=kneel?1:0;
  const HIPY=-1.12+sitK*.38+kn*.52+(mv?.03:0)-prep*.03,HX0=idleW+(mv?Math.sin(ph)*.012:0)+prep*-.05+rel*.08;
  const SHY=HIPY-.72-bob-(kn?.02:0),SHX=HX0+lean*.9; // centro dos ombros
- const hp=[HX0,HIPY],shB=[SHX-.27,SHY],shF=[SHX+.27,SHY];
+ const hp=[HX0,HIPY],shB=[SHX-.23,SHY],shF=[SHX+.23,SHY];
  const HYY=SHY-.5+(kn?.1:0)+(hurt?.04:0),HXX=SHX+.03+lean*.5+(kn?.1:0)-hurt*.05;
  c.lineJoin='round';c.lineCap='round';c.save();c.scale(.95,.95);
  // ---------- chão, brilho, cadeira ----------
@@ -11272,9 +11272,9 @@ function drawKael(c,o){
   // manga do casaco
   kzLimb(c,sh[0],sh[1],el[0],el[1],.125,.108,kzLG(c,sh[0],sh[1],el[0],el[1],front?[P.bk3,P.bk2]:[P.bk2,P.bk]),.024);
   // antebraço: camisa branca e proteção prateada com gravação
-  kzLimb(c,el[0],el[1],hd[0],hd[1],.1,.075,kzLG(c,el[0],el[1],hd[0],hd[1],front?[P.wh,P.whD]:[P.whD,P.svD]),.022);
+  kzLimb(c,el[0],el[1],hd[0],hd[1],.092,.07,kzLG(c,el[0],el[1],hd[0],hd[1],front?[P.bk4,P.bk3]:[P.bk3,P.bk2]),.022);
   c.save();c.translate(el[0],el[1]);c.rotate(a);const L=Math.hypot(hd[0]-el[0],hd[1]-el[1]);
-  c.fillStyle=kzLG(c,0,-.1,0,.1,[P.svL,P.sv,P.svD]);c.strokeStyle=INK;c.lineWidth=.016;c.beginPath();c.moveTo(L*.28,-.095);c.lineTo(L*.86,-.072);c.lineTo(L*.86,.072);c.lineTo(L*.28,.098);c.closePath();c.fill();c.stroke();
+  c.fillStyle=kzLG(c,0,-.08,0,.08,[P.sv,P.svD,'#4c5666']);c.strokeStyle=INK;c.lineWidth=.016;c.beginPath();c.moveTo(L*.34,-.082);c.lineTo(L*.88,-.064);c.lineTo(L*.88,.064);c.lineTo(L*.34,.085);c.closePath();c.fill();c.stroke();
   c.strokeStyle=st?P.gd:P.svD;c.lineWidth=.01;c.beginPath();c.moveTo(L*.36,0);c.lineTo(L*.78,0);c.moveTo(L*.44,-.045);c.lineTo(L*.52,0);c.lineTo(L*.44,.045);c.moveTo(L*.66,-.045);c.lineTo(L*.74,0);c.lineTo(L*.66,.045);c.stroke();
   c.fillStyle=P.gd;c.fillRect(L*.27,-.1,.018,.2);c.restore();
   // luva fina + mão
@@ -11337,37 +11337,53 @@ function drawKael(c,o){
  c.fillStyle=P.skD;c.strokeStyle=INK;c.lineWidth=.018;c.beginPath();c.moveTo(HXX-.08,SHY-.1);c.lineTo(HXX+.09,SHY-.1);c.lineTo(HXX+.08,HYY+.2);c.lineTo(HXX-.07,HYY+.2);c.closePath();c.fill();c.stroke();
  {const HY=HYY+(kneel?.04:0),HX=HXX+turnX,tilt=(win?-.04:0)+(kneel?.12:0)+hurt*-.1+(Math.sin(t*.7)*.012)+(kSt>0?-.08*Math.sin(kSt*Math.PI):0)+(seat?.0:0)+(casting&&kcT===0?-.05*kEase(kc):0);
   c.save();c.translate(HX,HY+.2);c.rotate(tilt);c.translate(-HX,-(HY+.2));
-  // cabelo de trás (camada profunda, cobre a nuca)
+  c.translate(HX,HY+.2);c.scale(.86,.86);c.translate(-HX,-(HY+.2));c.translate(0,.06);
   const sway2=Math.sin(t*1.6)*.012+(mv?Math.sin(ph*2)*.02:0)+wind*.25;
-  c.beginPath();c.moveTo(HX-.17,HY-.05);c.quadraticCurveTo(HX-.3+sway2,HY+.12,HX-.26+sway2*1.6,HY+.3);c.quadraticCurveTo(HX-.12,HY+.22,HX-.04,HY+.18);c.closePath();c.fillStyle=kzLG(c,HX-.3,HY,HX,HY+.2,[P.hrD,P.hrM]);c.fill();c.strokeStyle=INK;c.lineWidth=.016;c.stroke();
-  // rosto: estrutura masculina, maxilar definido
-  c.beginPath();c.moveTo(HX-.16,HY-.1);c.quadraticCurveTo(HX-.2,HY+.06,HX-.12,HY+.18);c.lineTo(HX-.02,HY+.26);c.quadraticCurveTo(HX+.07,HY+.28,HX+.14,HY+.2);c.quadraticCurveTo(HX+.2,HY+.1,HX+.19,HY-.02);c.quadraticCurveTo(HX+.17,HY-.16,HX,HY-.18);c.quadraticCurveTo(HX-.12,HY-.18,HX-.16,HY-.1);c.closePath();
-  c.fillStyle=kzLG(c,HX-.15,HY-.15,HX+.2,HY+.26,[P.skH,P.sk,P.skD]);c.fill();c.strokeStyle=INK;c.lineWidth=.02;c.stroke();
-  // sombra de maçã do rosto e linha da mandíbula
-  c.fillStyle='rgba(80,45,28,.22)';c.beginPath();c.moveTo(HX-.02,HY+.1);c.quadraticCurveTo(HX+.08,HY+.14,HX+.17,HY+.06);c.lineTo(HX+.17,HY+.12);c.quadraticCurveTo(HX+.08,HY+.22,HX-.02,HY+.18);c.closePath();c.fill();
-  c.strokeStyle='rgba(60,30,20,.35)';c.lineWidth=.01;c.beginPath();c.moveTo(HX-.1,HY+.16);c.quadraticCurveTo(HX,HY+.25,HX+.13,HY+.19);c.stroke();
-  // olhos: calmos, meio abertos, olhar de quem já viu tudo
-  const ex=HX+.09,ey=HY+.02,blink=(t%4.2)<.12,ang=EM==='angry'?.02:0;
-  c.strokeStyle='#2a2a32';c.lineWidth=.021;c.beginPath();c.moveTo(ex-.085,ey-.062+ang);c.quadraticCurveTo(ex,ey-.092-ang,ex+.09,ey-.07-ang*.5);c.stroke(); // sobrancelha com personalidade
-  c.fillStyle='#e9edf2';c.strokeStyle=INK;c.lineWidth=.012;if(!blink){c.beginPath();c.moveTo(ex-.07,ey+.004);c.quadraticCurveTo(ex,ey-.044,ex+.072,ey-.008);c.quadraticCurveTo(ex+.005,ey+.032,ex-.07,ey+.004);c.closePath();c.fill();c.stroke();
-   c.fillStyle=st?'#e8b64a':'#7f95b2';c.beginPath();c.arc(ex+.022,ey-.003,.028,0,TAU);c.fill();c.fillStyle='#111';c.beginPath();c.arc(ex+.026,ey-.003,.013,0,TAU);c.fill();c.fillStyle='rgba(255,255,255,.85)';c.beginPath();c.arc(ex+.034,ey-.012,.008,0,TAU);c.fill();
-   c.strokeStyle=INK;c.lineWidth=.014;c.beginPath();c.moveTo(ex-.075,ey-.012);c.quadraticCurveTo(ex,ey-.05,ex+.08,ey-.014);c.stroke()}else{c.beginPath();c.moveTo(ex-.07,ey);c.lineTo(ex+.07,ey-.01);c.stroke()}
-  // nariz reto e proporcional, boca séria com leve ironia
-  c.strokeStyle='rgba(70,36,22,.8)';c.lineWidth=.013;c.beginPath();c.moveTo(ex+.03,ey+.028);c.lineTo(ex+.065,ey+.115);c.lineTo(ex+.015,ey+.125);c.stroke();
-  c.strokeStyle=INK;c.lineWidth=.015;c.beginPath();const sm=win?.014:(shoot?-.004:.004);c.moveTo(ex-.03,HY+.2);c.quadraticCurveTo(ex+.03,HY+.205-sm,ex+.085,HY+.18-sm*1.5);c.stroke();
-  // rugas de experiência (testa/olhos) e barba por fazer
-  
-  // cabelo da frente: camadas, volume controlado, mechas sobre a testa
-  c.beginPath();c.moveTo(HX-.19,HY-.0);c.quadraticCurveTo(HX-.24,HY-.22,HX-.04,HY-.31);c.quadraticCurveTo(HX+.15,HY-.34,HX+.21,HY-.13);c.lineTo(HX+.19,HY-.08);
-  c.quadraticCurveTo(HX+.12,HY-.17,HX+.02,HY-.15);c.quadraticCurveTo(HX-.08,HY-.14,HX-.12,HY-.05);c.quadraticCurveTo(HX-.16,HY+.02,HX-.19,HY-.0);c.closePath();
-  c.fillStyle=kzLG(c,HX-.2,HY-.33,HX+.2,HY-.05,[P.hrD,P.hr,P.hrM]);c.fill();c.strokeStyle=INK;c.lineWidth=.018;c.stroke();
-  // mechas individuais penteadas para trás + camadas
-  for(let i=0;i<9;i++){const q=i/8,bx=HX+.16-q*.34,by=HY-.16-Math.sin(q*Math.PI)*.09,l=.12+((i*37)%5)*.025,wv=Math.sin(t*1.5+i*.9)*.012+(mv?Math.sin(ph*2+i)*.014:0)+wind*.2;
-   c.beginPath();c.moveTo(bx,by);c.quadraticCurveTo(bx-l*.5+wv,by-.03,bx-l+wv*2,by+.07+wv);c.quadraticCurveTo(bx-l*.5,by+.035,bx+.02,by+.03);c.closePath();c.fillStyle=i%3===1?P.hrM:(i%2?P.hr:P.hrD);c.fill();c.strokeStyle='rgba(8,9,14,.7)';c.lineWidth=.008;c.stroke()}
-  // algumas mechas caindo discretamente sobre a testa (movem com o tempo)
-  for(let i=0;i<3;i++){const bx=HX+.1+i*.035,by=HY-.15,l=.11+i*.03,wv=Math.sin(t*1.8+i*1.7)*.008+hurt*.03;c.beginPath();c.moveTo(bx-.025,by);c.quadraticCurveTo(bx+.01+wv,by+l*.5,bx+.015+i*.012+wv*2,by+l);c.quadraticCurveTo(bx+.015,by+l*.5,bx+.02,by);c.closePath();c.fillStyle=i===1?P.hrM:P.hr;c.fill();c.strokeStyle=INK;c.lineWidth=.009;c.stroke()}
-  // costeleta e brilho
-  c.fillStyle=P.hrD;c.beginPath();c.moveTo(HX-.04,HY+.03);c.lineTo(HX+.0,HY+.03);c.lineTo(HX-.01,HY+.13);c.lineTo(HX-.05,HY+.1);c.closePath();c.fill();
+  const EC=EM==='angry'?.012:0;
+  // --- cabelo de trás: massa penteada para trás, cai até a nuca ---
+  c.beginPath();c.moveTo(HX+.1,HY-.2);c.bezierCurveTo(HX-.08,HY-.36,HX-.3,HY-.26,HX-.3,HY-.04);c.bezierCurveTo(HX-.32+sway2,HY+.1,HX-.3+sway2*1.8,HY+.22,HX-.24+sway2*2,HY+.34);c.bezierCurveTo(HX-.16,HY+.26,HX-.12,HY+.18,HX-.06,HY+.14);c.lineTo(HX-.02,HY-.06);c.closePath();
+  c.fillStyle=kzLG(c,HX-.3,HY-.2,HX,HY+.3,[P.hrM,P.hrD]);c.fill();c.strokeStyle=INK;c.lineWidth=.016;c.stroke();
+  // --- pescoço sombra e rosto (perfil 3/4 com nariz na silhueta) ---
+  const face=()=>{c.beginPath();c.moveTo(HX-.13,HY-.1);c.bezierCurveTo(HX-.1,HY-.2,HX+.08,HY-.2,HX+.15,HY-.12);c.lineTo(HX+.165,HY-.05);c.quadraticCurveTo(HX+.16,HY-.01,HX+.17,HY+.02);c.quadraticCurveTo(HX+.205,HY+.08,HX+.235,HY+.115);c.quadraticCurveTo(HX+.24,HY+.135,HX+.2,HY+.14);c.lineTo(HX+.175,HY+.145);c.quadraticCurveTo(HX+.185,HY+.165,HX+.18,HY+.175);c.quadraticCurveTo(HX+.19,HY+.19,HX+.172,HY+.2);c.quadraticCurveTo(HX+.178,HY+.25,HX+.15,HY+.285);c.lineTo(HX+.06,HY+.3);c.quadraticCurveTo(HX-.04,HY+.27,HX-.1,HY+.16);c.quadraticCurveTo(HX-.15,HY+.04,HX-.13,HY-.1);c.closePath()};
+  face();c.fillStyle=P.sk;c.fill();
+  c.save();face();c.clip();
+  // sombra da mandíbula/pescoço e lado de trás do rosto
+  c.fillStyle='rgba(120,70,42,.38)';c.beginPath();c.moveTo(HX-.2,HY+.05);c.quadraticCurveTo(HX-.02,HY+.12,HX+.02,HY+.2);c.quadraticCurveTo(HX+.1,HY+.27,HX+.2,HY+.26);c.lineTo(HX+.2,HY+.36);c.lineTo(HX-.2,HY+.36);c.closePath();c.fill();
+  c.fillStyle='rgba(120,70,42,.22)';c.beginPath();c.moveTo(HX-.2,HY-.2);c.lineTo(HX-.03,HY-.2);c.quadraticCurveTo(HX-.07,HY+.06,HX-.02,HY+.17);c.lineTo(HX-.2,HY+.17);c.closePath();c.fill();
+  // luz na testa e maçã
+  c.fillStyle='rgba(255,226,196,.28)';c.beginPath();c.ellipse(HX+.09,HY-.09,.07,.035,-.15,0,TAU);c.fill();c.beginPath();c.ellipse(HX+.09,HY+.06,.05,.03,.4,0,TAU);c.fill();
+  c.restore();face();c.strokeStyle=INK;c.lineWidth=.02;c.stroke();
+  // orelha
+  c.fillStyle='#b98259';c.strokeStyle=INK;c.lineWidth=.01;c.beginPath();c.ellipse(HX-.045,HY+.06,.02,.036,.1,0,TAU);c.fill();c.stroke();
+  // --- olho: calmo, pálpebra pesada, íris prateada ---
+  const ex=HX+.09,ey=HY+.015,blink=(t%4.3)<.12;
+  c.strokeStyle='#2c2a30';c.lineWidth=.026;c.beginPath();c.moveTo(ex-.075,ey-.052-EC);c.quadraticCurveTo(ex+.01,ey-.085-EC,ex+.085,ey-.05+EC);c.stroke();
+  if(!blink){c.fillStyle='#eef1f5';c.strokeStyle=INK;c.lineWidth=.008;c.beginPath();c.moveTo(ex-.058,ey+.003);c.quadraticCurveTo(ex+.015,ey-.038,ex+.07,ey-.004);c.quadraticCurveTo(ex+.02,ey+.026,ex-.058,ey+.003);c.closePath();c.fill();c.stroke();
+   c.save();c.beginPath();c.moveTo(ex-.058,ey+.003);c.quadraticCurveTo(ex+.015,ey-.038,ex+.07,ey-.004);c.quadraticCurveTo(ex+.02,ey+.026,ex-.058,ey+.003);c.clip();
+   c.fillStyle=st?'#e2b04a':'#8fa6c4';c.beginPath();c.arc(ex+.03,ey-.003,.027,0,TAU);c.fill();c.fillStyle='#0d0f14';c.beginPath();c.arc(ex+.034,ey-.003,.0135,0,TAU);c.fill();c.fillStyle='rgba(255,255,255,.9)';c.beginPath();c.arc(ex+.04,ey-.011,.006,0,TAU);c.fill();
+   c.fillStyle='rgba(30,25,30,.55)';c.fillRect(ex-.06,ey-.04,.14,.02);c.restore();
+   c.strokeStyle=INK;c.lineWidth=.016;c.beginPath();c.moveTo(ex-.062,ey+.002);c.quadraticCurveTo(ex+.015,ey-.045,ex+.075,ey-.006);c.stroke();
+   c.strokeStyle='rgba(90,50,32,.45)';c.lineWidth=.008;c.beginPath();c.moveTo(ex-.05,ey+.032);c.quadraticCurveTo(ex+.01,ey+.048,ex+.06,ey+.03);c.stroke()}
+  else{c.strokeStyle=INK;c.lineWidth=.016;c.beginPath();c.moveTo(ex-.06,ey);c.quadraticCurveTo(ex+.01,ey+.012,ex+.07,ey-.006);c.stroke()}
+  // nariz (traço da asa) e boca firme, com um canto de ironia
+  c.strokeStyle='rgba(95,52,32,.75)';c.lineWidth=.011;c.beginPath();c.moveTo(HX+.15,HY+.02);c.quadraticCurveTo(HX+.145,HY+.09,HX+.16,HY+.125);c.stroke();
+  c.beginPath();c.moveTo(HX+.15,HY+.13);c.quadraticCurveTo(HX+.165,HY+.145,HX+.19,HY+.14);c.stroke();
+  const sm=win?.012:(shoot?-.004:.005);
+  c.strokeStyle='#4a2a24';c.lineWidth=.014;c.beginPath();c.moveTo(HX+.08,HY+.205-sm);c.quadraticCurveTo(HX+.14,HY+.2+sm*.5,HX+.176,HY+.19-sm*1.6);c.stroke();
+  c.fillStyle='rgba(150,80,62,.5)';c.beginPath();c.moveTo(HX+.1,HY+.208);c.quadraticCurveTo(HX+.14,HY+.225,HX+.172,HY+.205);c.quadraticCurveTo(HX+.14,HY+.21,HX+.1,HY+.208);c.fill();
+  // linha do queixo e do maxilar
+  c.strokeStyle='rgba(100,56,36,.4)';c.lineWidth=.009;c.beginPath();c.moveTo(HX-.05,HY+.2);c.quadraticCurveTo(HX+.03,HY+.285,HX+.14,HY+.275);c.stroke();
+  // --- cabelo da frente: topete penteado para trás, mechas finas na testa ---
+  c.beginPath();c.moveTo(HX-.15,HY-.02);c.bezierCurveTo(HX-.2,HY-.3,HX+.02,HY-.34,HX+.15,HY-.2);c.quadraticCurveTo(HX+.19,HY-.14,HX+.17,HY-.1);c.quadraticCurveTo(HX+.08,HY-.2,HX-.02,HY-.15);c.quadraticCurveTo(HX-.08,HY-.1,HX-.1,HY-.02);c.quadraticCurveTo(HX-.12,HY+.02,HX-.15,HY-.02);c.closePath();
+  c.fillStyle=kzLG(c,HX-.2,HY-.34,HX+.2,HY-.08,[P.hrD,P.hr,P.svL]);c.fill();c.strokeStyle=INK;c.lineWidth=.018;c.stroke();
+  // fios individuais seguindo o fluxo para trás
+  c.lineCap='round';for(let i=0;i<8;i++){const q=i/7,x0=HX+.14-q*.18,y0=HY-.2+q*.03,wv=Math.sin(t*1.5+i*.8)*.01+wind*.1+(mv?Math.sin(ph*2+i)*.01:0);
+   c.strokeStyle=i%2?'rgba(120,134,156,.8)':'rgba(255,255,255,.85)';c.lineWidth=.007;c.beginPath();c.moveTo(x0,y0);c.bezierCurveTo(x0-.06,y0-.05+wv,x0-.16,y0-.04+wv,x0-.22+wv,y0+.06+q*.05);c.stroke()}
+  // mechas soltas sobre a testa
+  for(let i=0;i<2;i++){const bx=HX+.1+i*.045,by=HY-.165,l=.085+i*.03,wv=Math.sin(t*1.8+i*1.7)*.006+hurt*.03;
+   c.beginPath();c.moveTo(bx-.014,by);c.quadraticCurveTo(bx+.004+wv,by+l*.5,bx+.02+wv*2,by+l);c.quadraticCurveTo(bx+.008,by+l*.45,bx+.014,by);c.closePath();c.fillStyle=P.hrM;c.fill();c.strokeStyle='rgba(8,9,14,.75)';c.lineWidth=.007;c.stroke()}
+  // sobrancelha por cima da franja (personalidade)
+  c.strokeStyle='#cdd3dc';c.lineWidth=.018;c.beginPath();c.moveTo(ex-.07,ey-.062-EC);c.quadraticCurveTo(ex+.01,ey-.092-EC,ex+.09,ey-.056+EC);c.stroke();
   c.restore()}
  // ---------- braço da frente ----------
  let fh=[shF[0]+.1+(mv?sw*.9:0),shF[1]+.82-(mv?Math.abs(sw)*.1:0)+breath*.008];
