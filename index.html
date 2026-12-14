@@ -6,7 +6,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="theme-color" content="#07080c">
-<script>window.__BUILD="20261214122900"</script>
+<script>window.__BUILD="20261214124917"</script>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" href="icons/icon-192.png">
 <link rel="apple-touch-icon" href="icons/icon-180.png">
@@ -23072,7 +23072,7 @@ function nMapApply(m){
  NET.g0=grid.slice();NET.w0=wallHp.slice();spawns=m.sp||[];boxes=[];boxAt=new Map();
  if(m.du){DU.arena=m.du.arena;DU.wins=[m.du.wins[1],m.du.wins[0]];DU.round=m.du.round}
  bushList=[];for(let cy=0;cy<N;cy++)for(let cx=0;cx<N;cx++)if(grid[idx(cx,cy)]===3)bushList.push({x:cx+.5,y:cy+.5});mmDirty=true;
- parts=skArr();rings=skArr();SKPS=[];floats=[];feed=[];NET.sm.clear();DU.cb=-9;cam.zoom=cam.zt=1;cam.shake=0;NET.mapMn=m.mn;NET.applied=-1;NET.hpLast=-1}
+ parts=skArr();rings=skArr();SKPS=[];floats=[];feed=[];NET.sm.clear();DU.cb=-9;cam.zoom=cam.zt=1;cam.shake=0;NET.mapMn=m.mn;NET.applied=-1;NET.hpLast=-1;nXPurge(1)}
 function nGridDiff(){const g=[],G0=NET.g0,W0=NET.w0;if(!G0)return g;
  for(let i=0;i<grid.length;i++){if(grid[i]!==G0[i]||Math.abs(wallHp[i]-W0[i])>40)g.push(i,grid[i],Math.round(wallHp[i]))}return g}
 
@@ -23145,7 +23145,8 @@ function nApply(S){
  if(player){if(NET.hpLast>=0&&player.hp<NET.hpLast-1){cam.shake=Math.min(.5,cam.shake+.18);if(player.hp<=0)vibrate([120,60,160]);else vibrate(25)}NET.hpLast=player.hp}
  if(state==='netwait'){state='play';closeOv();$('menu').classList.remove('on');$('result').classList.remove('on');$('dset').classList.remove('on')}}
 function nGuestStep(dt){
- T+=dt;
+ T+=dt;nXPurge(0);
+ try{if(typeof leW!=='undefined')for(let i=leW.length-1;i>=0;i--){const S=leW[i];if(!S||!S._pred)continue;S.t=(S.t||0)+dt;if(S.dist<S.range){const v=S.spd*dt;S.x+=S.ux*v;S.y+=S.uy*v;S.dist+=v}else leW.splice(i,1)}}catch(e){}
  {const pl=player;if(pl&&pl.alive){if(pl.shotCd>0)pl.shotCd-=dt;if(pl.castT>0)pl.castT-=dt;if(pl.gadCd>0)pl.gadCd-=dt;if(pl.stun>0)pl.stun-=dt}}
  for(const b of brawlers){if(b.anim){b.anim.t+=dt;if(b.anim.atk>0)b.anim.atk=Math.max(0,b.anim.atk-dt);if(b.anim.hurt>0)b.anim.hurt=Math.max(0,b.anim.hurt-dt)}if(b===player&&b.alive)continue;if(b.tx!==undefined){b.tt+=dt;const D=NET.sint||.06;let X,Y;if(b.tt<D&&b.sx!==undefined){const q=b.tt/D;X=b.sx+(b.tx-b.sx)*q;Y=b.sy+(b.ty-b.sy)*q}else{const e=Math.min(b.tt-D,NET.p2p?.1:.15);X=b.tx+(b.vx||0)*e;Y=b.ty+(b.vy||0)*e}const dd=hyp(X-b.x,Y-b.y);if(dd>3){b.x=X;b.y=Y}else{const k=1-Math.exp(-dt*28);b.x+=(X-b.x)*k;b.y+=(Y-b.y)*k}}}
  for(const p of projs){if(typeof p.vx==='number'&&typeof p.vy==='number'){p._e=(p._e||0)+dt;if(p._pred?p._e<1.5:p._e<(NET.p2p?.15:.25)){p.x+=p.vx*dt;p.y+=p.vy*dt}}}
@@ -23391,12 +23392,15 @@ function nEvAdv(){const G=NET.evGot;if(!G)return;const now=performance.now();
  while(G.has(NET.evAck+1)){G.delete(NET.evAck+1);NET.evAck++;NET.evHole=0}
  if(G.size){if(!NET.evHole)NET.evHole=now;else if(now-NET.evHole>1200){let m=1e12;for(const x of G)if(x<m)m=x;NET.evAck=m-1;NET.evHole=0;while(G.has(NET.evAck+1)){G.delete(NET.evAck+1);NET.evAck++}}}else NET.evHole=0}
 
+/* arrays de personagens que o host nao sincroniza: o que o convidado cria por previsao tem que expirar */
+function nXArr(){const a=[];try{if(typeof hvD!=='undefined')a.push(hvD,hvE,hvFx,hvP,hvSh,hvW)}catch(e){}try{if(typeof leW!=='undefined')a.push(leW,leZ,leFx)}catch(e){}try{if(typeof znW!=='undefined')a.push(znW)}catch(e){}try{if(typeof ztraps!=='undefined')a.push(ztraps)}catch(e){}return a.filter(x=>Array.isArray(x))}
+function nXPurge(all){const n=performance.now();for(const a of nXArr()){if(all){a.length=0;continue}for(let i=a.length-1;i>=0;i--){const p=a[i];if(p&&p._pt&&n-p._pt>1300)a.splice(i,1)}}}
 /* ---- predição do ataque/super no aparelho do convidado: aparece na hora; quem decide acerto e dano continua sendo o host ---- */
 function nPredAct(k,d,id){if(NET.predOff)return;const b=player;if(!b||!b.alive||state!=='play'||!d)return;
  const ok=k==='fire'?(b.ammo>=1&&b.shotCd<=0&&!(b.stun>0)&&!(b.bat>0)&&!(b.unst>0)&&!b.car&&!b.dig&&!b.jet&&!b.grabbed)
   :(b.charge>=1&&!(b.stun>0)&&!(b.bat>0)&&!(b.type==='nulo'&&!b.eco&&(b.frag||[]).length<2)&&!(b.type==='rupt'&&b.unst>0)&&!(b.eco&&!b.form&&!(b.mem||[]).length)&&!b.dig&&!b.grabbed);
  if(!ok)return;
- const n0=projs.length,c0=typeof asC!=='undefined'?asC.length:0,r0=typeof asR!=='undefined'?asR.length:0,m0=typeof otM!=='undefined'?otM.length:0,w0=typeof elW!=='undefined'?elW.length:0,h0=typeof ngH!=='undefined'?ngH.length:0;NET.pred=1;
+ const X0=nXArr().map(a=>a.length),n0=projs.length,c0=typeof asC!=='undefined'?asC.length:0,r0=typeof asR!=='undefined'?asR.length:0,m0=typeof otM!=='undefined'?otM.length:0,w0=typeof elW!=='undefined'?elW.length:0,h0=typeof ngH!=='undefined'?ngH.length:0;NET.pred=1;
  try{if(k==='fire'){b.aimMag=d.mag||0;doAttack(b,d.dx,d.dy)}else useSuper(b,d)}
  catch(e){NET.pErr=(NET.pErr||0)+1;if(NET.pErr>=3)NET.predOff=1;console.warn('pred',e)}
  finally{NET.pred=0}
@@ -23405,6 +23409,7 @@ function nPredAct(k,d,id){if(NET.predOff)return;const b=player;if(!b||!b.alive||
  if(typeof otM!=='undefined')for(let i=m0;i<otM.length;i++){otM[i]._pred=id;otM[i]._pt=now}
  if(typeof elW!=='undefined')for(let i=w0;i<elW.length;i++){elW[i]._pred=id;elW[i]._pt=now}
  if(typeof ngH!=='undefined')for(let i=h0;i<ngH.length;i++){ngH[i]._pred=id;ngH[i]._pt=now}
+ {const XA=nXArr();for(let k=0;k<XA.length;k++){const a=XA[k];for(let i=(X0[k]||0);i<a.length;i++){if(a[i]&&typeof a[i]==='object'){a[i]._pred=id;a[i]._pt=now}}}}
  NET.predT=now;
  if(k==='fire')NET.pf={id,t:now,ammo:b.ammo,cd:b.shotCd,atk:(b.anim&&b.anim.atk)||0};else NET.ps={id,t:now}}
 {const _h=hurt;hurt=function(){if(NET.pred)return false;return _h.apply(this,arguments)}
