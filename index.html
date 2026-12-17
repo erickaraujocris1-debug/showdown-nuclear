@@ -6,7 +6,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="theme-color" content="#07080c">
-<script>window.__BUILD="20261217150652"</script>
+<script>window.__BUILD="20261217151339"</script>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" href="icons/icon-192.png">
 <link rel="apple-touch-icon" href="icons/icon-180.png">
@@ -20250,9 +20250,10 @@ function awardMatch(p,place){
  if(tb<100&&nt>=100)grant({title:CTITLE[t]},'100 troféus com '+BR[t].name);
  const feat=t===featured();
  const coins=Math.round((8+(duel?(place===1?22:6):(11-place)*3)+p.kills*4)*dm*(feat?1.5:1)*(duelFree?.5:1));
- const prevTot=totalTr()-d;PF.coins+=coins;PF.st.games++;if(place===1)PF.st.wins++;PF.st.kills+=p.kills;
+ const prevTot=totalTr()-d;PF.coins+=coins;PF.st.games++;if(place===1)PF.st.wins++;PF.st.kills+=p.kills;PF.st.bk=Math.max(PF.st.bk||0,p.kills);if(place===1){PF.st.wc=PF.st.wc||[];if(!PF.st.wc.includes(t))PF.st.wc.push(t)}
  questsEnsure();const ev={games:1,kills:p.kills,top3:(duel?place===1:place<=3)?1:0,dmg:Math.round(p.dmgDealt),cubes:p.cubesGot,wins:place===1?1:0,star:p.starGot||0};PF.st.top3=(PF.st.top3||0)+ev.top3;PF.st.stars=(PF.st.stars||0)+ev.star;PF.st.dmg=(PF.st.dmg||0)+ev.dmg;
  const done=[];for(const q of PF.q.list){if(q.prog>=q.n)continue;const inc=q.k==='char'?(t===q.c?1:0):(ev[q.k]||0);q.prog=Math.min(q.n,q.prog+inc);if(q.prog>=q.n)done.push(q)}
+ try{insCheck()}catch(e){}
  const tot=totalTr(),newRoad=ROAD.filter(r=>r.at>prevTot&&r.at<=tot);
  if(prevTot<10&&tot>=10)grant({ban:'novato'},'10 troféus no total');if(prevTot<100&&tot>=100)grant({ban:'veterano'},'100 troféus no total');if(tb<300&&PF.trB[t]>=300)grant({ban:'b:'+t},'300 troféus com '+BR[t].name);for(const m of MEMS[t]||[])if(m.at&&tb<m.at&&PF.trB[t]>=m.at)grant({mem:m.id},'Memória');
  const hr=new Date().getHours();const skp=skChProgress(p.eco?'eco':t,Object.assign({games:1,wins:place===1?1:0,top3:ev.top3,kills:p.kills,dmg:Math.round(p.dmgDealt),nocubewin:place===1&&!p.cubesGot?1:0,night:hr>=18||hr<5?1:0,sunday:new Date().getDay()===0?1:0,lowwin:place===1&&p.alive&&p.hp<p.maxhp*.2?1:0},p.skev||{}));
@@ -33970,6 +33971,111 @@ const SDX={
 function sdApply(){for(const t in SKINS)for(const s of SKINS[t]){const k=t+':'+s.id,x=SDX[k];if(x)Object.assign(s,x)}
  for(const k in SRZ){const s=SRZ[k],x=SDX[s.t+':'+s.id];if(x)Object.assign(s,x)}}
 sdApply();
+/* ================= INSÍGNIAS (3 no perfil) ================= */
+const INS_R={
+ 'COMUM':{c:'#c48a52',c2:'#6a4422',sh:0,ord:0},
+ 'RARA':{c:'#cfe0f0',c2:'#5a7a9a',sh:1,ord:1},
+ 'ÉPICA':{c:'#c86aff',c2:'#4a1a7a',sh:2,ord:2},
+ 'LENDÁRIA':{c:'#ffd24a',c2:'#8a5a0a',sh:3,ord:3},
+ 'MÍTICA':{c:'#ff4a6a',c2:'#5a0a1a',sh:4,ord:4},
+ 'ULTRA':{c:'#7afcff',c2:'#2a0a4a',sh:5,ord:5}};
+const insWc=()=>(PF.st.wc||[]).length;
+const INS=[
+ {id:'passo',n:'Primeiro Passo',ic:'🎮',r:'COMUM',d:'Jogue sua primeira partida',v:()=>PF.st.games||0,g:1},
+ {id:'sangue',n:'Primeiro Sangue',ic:'🗡',r:'COMUM',d:'Elimine alguém pela primeira vez',v:()=>PF.st.kills||0,g:1},
+ {id:'sobrev',n:'Sobrevivente',ic:'🥉',r:'COMUM',d:'Fique no Top 3 cinco vezes',v:()=>PF.st.top3||0,g:5},
+ {id:'radio',n:'Radioativo',ic:'☢',r:'COMUM',d:'Pegue 10 Estrelas Radioativas',v:()=>PF.st.stars||0,g:10},
+ {id:'vet',n:'Veterano',ic:'🎖',r:'RARA',d:'Jogue 100 partidas',v:()=>PF.st.games||0,g:100},
+ {id:'cacador',n:'Caçador',ic:'💀',r:'RARA',d:'Faça 100 eliminações',v:()=>PF.st.kills||0,g:100},
+ {id:'venc',n:'Vencedor',ic:'🏆',r:'RARA',d:'Vença 25 partidas',v:()=>PF.st.wins||0,g:25},
+ {id:'colec',n:'Colecionador',ic:'🎨',r:'RARA',d:'Tenha 15 skins',v:()=>PF.own.length,g:15},
+ {id:'massa',n:'Massacre',ic:'🔥',r:'ÉPICA',d:'Faça 5 eliminações numa única partida',v:()=>PF.st.bk||0,g:5},
+ {id:'destr',n:'Destruidor',ic:'💥',r:'ÉPICA',d:'Cause 500 mil de dano no total',v:()=>PF.st.dmg||0,g:500000},
+ {id:'mil',n:'Mil Troféus',ic:'🏅',r:'ÉPICA',d:'Chegue a 1.000 troféus',v:()=>totalTr(),g:1000},
+ {id:'versatil',n:'Versátil',ic:'🎭',r:'ÉPICA',d:'Vença com 10 lutadores diferentes',v:insWc,g:10},
+ {id:'fiel',n:'Fiel à Zona',ic:'📅',r:'ÉPICA',d:'Faça 30 dias seguidos de prêmio diário',v:()=>PF.maxStreak||0,g:30},
+ {id:'lenda',n:'Lenda da Zona',ic:'👑',r:'LENDÁRIA',d:'Vença 300 partidas',v:()=>PF.st.wins||0,g:300},
+ {id:'exterm',n:'Exterminador',ic:'☠',r:'LENDÁRIA',d:'Faça 2.000 eliminações',v:()=>PF.st.kills||0,g:2000},
+ {id:'cinco',n:'Cinco Mil',ic:'⭐',r:'LENDÁRIA',d:'Chegue a 5.000 troféus',v:()=>totalTr(),g:5000},
+ {id:'mestre',n:'Mestre de Todos',ic:'💯',r:'LENDÁRIA',d:'Deixe todos os lutadores com 100 troféus',v:()=>ORDER.filter(t=>(PF.trB[t]||0)>=100).length,g:()=>ORDER.length},
+ {id:'imparavel',n:'Imparável',ic:'⚡',r:'MÍTICA',d:'Faça 8 eliminações numa única partida',v:()=>PF.st.bk||0,g:8},
+ {id:'quinze',n:'Quinze Mil',ic:'🌌',r:'MÍTICA',d:'Chegue a 15.000 troféus',v:()=>totalTr(),g:15000},
+ {id:'domina',n:'Domina Tudo',ic:'🌈',r:'MÍTICA',d:'Vença com todos os lutadores',v:insWc,g:()=>ORDER.length},
+ {id:'nucleo',n:'Núcleo',ic:'🔆',r:'ULTRA',d:'Vença 1.000 partidas',v:()=>PF.st.wins||0,g:1000},
+ {id:'rei',n:'Rei do Mundo',ic:'🌍',r:'ULTRA',d:'Seja TOP 1 do ranking mundial',v:()=>(typeof T1!=='undefined'&&T1.rank===1)?1:0,g:1}];
+const INSD={};INS.forEach(b=>INSD[b.id]=b);
+const insG=b=>typeof b.g==='function'?b.g():b.g;
+function insOwn(id){return(PF.insE||[]).includes(id)}
+function insCheck(quiet){PF.insE=PF.insE||[];PF.ins=PF.ins||[];let nw=0;
+ for(const b of INS){if(PF.insE.includes(b.id))continue;let ok=0;try{ok=b.v()>=insG(b)}catch(e){}if(ok){PF.insE.push(b.id);nw++;if(!quiet)RQ.push({ic:b.ic,t:b.n,s:'INSÍGNIA '+b.r+' · '+b.d})}}
+ if(nw){PF.newIns=1;savePF()}return nw}
+/* desenho: forma muda conforme a raridade */
+function insPath(g,s,r){g.beginPath();
+ if(s===0){g.arc(0,0,r,0,TAU)}
+ else if(s===1){for(let i=0;i<6;i++){const a=i/6*TAU-Math.PI/2;g.lineTo(Math.cos(a)*r,Math.sin(a)*r)}g.closePath()}
+ else if(s===2){g.moveTo(0,-r);g.quadraticCurveTo(r*.95,-r*.85,r*.85,-r*.1);g.quadraticCurveTo(r*.7,r*.6,0,r);g.quadraticCurveTo(-r*.7,r*.6,-r*.85,-r*.1);g.quadraticCurveTo(-r*.95,-r*.85,0,-r);g.closePath()}
+ else if(s===3){for(let i=0;i<16;i++){const a=i/16*TAU-Math.PI/2,q=i%2?r*.8:r;g.lineTo(Math.cos(a)*q,Math.sin(a)*q)}g.closePath()}
+ else if(s===4){for(let i=0;i<8;i++){const a=i/8*TAU-Math.PI/2,q=i%2?r*.62:r;g.lineTo(Math.cos(a)*q,Math.sin(a)*q)}g.closePath()}
+ else{for(let i=0;i<12;i++){const a=i/12*TAU-Math.PI/2,q=i%2?r*.72:r;g.lineTo(Math.cos(a)*q,Math.sin(a)*q)}g.closePath()}}
+function insDraw(c,id,t,lock){if(!c)return;const dp=Math.min(2,window.devicePixelRatio||1),W=Math.round(c.clientWidth*dp)||64,H=Math.round(c.clientHeight*dp)||64;if(c.width!==W||c.height!==H){c.width=W;c.height=H}
+ const g=c.getContext('2d');g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,W,H);const b=INSD[id];
+ const m=Math.min(W,H),r=m*.36;g.save();g.translate(W/2,H/2);
+ if(!b){g.strokeStyle='rgba(255,255,255,.25)';g.setLineDash([m*.05,m*.05]);g.lineWidth=m*.025;g.beginPath();g.arc(0,0,r,0,TAU);g.stroke();g.setLineDash([]);g.fillStyle='rgba(255,255,255,.3)';g.font='bold '+Math.round(m*.3)+'px sans-serif';g.textAlign='center';g.textBaseline='middle';g.fillText('+',0,m*.01);g.restore();return}
+ const R=INS_R[b.r],s=R.sh;
+ if(lock){g.globalAlpha=.55;g.filter='grayscale(1) brightness(.55)'}
+ // brilho atrás
+ if(!lock&&s>=2){g.save();g.globalCompositeOperation='lighter';const gr=g.createRadialGradient(0,0,r*.3,0,0,r*1.45);gr.addColorStop(0,R.c+'aa');gr.addColorStop(1,R.c+'00');g.fillStyle=gr;g.globalAlpha=.55+.25*Math.sin(t*2.4);g.beginPath();g.arc(0,0,r*1.45,0,TAU);g.fill();g.restore()}
+ // raios girando (lendária+)
+ if(!lock&&s>=3){g.save();g.rotate(t*(s>=5?.9:.4));g.globalCompositeOperation='lighter';const n=s>=5?12:8;for(let i=0;i<n;i++){g.rotate(TAU/n);g.fillStyle=R.c+'40';g.beginPath();g.moveTo(-r*.08,0);g.lineTo(0,-r*1.5);g.lineTo(r*.08,0);g.fill()}g.restore()}
+ // corpo
+ g.save();if(s===4&&!lock)g.rotate(Math.sin(t*1.2)*.08);
+ insPath(g,s,r*1.08);g.fillStyle=R.c2;g.fill();
+ const gb=g.createLinearGradient(0,-r,0,r);
+ if(s===5&&!lock){const h=(t*60)%360;gb.addColorStop(0,'hsl('+h+',100%,75%)');gb.addColorStop(.5,'hsl('+((h+120)%360)+',90%,55%)');gb.addColorStop(1,'hsl('+((h+240)%360)+',90%,40%)')}
+ else{gb.addColorStop(0,'#fff');gb.addColorStop(.25,R.c);gb.addColorStop(1,R.c2)}
+ insPath(g,s,r);g.fillStyle=gb;g.fill();
+ g.lineWidth=Math.max(1,m*.025);g.strokeStyle='rgba(0,0,0,.55)';g.stroke();
+ insPath(g,s,r*.78);g.fillStyle='rgba(10,8,20,.72)';g.fill();g.strokeStyle=R.c+'cc';g.lineWidth=Math.max(1,m*.015);g.stroke();
+ // brilho passando
+ if(!lock&&s>=1){g.save();insPath(g,s,r);g.clip();const p=((t*.5)%1.6-.3)*r*3;g.globalCompositeOperation='lighter';const sg=g.createLinearGradient(p-r*.3,-r,p+r*.3,r);sg.addColorStop(0,'rgba(255,255,255,0)');sg.addColorStop(.5,'rgba(255,255,255,.35)');sg.addColorStop(1,'rgba(255,255,255,0)');g.fillStyle=sg;g.fillRect(-r*1.5,-r*1.5,r*3,r*3);g.restore()}
+ g.restore();
+ // ícone
+ g.font=Math.round(r*.95)+'px sans-serif';g.textAlign='center';g.textBaseline='middle';g.fillText(lock?'🔒':b.ic,0,r*.05);
+ // faíscas (mítica/ultra)
+ if(!lock&&s>=4){g.globalCompositeOperation='lighter';for(let i=0;i<6;i++){const a=i/6*TAU+t*.7,q=(t*.6+i/6)%1,rr=r*(1+q*.45);g.fillStyle=s===5?'hsla('+((i*60+t*80)%360)+',100%,70%,'+(1-q)+')':'rgba(255,120,140,'+(1-q)+')';g.beginPath();g.arc(Math.cos(a)*rr,Math.sin(a)*rr,m*.022*(1-q*.5),0,TAU);g.fill()}}
+ g.restore()}
+/* loop leve, só quando o perfil está aberto */
+{let last=0;const go=now=>{requestAnimationFrame(go);if(now-last<50)return;last=now;const ov=document.getElementById('profov');if(!ov||!ov.classList.contains('on'))return;
+ const t=now/1000;document.querySelectorAll('canvas.insC').forEach(c=>{const r=c.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight||!r.width)return;insDraw(c,c.dataset.ins,t,c.dataset.lk==='1')})};requestAnimationFrame(go)}
+function insSlotsHTML(sz){PF.ins=(PF.ins||[]).filter(insOwn);let h='<div class="insRow">';for(let i=0;i<3;i++){const id=PF.ins[i]||'';h+='<canvas class="insC" data-ins="'+id+'" data-slot="'+i+'" style="width:'+sz+';height:'+sz+'" title="'+(id?INSD[id].n:'vazio')+'"></canvas>'}return h+'</div>'}
+function insTab(){insCheck(true);PF.newIns=0;savePF();{const ib=document.querySelector('#pTabs [data-pt="insig"]');if(ib)ib.innerHTML='🎖 INSÍGNIAS'}const B=$('pBody');PF.ins=(PF.ins||[]).filter(insOwn);
+ const tot=PF.insE.length;let h='<div class="insBox"><div class="insTop"><div><b>🎖 SUAS 3 INSÍGNIAS</b><small>Toque numa insígnia que você tem pra colocar · toque aqui em cima pra tirar</small></div>'+insSlotsHTML('9vh')+'<div class="insCnt">'+tot+'/'+INS.length+'</div></div><div class="insW">';
+ for(const rk of Object.keys(INS_R)){const L=INS.filter(b=>b.r===rk);h+='<div class="insH" style="color:'+INS_R[rk].c+'">'+rk+'</div><div class="insG">';
+  for(const b of L){const own=insOwn(b.id),on=PF.ins.includes(b.id),g=insG(b);let v=0;try{v=Math.min(g,b.v())}catch(e){}const f=own?1:v/g;
+   h+='<div class="insI'+(on?' on':'')+(own?'':' lk')+'" data-ib="'+b.id+'" style="--ic:'+INS_R[rk].c+'"><canvas class="insC" data-ins="'+b.id+'" data-lk="'+(own?0:1)+'"></canvas><div class="insT"><b>'+b.n+'</b><small>'+b.d+'</small>'+(own?'<i>'+(on?'✔ NO PERFIL':'toque pra colocar')+'</i>':'<div class="insP"><span style="width:'+Math.round(f*100)+'%"></span></div><i>'+(g>=1000?hlNumI(v)+' / '+hlNumI(g):v+' / '+g)+'</i>')+'</div></div>'}
+  h+='</div>'}
+ B.innerHTML=h+'</div></div>';
+ B.querySelectorAll('[data-ib]').forEach(el=>el.onclick=()=>{const id=el.dataset.ib;if(!insOwn(id)){toast('🔒 '+INSD[id].d);return}
+  const i=PF.ins.indexOf(id);if(i>=0)PF.ins.splice(i,1);else{if(PF.ins.length>=3)PF.ins.shift();PF.ins.push(id)}sfx('claim');savePF();insTab()});
+ B.querySelectorAll('.insTop canvas[data-slot]').forEach(c=>c.onclick=()=>{const i=+c.dataset.slot;if(PF.ins[i]){PF.ins.splice(i,1);sfx('click');savePF();insTab()}})}
+function hlNumI(n){return n>=1e6?(n/1e6).toFixed(1).replace('.0','')+'M':n>=1000?(n/1000).toFixed(n>=1e4?0:1).replace('.0','')+'mil':''+n}
+{const st=document.createElement('style');st.textContent=
+'.insBox{display:flex;flex-direction:column;flex:1;min-height:0;width:100%;height:100%}.insRow{display:flex;gap:.6vw;align-items:center}.insRow canvas{cursor:pointer}'+
+'.phinfo .insRow{margin-top:.6vh}'+
+'.insTop{display:flex;align-items:center;gap:1.5vw;padding:1vh 1.2vw;border-radius:1.2vh;background:rgba(255,255,255,.05);border:.2vh solid rgba(255,210,74,.35);margin-bottom:1vh}.insTop>div:first-child{flex:1;display:flex;flex-direction:column;gap:.4vh}.insTop b{color:#ffd24a;font-size:2.5vh;letter-spacing:.08em}.insTop small{color:#aab;font-size:1.7vh}.insCnt{color:#ffd24a;font-size:2.6vh;font-weight:800}'+
+'.insW{flex:1;overflow-y:auto;touch-action:pan-y;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}'+
+'.insH{font-size:2vh;letter-spacing:.2em;font-weight:800;margin:1vh 0 .5vh}'+
+'.insG{display:grid;grid-template-columns:1fr 1fr 1fr;gap:.8vh 1vw}'+
+'.insI{display:flex;align-items:center;gap:1vw;padding:.7vh 1vw;border-radius:1vh;background:rgba(255,255,255,.04);border:.2vh solid rgba(255,255,255,.1);cursor:pointer}.insI.on{border-color:var(--ic);box-shadow:0 0 1.2vh var(--ic) inset}.insI canvas{width:8vh;height:8vh;flex:0 0 8vh}'+
+'.insT{display:flex;flex-direction:column;gap:.3vh;min-width:0}.insT b{color:var(--ic);font-size:2.1vh}.insI.lk .insT b{color:#889}.insT small{color:#bbc;font-size:1.6vh}.insT i{font-style:normal;color:#ffd24a;font-size:1.5vh}.insI.lk .insT i{color:#99a}'+
+'.insP{height:.8vh;border-radius:.4vh;background:rgba(255,255,255,.1);overflow:hidden}.insP span{display:block;height:100%;background:var(--ic)}';
+document.head.appendChild(st)}
+
+
+{const _pt=profTab;profTab=function(k){if(k==='insig'){try{_pt('geral')}catch(e){}PTAB='insig';document.querySelectorAll('#pTabs button').forEach(b=>b.classList.toggle('on',b.dataset.pt==='insig'));return insTab()}
+ const r=_pt.apply(this,arguments);try{insCheck(true);const ib=document.querySelector('#pTabs [data-pt="insig"]');if(ib)ib.innerHTML='🎖 INSÍGNIAS'+(PF.newIns?' <i>●</i>':'');
+  if(k==='geral'){const tl=document.querySelector('#pBody .phinfo .ptl');if(tl&&!document.querySelector('#pBody .phinfo .insRow')){const d=document.createElement('div');d.innerHTML=insSlotsHTML('5.2vh');const row=d.firstChild;tl.after(row);row.onclick=()=>{sfx('click');profTab('insig')}}}}catch(e){console.warn(e)}return r}}
+{const tb=document.querySelector('#pTabs [data-pt="titulos"]');if(tb&&!document.querySelector('#pTabs [data-pt="insig"]')){const b=document.createElement('button');b.dataset.pt='insig';b.textContent='🎖 INSÍGNIAS';tb.after(b);b.onclick=()=>{sfx('click');profTab('insig')}}}
 
 {const PV={'kairo:remaster':'heroi','vamp:zn6':'trono','kairo:t1':'campeao','tarja:zn10':'encostado','pavio:zn15':'palco','selo:zn23':'meditando','kaze:zn27':'levitando','kairo:zn14':'pulo','aster:t1':'trono','herda:t1':'levitando','kenzo:t1':'assinatura','agulha:zn20':'retrato','rupt:zn4':'heroi','bia:zn2':'palco','kenzo:zn7':'lado','kairo:cometa':'correndo'};
  for(const k in PV){const [t,id]=k.split(':');const s=(SKINS[t]||[]).find(x=>x.id===id);if(s)s.pv=PV[k]}
