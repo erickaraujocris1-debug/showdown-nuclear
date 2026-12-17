@@ -6,7 +6,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="theme-color" content="#07080c">
-<script>window.__BUILD="20261217135007"</script>
+<script>window.__BUILD="20261217135340"</script>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" href="icons/icon-192.png">
 <link rel="apple-touch-icon" href="icons/icon-180.png">
@@ -20307,15 +20307,17 @@ function skCard(s,t,opt){const own=ownSkin(t,s.id),eq=(PF.eq[t]||'')===s.id,leg=
   else bt.push(g.road?'<div class="lk2">🏆 Caminho de Troféus · '+g.road+' 🏆</div>':g.top1?'<div class="lk2">👑 só pro TOP 1 do ranking mundial</div>':'<div class="lk2">🔒 só pelo desafio</div>');
   bt.push('<button class="btn small dark" data-try="'+s.key+'">▶ TESTAR</button>');st+='<div class="skbtns">'+bt.join('')+'</div>'}
  return'<div class="skc2'+(eq?' eq':'')+(leg?' leg':'')+'" style="--rc:'+RARC[s.r]+'">'+(s.asc?'<div class="skfx">👑 ASCENSÃO</div>':s.fxd?'<div class="skfx">✦ EFEITOS</div>':'')+(opt&&opt.who?'<div class="skwho">'+BR[t].name+'</div>':'')+'<canvas data-skt="'+t+'" data-ski="'+s.id+'"></canvas>'+
-  '<div class="skrow"><span class="skchip" style="--c:'+RARC[s.r]+'">'+s.r+(leg?' ✦':'')+'</span>'+(cat?'<span class="skchip" style="--c:'+cat.c+'">'+cat.n+'</span>':'')+'</div><div class="skn2">'+s.n+'</div><div class="skd">'+(s.d||'O visual original de '+BR[t].name+'.')+'</div>'+((s.kill||s.die)?'<div class="skd" style="color:#ffd27a;margin-top:.4vh">'+[s.kill?'⚔ <b>Ao eliminar:</b> '+(s.killD||'tem efeito especial quando você elimina alguém'):'',s.die?'💀 <b>Ao perder:</b> '+(s.dieD||'tem uma animação própria de derrota'):''].filter(Boolean).join('<br>')+'</div>':'')+'<div class="skst">'+st+'</div></div>'}
+  '<div class="skrow"><span class="skchip" style="--c:'+RARC[s.r]+'">'+s.r+(leg?' ✦':'')+'</span>'+(cat?'<span class="skchip" style="--c:'+cat.c+'">'+cat.n+'</span>':'')+'</div><div class="skn2">'+s.n+'</div><div class="skd">'+(s.d||'O visual original de '+BR[t].name+'.')+'</div>'+skIcons(s)+'<button class="skinf" data-inf="'+t+':'+s.id+'">ℹ DETALHES · COMO PEGAR</button>'+'<div class="skst">'+st+'</div></div>'}
 function skWire(root,rebuild){
+ root.querySelectorAll('[data-inf]').forEach(b=>b.onclick=e=>{e.stopPropagation();const[t,id]=b.dataset.inf.split(':');skInfo(t,id||'')});
+ root.querySelectorAll('canvas[data-skt]').forEach(c=>c.onclick=()=>skInfo(c.dataset.skt,c.dataset.ski||''));
  root.querySelectorAll('[data-eq]').forEach(b=>b.onclick=()=>{const[t,id]=b.dataset.eq.split(':');PF.eq[t]=id;savePF();sfx('claim');rebuild()});
  root.querySelectorAll('[data-buy]').forEach(b=>b.onclick=()=>{const s=SKDF[b.dataset.buy];if(s&&skBuy(s))rebuild()});
  root.querySelectorAll('[data-try]').forEach(b=>b.onclick=()=>{const[t,id]=b.dataset.try.split(':');trySkin(t,id)})}
 function buildSkinsOv(){const t=sel;$('skList').innerHTML=SKINS[t].map(s=>skCard(s,t)).join('');$('skTitle').innerHTML='SKINS · <span>'+BR[t].name+'</span>';$('skCoins').textContent=PF.coins;skWire($('skList'),buildSkinsOv);skAnimGo()}
 function lojFmt(){const ms=(dayNum()+1)*864e5+new Date().getTimezoneOffset()*60000-Date.now(),h=Math.floor(ms/36e5),m=Math.floor(ms%36e5/6e4);return'renova em '+h+'h'+String(m).padStart(2,'0')}
 function buildLoja(){const L=shopToday();$('lojCoins').textContent=PF.coins;$('lojT').textContent='⏳ '+lojFmt();
- $('lojList').innerHTML=L.map(o=>{const s=o.s,own=PF.own.includes(s.key);return'<div class="lojc'+(s.r==='LENDÁRIA'?' leg':'')+'" style="--rc:'+RARC[s.r]+'">'+(o.deal?'<div class="lojdeal">OFERTA DO DIA −40%</div>':'<div class="lojdeal sm">−15%</div>')+'<canvas data-skt="'+s.t+'" data-ski="'+s.id+'"></canvas><div class="skwho">'+BR[s.t].name+'</div><div class="skn2">'+s.n+'</div><div class="skrow"><span class="skchip" style="--c:'+RARC[s.r]+'">'+s.r+(s.fxd?' ✦':'')+'</span>'+(s.cat?'<span class="skchip" style="--c:'+SKCAT[s.cat].c+'">'+SKCAT[s.cat].n+'</span>':'')+'</div>'+
+ $('lojList').innerHTML=L.map(o=>{const s=o.s,own=PF.own.includes(s.key);return'<div class="lojc'+(s.r==='LENDÁRIA'?' leg':'')+'" style="--rc:'+RARC[s.r]+'">'+(o.deal?'<div class="lojdeal">OFERTA DO DIA −40%</div>':'<div class="lojdeal sm">−15%</div>')+'<canvas data-skt="'+s.t+'" data-ski="'+s.id+'"></canvas><div class="skwho">'+BR[s.t].name+'</div><div class="skn2">'+s.n+'</div>'+skIcons(s)+'<button class="skinf" data-inf="'+s.t+':'+s.id+'">ℹ DETALHES</button><div class="skrow"><span class="skchip" style="--c:'+RARC[s.r]+'">'+s.r+(s.fxd?' ✦':'')+'</span>'+(s.cat?'<span class="skchip" style="--c:'+SKCAT[s.cat].c+'">'+SKCAT[s.cat].n+'</span>':'')+'</div>'+
   (own?'<div class="ok">✓ JÁ É SUA</div>':'<div class="skbtns"><button class="btn small'+(PF.coins>=o.price?' gold':' off')+'" data-buy="'+s.key+'">🪙 '+o.price+' <s>'+SKPRICE[s.r]+'</s></button><button class="btn small dark" data-try="'+s.key+'">▶</button></div>')+'</div>'}).join('');
  const gr=giftReady();$('lojEx').innerHTML='<div class="lojx"><div class="lojxi">🎁</div><div><b>Presente grátis</b><small>uma vez por dia</small></div><button class="btn small '+(gr?'green':'off')+'" id="lojGift">'+(gr?'PEGAR':'AMANHÃ')+'</button></div>'+
   '<div class="lojx"><div class="lojxi">📦</div><div><b>Caixa Nuclear</b><small>moedas ou uma skin surpresa</small></div><button class="btn small '+(PF.coins>=220?'gold':'off')+'" id="lojBox">🪙 220</button></div>';
@@ -33690,6 +33692,47 @@ const SDX={
 function sdApply(){for(const t in SKINS)for(const s of SKINS[t]){const k=t+':'+s.id,x=SDX[k];if(x)Object.assign(s,x)}
  for(const k in SRZ){const s=SRZ[k],x=SDX[s.t+':'+s.id];if(x)Object.assign(s,x)}}
 sdApply();
+/* ===== ficha da skin: o que muda, como conseguir, prévia com estrela/vitória ===== */
+function skSrc(s){let x='';for(const k of['back','headB','head','torso','front'])if(typeof s[k]==='function')x+=s[k].toString();return x}
+function skFeat(s){const F=[],L=skSrc(s);if(!s.id)return F;
+ if(s.map||s.art||s.pal||s.sub)F.push(['🎨','Visual novo','cores e roupa redesenhadas']);
+ if(L)F.push(['🎭','Acessórios','peças e detalhes animados no corpo']);
+ if(s.aura)F.push(['✨','Aura no chão','um círculo animado embaixo dele na partida']);
+ if(s.step)F.push(['👣','Rastro','deixa rastro quando anda']);
+ if(s.pjx)F.push(['🎯','Projétil novo','o tiro tem outro formato']);else if(s.pj)F.push(['🎯','Rastro no tiro','o projétil ganha rastro próprio']);
+ if(s.fx||s.fxi)F.push(['⚔','Cor dos golpes','ataques e super na cor da skin']);
+ if(s.kill)F.push(['💥','Efeito ao eliminar',s.killD||'efeito especial quando você elimina alguém']);
+ if(s.die)F.push(['💀','Animação de derrota',s.dieD||'animação própria quando você cai']);
+ if(/mode==='win'/.test(L))F.push(['🏆','Efeito de vitória','comemoração própria quando vence']);
+ if(s.asc||s.starB||s.artS)F.push(['👑','ASCENSÃO','muda como ele se veste e brilha quando pega a estrela']);else if(/o\.star/.test(L))F.push(['⭐','Reage à estrela','detalhes mudam quando pega a estrela']);
+ return F}
+function skHowTo(s){const g=s.get||{},o=[];if(!s.id)return['Já vem com o personagem.'];
+ if(g.road)o.push('🏆 Chegar em '+skNum(g.road)+' troféus e resgatar no Caminho de Troféus');
+ if(g.top1)o.push('👑 Ficar em Top 1 do ranking mundial (só pode usar enquanto estiver lá)');
+ const ht=skChText(s);if(ht)o.push((g.ch?'🎯 Desafio: ':'📸 ')+ht);
+ if(g.shop)o.push('🪙 Loja por '+skPrice(s)+' moedas (às vezes aparece em oferta na Lojinha)');
+ if(g.shop&&s.r!=='LENDÁRIA')o.push('📦 Pode cair na Caixa Nuclear');
+ if(!o.length)o.push('🔒 Prêmio especial');return o}
+function skIcons(s){const F=skFeat(s);return F.length?'<div class="skico">'+F.map(f=>'<span title="'+f[1]+'">'+f[0]+'</span>').join('')+'</div>':''}
+let SKI=null;
+{const st=document.createElement('style');st.textContent='#skinfo{position:fixed;inset:0;z-index:9000;background:rgba(4,6,10,.82);display:none;align-items:center;justify-content:center}#skinfo.on{display:flex}#skinfo .sib{width:min(94vw,150vh);height:88vh;background:linear-gradient(160deg,#171c28,#0c0f16);border:2px solid var(--rc);border-radius:2.4vh;box-shadow:0 0 4vh rgba(0,0,0,.6),0 0 3vh var(--rc);display:flex;gap:2vw;padding:2vh 2vw;position:relative}#skinfo .sil{flex:0 0 38%;display:flex;flex-direction:column;gap:1vh}#skinfo canvas{flex:1;width:100%;min-height:0;border-radius:1.6vh;background:radial-gradient(circle at 50% 60%,rgba(255,255,255,.07),rgba(0,0,0,.25))}#skinfo .sitab{display:flex;gap:.6vw}#skinfo .sitab button{flex:1;font-size:1.8vh;padding:.7vh .3vw}#skinfo .sitab button.on{outline:2px solid #ffd24a}#skinfo .sir{flex:1;overflow-y:auto;color:#dfe6f2;font-size:2vh;line-height:1.35;padding-right:.6vw}#skinfo h2{margin:.2vh 0 .4vh;font-size:3.6vh;letter-spacing:.04em;color:#fff}#skinfo h3{margin:1.4vh 0 .5vh;font-size:2vh;letter-spacing:.14em;color:#ffd24a}#skinfo .sif{display:flex;gap:1vw;align-items:flex-start;margin:.55vh 0}#skinfo .sif b{color:#fff}#skinfo .sif i{font-style:normal;font-size:2.6vh;flex:0 0 3.4vh;text-align:center}#skinfo .sif small{display:block;color:#9aa6bc;font-size:1.75vh}#skinfo .six{position:absolute;top:1vh;right:1vw;font-size:3vh;background:none;border:0;color:#fff;cursor:pointer}#skinfo .sih li{margin:.4vh 0}#skinfo .sih{padding-left:2.4vh;margin:.3vh 0}.skico{display:flex;gap:.45vw;flex-wrap:wrap;font-size:2.3vh;margin:.2vh 0}.skinf{display:block;width:100%;margin:.4vh 0;font:700 1.45vh system-ui,sans-serif;letter-spacing:.05em;padding:.45vh .6vw;border-radius:.8vh;border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.06);color:#e6ecf6;cursor:pointer}';document.head.appendChild(st);}
+function skInfo(t,id){const s=skinOf(t,id);if(!s)return;sfx('click');let m=$('skinfo');if(!m){m=document.createElement('div');m.id='skinfo';document.body.appendChild(m);
+  }
+ const F=skFeat(s),own=ownSkin(t,s.id),cat=s.cat?SKCAT[s.cat]:null,hasStar=F.some(f=>f[0]==='👑'||f[0]==='⭐'),hasWin=true;
+ m.innerHTML='<div class="sib" style="--rc:'+RARC[s.r]+'"><button class="six" id="siX">✕</button><div class="sil"><canvas id="siCv"></canvas><div class="sitab"><button class="btn small dark on" data-sm="idle">PARADO</button><button class="btn small dark" data-sm="run">CORRENDO</button>'+(hasStar||s.id?'<button class="btn small dark" data-sm="star">⭐ ESTRELA</button>':'')+'<button class="btn small dark" data-sm="win">🏆 VITÓRIA</button></div></div>'+
+  '<div class="sir"><div class="skrow"><span class="skchip" style="--c:'+RARC[s.r]+'">'+s.r+'</span>'+(cat?'<span class="skchip" style="--c:'+cat.c+'">'+cat.n+'</span>':'')+(own?'<span class="skchip" style="--c:#4dffd6">✓ JÁ É SUA</span>':'')+'</div><h2>'+s.n+'</h2><div style="color:#9aa6bc;font-size:1.8vh">'+BR[t].name+'</div><p>'+(s.d||'O visual original de '+BR[t].name+'.')+'</p>'+
+  '<h3>COMO CONSEGUIR</h3><ul class="sih">'+skHowTo(s).map(x=>'<li>'+x+'</li>').join('')+'</ul>'+
+  (F.length?'<h3>O QUE ELA MUDA</h3>'+F.map(f=>'<div class="sif"><i>'+f[0]+'</i><div><b>'+f[1]+'</b><small>'+f[2]+'</small></div></div>').join(''):'')+
+  '<h3>O QUE NÃO MUDA</h3><div style="color:#9aa6bc;font-size:1.8vh">Dano, vida, alcance, velocidade e tamanho são os mesmos de qualquer outra skin. É só estilo.</div></div></div>';
+ m.classList.add('on');
+ const cv=$('siCv'),b=mkBrawler(0,t,0,0,false,'');b.skin=s.id;SKI={cv,b,mode:'idle',t0:performance.now()};
+ m.querySelectorAll('[data-sm]').forEach(x=>x.onclick=()=>{sfx('click');SKI.mode=x.dataset.sm;m.querySelectorAll('[data-sm]').forEach(y=>y.classList.toggle('on',y===x))});
+ $('siX').onclick=()=>{m.classList.remove('on');SKI=null};m.onclick=e=>{if(e.target===m){m.classList.remove('on');SKI=null}};
+ const loop=()=>{if(!SKI||SKI.cv!==cv)return;try{fitCanvas(cv);const g=cv.getContext('2d'),w=cv.width,h=cv.height;g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,w,h);const B=SKI.b,M=SKI.mode,tt=(performance.now()-SKI.t0)/1000;
+  B.anim.t=tt;B.anim.run=M==='run'?1:0;B.star=M==='star';B.fx=1;const u=Math.min(w/3.2,h/3.6);
+  if(s.aura&&M!=='win'){const sK=K;try{K=u;s.aura(g,B,w/2,h*.86,u)}catch(e){}K=sK}
+  drawBrawlerArtRaw(g,B,w/2,h*.86,u,M==='win'?'win':'')}catch(e){}requestAnimationFrame(loop)};requestAnimationFrame(loop)}
+
 
 
 
