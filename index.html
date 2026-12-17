@@ -6,7 +6,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="theme-color" content="#07080c">
-<script>window.__BUILD="20261217150117"</script>
+<script>window.__BUILD="20261217150652"</script>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" href="icons/icon-192.png">
 <link rel="apple-touch-icon" href="icons/icon-180.png">
@@ -1592,6 +1592,7 @@ const SFX={
 function sfx(n,x,y){
  if(NUPD&&NET.on&&NSQ.length<30)NSQ.push(x===undefined?[n]:[n,Math.round(x*10)/10,Math.round(y*10)/10]);
  if(!AU.ctx||AU.muted)return;let v=1;
+ if(n==='click'){try{const ev=window.event,el=ev&&ev.target;if(el&&el.closest&&ev.type!=='keydown'&&el.tagName!=='CANVAS'&&!el.closest('button,a,input,select,label,textarea,[onclick],.btn,.pcell,.trow,.prm,[role=button],.mode,.ch')&&getComputedStyle(el).cursor!=='pointer')return}catch(e){}}
  if(GQ.sfx){const t=performance.now();if(t-(SFXL[n]||0)<GQ.sfx||SFXN>=GQ.sfxN)return;SFXL[n]=t;SFXN++}
  if(x!==undefined&&viewer){const d=hyp(x-viewer.x,y-viewer.y);v=clamp(1-d/18,0,1);if(v<.06)return}
  try{SFX[n](v)}catch(e){}
@@ -21393,11 +21394,11 @@ function petFeed(fid){const id=PF.pet;if(!id||!PETS[id]){toast('Escolha um pet p
 function petBall(){if(!PF.pet||!PETS[PF.pet])return;const t=prNow();if(PR.feed){toast('Deixa ele comer primeiro!');return}
  PR.ball={x:PR.w*.97,y:PR.h*.35,vx:-PR.w*(.5+Math.random()*.35),vy:-PR.h*.9,held:0,spin:0,t0:t};if(PR.act==='sleep'){PR.act='idle';prSay('!',t)}PR.act='chase';sfx('throw')}
 function petTap(t){PR.last=t;const P=PETS[PF.pet];if(!P)return;if(P.tap&&P.tap(t)===true)return;
- if(PR.act==='sleep'){PR.act='idle';PR.hop=t;prSay('!?',t);prBurst(2,'✦','#ffe27a',t);sfx('click');return}
+ if(PR.act==='sleep'){PR.act='idle';PR.hop=t;prSay('!?',t);return}
  PR.taps=PR.taps.filter(x=>t-x<.9);PR.taps.push(t);
- if(PR.taps.length>=4){PR.taps=[];PR.spin=t;PR.hop=t;prSay('@_@',t);prBurst(5,'★','#ffe27a',t);sfx('click');return}
- if(PR.taps.length===2){PR.spin=t;PR.hop=t;prBurst(3,'✦','#ffe27a',t)}else{PR.hop=t;prBurst(2,'✦','#ffe27a',t)}
- prSay(P.snd,t);sfx('click');petLoveAdd(1);petMoodAdd(.02)}
+ if(PR.taps.length>=4){PR.taps=[];PR.spin=t;PR.hop=t;prSay('@_@',t);return}
+ if(PR.taps.length===2){PR.spin=t;PR.hop=t}else{PR.hop=t}
+ prSay(P.snd,t);petLoveAdd(1);petMoodAdd(.02)}
 function petBind(cv){if(!cv)return;cv.style.touchAction='none';
  const pos=e=>{const r=cv.getBoundingClientRect();return[(e.clientX-r.left)*cv.width/r.width,(e.clientY-r.top)*cv.height/r.height]};
  const hit=(x,y)=>{const b=PR.box;return b&&Math.abs(x-b.x)<b.s*.5&&y>b.top-b.s*.05&&y<b.bot+b.s*.08};
@@ -22397,7 +22398,7 @@ pzMake('carga',{xf(og,u,t){const c=(t%3)/3,v=u*(.004+c*.016);og.translate(Math.s
 /* toque no personagem do perfil */
 {const _dp=drawPosed;drawPosed=function(g,w,h,type,skin,pid,t,X){PZR.type=type;PZR.pid=pid;if(!PZR.inFav){PZR.chgNow=-99;PZR.tapNow=-99}return _dp.apply(this,arguments)}}
 {const _df=drawFavCard;drawFavCard=function(c,type,skin,pid,cid,t){const main=c&&c.id==='pFav';if(main&&PZR.last!==pid){PZR.last=pid;PZR.chg=t}PZR.chgNow=main?PZR.chg:-99;PZR.tapNow=main?PZR.tap:-99;PZR.inFav=1;try{return _df.apply(this,arguments)}finally{PZR.inFav=0}}}
-{const pf=$('pFav');if(pf){pf.style.cursor='pointer';pf.addEventListener('click',()=>{PZR.tap=performance.now()/1000;try{sfx('click');tone('triangle',500,900,.12,.06)}catch(e){}})}}
+{const pf=$('pFav');if(pf){pf.style.cursor='pointer';pf.addEventListener('click',()=>{PZR.tap=performance.now()/1000})}}
 
 /* ===== POSES 3.0: sentado de verdade, trono e pose de assinatura por personagem ===== */
 const PZT={kairo:'volt',bia:'music',zac:'rad',vamp:'bats',rupt:'shards',eco:'shadow',nulo:'void',brasa:'fire',hera:'nature',ordon:'gold',agulha:'thread',tico:'cosmic',tarja:'law',aureo:'gold',sete:'shadow',celeste:'cosmic',tome:'volt',et:'cosmic',kenzo:'volt',raya:'volt',novelo:'thread',trico:'thread',zelo:'cosmic',mare:'water',zen:'fire',aster:'water',oito:'gold',elo:'chains',selo:'gold',ninguem:'shards',breu:'shadow',tranca:'chains',herda:'gold',soma:'numbers',pavio:'fire',lee:'speed',kael:'law'};
@@ -22573,7 +22574,7 @@ try{if(typeof PF!=='undefined'&&PF){PF.poses=PF.poses||[];PF.cens=PF.cens||[];fo
 try{RRANK_['ULTRA LENDÁRIA']=5;RPTS_['ULTRA LENDÁRIA']=40;RRANK_['TOP 1']=6;RPTS_['TOP 1']=50}catch(e){}
 RARC['ULTRA LENDÁRIA']='#ff3a6a';RARC['TOP 1']='#ffd24a';
 /* toque no cartão do perfil (funciona mesmo quando o perfil é recriado) */
-window.addEventListener('pointerdown',e=>{const pf=document.getElementById('pFav');if(!pf||!pf.offsetParent)return;const r=pf.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)return;PZR.tap=performance.now()/1000;PZR.tx=(e.clientX-r.left)/r.width;PZR.ty=(e.clientY-r.top)/r.height;PZR.taps=(PZR.taps||0)+1;try{sfx('click')}catch(_){}},true);
+window.addEventListener('pointerdown',e=>{const pf=document.getElementById('pFav');if(!pf||!pf.offsetParent)return;const r=pf.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)return;PZR.tap=performance.now()/1000;PZR.tx=(e.clientX-r.left)/r.width;PZR.ty=(e.clientY-r.top)/r.height;PZR.taps=(PZR.taps||0)+1;},true);
 function cenOwn(id){return PF.cens.includes(id)||(!!CENS[id]&&!!CENS[id].top1&&typeof T1!=='undefined'&&T1.rank===1)}
 function posOwn(id){return PF.poses.includes(id)||(!!POSES[id]&&!!POSES[id].top1&&typeof T1!=='undefined'&&T1.rank===1)}
 const cL=(a,b,k)=>a+(b-a)*k;
