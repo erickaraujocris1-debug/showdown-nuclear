@@ -6,7 +6,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="theme-color" content="#07080c">
-<script>window.__BUILD="20261217133144"</script>
+<script>window.__BUILD="20261217134446"</script>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" href="icons/icon-192.png">
 <link rel="apple-touch-icon" href="icons/icon-180.png">
@@ -6299,7 +6299,8 @@ function trioDrList(dr){
  for(const b of brawlers)if(b.alive&&b.type==='celeste'&&b.ceH&&b.ceH.length>3&&!b.hidden)dr.push({y:b.ceH[0].y-.01,t:68,o:b});
 }
 function trTP(b){const S=b&&b.skin&&typeof skOf==='function'?skOf(b):null;return S&&S.tp||null}
-function drawTrioItem(it){
+function drawTrioItem(it){if(typeof srItemDraw==='function'&&srItemDraw(it))return;drawTrioItemRaw(it)}
+function drawTrioItemRaw(it){
  if(it.t>=142){drawKvItem(it);return}
  if(it.t>=141){drawKaItem(it);return}
  if(it.t>=140){drawLeItem(it);return}
@@ -14278,12 +14279,12 @@ function drawBrawlerArtRaw(c,b,x,y,u,mode){
  const SKS=(b.skin&&b.type!=='dummy')?SKDF[b.type+':'+b.skin]||null:null;o.sk=SKS;if(SKS&&SKS.hu)o.human=true;
  let skSv=null;if(SKS&&!SKDEP){const V=skV(SKS);if(V){SKDEP++;skSv=SKSW(V)}}
  try{
- if(o.star&&!b.human){c.save();c.translate(x,y);c.scale(u*o.sg,u);starxBack(c,o);c.restore()}
+ if(o.star&&!b.human){c.save();c.translate(x,y);c.scale(u*o.sg,u);if(SKS&&SKS.starB){try{SKS.starB(c,o)}catch(e){}}else starxBack(c,o);c.restore()}
  c.save();c.translate(x,y);c.scale(u*o.sg,u);
  skHook(c,o,'back');
- (b.type==='dummy'&&b.as?artFn(b.as):b.skin&&SKFN[b.type+':'+b.skin]||(b.type==='kairo'?drawKairo:b.type==='bia'?drawBia:b.type==='vamp'?drawVamp:b.type==='rupt'?drawRupt:b.type==='eco'?drawEco:b.type==='nulo'?drawNulo:b.type==='brasa'?drawBrasa:b.type==='hera'?drawHera:b.type==='ordon'?drawOrdon:b.type==='agulha'?drawAgulha:b.type==='tico'?drawTico:b.type==='tarja'?drawTarja:b.type==='aureo'?drawAureo:b.type==='sete'?drawSete:b.type==='celeste'?drawCeleste:b.type==='tome'?drawTome:b.type==='et'?drawEt:b.type==='kenzo'?drawKenzo:b.type==='raya'?drawRaya:b.type==='novelo'?drawNovelo:b.type==='trico'?drawTrico:b.type==='zelo'?drawZelo:b.type==='mare'?drawMare:b.type==='zen'?drawZen:b.type==='aster'?drawAster:b.type==='amg'?drawAmg:b.type==='oito'?drawOito:b.type==='elo'?drawElo:b.type==='selo'?drawSelo:b.type==='ninguem'?drawNinguem:b.type==='breu'?drawBreu:b.type==='tranca'?drawTranca:b.type==='herda'?drawHerda:b.type==='soma'?drawSoma:b.type==='pavio'?drawPavio:b.type==='lee'?drawLee:b.type==='kael'?drawKael:b.type==='kaze'?drawKaze:b.type==='dummy'?drawDummy:b.type==='zac'?drawZac:drawGang))(c,o);
+ (b.type==='dummy'&&b.as?artFn(b.as):b.skin&&(o.star&&SKFN[b.type+':'+b.skin+'*']||SKFN[b.type+':'+b.skin])||(b.type==='kairo'?drawKairo:b.type==='bia'?drawBia:b.type==='vamp'?drawVamp:b.type==='rupt'?drawRupt:b.type==='eco'?drawEco:b.type==='nulo'?drawNulo:b.type==='brasa'?drawBrasa:b.type==='hera'?drawHera:b.type==='ordon'?drawOrdon:b.type==='agulha'?drawAgulha:b.type==='tico'?drawTico:b.type==='tarja'?drawTarja:b.type==='aureo'?drawAureo:b.type==='sete'?drawSete:b.type==='celeste'?drawCeleste:b.type==='tome'?drawTome:b.type==='et'?drawEt:b.type==='kenzo'?drawKenzo:b.type==='raya'?drawRaya:b.type==='novelo'?drawNovelo:b.type==='trico'?drawTrico:b.type==='zelo'?drawZelo:b.type==='mare'?drawMare:b.type==='zen'?drawZen:b.type==='aster'?drawAster:b.type==='amg'?drawAmg:b.type==='oito'?drawOito:b.type==='elo'?drawElo:b.type==='selo'?drawSelo:b.type==='ninguem'?drawNinguem:b.type==='breu'?drawBreu:b.type==='tranca'?drawTranca:b.type==='herda'?drawHerda:b.type==='soma'?drawSoma:b.type==='pavio'?drawPavio:b.type==='lee'?drawLee:b.type==='kael'?drawKael:b.type==='kaze'?drawKaze:b.type==='dummy'?drawDummy:b.type==='zac'?drawZac:drawGang))(c,o);
  skHook(c,o,'front');
- if(o.star&&!b.human)starxFrontArt(c,o);
+ if(o.star&&!b.human){if(SKS&&SKS.starF){c.save();try{SKS.starF(c,o)}catch(e){}c.restore()}else starxFrontArt(c,o)}
  if(o.hurt>0){c.globalCompositeOperation='lighter';c.fillStyle='rgba(255,255,255,'+(o.hurt/.3*.35)+')';c.beginPath();c.ellipse(0,-1.15,.5,1,0,0,TAU);c.fill()}
  }finally{if(skSv){SKSW(skSv);SKDEP--}}
  c.restore();
@@ -19501,6 +19502,7 @@ function skV(S){if(S.V!==undefined)return S.V;if(!S.fx){S.V=null;return null}skF
  for(const n of FXN){try{const src=eval(n).toString(),ns=skCol(S.fx,src);if(ns!==src)S.V[n]=eval('('+ns+')')}catch(e){console.warn('fx skin',S.key,n,e)}}
  return S.V}
 function skRun(b,f,a){const S=skOf(b);if(!S||SKDEP){f(a);return}const V=skV(S);if(S.aura&&f===drawBr&&b.alive){try{S.aura(ctx,b,px(b.x),py(b.y),K*CHS)}catch(e){}}
+ if(S.pjx&&f===drawProj&&!a.kind){const X=px(a.x),Y=py(a.y,.8);ctx.save();ctx.fillStyle='rgba(0,0,0,.3)';ctx.beginPath();ctx.ellipse(X,py(a.y,0),K*.22,K*.22*TILT,0,0,TAU);ctx.fill();try{S.pjx(ctx,a,X,Y)}catch(e){}ctx.restore();return}
  if(!V){f(a)}else{SKDEP++;const sv=SKSW(V);try{(V[f.name]||f)(a)}finally{SKSW(sv);SKDEP--}}
  if(S.pj&&f===drawProj){try{S.pj(ctx,a,px(a.x),py(a.y,.8))}catch(e){}}}
 /* ---- partículas de skin (rastros, pegadas, flores...) ---- */
@@ -19528,6 +19530,7 @@ function buildSkins(){
    SKSUB[s.key]={};for(const fn in subs){try{SKSUB[s.key][fn]=eval('('+ren(subs[fn])+')')}catch(e){console.warn('sub falhou',s.key,fn,e)}}
    code=ren(code)}
   try{SKFN[s.key]=eval('('+code+')')}catch(e){console.warn('skin falhou',s.key,e)}
+  if(s.artS){try{SKFN[s.key+'*']=eval('('+srArtCode(Object.assign({},s,{art:s.artS,id:s.id+'S'}),t,code)+')')}catch(e){console.warn('skin falhou',s.key+'*',e)}}
  }
 }
 const skinOf=(t,id)=>(SKINS[t]||[]).find(s=>s.id===(id||''))||SKINS[t][0];
@@ -20303,7 +20306,7 @@ function skCard(s,t,opt){const own=ownSkin(t,s.id),eq=(PF.eq[t]||'')===s.id,leg=
   const bt=[];if(g.shop){const pr=skPrice(s),fl=shopToday().find(x=>x.s===s);bt.push('<button class="btn small'+(PF.coins>=pr?' gold':' off')+'" data-buy="'+s.key+'">🪙 '+pr+(fl?' <s>'+SKPRICE[s.r]+'</s>':'')+'</button>')}
   else bt.push(g.road?'<div class="lk2">🏆 Caminho de Troféus · '+g.road+' 🏆</div>':g.top1?'<div class="lk2">👑 só pro TOP 1 do ranking mundial</div>':'<div class="lk2">🔒 só pelo desafio</div>');
   bt.push('<button class="btn small dark" data-try="'+s.key+'">▶ TESTAR</button>');st+='<div class="skbtns">'+bt.join('')+'</div>'}
- return'<div class="skc2'+(eq?' eq':'')+(leg?' leg':'')+'" style="--rc:'+RARC[s.r]+'">'+(s.fxd?'<div class="skfx">✦ EFEITOS</div>':'')+(opt&&opt.who?'<div class="skwho">'+BR[t].name+'</div>':'')+'<canvas data-skt="'+t+'" data-ski="'+s.id+'"></canvas>'+
+ return'<div class="skc2'+(eq?' eq':'')+(leg?' leg':'')+'" style="--rc:'+RARC[s.r]+'">'+(s.asc?'<div class="skfx">👑 ASCENSÃO</div>':s.fxd?'<div class="skfx">✦ EFEITOS</div>':'')+(opt&&opt.who?'<div class="skwho">'+BR[t].name+'</div>':'')+'<canvas data-skt="'+t+'" data-ski="'+s.id+'"></canvas>'+
   '<div class="skrow"><span class="skchip" style="--c:'+RARC[s.r]+'">'+s.r+(leg?' ✦':'')+'</span>'+(cat?'<span class="skchip" style="--c:'+cat.c+'">'+cat.n+'</span>':'')+'</div><div class="skn2">'+s.n+'</div><div class="skd">'+(s.d||'O visual original de '+BR[t].name+'.')+'</div><div class="skst">'+st+'</div></div>'}
 function skWire(root,rebuild){
  root.querySelectorAll('[data-eq]').forEach(b=>b.onclick=()=>{const[t,id]=b.dataset.eq.split(':');PF.eq[t]=id;savePF();sfx('claim');rebuild()});
@@ -30234,10 +30237,10 @@ function zoneDraw(g,i,x0,w,h,t,o){o=o||{};const z=ZONES[i]||ZONES[0],sk=z.sky;co
  g.fillStyle=zA(z.c,.5);g.fillRect(0,hy+4*S,w,Math.max(1,.3*S))}
 /* ================= REMAKE DE SKINS: skins de troféu feitas à mão (Caminho de Troféus) ================= */
 /* recolore a arte inteira do personagem, preservando tons de pele */
-function srMap(F,r,g,b){const hs=skHSL(r,g,b),h=hs[0],s=hs[1],l=hs[2];
+function srMap(F,r,g,b){const hs=skHSL(r,g,b),h=hs[0],s=hs[1],l=hs[2];if(F.kd&&l<F.kd)return[r,g,b];
  if(!F.nokeep&&h>=6&&h<=44&&s>=.14&&s<=.82&&l>=.14&&l<=.93&&!(F.unkeep&&F.unkeep(h,s,l)))return[r,g,b];
  if(F.kh&&F.kh.some(k=>Math.abs(((h-k[0]+540)%360)-180)<=k[1]))return[r,g,b];
- if(s<.16){if(F.nt&&l>.04&&l<(F.ntL||.8)){const n=F.nt;return skRGB(n[0],n[1]*(1-Math.abs(l-.35)),clamp(l*(n[2]||1),0,1))}return[r,g,b]}
+ if(s<.16){if(F.nt&&l>(F.ntM||.04)&&l<(F.ntL||.8)){const n=F.nt;return skRGB(n[0],n[1]*(1-Math.abs(l-.35)),clamp(l*(n[2]||1),0,1))}return[r,g,b]}
  return skMapRGB(F,r,g,b)}
 function srCol(F,str){return str.replace(/#([0-9a-fA-F]{6})\b/g,(m,h)=>{const n=parseInt(h,16);return skHex(srMap(F,n>>16,(n>>8)&255,n&255))})
  .replace(/#([0-9a-fA-F]{3})\b/g,(m,h)=>{const n=h.split('').map(x=>parseInt(x+x,16));return skHex(srMap(F,n[0],n[1],n[2]))})
@@ -33582,6 +33585,75 @@ function t1Skins(){
  add('aster',mk('aster','t1','Aster Banca Dourada','Sobretudo preto forrado a ouro e cabelo de platina. Cartas e fichas giram em volta de quem nunca perdeu a mesa. Exclusiva do Top 1.','255,205,80',[[ASP1,"jk:'#120d06',jkH:'#3a2a10',jkD:'#050302',lin:'#ffcf3a',linH:'#fff4b0',linD:'#8a5a10'"],[ASP2,"hair:'#e8e0c8',hairH:'#fffbe8',hairD:'#9a8a60'"],["GL=st?'255,236,150':'90,220,215'","GL=st?'255,236,150':'255,200,70'"]],K3));
  add('herda',mk('herda','t1','Herda Herdeira Coroada','O casaco branco-marfim da última da linhagem, com halo dourado e nove orbes — uma por geração. Exclusiva do Top 1.','255,225,150',[["co:'#3a0f1e',coH:'#6e2640',coD:'#14040a'","co:'#efe4c4',coH:'#ffffff',coD:'#a8946a'"],["GL=st?'255,236,160':'170,215,255'","GL=st?'255,236,160':'255,205,90'"]],K4))}
 t1Skins();
+/* ===== SKINS DO TOP 1 2.0: ataque, projétil e ASCENSÃO (a skin muda a forma da estrela) ===== */
+SKCAT.asc={n:'👑 ASCENSÃO',c:'#ffd24a'};
+/* efeitos dos golpes (itens de ataque de cada personagem) recoloridos pela skin */
+const SRIF=['drawKzItem','drawAstItem','drawHeItem','heDrawProj','heDrawZone','heDrawBurst','heDrawWind','heDrawLine','heDrawSwap','drawHeGen','heDrawLightZone'].filter(n=>{try{return typeof eval(n)==='function'}catch(e){return false}});
+let SRSW=null;
+function srItemDraw(it){const o=it.o,ow=o&&(o.o||o.owner||o.src||o.b);if(!ow||!ow.skin||SKDEP||ow.type===undefined)return false;const S=skOf(ow);if(!S||(!S.fxi&&!S.itx))return false;
+ if(S.fxi){if(!SRSW)SRSW=eval('(function(V){const o={};'+SRIF.map(n=>'if(V.'+n+'){o.'+n+'='+n+';'+n+'=V.'+n+';}').join('')+'return o})');
+  if(!S.VI){S.VI={};for(const n of SRIF){try{const src=eval(n).toString(),ns=skCol(S.fxi,src);if(ns!==src)S.VI[n]=eval('('+ns+')')}catch(e){}}}
+  SKDEP++;const sv=SRSW(S.VI);try{drawTrioItemRaw(it)}finally{SRSW(sv);SKDEP--}}
+ else drawTrioItemRaw(it);
+ if(S.itx)try{ctx.save();S.itx(ctx,it,ow);ctx.restore()}catch(e){}
+ return true}
+/* peças */
+function t2Sun(g,X,Y,R,t,col,col2){g.save();g.translate(X,Y);g.globalCompositeOperation='lighter';const gr=g.createRadialGradient(0,0,0,0,0,R*2.2);gr.addColorStop(0,'rgba('+col+',.75)');gr.addColorStop(1,'rgba('+col+',0)');g.fillStyle=gr;g.beginPath();g.arc(0,0,R*2.2,0,TAU);g.fill();
+ g.rotate(t*3);g.fillStyle='rgba('+col2+',.9)';for(let i=0;i<10;i++){g.rotate(TAU/10);g.beginPath();g.moveTo(-R*.18,-R*.9);g.lineTo(0,-R*(1.7+.2*Math.sin(t*12+i)));g.lineTo(R*.18,-R*.9);g.fill()}g.restore();
+ g.save();g.translate(X,Y);const g2=g.createRadialGradient(-R*.3,-R*.3,R*.1,0,0,R);g2.addColorStop(0,'#fffbe0');g2.addColorStop(.6,'#ffd24a');g2.addColorStop(1,'#b8801a');g.fillStyle=g2;g.beginPath();g.arc(0,0,R,0,TAU);g.fill();g.strokeStyle='#7a4a08';g.lineWidth=Math.max(1,R*.1);g.stroke();
+ g.fillStyle='#fff6d0';g.beginPath();g.moveTo(-R*.5,R*.15);g.lineTo(-R*.5,-R*.35);g.lineTo(-R*.25,-R*.08);g.lineTo(0,-R*.5);g.lineTo(R*.25,-R*.08);g.lineTo(R*.5,-R*.35);g.lineTo(R*.5,R*.15);g.closePath();g.fill();g.restore()}
+function t2Wing(c,sd,x,y,s,t,col,edge,n){c.save();c.translate(x,y);c.scale(sd*s,s);c.rotate(Math.sin(t*2.2)*.07);for(let i=n-1;i>=0;i--){const L=.5+i*.13,a=-1.0+i*.26;c.save();c.rotate(a);c.beginPath();c.moveTo(0,0);c.quadraticCurveTo(L*.5,-.13,L,0);c.quadraticCurveTo(L*.55,.1,0,.07);c.closePath();const g=c.createLinearGradient(0,0,L,0);g.addColorStop(0,col[0]);g.addColorStop(1,col[1]);c.fillStyle=g;c.fill();c.strokeStyle=edge;c.lineWidth=.018;c.stroke();c.strokeStyle='rgba(255,255,255,.6)';c.lineWidth=.008;c.beginPath();c.moveTo(.05,0);c.lineTo(L*.85,0);c.stroke();c.restore()}c.restore()}
+function t2Laurel(c,x,y,r,t,col){for(const sd of[-1,1])for(let i=0;i<7;i++){const a=Math.PI/2+sd*(.5+i*.3),lx=x+Math.cos(a)*r,ly=y-Math.sin(a)*r*.55;srLeaf(c,lx,ly,.06,a*-1+sd*.5+Math.sin(t*2+i)*.1,col,'#7a4a08')}}
+function t2Card(c,x,y,s,rot,face,gold){c.save();c.translate(x,y);c.rotate(rot);c.scale(s,s);c.fillStyle=gold?'#fff4c8':'#fbfaf4';c.strokeStyle=gold?'#b8801a':'#2a2a30';c.lineWidth=.02;c.beginPath();c.rect(-.13,-.18,.26,.36);c.fill();c.stroke();c.fillStyle=gold?'#c8901a':'#c8203a';c.font='900 .17px serif';c.textAlign='center';c.textBaseline='middle';c.fillText(face,0,.01);c.restore()}
+function t2Kat(c,x,y,a,L,t){c.save();c.translate(x,y);c.rotate(a);c.globalCompositeOperation='lighter';c.strokeStyle='rgba(255,220,120,.45)';c.lineWidth=.12;c.beginPath();c.moveTo(0,0);c.lineTo(L,0);c.stroke();c.globalCompositeOperation='source-over';c.fillStyle='#fff3c0';c.strokeStyle='#8a5a10';c.lineWidth=.012;c.beginPath();c.moveTo(.1,-.025);c.quadraticCurveTo(L*.6,-.05,L,0);c.lineTo(.1,.025);c.closePath();c.fill();c.stroke();c.fillStyle='#d4a838';c.fillRect(.05,-.05,.04,.1);c.fillStyle='#2a1a08';c.fillRect(-.18,-.02,.23,.04);c.restore()}
+
+function t2Up(){
+ const get=(t,id)=>(SKINS[t]||[]).find(s=>s.id===id);
+ /* ---------- KAIRO · REI DO PÓDIO → Ascensão: SOL INVICTO ---------- */
+ const k=get('kairo','t1');if(k)Object.assign(k,{cat:'asc',fxd:1,asc:1,
+  d:'Capuz negro com bordas de ouro, coroa e moedas orbitando. A bola vira um sol coroado com raios girando e moedas no rastro. 👑 ASCENSÃO · SOL INVICTO: quando ele pega a estrela, a roupa vira branco e ouro, o cabelo fica prateado, abrem asas de luz e um sol gigante nasce nas costas, com uma coroa de louros na cabeça. Só o Top 1 do ranking mundial usa.',
+  fx:{b:[[168,48,44,1.05,.06],[82,32,44,1,.06],[120,45,44,1.05,.06]]},
+  artS:{b:[[120,45,46,1.1,.08,.15],[168,48,46,1.1,.08,.15],[82,32,46,1,.08,.15],[225,35,46,.25,.45,.15],[46,14,48,.3,.28,.15]],nt:[48,.3,1.25],ntL:.85,ntM:.4},
+  pjx(g,p,X,Y){const R=K*(p.big?.36:.26)*(p.r?Math.min(1.6,p.r/.25):1),t=T+p.id;srTrail(g,p,X,Y,'255,205,90',.36,1.6,.7);t2Sun(g,X,Y,R,t,'255,210,90','255,240,170');if(Math.random()<.25)srP(p.x,p.y,{z:.8,vz:-.6,life:.6,d:(g2,q,X2,Y2,f,K2)=>{g2.save();g2.globalAlpha=1-f;g2.translate(X2,Y2);g2.scale(K2,K2);t1Coin(g2,0,0,.08,q.t*6,0);g2.restore()}})},
+  starB(c,o){const t=o.t,j=skJump(o);c.save();c.translate(0,-1.75-j);c.globalCompositeOperation='lighter';const gr=c.createRadialGradient(0,0,0,0,0,1.6);gr.addColorStop(0,'rgba(255,230,140,.55)');gr.addColorStop(1,'rgba(255,170,40,0)');c.fillStyle=gr;c.beginPath();c.arc(0,0,1.6,0,TAU);c.fill();
+   c.rotate(t*.4);for(let i=0;i<16;i++){c.rotate(TAU/16);c.fillStyle='rgba(255,'+(200+(i%2)*40)+',110,'+(.35+.2*(i%2))+')';c.beginPath();c.moveTo(-.06,-.55);c.lineTo(0,-1.25-.12*Math.sin(t*5+i));c.lineTo(.06,-.55);c.fill()}c.restore();
+   for(const sd of[-1,1])t2Wing(c,sd,sd*.2,-1.65-j,1.25,t,['rgba(255,252,235,1)','rgba(255,205,90,.9)'],'#a8761a',5)},
+  starF(c,o){const t=o.t,j=skJump(o);t2Laurel(c,0,-2.42-j,.32,t,'#ffd24a');c.save();c.globalCompositeOperation='lighter';for(let i=0;i<6;i++){const q=(t*.6+i/6)%1;skTw(c,Math.sin(i*2.3+t)*.7,-.1-q*2.6,.07*(1-q)+.02,'rgba(255,240,180,'+(1-q)+')')}c.restore()},
+  kill(t){skpBurst(t.x,t.y,16,['#ffd24a','#fff3b0','#ffffff'],4.4,1,'star');srRing(t.x,t.y,'255,210,90',.2,2.6,.8,.16);srText(t.x,t.y,'👑','#ffd24a',1.2)}});
+ /* ---------- KENZO · IMPERADOR DOURADO → Ascensão: SHOGUN DO SOL NASCENTE ---------- */
+ const z=get('kenzo','t1');if(z)Object.assign(z,{cat:'asc',fxd:1,asc:1,
+  d:'O haori negro bordado a ouro de quem não precisa provar nada. Os cortes saem em ouro líquido e pétalas douradas caem atrás da lâmina. 👑 ASCENSÃO · SHOGUN DO SOL NASCENTE: com a estrela, o cabelo fica prateado, um sol nascente carmim com raios de ouro abre atrás dele e três katanas de luz flutuam ao redor. Exclusiva do Top 1.',
+  fxi:{b:[[195,35,42,1.6,-.05],[220,30,40,1.8,-.1]],neu:[42,1,.6]},
+  itx(g,it,ow){if(it.t!==77)return;const S=it.o;if(Math.random()<.3)srP(S.x,S.y,{z:.9,vz:-.3,life:.7,d:(g2,q,X2,Y2,f,K2)=>{g2.save();g2.globalAlpha=1-f;g2.translate(X2,Y2);g2.scale(K2,K2);srLeaf(g2,0,0,.1,q.t*5,'#ffd24a','#8a5a10');g2.restore()}})},
+  artS:{b:[[45,30,356,1.25,-.02,.15],[228,20,356,1.3,-.02,.15],[355,15,44,1.2,.06,.15]],nt:[44,.4,1.15],ntL:.9,ntM:.5,kd:.2},
+  starB(c,o){const t=o.t,j=skJump(o);c.save();c.translate(0,-1.45-j);c.fillStyle='rgba(200,24,40,.85)';c.beginPath();c.arc(0,0,.72,0,TAU);c.fill();c.globalCompositeOperation='lighter';c.rotate(t*.25);for(let i=0;i<16;i++){c.rotate(TAU/16);c.fillStyle='rgba(255,'+(170+(i%2)*60)+',80,.35)';c.beginPath();c.moveTo(-.09,-.7);c.lineTo(0,-1.45);c.lineTo(.09,-.7);c.fill()}c.restore();
+   c.save();c.strokeStyle='#ffd24a';c.lineWidth=.03;c.beginPath();c.arc(0,-1.45-j,.72,0,TAU);c.stroke();c.restore();
+   for(let i=0;i<3;i++){const a=t*1.2+i*TAU/3,z2=Math.sin(a);if(z2>0)continue;t2Kat(c,Math.cos(a)*.75,-1.25-j+z2*.2,-Math.PI/2+Math.sin(t+i)*.2,.7,t)}},
+  starF(c,o){const t=o.t,j=skJump(o);for(let i=0;i<3;i++){const a=t*1.2+i*TAU/3,z2=Math.sin(a);if(z2<=0)continue;t2Kat(c,Math.cos(a)*.75,-1.25-j+z2*.2,-Math.PI/2+Math.sin(t+i)*.2,.7,t)}c.save();c.globalCompositeOperation='lighter';for(let i=0;i<7;i++){const q=(t*.35+i/7)%1;srLeaf(c,-.2-q*1.4+Math.sin(i*3+t)*.2,-2.2+q*2+Math.sin(t*2+i)*.1,.08,q*6+i,'rgba(255,215,110,'+(1-q)*.9+')')}c.restore()},
+  kill(t){srKill(t.x,t.y,14,['#ffd24a','#fff0a0','#e8b020'],4,1.2,(g,col)=>srLeaf(g,0,0,.14,0,col,'#8a5a10'));skPart({x:t.x,y:t.y,z:.9,life:.6,d:(g,p,X,Y,f,K)=>{g.save();g.globalCompositeOperation='lighter';g.strokeStyle='rgba(255,220,110,'+(1-f)+')';g.lineWidth=K*.14*(1-f);const L=K*(1.2+f*.6);g.beginPath();g.moveTo(X-L,Y-L*.6);g.lineTo(X+L,Y+L*.6);g.moveTo(X+L,Y-L*.6);g.lineTo(X-L,Y+L*.6);g.stroke();g.restore()}})}});
+ /* ---------- ASTER · BANCA DOURADA → Ascensão: CASSINO CELESTIAL ---------- */
+ const a=get('aster','t1');if(a)Object.assign(a,{cat:'asc',fxd:1,asc:1,
+  d:'Sobretudo preto forrado a ouro e cabelo de platina. As cartas que ele joga viram cartas de ouro e cada acerto solta fichas. 👑 ASCENSÃO · CASSINO CELESTIAL: com a estrela, o sobretudo fica branco e ouro, uma roleta gigante gira atrás dele e uma coroa de cartas aparece sobre a cabeça. Exclusiva do Top 1.',
+  fxi:{b:[[180,35,44,1.1,.04],[300,40,44,1,.04],[0,20,44,1,.06]],neu:[44,.9,.66]},
+  itx(g,it,ow){if(Math.random()<.06){const o=it.o;if(o&&o.x!=null)srP(o.x,o.y,{z:.8,vz:1,life:.6,d:(g2,q,X2,Y2,f,K2)=>{g2.save();g2.globalAlpha=1-f;g2.translate(X2,Y2);g2.scale(K2,K2);t1Coin(g2,0,0,.07,q.t*8,0);g2.restore()}})}},
+  artS:{b:[[45,30,46,1.1,.05,.15],[180,35,46,1,.1,.15]],nt:[44,.25,2.4],ntL:.6},
+  starB(c,o){const t=o.t,j=skJump(o);c.save();c.translate(0,-1.4-j);const R=.95;c.rotate(t*.8);for(let i=0;i<18;i++){c.fillStyle=i===0?'#1a8a3a':i%2?'#1a1408':'#a8761a';c.beginPath();c.moveTo(0,0);c.arc(0,0,R,i*TAU/18,(i+1)*TAU/18);c.closePath();c.fill()}
+   c.strokeStyle='#ffd24a';c.lineWidth=.05;c.beginPath();c.arc(0,0,R,0,TAU);c.stroke();c.lineWidth=.02;c.beginPath();c.arc(0,0,R*.55,0,TAU);c.stroke();c.fillStyle='#ffd24a';c.beginPath();c.arc(0,0,.1,0,TAU);c.fill();for(let i=0;i<4;i++){c.rotate(TAU/4);c.fillRect(-.012,-R*.55,.024,R*.45)}c.restore();
+   c.save();c.globalCompositeOperation='lighter';const gr=c.createRadialGradient(0,-1.4-j,.5,0,-1.4-j,1.4);gr.addColorStop(0,'rgba(255,215,110,0)');gr.addColorStop(.7,'rgba(255,215,110,.3)');gr.addColorStop(1,'rgba(255,215,110,0)');c.fillStyle=gr;c.beginPath();c.arc(0,-1.4-j,1.4,0,TAU);c.fill();c.restore()},
+  starF(c,o){const t=o.t,j=skJump(o),F=['A','K','Q','J','10'];for(let i=0;i<5;i++){const a=(i-2)*.32;t2Card(c,Math.sin(a)*.42,-2.55-j-Math.cos(a)*.1+Math.sin(t*2+i)*.02,.75,a,F[i],1)}c.save();c.globalCompositeOperation='lighter';for(let i=0;i<5;i++){const q=(t*.5+i/5)%1;skTw(c,Math.sin(i*2+t)*.6,-.2-q*2.2,.06*(1-q)+.02,'rgba(255,230,150,'+(1-q)+')')}c.restore()},
+  kill(t){srKill(t.x,t.y,10,['A','K','Q','J','10'],4,1.3,(g,face)=>t2Card(g,0,0,1.3,0,face,1));srText(t.x,t.y,'ROYAL FLUSH','#ffd24a',1.3)}});
+ /* ---------- HERDA · HERDEIRA COROADA → Ascensão: RAINHA DAS NOVE LINHAGENS ---------- */
+ const h=get('herda','t1');if(h)Object.assign(h,{cat:'asc',fxd:1,asc:1,
+  d:'O casaco marfim da última da linhagem, com halo dourado e nove orbes, uma por geração. Os golpes de cada geração guardam a cor de origem, mas ganham faíscas de ouro. 👑 ASCENSÃO · RAINHA DAS NOVE LINHAGENS: com a estrela, nove coroas de luz se acendem em círculo, asas de ouro se abrem e o casaco vira manto real. Exclusiva do Top 1.',
+  itx(g,it,ow){if(Math.random()<.15){const o=it.o;if(o&&o.x!=null)skpTw(o.x,o.y,.7,'rgba(255,230,150,.95)',.5,.1,.3)}},
+  artS:{b:[[340,40,44,1.2,-.05,.15],[45,25,44,1.2,.04,.15],[210,40,44,1.1,.05,.15]],nt:[46,.25,1.05],ntL:.95},
+  starB(c,o){const t=o.t,j=skJump(o);for(const sd of[-1,1])t2Wing(c,sd,sd*.18,-1.9-j,1.3,t,['rgba(255,252,235,1)','rgba(255,200,90,.9)'],'#a8761a',6);
+   c.save();c.translate(0,-2.0-j);c.globalCompositeOperation='lighter';c.strokeStyle='rgba(255,225,140,.6)';c.lineWidth=.025;c.beginPath();c.arc(0,0,1.05,0,TAU);c.stroke();c.restore()},
+  starF(c,o){const t=o.t,j=skJump(o),C=(typeof HEGEN!=='undefined'?HEGEN.map(g=>g.c):[]);for(let i=0;i<9;i++){const a=-Math.PI/2+i*TAU/9+t*.4,x=Math.cos(a)*1.05,y=-2.0-j+Math.sin(a)*1.05*.35;if(Math.sin(a)<-.2&&false)continue;c.save();c.translate(x,y);c.scale(.55,.55);t1Crown(c,0,0,.5,t+i);c.restore();srGl(c,x,y,.16,C[i]||'255,220,130',.5)}},
+  kill(t){const C=(typeof HEGEN!=='undefined'?HEGEN.map(g=>g.c):['255,220,130']);for(let i=0;i<9;i++)srRing(t.x,t.y,C[i%C.length],.1+i*.12,1.2+i*.18,.7+i*.04,.08);skpBurst(t.x,t.y,12,['#ffd24a','#fff3b0'],4,1,'star')}});
+}
+t2Up();
+
 
 buildSkins();questsEnsure();layout();refreshUI();requestAnimationFrame(frame);
 })();
