@@ -6,7 +6,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="theme-color" content="#07080c">
-<script>window.__BUILD="20261217145738"</script>
+<script>window.__BUILD="20261217150117"</script>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" href="icons/icon-192.png">
 <link rel="apple-touch-icon" href="icons/icon-180.png">
@@ -33743,7 +33743,6 @@ function frame(now){
   if($('chap').classList.contains('on'))drawChapPreviews(now/1000);
   memFrame(now);memVidFrame(now);
   profAnim(now);
-  if($('skov').classList.contains('on'))document.querySelectorAll('#skList canvas').forEach(c=>drawPreview(c,c.dataset.skt,'',now/1000,c.dataset.ski));
  }else if(state==='dset'){
   const t=now/1000;drawPreview($('dcMe'),sel,'',t,mySkin(sel));drawPreview($('dcOp'),DU.opp==='rand'?ORDER[Math.floor(t*5)%ORDER.length]:DU.opp,'',t+.7,'');
  }else if(state==='story'){
