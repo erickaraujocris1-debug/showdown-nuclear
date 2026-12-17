@@ -6,7 +6,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="theme-color" content="#07080c">
-<script>window.__BUILD="20261217134446"</script>
+<script>window.__BUILD="20261217135007"</script>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" href="icons/icon-192.png">
 <link rel="apple-touch-icon" href="icons/icon-180.png">
@@ -19513,7 +19513,7 @@ function skStepAll(dt){
  for(let i=SKPS.length-1;i>=0;i--){const p=SKPS[i];p.t+=dt;if(p.vx){p.x+=p.vx*dt;p.y+=(p.vy||0)*dt}if(p.vz)p.z=(p.z||0)+p.vz*dt;if(p.t>p.life)SKPS.splice(i,1)}
 }
 function skDrawLayer(ground){if(!SKPS.length)return;ctx.save();for(const p of SKPS){if(!!p.g!==ground)continue;const X=px(p.x),Y=py(p.y,p.z||0);if(X<-80||X>W+80||Y<-80||Y>H+80)continue;try{p.d(ctx,p,X,Y,p.t/p.life,K)}catch(e){}}ctx.restore();ctx.globalAlpha=1;ctx.globalCompositeOperation='source-over'}
-function skKill(t,src){const S=skOf(src);if(S&&S.kill&&t&&!t.minion){try{S.kill(t,src)}catch(e){}}}
+function skKill(t,src){{const D=t&&!t.minion?skOf(t):null;if(D&&D.die){try{D.die(t)}catch(e){}}}const S=skOf(src);if(S&&S.kill&&t&&!t.minion){try{S.kill(t,src)}catch(e){}}}
 function buildSkins(){
  for(const k in SRZ){const s=SRZ[k];if(s.get&&SKINS[s.t]&&!SKINS[s.t].some(x=>x.id===s.id))SKINS[s.t].push(s)}
  const base={kairo:drawKairo,bia:drawBia,zac:drawZac,vamp:drawVamp,rupt:drawRupt,eco:drawEco,nulo:drawNulo,brasa:drawBrasa,hera:drawHera,ordon:drawOrdon,agulha:drawAgulha,tico:drawTico,tarja:drawTarja,aureo:drawAureo,sete:drawSete,celeste:drawCeleste,tome:drawTome,et:drawEt,kenzo:drawKenzo,raya:drawRaya,novelo:drawNovelo,trico:drawTrico,zelo:drawZelo,mare:drawMare,zen:drawZen,aster:drawAster,amg:drawAmg,oito:drawOito,elo:drawElo,selo:drawSelo,ninguem:drawNinguem,breu:drawBreu,tranca:drawTranca,herda:drawHerda,soma:drawSoma,pavio:drawPavio,lee:drawLee,kael:drawKael,kaze:drawKaze};
@@ -20307,7 +20307,7 @@ function skCard(s,t,opt){const own=ownSkin(t,s.id),eq=(PF.eq[t]||'')===s.id,leg=
   else bt.push(g.road?'<div class="lk2">🏆 Caminho de Troféus · '+g.road+' 🏆</div>':g.top1?'<div class="lk2">👑 só pro TOP 1 do ranking mundial</div>':'<div class="lk2">🔒 só pelo desafio</div>');
   bt.push('<button class="btn small dark" data-try="'+s.key+'">▶ TESTAR</button>');st+='<div class="skbtns">'+bt.join('')+'</div>'}
  return'<div class="skc2'+(eq?' eq':'')+(leg?' leg':'')+'" style="--rc:'+RARC[s.r]+'">'+(s.asc?'<div class="skfx">👑 ASCENSÃO</div>':s.fxd?'<div class="skfx">✦ EFEITOS</div>':'')+(opt&&opt.who?'<div class="skwho">'+BR[t].name+'</div>':'')+'<canvas data-skt="'+t+'" data-ski="'+s.id+'"></canvas>'+
-  '<div class="skrow"><span class="skchip" style="--c:'+RARC[s.r]+'">'+s.r+(leg?' ✦':'')+'</span>'+(cat?'<span class="skchip" style="--c:'+cat.c+'">'+cat.n+'</span>':'')+'</div><div class="skn2">'+s.n+'</div><div class="skd">'+(s.d||'O visual original de '+BR[t].name+'.')+'</div><div class="skst">'+st+'</div></div>'}
+  '<div class="skrow"><span class="skchip" style="--c:'+RARC[s.r]+'">'+s.r+(leg?' ✦':'')+'</span>'+(cat?'<span class="skchip" style="--c:'+cat.c+'">'+cat.n+'</span>':'')+'</div><div class="skn2">'+s.n+'</div><div class="skd">'+(s.d||'O visual original de '+BR[t].name+'.')+'</div>'+((s.kill||s.die)?'<div class="skd" style="color:#ffd27a;margin-top:.4vh">'+[s.kill?'⚔ <b>Ao eliminar:</b> '+(s.killD||'tem efeito especial quando você elimina alguém'):'',s.die?'💀 <b>Ao perder:</b> '+(s.dieD||'tem uma animação própria de derrota'):''].filter(Boolean).join('<br>')+'</div>':'')+'<div class="skst">'+st+'</div></div>'}
 function skWire(root,rebuild){
  root.querySelectorAll('[data-eq]').forEach(b=>b.onclick=()=>{const[t,id]=b.dataset.eq.split(':');PF.eq[t]=id;savePF();sfx('claim');rebuild()});
  root.querySelectorAll('[data-buy]').forEach(b=>b.onclick=()=>{const s=SKDF[b.dataset.buy];if(s&&skBuy(s))rebuild()});
@@ -33653,6 +33653,44 @@ function t2Up(){
   kill(t){const C=(typeof HEGEN!=='undefined'?HEGEN.map(g=>g.c):['255,220,130']);for(let i=0;i<9;i++)srRing(t.x,t.y,C[i%C.length],.1+i*.12,1.2+i*.18,.7+i*.04,.08);skpBurst(t.x,t.y,12,['#ffd24a','#fff3b0'],4,1,'star')}});
 }
 t2Up();
+/* ===== animação de derrota (die) + textos de efeitos nas descrições ===== */
+function sdFall(x,y,o){skPart(Object.assign({x,y,z:1.2,vz:-1.2,life:1.4},o))}
+function sdStamp(x,y,txt0,col,bg){skPart({x,y,z:.9,life:1.8,d:(g,p,X,Y,f,K)=>{const s=f<.12?1.8-f/.12*.8:1;g.save();g.globalAlpha=f>.75?(1-f)/.25:1;g.translate(X,Y);g.rotate(-.18);g.scale(s,s);g.font='900 '+Math.round(K*.42)+'px system-ui,sans-serif';const w=g.measureText(txt0).width+K*.3;g.fillStyle=bg;g.strokeStyle=col;g.lineWidth=K*.06;g.beginPath();g.rect(-w/2,-K*.32,w,K*.64);g.fill();g.stroke();g.fillStyle=col;g.textAlign='center';g.textBaseline='middle';g.fillText(txt0,0,K*.02);g.restore()}})}
+function sdGhost(x,y,rgb,life){skPart({x,y,z:.2,vz:1.3,life,d:(g,p,X,Y,f,K)=>{g.save();g.globalCompositeOperation='lighter';g.globalAlpha=(1-f)*.8;const gr=g.createRadialGradient(X,Y-K*.6,0,X,Y-K*.6,K*1.1);gr.addColorStop(0,'rgba('+rgb+',.7)');gr.addColorStop(1,'rgba('+rgb+',0)');g.fillStyle=gr;g.beginPath();g.ellipse(X,Y-K*.6,K*.55*(1+f*.4),K*1.1,0,0,TAU);g.fill();g.restore()}})}
+const SDX={
+ 'bia:zn2':{killD:'o inimigo vira um disco de vinil quebrado e uma onda âmbar sai do chão',dieD:'a rádio sai do ar com chiado e aparece "FORA DO AR"',
+  die(t){srKill(t.x,t.y,10,['#ffb54a'],2.5,1,(g,col,f)=>{g.strokeStyle=col;g.lineWidth=.02;g.beginPath();for(let i=0;i<6;i++)g.lineTo(-.15+i*.06,(i%2?-.06:.06));g.stroke()});sdStamp(t.x,t.y,'FORA DO AR','#ffb54a','rgba(20,14,8,.9)')}},
+ 'rupt:zn4':{killD:'o inimigo estoura em pedaços de lava e um anel de calor se abre',dieD:'a casca de basalto racha e desmorona em pedras que esfriam',
+  die(t){srKill(t.x,t.y,16,['#2a1a1a','#3a2620','#ff7a2a'],2.2,1.6,(g,col,f)=>{g.fillStyle=col==='#ff7a2a'?'rgba(255,'+Math.round(120*(1-f))+',40,1)':col;g.beginPath();g.moveTo(-.12,-.07);g.lineTo(.04,-.12);g.lineTo(.12,0);g.lineTo(.03,.1);g.lineTo(-.1,.07);g.closePath();g.fill()});sdGhost(t.x,t.y,'255,90,30',1)}},
+ 'vamp:zn6':{killD:'um bando de morcegos sai do inimigo e uma coroa ♛ sobe',dieD:'o Conde se desfaz numa revoada de morcegos e deixa a coroa caída no chão',
+  die(t){srKill(t.x,t.y,14,['#1a0408','#3a0812'],3,1.6,(g,col,f)=>srBat(g,0,0,1.2,f*70,col));sdFall(t.x,t.y,{life:2.2,d:(g,p,X,Y,f,K)=>{g.save();g.globalAlpha=f>.8?(1-f)/.2:1;g.translate(X,Y);g.rotate(Math.min(1,f*3)*.9);g.scale(K,K);g.fillStyle='#e8b84a';g.strokeStyle=INK;g.lineWidth=.02;g.beginPath();g.moveTo(-.17,.04);g.lineTo(-.19,-.1);g.lineTo(-.1,-.03);g.lineTo(-.05,-.16);g.lineTo(0,-.05);g.lineTo(.05,-.16);g.lineTo(.1,-.03);g.lineTo(.19,-.1);g.lineTo(.17,.04);g.closePath();g.fill();g.stroke();g.restore()}})}},
+ 'kenzo:zn7':{killD:'o inimigo congela e se desfaz numa nevasca de flocos',dieD:'Kenzo vira um montinho de neve e a espada fica fincada em cima',
+  die(t){sdFall(t.x,t.y,{z:0,vz:0,g:1,life:2.6,d:(g,p,X,Y,f,K)=>{const s=Math.min(1,f*4);g.save();g.globalAlpha=f>.8?(1-f)/.2:1;g.fillStyle='#eef6ff';g.strokeStyle='rgba(120,160,200,.7)';g.lineWidth=K*.03;g.beginPath();g.ellipse(X,Y,K*.5*s,K*.3*s,0,Math.PI,0);g.fill();g.stroke();g.strokeStyle='#cfd8e4';g.lineWidth=K*.05;g.beginPath();g.moveTo(X+K*.05,Y-K*.2*s);g.lineTo(X+K*.15,Y-K*1.1*s);g.stroke();g.restore()}});srKill(t.x,t.y,10,['#eaf6ff'],2,1.3,(g,col)=>srFlake(g,0,0,.1,0,col))}},
+ 'tarja:zn10':{killD:'o inimigo vira uma pilha de páginas riscadas e aparece "ARQUIVADO"',dieD:'as páginas se espalham pelo chão e um carimbo de "CENSURADO" bate em cima',
+  die(t){srKill(t.x,t.y,12,['#1a0a2a'],3,2,(g,col)=>srPage(g,0,0,1.5,0,col,1));sdStamp(t.x,t.y,'CENSURADO','#c8a0ff','rgba(16,6,24,.92)')}},
+ 'pavio:zn15':{killD:'um "K.O." de neon acende e faíscas rosa e ciano voam',dieD:'o neon pisca, falha e apaga com "SEM SINAL"',
+  die(t){for(let k=0;k<3;k++)srRing(t.x,t.y,k%2?'90,230,255':'255,60,200',.2+k*.3,.9+k*.3,.25+k*.25,.08);sdStamp(t.x,t.y,'SEM SINAL','#5ae6ff','rgba(10,6,16,.92)')}},
+ 'agulha:zn20':{killD:'corações costurados saltam do inimigo e veias vermelhas cortam o chão',dieD:'a linha carmim se desenrola dela e o coração costurado para de bater',
+  die(t){skPart({x:t.x,y:t.y,z:.6,life:2,d:(g,p,X,Y,f,K)=>{g.save();g.globalAlpha=1-f;g.strokeStyle='#e8284a';g.lineWidth=K*.04;g.beginPath();for(let i=0;i<=40;i++){const q=i/40*(f*1.4),a=q*TAU*2;g.lineTo(X+Math.cos(a)*K*q*1.3,Y+Math.sin(a)*K*q*.8)}g.stroke();const b=f<.3?1+.25*Math.sin(f*60):1-(f-.3);g.translate(X,Y-K*.3);g.scale(K*b,K*b);g.fillStyle='#e8284a';g.beginPath();g.moveTo(0,.1);g.bezierCurveTo(-.16,0,-.1,-.14,0,-.06);g.bezierCurveTo(.1,-.14,.16,0,0,.1);g.fill();g.restore()}})}},
+ 'selo:zn23':{killD:'uma chuva de folhas douradas e um anel de raiz sobem do chão',dieD:'as raízes o cobrem e no lugar nasce uma muda com folhas',
+  die(t){sdFall(t.x,t.y,{z:0,vz:0,g:1,life:2.6,d:(g,p,X,Y,f,K)=>{const s=Math.min(1,f*2.5);g.save();g.globalAlpha=f>.8?(1-f)/.2:1;g.translate(X,Y);g.scale(K,K);g.strokeStyle='#3a2410';g.lineWidth=.06;for(let i=0;i<5;i++){const a=i*TAU/5;g.beginPath();g.moveTo(0,0);g.quadraticCurveTo(Math.cos(a+.4)*.4*s,Math.sin(a+.4)*.25*s,Math.cos(a)*.7*s,Math.sin(a)*.4*s);g.stroke()}g.strokeStyle='#3a6a14';g.lineWidth=.04;g.beginPath();g.moveTo(0,0);g.lineTo(0,-.5*s);g.stroke();srLeaf(g,-.1,-.45*s,.12*s,-.8,'#8ac83a','#3a6a14');srLeaf(g,.1,-.5*s,.12*s,.8,'#a8d84a','#3a6a14');g.restore()}})}},
+ 'kaze:zn27':{killD:'um raio cai no inimigo e dois anéis de vento se abrem',dieD:'um redemoinho leva o corpo embora e só sobra o vento',
+  die(t){skPart({x:t.x,y:t.y,z:0,life:1.6,d:(g,p,X,Y,f,K)=>{g.save();g.globalCompositeOperation='lighter';g.globalAlpha=1-f;for(let k=0;k<5;k++){const y=Y-K*k*.45*(1+f),r=K*(.25+k*.15)*(1+f*.5);g.strokeStyle='rgba(180,210,255,.7)';g.lineWidth=K*.05;g.beginPath();g.ellipse(X,y,r,r*.3,0,f*20+k,f*20+k+4);g.stroke()}g.restore()}})}},
+ 'kairo:zn14':{killD:'uma explosão de estrelas douradas e um anel de luz',dieD:'o primeiro fio se desenrola dele e sobe para o céu como uma constelação',
+  die(t){for(let i=0;i<8;i++)skpTw(t.x+rnd(-.4,.4),t.y+rnd(-.2,.2),rnd(.3,1.5),'rgba(255,230,150,.95)',1.6,.15,1.6);sdGhost(t.x,t.y,'255,215,110',1.4)}},
+ 'kairo:t1':{killD:'o inimigo explode em estrelas de ouro e uma 👑 sobe',dieD:'a coroa cai, quica no chão e as moedas se espalham',
+  die(t){sdFall(t.x,t.y,{life:2.2,d:(g,p,X,Y,f,K)=>{const b=Math.abs(Math.sin(Math.min(1,f*2.2)*Math.PI*2))*(1-f)*K*.6;g.save();g.globalAlpha=f>.8?(1-f)/.2:1;g.translate(X,Y-b);g.rotate(Math.min(1,f*2)*1.2);g.scale(K*.7,K*.7);t1Crown(g,0,0,.5,f*6);g.restore()}});srKill(t.x,t.y,10,[0],3,1.4,(g)=>t1Coin(g,0,0,.1,0,0))}},
+ 'kenzo:t1':{killD:'um X de corte dourado e uma chuva de pétalas de ouro',dieD:'a katana dourada fica fincada no chão e pétalas caem em volta',
+  die(t){sdFall(t.x,t.y,{z:0,vz:0,g:1,life:2.6,d:(g,p,X,Y,f,K)=>{g.save();g.globalAlpha=f>.85?(1-f)/.15:1;g.translate(X,Y);g.scale(K,K);t2Kat(g,0,0,-Math.PI/2-.15,1.0*Math.min(1,f*5),0);g.restore()}});srKill(t.x,t.y,10,['#ffd24a','#fff0a0'],2,2,(g,col)=>srLeaf(g,0,0,.12,0,col,'#8a5a10'))}},
+ 'aster:t1':{killD:'as cartas de ouro explodem e aparece "ROYAL FLUSH"',dieD:'ele larga as cartas na mesa: as cinco caem viradas e aparece "FOLD"',
+  die(t){srKill(t.x,t.y,5,['A','K','Q','J','10'],2,2.2,(g,face)=>t2Card(g,0,0,1.4,0,face,1));sdStamp(t.x,t.y,'FOLD','#ffd24a','rgba(20,14,4,.92)')}},
+ 'herda:t1':{killD:'nove anéis, um com a cor de cada linhagem, e estrelas de ouro',dieD:'as nove orbes se soltam, giram uma última vez e se apagam uma por uma',
+  die(t){const C=(typeof HEGEN!=='undefined'?HEGEN.map(g=>g.c):['255,220,130']);for(let i=0;i<9;i++){const a0=i*TAU/9;skPart({x:t.x,y:t.y,z:1,life:1.2+i*.12,d:(g,p,X,Y,f,K)=>{const a=a0+f*4,r=K*(.4+f*.6);g.save();g.globalCompositeOperation='lighter';g.globalAlpha=1-f;g.fillStyle='rgba('+C[i%C.length]+',1)';g.beginPath();g.arc(X+Math.cos(a)*r,Y+Math.sin(a)*r*.5,K*.1,0,TAU);g.fill();g.restore()}})}}}
+};
+function sdApply(){for(const t in SKINS)for(const s of SKINS[t]){const k=t+':'+s.id,x=SDX[k];if(x)Object.assign(s,x)}
+ for(const k in SRZ){const s=SRZ[k],x=SDX[s.t+':'+s.id];if(x)Object.assign(s,x)}}
+sdApply();
+
 
 
 buildSkins();questsEnsure();layout();refreshUI();requestAnimationFrame(frame);
