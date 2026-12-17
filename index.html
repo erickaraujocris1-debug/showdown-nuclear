@@ -6,7 +6,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="theme-color" content="#07080c">
-<script>window.__BUILD="20261217145529"</script>
+<script>window.__BUILD="20261217145738"</script>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" href="icons/icon-192.png">
 <link rel="apple-touch-icon" href="icons/icon-180.png">
@@ -23935,9 +23935,9 @@ function profTab(k){
  }else if(k==='vits'){vitsRender(B)
  }else if(k==='poses'||k==='cens'){
   const isP=k==='poses',ids=isP?POSE_IDS:CEN_IDS,own=isP?PF.poses:PF.cens,cur=isP?PF.pose:PF.cen,Dd=isP?POSES:CENS,kk=isP?'pose':'cen';
-  h='<div class="vwrap">'+vitSub(k)+'<div class="pgrid vg">'+ids.map(id=>{const o=own.includes(id),on=cur===id,u=unlOf(kk,id),r=Dd[id].r,rc=RARC[r]||'#9aa3b5';return'<button class="pcell vz'+(on?' on':'')+(o?'':' lock')+'" data-vz="'+id+'" style="'+(on?'':'border-color:'+rc+'66')+'"><canvas data-vk="'+k+'" data-vi="'+id+'"></canvas><b>'+(o?'':'🔒 ')+Dd[id].n+'</b><small style="color:'+rc+'">'+r+'</small><small>'+(o?(on?'✓ USANDO':'toque pra usar'):(u?uHow(u):''))+'</small>'+(u&&u.cost&&!o?'<i class="buy">🪙 '+u.cost+'</i>':'')+(PF.newVit.includes(id)?'<i class="nw">NOVO</i>':'')+'</button>'}).join('')+'</div></div>';
+  h='<div class="vwrap">'+vitSub(k)+'<div class="pgrid vg">'+ids.map(id=>{const o=isP?posOwn(id):cenOwn(id),on=cur===id,u=unlOf(kk,id),r=Dd[id].r,rc=RARC[r]||'#9aa3b5';return'<button class="pcell vz'+(on?' on':'')+(o?'':' lock')+'" data-vz="'+id+'" style="'+(on?'':'border-color:'+rc+'66')+'"><canvas data-vk="'+k+'" data-vi="'+id+'"></canvas><b>'+(o?'':'🔒 ')+Dd[id].n+'</b><small style="color:'+rc+'">'+r+'</small><small>'+(o?(on?'✓ USANDO':'toque pra usar'):(Dd[id].top1?'👑 Seja TOP 1 do ranking mundial pra desbloquear':u?uHow(u):''))+'</small>'+(u&&u.cost&&!o?'<i class="buy">🪙 '+u.cost+'</i>':'')+(PF.newVit.includes(id)?'<i class="nw">NOVO</i>':'')+'</button>'}).join('')+'</div></div>';
   B.innerHTML=h;
-  B.querySelectorAll('[data-vz]').forEach(b=>b.onclick=()=>{const id=b.dataset.vz;if(!own.includes(id)){const u=unlOf(kk,id);if(u&&u.cost)return tryBuy(u,()=>profTab(k));sfx('click');toast('Desbloqueia com '+(u?uHow(u):'?'));return}if(isP)PF.pose=id;else PF.cen=id;savePF();sfx('claim');toast((isP?'🕺 Pose: ':'🏞 Cenário: ')+Dd[id].n);profTab(k)});
+  B.querySelectorAll('[data-vz]').forEach(b=>b.onclick=()=>{const id=b.dataset.vz;if(!(isP?posOwn(id):cenOwn(id))){if(Dd[id].top1){sfx('click');toast('👑 Exclusivo: seja TOP 1 do ranking mundial pra desbloquear');return}const u=unlOf(kk,id);if(u&&u.cost)return tryBuy(u,()=>profTab(k));sfx('click');toast('Desbloqueia com '+(u?uHow(u):'?'));return}if(isP)PF.pose=id;else PF.cen=id;savePF();sfx('claim');toast((isP?'🕺 Pose: ':'🏞 Cenário: ')+Dd[id].n);profTab(k)});
   requestAnimationFrame(()=>profAnim(performance.now(),1));
   if(PF.newVit.length){PF.newVit=[];savePF()}
  }else if(k==='temas'){
