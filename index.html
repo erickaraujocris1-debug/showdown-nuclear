@@ -6,7 +6,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="theme-color" content="#07080c">
-<script>window.__BUILD="20261217145331"</script>
+<script>window.__BUILD="20261217145529"</script>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" href="icons/icon-192.png">
 <link rel="apple-touch-icon" href="icons/icon-180.png">
@@ -20360,7 +20360,9 @@ function buildLoja(){const L=shopToday();$('lojCoins').textContent=PF.coins;$('l
  $('lojBox').onclick=()=>{if(PF.coins<220){toast('Faltam 🪙 '+(220-PF.coins));return}PF.coins-=220;grant({box:1},'Comprada na Lojinha');savePF();showRQ();buildLoja()};
  skAnimGo()}
 function skAnimGo(){if(skAnimGo.on)return;skAnimGo.on=true;let fr=0;const step=now=>{const op=$('skov').classList.contains('on')||$('lojov').classList.contains('on');if(!op){skAnimGo.on=false;return}
-  if((fr++&1)===0){document.querySelectorAll('#skov.on canvas[data-skt],#lojov.on canvas[data-skt]').forEach((c,i)=>{try{drawPreview(c,c.dataset.skt,'',now/1000+i*.7,c.dataset.ski)}catch(e){}})}requestAnimationFrame(step)};requestAnimationFrame(step)}
+  if(now-(skAnimGo.last||0)>=48){skAnimGo.last=now;const VH=innerHeight,VW=innerWidth;document.querySelectorAll('#skov.on canvas[data-skt],#lojov.on canvas[data-skt]').forEach((c,i)=>{const r=c.getBoundingClientRect();if(r.bottom<0||r.top>VH||r.right<0||r.left>VW||!r.width)return;try{skVitDraw(c,c.dataset.skt,c.dataset.ski,now/1000*.8+i*.9)}catch(e){}})}requestAnimationFrame(step)};requestAnimationFrame(step)}
+/* vitrine da skin: pose calma (sem ataque piscando) ou a pose própria da skin */
+function skVitDraw(c,t,id,tm){if(!POSES.skcalmo)POSES.skcalmo={n:'',r:'CLÁSSICA',mode:'',noAtk:1};const s=id?SKDF[t+':'+id]:null,pv=s&&s.pv&&POSES[s.pv]?s.pv:'skcalmo';drawFavCard(c,t,id||'',pv,'nenhum',tm)}
 function skSwitch(d){const i=ORDER.indexOf(sel);sel=ORDER[(i+d+ORDER.length)%ORDER.length];sfx('click');buildSkinsOv();rosterDirty=true}
 function drawRoster(){document.querySelectorAll('#roster canvas').forEach(c=>{const t=c.dataset.t;drawPreview(c,t,'',.4,mySkin(t))});rosterDirty=false}
 let rosterDirty=true;
@@ -33968,6 +33970,10 @@ const SDX={
 function sdApply(){for(const t in SKINS)for(const s of SKINS[t]){const k=t+':'+s.id,x=SDX[k];if(x)Object.assign(s,x)}
  for(const k in SRZ){const s=SRZ[k],x=SDX[s.t+':'+s.id];if(x)Object.assign(s,x)}}
 sdApply();
+
+{const PV={'kairo:remaster':'heroi','vamp:zn6':'trono','kairo:t1':'campeao','tarja:zn10':'encostado','pavio:zn15':'palco','selo:zn23':'meditando','kaze:zn27':'levitando','kairo:zn14':'pulo','aster:t1':'trono','herda:t1':'levitando','kenzo:t1':'assinatura','agulha:zn20':'retrato','rupt:zn4':'heroi','bia:zn2':'palco','kenzo:zn7':'lado','kairo:cometa':'correndo'};
+ for(const k in PV){const [t,id]=k.split(':');const s=(SKINS[t]||[]).find(x=>x.id===id);if(s)s.pv=PV[k]}
+ for(const k in SRZ){const s=SRZ[k],v=PV[s.t+':'+s.id];if(v)s.pv=v}}
 /* ================= KAIRO REMASTERIZADO v2: de frente, cabeça grande expressiva, cabelo espetado desenhado, corpo articulado e animações novas ================= */
 function krLimb(c,x0,y0,x1,y1,w0,w1,col,colD){const a=Math.atan2(y1-y0,x1-x0),nx=-Math.sin(a),ny=Math.cos(a);c.beginPath();c.moveTo(x0+nx*w0,y0+ny*w0);c.lineTo(x1+nx*w1,y1+ny*w1);c.arc(x1,y1,w1,a+Math.PI/2,a-Math.PI/2,true);c.lineTo(x0-nx*w0,y0-ny*w0);c.arc(x0,y0,w0,a-Math.PI/2,a+Math.PI/2,true);c.closePath();
  const g=c.createLinearGradient(x0+nx*w0,y0+ny*w0,x0-nx*w0,y0-ny*w0);g.addColorStop(0,colD);g.addColorStop(.55,col);g.addColorStop(1,col);c.fillStyle=g;c.fill();c.strokeStyle=INK;c.lineWidth=.026;c.stroke()}
