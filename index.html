@@ -6,7 +6,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="theme-color" content="#07080c">
-<script>window.__BUILD="20261217145017"</script>
+<script>window.__BUILD="20261217145331"</script>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" href="icons/icon-192.png">
 <link rel="apple-touch-icon" href="icons/icon-180.png">
@@ -22355,11 +22355,10 @@ const pzRC=()=>PRC[PZR.type]||'255,255,255';
 function pzReact(og,u,t){const E=pzE(),pid=PZR.pid,still=pid==='ouro';
  if(!still){const bre=Math.sin(t*2.1*(.8+E*.2));og.scale(1+.010*E*bre,1+.016*E*bre);og.rotate(Math.sin(t*.9+E)*.010*E)}
  const k=t-PZR.chgNow;if(k>=0&&k<1){const d=Math.exp(-k*5.5),w=Math.cos(k*15);og.translate(0,-Math.abs(Math.sin(k*9))*u*.3*d*(pid==='sentado'?.4:1));og.scale(1+.16*d*w,1-.16*d*w)}
- const q=t-PZR.tapNow;if(q>=0&&q<.9){const d=Math.exp(-q*3.5);og.translate(0,-Math.abs(Math.sin(q*8))*u*.4*d);og.rotate(Math.sin(q*14)*.1*d);og.scale(1+.1*d*Math.cos(q*16),1-.1*d*Math.cos(q*16))}
  if(!still&&!/^(holograma|instavel|carga|pulo)$/.test(pid)){const ph=((t+E*3)%8)/8;if(ph<.1){const g=ph/.1;og.translate(0,-Math.sin(g*Math.PI)*u*.1*E);og.rotate(Math.sin(g*Math.PI*2)*.05*E)}}}
 function pzCommon(g,cx,cy,u,t){const rc=pzRC(),k=t-PZR.chgNow,q=t-PZR.tapNow;g.save();g.globalCompositeOperation='lighter';
  if(k>=0&&k<.8){const f=1-k/.8;g.strokeStyle='rgba('+rc+','+(f*.8)+')';g.lineWidth=Math.max(1,u*.05*f);g.beginPath();g.ellipse(cx,cy,u*(.4+k*2.6),u*(.12+k*.8),0,0,TAU);g.stroke();for(let i=0;i<10;i++){const a=i/10*TAU+k,r=u*(.4+k*2.2);g.fillStyle='rgba(255,255,255,'+f+')';g.beginPath();g.arc(cx+Math.cos(a)*r,cy-u*1.2+Math.sin(a)*r*.7,u*.04*f,0,TAU);g.fill()}}
- if(q>=0&&q<.9){const f=1-q/.9;for(let i=0;i<6;i++){const a=-Math.PI/2+(i-2.5)*.45,r=u*(.6+q*2);g.save();g.globalAlpha=f;g.fillStyle=i%2?'#ff6a9a':'#ffd84a';g.font=Math.round(u*.32*(1-q*.4))+'px sans-serif';g.textAlign='center';g.fillText(i%2?'♥':'✦',cx+Math.cos(a)*r,cy-u*1.8+Math.sin(a)*r);g.restore()}}
+if(0){const f=0;for(let i=0;i<6;i++){const a=-Math.PI/2+(i-2.5)*.45,r=u*(.6+q*2);g.save();g.globalAlpha=f;g.fillStyle=i%2?'#ff6a9a':'#ffd84a';g.font=Math.round(u*.32*(1-q*.4))+'px sans-serif';g.textAlign='center';g.fillText(i%2?'♥':'✦',cx+Math.cos(a)*r,cy-u*1.8+Math.sin(a)*r);g.restore()}}
  g.restore()}
 const pzDust=(g,cx,cy,u,t,sp,dir)=>{g.save();for(let i=0;i<9;i++){const q=(t*sp+i/9)%1,x=cx+dir*(u*.3+q*u*1.6),y=cy-u*.05-q*u*.25;g.fillStyle='rgba(200,190,170,'+(.35*(1-q))+')';g.beginPath();g.arc(x,y,u*(.07+q*.18),0,TAU);g.fill()}g.restore()};
 const pzLines=(g,cx,cy,u,t,n,dir,col)=>{g.save();g.strokeStyle=col;g.lineWidth=Math.max(1,u*.025);for(let i=0;i<n;i++){const q=(t*1.8+seeded(i*3))%1,y=cy-u*(.4+seeded(i)*2.6),x=cx+dir*u*(.5+q*1.8),l=u*(.35+seeded(i+9)*.5);g.globalAlpha=1-q;g.beginPath();g.moveTo(x,y);g.lineTo(x+dir*l,y);g.stroke()}g.restore()};
@@ -22564,7 +22563,7 @@ for(const id of['quadra2','fliperama','vagalumes'])if(!CEN_IDS.includes(id))CEN_
 for(const id of['caixote','retrato','encostado','palco','meditando'])if(!POSE_IDS.includes(id))POSE_IDS.push(id);
 window.FREEPZ=['caixote','retrato','encostado','meditando'];window.FREECEN=['quadra2','vagalumes','fliperama'];
 /* personagem remaster interage com o cenário */
-function cenPoseHook(b,type,skin,t){if(PZR.cid!=='quadra2')return;const q=cenTap();if(q<.3&&!(PZR.pid==='trono'||PZR.pid==='sentado'||PZR.pid==='caixote'||PZR.pid==='meditando')){b.anim.atk=Math.max(0,.28-q);b.fx=1}}
+function cenPoseHook(b,type,skin,t){return;const q=cenTap();if(q<.3&&!(PZR.pid==='trono'||PZR.pid==='sentado'||PZR.pid==='caixote'||PZR.pid==='meditando')){b.anim.atk=Math.max(0,.28-q);b.fx=1}}
 {const _df2=drawFavCard;drawFavCard=function(c,type,skin,pid,cid,t){if(c&&c.id==='pFav')PZR.cid=cid||'';return _df2.apply(this,arguments)}}
 try{if(typeof PF!=='undefined'&&PF){PF.poses=PF.poses||[];PF.cens=PF.cens||[];for(const k of window.FREEPZ)if(!posOwn(k))PF.poses.push(k);for(const k of window.FREECEN)if(!cenOwn(k))PF.cens.push(k)}}catch(e){}
 
